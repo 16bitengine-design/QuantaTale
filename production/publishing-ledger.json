@@ -846,7 +846,10 @@
         "buffer_status": "scheduled",
         "due_at": "2026-11-28T15:00:00.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "failed",
+          "buffer_status": "error",
+          "checked_at": "2026-11-28T16:07:23+00:00",
+          "error": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
         }
       },
       "tiktok": {
@@ -854,7 +857,11 @@
         "buffer_status": "scheduled",
         "due_at": "2026-11-28T15:00:00.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "published",
+          "buffer_status": "sent",
+          "checked_at": "2026-11-28T16:07:23+00:00",
+          "published_at": "2026-11-28T15:01:37.035Z",
+          "external_link": "https://tiktok.com/@craftmaths/video/7713237080146578689"
         }
       }
     },
