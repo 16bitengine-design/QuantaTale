@@ -917,7 +917,11 @@
         "buffer_status": "scheduled",
         "due_at": "2026-11-29T15:00:00.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "published",
+          "buffer_status": "sent",
+          "checked_at": "2026-11-29T16:10:46+00:00",
+          "published_at": "2026-11-29T15:00:19.965Z",
+          "external_link": "https://www.youtube.com/shorts/ZhseUtbGZkw"
         }
       },
       "tiktok": {
@@ -925,7 +929,11 @@
         "buffer_status": "scheduled",
         "due_at": "2026-11-29T15:00:00.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "published",
+          "buffer_status": "sent",
+          "checked_at": "2026-11-29T16:10:46+00:00",
+          "published_at": "2026-11-29T15:02:54.822Z",
+          "external_link": "https://tiktok.com/@craftmaths/video/7713608400092925204"
         }
       }
     },
