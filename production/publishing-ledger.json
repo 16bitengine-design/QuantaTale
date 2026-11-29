@@ -866,5 +866,14 @@
       }
     },
     "scheduled_at": "2026-11-28T14:40:47.164490+00:00"
+  },
+  "qt-tsunami-races-across-20261129-1200": {
+    "status": "reserved",
+    "spec": "production/specs/tsunami-races-across.json",
+    "due_at": "2026-11-29T12:00:00+03:00",
+    "reserved_at": "2026-11-29T08:40:14+00:00",
+    "workflow_run_id": "46243688022",
+    "slot_local": "2026-11-29 12:00",
+    "publish_timezone": "Africa/Kampala"
   }
 }
