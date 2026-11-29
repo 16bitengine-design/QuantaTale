@@ -904,7 +904,7 @@
     "scheduled_at": "2026-11-29T08:42:18.408339+00:00"
   },
   "qt-water-cycle-moves-20261129-1800": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/water-cycle-moves.json",
     "due_at": "2026-11-29T18:00:00+03:00",
     "reserved_at": "2026-11-29T14:39:30+00:00",
@@ -928,6 +928,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-11-29T14:41:56.541122+00:00"
   }
 }
