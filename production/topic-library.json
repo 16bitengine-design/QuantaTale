@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T08:22:54.959479+00:00",
+  "updated_at": "2026-11-30T09:32:23.421288+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -3297,6 +3297,50 @@
       "published": "Sun, 29 Nov 2026 05:05:00 +0000",
       "description": "APOD Science APOD APOD: 2026 November 29 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Barnard 68: Dark […]",
       "discovered_at": "2026-11-29T08:22:54.955002+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000191",
+      "title": "Alpenglow Bathes Himalayas in Gold",
+      "url": "https://science.nasa.gov/earth/earth-observatory/alpenglow-bathes-himalayas-in-gold/",
+      "publisher_id": "NASA",
+      "published": "Mon, 30 Nov 2026 05:01:00 +0000",
+      "description": "Low-angle sunlight illuminated the highest peaks while the surrounding valleys fell into shadow.",
+      "discovered_at": "2026-11-30T09:32:23.416028+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000192",
+      "title": "APOD: 2026 November 30 – Supermoon Before Star Cluster",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-30-supermoon-before-star-cluster/",
+      "publisher_id": "NASA",
+      "published": "Mon, 30 Nov 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 November 30 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Supermoon Before Star […]",
+      "discovered_at": "2026-11-30T09:32:23.416277+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000193",
+      "title": "NASA Science, Cargo Launch Aboard Northrop Grumman CRS-25",
+      "url": "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
+      "publisher_id": "NASA",
+      "published": "Sun, 29 Nov 2026 20:17:39 +0000",
+      "description": "NASA is sending more science investigations, technology demonstrations, and crew supplies to the International Space Station following the successful launch of the agency’s Northrop Grumman Commercial Resupply Services 25 mission, or Northrop Grumman CRS-25. The company’s Cygnus XL spacecraft, carrying approximately 11,000 pounds of cargo to the orbiting laboratory, launched at 10:47 a.m. EST Sunday […]",
+      "discovered_at": "2026-11-30T09:32:23.416376+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000194",
+      "title": "Why should we monitor hydrothermal basins in Yellowstone?",
+      "url": "https://www.usgs.gov/observatories/yvo/news/why-should-we-monitor-hydrothermal-basins-yellowstone?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 30 Nov 2026 00:30:00 EST",
+      "description": "Seismic activity associated with the Yellowstone volcanic system has been well-monitored for decades. It is now time to move beyond monitoring only for earthquakes and extending the monitoring to hydrothermal activity.",
+      "discovered_at": "2026-11-30T09:32:23.417405+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
