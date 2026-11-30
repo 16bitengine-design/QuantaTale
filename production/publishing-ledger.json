@@ -976,7 +976,7 @@
     "scheduled_at": "2026-11-30T08:01:59.367117+00:00"
   },
   "qt-what-your-body-20261130-2329": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/what-your-body.json",
     "due_at": "2026-11-30T23:29:28+03:00",
     "reserved_at": "2026-11-30T20:09:28+00:00",
@@ -1001,6 +1001,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-11-30T20:11:24.106865+00:00"
   }
 }
