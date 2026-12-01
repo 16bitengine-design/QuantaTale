@@ -8,10 +8,10 @@ These standards apply to **every topic, format, renderer, storyboard and publish
 - Audio must be checked for clipping, silence, abrupt cuts, pronunciation and synchronization before publication.
 - Narration pace and scene timing must allow the audience to understand each idea.
 
-## 2. Holographic visual identity
-- The subject, environment, diagrams and explanatory objects must themselves look holographic—not merely labels placed over ordinary flat art.
-- Use deep navy/black environments, cyan/electric-blue and violet luminous outlines, transparent layered surfaces, depth, volumetric light, particles, scanlines and moving light trails.
-- Use camera motion, object motion, transformations and evolving scientific processes. A static image with animated captions is not sufficient.
+## 2. Visual identity
+- **Default for new videos:** the warm, physical, low-poly workshop direction described in [video-direction.md](video-direction.md): one continuous 3D take, a mechanism built up step by step, cutaways, particles and flow lines, short top-third captions. The renderer is being moved to this direction in stages; see its roll-out list.
+- **QuantaTale holographic look** (deep navy/black, cyan and violet luminous outlines, transparent layers, particles, scanlines) stays for overlays, data tags and the end card, and as the full visual profile for sensitive, abstract and off-Earth topics.
+- Either way, use camera motion, object motion, transformations and evolving processes. A static image with animated captions is not sufficient.
 - Do not use stock footage or generic decorative visuals as substitutes for explanatory animation.
 
 ## 3. Narration-to-visual correspondence

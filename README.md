@@ -265,7 +265,7 @@ The workflow uses the current Buffer GraphQL API and Cloudinary's signed server-
 
 ## Global audiovisual production standards
 
-Every topic and production workflow follows the shared [visual and narration standards](docs/visual-production-standards.md). The renderer enforces the Kokoro voice policy (default `af_heart`; eSpeak is phonemization-only) and records the shared standards in render metadata. New storyboards must map every important narration beat to a scientifically accurate, animated holographic visual. A topic must never inherit another topic's storyboard. Automated checks and human editorial approval are required before public release.
+Every topic and production workflow follows the shared [visual and narration standards](docs/visual-production-standards.md). The renderer enforces the Kokoro voice policy (default `af_heart`; eSpeak is phonemization-only) and records the shared standards in render metadata. New storyboards must map every important narration beat to a scientifically accurate, animated visual in the default [video direction](docs/video-direction.md) (warm low-poly workshop world with holographic overlays; sensitive and abstract topics stay holographic). A topic must never inherit another topic's storyboard. Automated checks and human editorial approval are required before public release.
 
 ## Public-interest gate
 

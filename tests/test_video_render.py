@@ -126,6 +126,16 @@ def test_project_wide_visual_standards_cover_holographic_motion_and_storytelling
     assert "muted_playback_remains_understandable" in storytelling
 
 
+def test_video_direction_records_the_reference_style_and_keeps_safety_fallback():
+    from factflow.production_standards import VIDEO_DIRECTION
+    assert VIDEO_DIRECTION["story_shape"] == "build_it_up"
+    assert VIDEO_DIRECTION["camera"] == "one_continuous_take"
+    assert VIDEO_DIRECTION["caption"]["position"] == "top_third"
+    lo, hi = VIDEO_DIRECTION["target_beat_seconds"]
+    assert 0 < lo < hi
+    assert "sensitive_topics" in VIDEO_DIRECTION["holographic_fallback"]
+
+
 def test_sunset_profile_has_its_own_topic_specific_renderer():
     spec = {**valid_spec(), "visual_profile": "sunset_red_v1"}
     validate_sample_spec(spec)
