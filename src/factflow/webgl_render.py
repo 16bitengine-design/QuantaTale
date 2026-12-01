@@ -29,8 +29,8 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
 class WebGLBackdrop:
     """Context manager that returns a PIL image of the 3D scene for a given moment."""
 
-    def __init__(self, width: int = 720, height: int = 1280) -> None:
-        self.width, self.height = width, height
+    def __init__(self, width: int = 720, height: int = 1280, page: str = "lowpoly_scene.html") -> None:
+        self.width, self.height, self.page_name = width, height, page
         self._scene = None
 
     def __enter__(self) -> "WebGLBackdrop":
@@ -48,7 +48,7 @@ class WebGLBackdrop:
             self._log: list[str] = []
             self._page.on("console", lambda m: self._log.append(f"console.{m.type}: {m.text}"))
             self._page.on("pageerror", lambda e: self._log.append(f"pageerror: {e}"))
-            self._page.goto(f"http://127.0.0.1:{self._server.server_port}/lowpoly_scene.html?w={self.width}&h={self.height}")
+            self._page.goto(f"http://127.0.0.1:{self._server.server_port}/{self.page_name}?w={self.width}&h={self.height}")
             self._page.wait_for_function("window.ready === true", timeout=45000)
         except Exception as exc:  # browser missing, launch or load failure
             self.__exit__(None, None, None)
@@ -72,4 +72,10 @@ class WebGLBackdrop:
             self._scene = motif
         self._page.evaluate("([t, p, s, c, cp]) => window.renderAt(t, p, s, c, cp)",
                             [seconds, max(0.0, min(1.0, progress)), int(shot), cue, max(0.0, min(1.0, cue_progress))])
+        return Image.open(io.BytesIO(self._page.screenshot(type="png"))).convert("RGB")
+
+    def state_frame(self, state: dict[str, Any]) -> Any:
+        """Draw a scene state (see factflow.workshop.scene_state); only for pages that define renderState."""
+        from PIL import Image
+        self._page.evaluate("s => window.renderState(s)", state)
         return Image.open(io.BytesIO(self._page.screenshot(type="png"))).convert("RGB")

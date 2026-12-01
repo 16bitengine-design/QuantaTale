@@ -41,12 +41,13 @@ Health, disease, disasters, war, nuclear, injury and similar topics, plus abstra
 
 ## 4. Roll-out status
 
-This document and `production_standards.VIDEO_DIRECTION` record the direction. The renderer does not produce it yet. Planned in order, each as its own small PR:
+Done:
+1. Storyboard `beats` schema (`factflow.beats`).
+2. Persistent workshop scene (`factflow.workshop` + `web/workshop_scene.html`): a warm low-poly workshop, objects added/changed/removed by beat and never swapped, one continuous eased camera that keeps the whole assembly in shot. It renders reproducibly in headless Chromium. Not yet connected to `video_render` (no audio, captions or publishing path), so no topic uses it yet.
 
-1. Storyboard `beats` schema (narration phrase, object change, camera move, overlay), extending the `cues` idea from PR #110.
-2. Persistent scene graph and a reusable workshop environment.
-3. Cutaway, particle and flow-line helpers.
+Planned, each as its own small PR:
+3. Cutaway, particle and flow-line helpers (the workshop has a basic cut-open cylinder only).
 4. Overlay kit (chips, gauge, ratio meter, tag, counter, progress bar).
 5. Caption v2 (top third, short phrases, bold keyword).
 6. Outro card template.
-7. Pilot: re-render one existing topic in the new style, verify in CI and human review, then switch the default for eligible topics.
+7. Connect to `video_render` as a new visual profile and pilot one existing topic; verify in CI and human review, then switch the default for eligible topics.

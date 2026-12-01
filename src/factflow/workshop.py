@@ -1,0 +1,210 @@
+"""Persistent workshop scene driven by storyboard beats (visual profile ``warm_workshop_low_poly_v1``).
+
+All timing, object persistence and camera motion are computed here as pure functions of time, so they are
+testable without a browser and renders are reproducible. A small three.js page
+(``web/workshop_scene.html``) only draws the state this module produces. See docs/video-direction.md.
+
+Spec additions on top of ``beats``::
+
+    "objects": {"can": {"shape": "cylinder", "pos": [0, .6, 0], "size": [1.2, 1.2, 1.2], "color": "#b9bcc4",
+                        "cutaway": true, "rot": [0, 0, 0], "spin": 0}}
+    beat["object"]["to"] = {"pos": [...], "size": [...], "color": "#rrggbb", "spin": deg_per_second, "opacity": 0-1}
+
+Objects are added, changed or removed, never swapped out, so the video stays one continuous take.
+"""
+from __future__ import annotations
+
+import math
+import re
+from typing import Any
+
+from .beats import check_beats
+
+SHAPES = ("box", "cylinder", "sphere", "cone", "ring")
+CHANGEABLE = ("pos", "size", "color", "spin", "opacity")
+POP_SECONDS = 0.45  # an added object scales in with a small overshoot
+CHANGE_FRACTION = 0.6  # a change finishes in the first 60% of its beat
+FRAME_ALL = 0.4  # how far the camera target moves from the focused object toward the centre of all objects
+SPREAD_BACKOFF = 0.9  # extra distance per unit of spread so every live object stays in shot
+CAMERA_FRACTION = 0.7  # the camera settles on the new shot in the first 70% of the beat
+_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+# Shot offsets from the focused object: azimuth (deg), distance and height above it, in scene units.
+DEFAULT_SHOT = (25.0, 5.5, 1.6)
+
+
+def _vec(value: Any, n: int = 3) -> bool:
+    return isinstance(value, (list, tuple)) and len(value) == n and all(isinstance(v, (int, float)) for v in value)
+
+
+def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
+    """Beat problems plus checks that every beat object is defined with a drawable shape."""
+    problems = check_beats(spec)
+    objects = spec.get("objects")
+    if not isinstance(objects, dict) or not objects:
+        return problems + ["Spec has no 'objects' definitions."]
+    for oid, d in objects.items():
+        if not isinstance(d, dict) or d.get("shape") not in SHAPES:
+            problems.append(f"object '{oid}': shape must be one of {', '.join(SHAPES)}.")
+            continue
+        if not _vec(d.get("pos")) or not _vec(d.get("size")):
+            problems.append(f"object '{oid}': pos and size must be [x, y, z] numbers.")
+        if not _HEX.match(str(d.get("color", ""))):
+            problems.append(f"object '{oid}': color must look like #rrggbb.")
+    for i, beat in enumerate(spec.get("beats") or [], start=1):
+        obj = beat.get("object") if isinstance(beat, dict) else None
+        if not isinstance(obj, dict):
+            continue
+        if obj.get("id") not in objects:
+            problems.append(f"beat {i}: object '{obj.get('id')}' has no definition in 'objects'.")
+        to = obj.get("to")
+        if to is not None:
+            if not isinstance(to, dict) or not set(to) <= set(CHANGEABLE):
+                problems.append(f"beat {i}: 'to' may only set {', '.join(CHANGEABLE)}.")
+            elif "color" in to and not _HEX.match(str(to["color"])):
+                problems.append(f"beat {i}: 'to' color must look like #rrggbb.")
+    return problems
+
+
+def beat_timeline(beats: list[dict[str, Any]], duration: float,
+                  spans: list[tuple[float, float]] | None = None) -> list[tuple[float, float]]:
+    """(start, end) second for every beat. Uses real audio ``spans`` when given, else splits by word count.
+
+    Each beat runs until the next one starts, so there is never a gap with no active beat.
+    """
+    if spans and len(spans) == len(beats):
+        starts = [float(s) for s, _ in spans]
+    else:
+        weights = [max(1, len(str(b.get("phrase", "")).split())) for b in beats]
+        total = float(sum(weights))
+        starts, acc = [], 0.0
+        for w in weights:
+            starts.append(duration * acc / total)
+            acc += w
+    ends = starts[1:] + [float(duration)]
+    return list(zip(starts, ends))
+
+
+def _ease(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def _pop(p: float) -> float:
+    """0 -> 1 with a gentle overshoot, like lowpoly.ease_out_back."""
+    p = max(0.0, min(1.0, p))
+    c1 = 0.9
+    return 1 + (c1 + 1) * (p - 1) ** 3 + c1 * (p - 1) ** 2
+
+
+def _lerp(a: float, b: float, k: float) -> float:
+    return a + (b - a) * k
+
+
+def _mix_hex(a: str, b: str, k: float) -> str:
+    ca, cb = [int(a[i:i + 2], 16) for i in (1, 3, 5)], [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(_lerp(x, y, k)):02x}" for x, y in zip(ca, cb))
+
+
+def _shot_after(move: str, prev: tuple[float, float, float]) -> tuple[float, float, float]:
+    """Resting camera shot (azimuth, distance, height) at the END of a beat's camera move."""
+    az, dist, h = prev
+    shot = {"hold": prev, "follow": prev,
+            "dolly": (az + 10.0, dist * 0.9, h),
+            "orbit": (az + 35.0, dist, h),
+            "push_in": (az, dist * 0.68, h * 0.8),
+            "pull_back": (az, dist * 1.45, h * 1.25)}.get(move, prev)
+    # Keep the camera inside the room (walls are behind and to the left) and not absurdly close or far.
+    return (max(-55.0, min(70.0, shot[0])), max(2.6, min(9.0, shot[1])), max(0.9, min(4.5, shot[2])))
+
+
+def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, Any]]], t: float) -> dict[str, Any] | None:
+    """State of one object at time t from its add/change/remove events (start, end, event). None if absent."""
+    state = {"pos": list(defn["pos"]), "size": list(defn["size"]), "color": defn["color"],
+             "spin": float(defn.get("spin", 0.0)), "opacity": 1.0}
+    present, added_at, removed_at = False, 0.0, None
+    for start, end, ev in events:
+        if start > t:
+            break
+        action = ev["action"]
+        if action == "add":
+            present, added_at, removed_at = True, start, None
+        elif action == "remove":
+            removed_at = start
+        k = _ease((t - start) / max(1e-6, (end - start) * CHANGE_FRACTION))
+        for key, target in (ev.get("to") or {}).items():
+            cur = state[key]
+            if key in ("pos", "size"):
+                state[key] = [_lerp(a, b, k) for a, b in zip(cur, target)]
+            elif key == "color":
+                state[key] = _mix_hex(cur, target, k)
+            else:
+                state[key] = _lerp(float(cur), float(target), k)
+            # Later events start from where this one ended, so changes accumulate.
+            if k >= 1.0:
+                state[key] = target if key in ("color",) else ([float(v) for v in target] if key in ("pos", "size") else float(target))
+    if not present:
+        return None
+    scale = _pop((t - added_at) / POP_SECONDS)
+    if removed_at is not None:
+        scale *= 1.0 - _ease((t - removed_at) / POP_SECONDS)
+        if scale <= 0.001:
+            return None
+    state["scale"] = max(0.0, scale)
+    return state
+
+
+def scene_state(spec: dict[str, Any], t: float, duration: float,
+                spans: list[tuple[float, float]] | None = None) -> dict[str, Any]:
+    """Everything the renderer needs at second ``t``: live objects, camera pose, active beat and its progress."""
+    beats = spec["beats"]
+    times = beat_timeline(beats, duration, spans)
+    t = max(0.0, min(float(duration), t))
+    active = max((i for i, (s, _) in enumerate(times) if s <= t), default=0)
+    start, end = times[active]
+    local = max(0.0, min(1.0, (t - start) / max(1e-6, end - start)))
+
+    events: dict[str, list[tuple[float, float, dict[str, Any]]]] = {}
+    for (s, e), beat in zip(times, beats):
+        ev = beat["object"]
+        events.setdefault(ev["id"], []).append((s, e, ev))
+
+    objects = []
+    for oid, defn in spec["objects"].items():
+        st = _object_at(defn, events.get(oid, []), t)
+        if st is not None:
+            objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
+                            "cutaway": bool(defn.get("cutaway", False)), **st})
+
+    # Camera: one continuous path. It eases from the previous shot to this beat's shot while keeping its target
+    # on the focused object, so cuts are never needed.
+    focus_by_beat: list[list[float]] = []
+    shots: list[tuple[float, float, float]] = []
+    prev_shot = DEFAULT_SHOT
+    for i, (s, e) in enumerate(times):
+        oid = beats[i]["object"]["id"]
+        defn = spec["objects"][oid]
+        state_end = _object_at(defn, events.get(oid, []), min(e, duration)) or {"pos": defn["pos"]}
+        focus_by_beat.append(list(state_end["pos"]))
+        prev_shot = _shot_after(beats[i].get("camera", "hold"), prev_shot)
+        shots.append(prev_shot)
+    cur_shot = shots[active]
+    before_shot = shots[active - 1] if active > 0 else DEFAULT_SHOT
+    before_focus = focus_by_beat[active - 1] if active > 0 else focus_by_beat[0]
+    k = _ease(local / CAMERA_FRACTION)
+    focus = [_lerp(a, b, k) for a, b in zip(before_focus, focus_by_beat[active])]
+    az, dist, height = (_lerp(a, b, k) for a, b in zip(before_shot, cur_shot))
+    # Frame the whole assembly, not just the focused object: aim between the focus and the weighted centre of
+    # everything on stage, and back off by how far the objects spread. Weights follow each object's pop-in
+    # scale, so the framing stays continuous when something is added.
+    weights = [min(1.0, o["scale"]) for o in objects]
+    total_w = sum(weights)
+    if total_w > 0:
+        centre = [sum(w * o["pos"][i] for w, o in zip(weights, objects)) / total_w for i in range(3)]
+        focus = [_lerp(focus[i], centre[i], FRAME_ALL) for i in range(3)]
+        spread = max(w * math.dist(o["pos"], focus) for w, o in zip(weights, objects))
+        dist += SPREAD_BACKOFF * spread
+    rad = math.radians(az)
+    cam_pos = [focus[0] + dist * math.sin(rad), focus[1] + height, focus[2] + dist * math.cos(rad)]
+    return {"t": t, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
+            "objects": objects, "camera": {"pos": cam_pos, "look": focus, "fov": 38}}
