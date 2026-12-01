@@ -1,0 +1,52 @@
+# QuantaTale video direction (default for new videos)
+
+Owner decision (2026-12-01): the style of the reference video "How a car engine works, from one drop of gasoline to 25 explosions per second" is the **default direction for all new QuantaTale videos**.
+
+Reference measurements: 9:16, 720x1280, 30 fps, 3:00, about -21 LUFS, peak -2.9 dBFS. Only one real cut in 180 s (the outro); the rest is one continuous 3D camera take. About 55 narration pauses, so a new beat roughly every 3 s. The script outline below is read from on-screen captions; it is a style model, not a source for facts.
+
+## 1. What the reference does
+
+**Story shape: build it up from nothing**
+1. Hook with a paradox.
+2. Show the smallest possible mechanism.
+3. Each "But..." in the narration names a problem, and the next object solves it. Viewers always know why the next part exists.
+4. Payoff numbers, then an honest twist.
+5. Soft call to action: a phone card with Follow, then Send.
+
+**Visual language**
+- One physical place the camera never leaves (the reference uses a workshop). Warm daylight, soft shadows, muted palette with a few strong accents.
+- Chunky low-poly 3D with thin dark outlines. Cutaway cross-sections show the inside of things.
+- The invisible is made visible: particles, glow and coloured flow lines.
+- The camera follows the idea: dolly, orbit, push in, pull back.
+- Overlays are small and purposeful: numbered chips, gauges, ratio meters, counters, short value tags. No paragraphs on screen.
+
+**Captions**
+- Top third of the frame, centred, large clean sans-serif, white with soft shadow, at most 3 lines.
+- 2-8 words at a time, synced to the voice. One key word in bold; optionally a rounded selection box on the term to remember.
+- The bottom of the frame stays free for the action.
+
+## 2. Rules for every new storyboard
+
+1. **One world, one take.** Objects persist across beats and are added or changed, never swapped out for a new composition.
+2. **Every "But / So" adds or changes an object.** If a script beat has no visible change, rewrite the beat or the visual.
+3. **Beats of about 2-4 seconds.** Each beat maps one narration phrase to one object change, one camera move and, if useful, one overlay.
+4. **Show the mechanism**, using cutaways, particles and flow lines, not labels on a static object.
+5. **Every number on screen is sourced** in the evidence ledger. Overlays use the QuantaTale cyan hologram look so the brand stays recognisable.
+6. **Captions** follow the spec above and stay inside the phone safe area.
+7. **End card** is a short follow-and-send phone card with configurable handle text.
+
+## 3. Safety carve-out
+
+Health, disease, disasters, war, nuclear, injury and similar topics, plus abstract topics and other worlds (Mars, the Moon and so on), keep the **holographic** profile, because a toy-like world would trivialise real harm or depict the subject wrongly. This matches `visual_style.choose_visual_style`; widening the workshop style to cover more topics means changing that function and its tests deliberately.
+
+## 4. Roll-out status
+
+This document and `production_standards.VIDEO_DIRECTION` record the direction. The renderer does not produce it yet. Planned in order, each as its own small PR:
+
+1. Storyboard `beats` schema (narration phrase, object change, camera move, overlay), extending the `cues` idea from PR #110.
+2. Persistent scene graph and a reusable workshop environment.
+3. Cutaway, particle and flow-line helpers.
+4. Overlay kit (chips, gauge, ratio meter, tag, counter, progress bar).
+5. Caption v2 (top third, short phrases, bold keyword).
+6. Outro card template.
+7. Pilot: re-render one existing topic in the new style, verify in CI and human review, then switch the default for eligible topics.
