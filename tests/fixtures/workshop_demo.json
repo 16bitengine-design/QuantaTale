@@ -2,20 +2,229 @@
   "title": "Layout fixture: a lid, a piston and a wheel",
   "note": "Neutral test storyboard for the workshop renderer. Not a publishable video; makes no factual claims.",
   "narration": "Here is a can with a loose lid. But the lid only pops once. So you add a piston that slides up and down. Then a wheel turns as the piston moves. That is how a push becomes a spin.",
-  "sources": [{"url": "https://github.com/16bitengine-design/QuantaTale"}],
+  "sources": [
+    {
+      "url": "https://github.com/16bitengine-design/QuantaTale"
+    }
+  ],
   "objects": {
-    "can":    {"shape": "cylinder", "pos": [0, 0.6, 0],   "size": [1.2, 1.2, 1.2], "color": "#b9bcc4", "cutaway": true},
-    "lid":    {"shape": "cylinder", "pos": [0, 1.28, 0],  "size": [1.25, 0.1, 1.25], "color": "#d8dade"},
-    "piston": {"shape": "cylinder", "pos": [0, 0.35, 0],  "size": [1.0, 0.5, 1.0],  "color": "#8d95a3"},
-    "wheel":  {"shape": "cylinder", "pos": [1.9, 0.7, 0], "size": [1.4, 0.3, 1.4],  "color": "#5a5a66", "rot": [0, 0, 90]}
+    "can": {
+      "shape": "cylinder",
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "color": "#b9bcc4",
+      "cutaway": true
+    },
+    "lid": {
+      "shape": "cylinder",
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "size": [
+        1.25,
+        0.1,
+        1.25
+      ],
+      "color": "#d8dade"
+    },
+    "piston": {
+      "shape": "cylinder",
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "size": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "color": "#8d95a3"
+    },
+    "wheel": {
+      "shape": "cylinder",
+      "pos": [
+        1.9,
+        0.7,
+        0
+      ],
+      "size": [
+        1.4,
+        0.3,
+        1.4
+      ],
+      "color": "#5a5a66",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
   },
   "beats": [
-    {"phrase": "Here is a can", "role": "hook", "object": {"id": "can", "action": "add"}, "camera": "hold"},
-    {"phrase": "with a loose lid", "role": "setup", "object": {"id": "lid", "action": "add"}, "camera": "dolly"},
-    {"phrase": "But the lid only pops once", "role": "problem", "object": {"id": "lid", "action": "change", "to": {"pos": [0, 3.2, 0]}}, "camera": "pull_back"},
-    {"phrase": "So you add a piston", "role": "solution", "object": {"id": "piston", "action": "add"}, "camera": "push_in"},
-    {"phrase": "that slides up and down", "role": "setup", "object": {"id": "piston", "action": "change", "to": {"pos": [0, 0.8, 0], "color": "#c9473a"}}, "camera": "orbit"},
-    {"phrase": "Then a wheel turns as the piston moves", "role": "payoff", "object": {"id": "wheel", "action": "add", "to": {"spin": 120}}, "camera": "pull_back"},
-    {"phrase": "That is how a push becomes a spin", "role": "twist", "object": {"id": "wheel", "action": "change", "to": {"spin": 360}}, "camera": "follow"}
-  ]
+    {
+      "phrase": "Here is a can",
+      "role": "hook",
+      "object": {
+        "id": "can",
+        "action": "add"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "with a loose lid",
+      "role": "setup",
+      "object": {
+        "id": "lid",
+        "action": "add"
+      },
+      "camera": "dolly",
+      "effect": {
+        "id": "mix",
+        "action": "start"
+      }
+    },
+    {
+      "phrase": "But the lid only pops once",
+      "role": "problem",
+      "object": {
+        "id": "lid",
+        "action": "change",
+        "to": {
+          "pos": [
+            0,
+            3.2,
+            0
+          ]
+        }
+      },
+      "camera": "pull_back",
+      "effect": {
+        "id": "spark",
+        "action": "start"
+      }
+    },
+    {
+      "phrase": "So you add a piston",
+      "role": "solution",
+      "object": {
+        "id": "piston",
+        "action": "add"
+      },
+      "camera": "push_in",
+      "effect": {
+        "id": "spark",
+        "action": "stop"
+      }
+    },
+    {
+      "phrase": "that slides up and down",
+      "role": "setup",
+      "object": {
+        "id": "piston",
+        "action": "change",
+        "to": {
+          "pos": [
+            0,
+            0.8,
+            0
+          ],
+          "color": "#c9473a"
+        }
+      },
+      "camera": "orbit"
+    },
+    {
+      "phrase": "Then a wheel turns as the piston moves",
+      "role": "payoff",
+      "object": {
+        "id": "wheel",
+        "action": "add",
+        "to": {
+          "spin": 120
+        }
+      },
+      "camera": "pull_back",
+      "effect": {
+        "id": "belt",
+        "action": "start"
+      }
+    },
+    {
+      "phrase": "That is how a push becomes a spin",
+      "role": "twist",
+      "object": {
+        "id": "wheel",
+        "action": "change",
+        "to": {
+          "spin": 360
+        }
+      },
+      "camera": "follow"
+    }
+  ],
+  "effects": {
+    "mix": {
+      "kind": "particles",
+      "region": {
+        "center": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          0.8,
+          0.9,
+          0.8
+        ]
+      },
+      "count": 60,
+      "color": "#e0b43a",
+      "speed": 1.0
+    },
+    "spark": {
+      "kind": "glow",
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "radius": 0.45,
+      "color": "#ffb347",
+      "pulse": 2.0
+    },
+    "belt": {
+      "kind": "flow",
+      "path": [
+        [
+          0,
+          1.3,
+          0
+        ],
+        [
+          1.0,
+          1.9,
+          0
+        ],
+        [
+          1.9,
+          1.5,
+          0
+        ]
+      ],
+      "count": 14,
+      "color": "#c9473a",
+      "speed": 1.0
+    }
+  }
 }

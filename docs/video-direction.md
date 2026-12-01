@@ -45,8 +45,9 @@ Done:
 1. Storyboard `beats` schema (`factflow.beats`).
 2. Persistent workshop scene (`factflow.workshop` + `web/workshop_scene.html`): a warm low-poly workshop, objects added/changed/removed by beat and never swapped, one continuous eased camera that keeps the whole assembly in shot. It renders reproducibly in headless Chromium. Not yet connected to `video_render` (no audio, captions or publishing path), so no topic uses it yet.
 
+3. Effects (`factflow.workshop_effects`): particles (e.g. fuel-air mix), flow lines (a coloured path with moving dots) and glow with a light, switched on and off by beats with a short fade. Motion is a pure function of time, so renders are reproducible. The cut-open cylinder option from step 2 is the cutaway helper.
+
 Planned, each as its own small PR:
-3. Cutaway, particle and flow-line helpers (the workshop has a basic cut-open cylinder only).
 4. Overlay kit (chips, gauge, ratio meter, tag, counter, progress bar).
 5. Caption v2 (top third, short phrases, bold keyword).
 6. Outro card template.

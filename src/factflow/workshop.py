@@ -19,6 +19,7 @@ import re
 from typing import Any
 
 from .beats import check_beats
+from .workshop_effects import check_effects, effect_states
 
 SHAPES = ("box", "cylinder", "sphere", "cone", "ring")
 CHANGEABLE = ("pos", "size", "color", "spin", "opacity")
@@ -39,7 +40,7 @@ def _vec(value: Any, n: int = 3) -> bool:
 
 def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     """Beat problems plus checks that every beat object is defined with a drawable shape."""
-    problems = check_beats(spec)
+    problems = check_beats(spec) + check_effects(spec)
     objects = spec.get("objects")
     if not isinstance(objects, dict) or not objects:
         return problems + ["Spec has no 'objects' definitions."]
@@ -207,4 +208,5 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
     rad = math.radians(az)
     cam_pos = [focus[0] + dist * math.sin(rad), focus[1] + height, focus[2] + dist * math.cos(rad)]
     return {"t": t, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
-            "objects": objects, "camera": {"pos": cam_pos, "look": focus, "fov": 38}}
+            "objects": objects, "effects": effect_states(spec, times, t),
+            "camera": {"pos": cam_pos, "look": focus, "fov": 38}}

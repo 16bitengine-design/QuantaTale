@@ -9,6 +9,9 @@ on:
       - "src/factflow/webgl_preview.py"
       - "tests/test_webgl_backdrop.py"
       - "tests/test_workshop.py"
+      - "tests/test_workshop_effects.py"
+      - "src/factflow/workshop_effects.py"
+      - "src/factflow/web/workshop_scene.html"
       - "tests/fixtures/workshop_demo.json"
       - "src/factflow/workshop.py"
       - ".github/workflows/lowpoly-3d-sample.yml"
@@ -48,7 +51,7 @@ jobs:
       - name: Run 3D backdrop tests (real Chromium, must not skip)
         env:
           QUANTATALE_REQUIRE_WEBGL: "1"
-        run: python -m pytest tests/test_webgl_backdrop.py tests/test_workshop.py -v -rs
+        run: python -m pytest tests/test_webgl_backdrop.py tests/test_workshop.py tests/test_workshop_effects.py -v -rs
 
       - name: Render preview of every motif
         run: |
