@@ -8,6 +8,9 @@ on:
       - "src/factflow/webgl_render.py"
       - "src/factflow/webgl_preview.py"
       - "tests/test_webgl_backdrop.py"
+      - "tests/test_workshop.py"
+      - "tests/fixtures/workshop_demo.json"
+      - "src/factflow/workshop.py"
       - ".github/workflows/lowpoly-3d-sample.yml"
 
 permissions:
@@ -45,7 +48,7 @@ jobs:
       - name: Run 3D backdrop tests (real Chromium, must not skip)
         env:
           QUANTATALE_REQUIRE_WEBGL: "1"
-        run: python -m pytest tests/test_webgl_backdrop.py -v -rs
+        run: python -m pytest tests/test_webgl_backdrop.py tests/test_workshop.py -v -rs
 
       - name: Render preview of every motif
         run: |

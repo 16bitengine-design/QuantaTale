@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#cfc7b8}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/lib/three.module.js"}}</script>
+<body><script type="module">
+// Warm low-poly workshop for the build-it-up direction (docs/video-direction.md).
+// This page only DRAWS: window.renderState(state) receives objects + camera from factflow.workshop.scene_state.
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search),W=+Q.get('w')||720,H=+Q.get('h')||1280;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d2c3);scene.fog=new THREE.Fog(0xd9d2c3,9,26);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,80);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.9,metalness:.02,...o});
+const EDGE=new THREE.LineBasicMaterial({color:0x2a2622,transparent:true,opacity:.55});
+function outlined(geo,m,cast=true){const g=new THREE.Group(),mesh=new THREE.Mesh(geo,m);mesh.castShadow=cast;mesh.receiveShadow=true;g.add(mesh);
+ g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,35),EDGE));return g}
+function box(w,h,d,c,x,y,z){const g=outlined(new THREE.BoxGeometry(w,h,d),mat(c));g.position.set(x,y,z);scene.add(g);return g}
+
+// ---- the room: floor, back and side walls, bench, toolbox, shelf, pegboard, jars -------------------------------
+scene.add(new THREE.HemisphereLight(0xfff1d6,0x9a8f80,0.95));
+const sun=new THREE.DirectionalLight(0xfff0d0,2.1);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),mat(0xcdbfa6));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+box(40,12,0.3,0xa9b8ae,0,6,-5.5);          // back wall
+box(0.3,12,40,0xb7b0a2,-7,6,0);            // left wall
+box(7,0.25,1.8,0xc08a4f,0,2.2,-4.6);       // shelf
+for(const [x,c] of [[-2.4,0xc9a46a],[-1.1,0x7fa1c4]])box(1.0,0.7,0.8,c,x,2.7,-4.6);
+for(const [x,c] of [[1.4,0xc9473a],[2.2,0xe0b43a]]){const j=outlined(new THREE.CylinderGeometry(0.28,0.28,0.55,8),mat(c));j.position.set(x,2.62,-4.6);scene.add(j)}
+box(3.2,2.2,0.12,0xd8b98a,4.3,3.6,-5.3);   // pegboard
+for(let i=0;i<5;i++)box(0.05,0.55,0.05,0xaab4c0,3.4+i*0.45,3.7,-5.2);
+box(5.5,0.2,1.6,0xb97a45,-3.6,1.55,-4.5);  // bench top
+for(const x of[-6,-1.2])box(0.2,1.55,1.4,0x3b3b44,x,0.78,-4.5);
+box(1.9,1.55,1.5,0xc5382c,-0.2,0.78,-4.5); // red toolbox
+for(let i=0;i<3;i++)box(1.6,0.04,0.05,0xf4efe6,-0.2,0.35+i*0.45,-3.72);
+
+// ---- explanatory objects, created on first sight and then updated every frame ------------------------------------
+const live=new Map();
+function geometry(o){const [w,h,d]=o.size;
+ if(o.shape==='box')return new THREE.BoxGeometry(1,1,1);
+ if(o.shape==='sphere')return new THREE.IcosahedronGeometry(.5,1);
+ if(o.shape==='cone')return new THREE.ConeGeometry(.5,1,10);
+ if(o.shape==='ring')return new THREE.TorusGeometry(.5,.08,6,24);
+ // cylinder; "cutaway" opens a wedge so the inside is visible, like the reference's cut-open cylinder
+ return o.cutaway?new THREE.CylinderGeometry(.5,.5,1,14,1,true,Math.PI*.55,Math.PI*1.5):new THREE.CylinderGeometry(.5,.5,1,14)}
+function make(o){const spin=new THREE.Group(),m=mat(o.color,o.cutaway?{side:THREE.DoubleSide}:{}),geo=geometry(o);
+ const body=outlined(geo,m);spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
+ const e={outer,spin,m,key:o.shape+(o.cutaway?'c':'')};live.set(o.id,e);return e}
+window.renderState=s=>{
+ const seen=new Set();
+ for(const o of s.objects){seen.add(o.id);let e=live.get(o.id)||make(o);
+  e.m.color.set(o.color);e.m.transparent=o.opacity<1;e.m.opacity=o.opacity;
+  e.outer.visible=true;e.outer.position.set(...o.pos);
+  e.outer.rotation.set(...o.rot.map(d=>d*Math.PI/180));
+  const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(o.shape==='cylinder'||o.shape==='cone'||o.shape==='sphere'?w:d)*k);
+  e.spin.rotation.y=(o.spin||0)*s.t*Math.PI/180}
+ for(const [id,e] of live)if(!seen.has(id))e.outer.visible=false;
+ cam.position.set(...s.camera.pos);cam.fov=s.camera.fov;cam.updateProjectionMatrix();cam.lookAt(...s.camera.look);
+ r.render(scene,cam)};
+window.ready=true;
+</script>
