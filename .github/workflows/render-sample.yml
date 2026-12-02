@@ -14,6 +14,8 @@ on:
       - "tests/test_video_render.py"
       - "src/factflow/web/**"
       - "src/factflow/webgl_render.py"
+      - "src/factflow/workshop*.py"
+      - "src/factflow/beats.py"
       - "pyproject.toml"
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
   render:
     name: Render and quality-check vertical sample
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
 
     steps:
       - name: Check out repository
@@ -77,6 +79,17 @@ jobs:
         with:
           name: quantatale-lowpoly-3d-sample
           path: build/lowpoly-seasons/*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Render warm-workshop pilot (reference-video direction) with voice
+        run: quantatale render-sample examples/videos/earth-seasons-workshop.json --output-dir build/workshop-seasons
+
+      - name: Upload warm-workshop pilot for visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantatale-workshop-pilot
+          path: build/workshop-seasons/*
           if-no-files-found: error
           retention-days: 14
 

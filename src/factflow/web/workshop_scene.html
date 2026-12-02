@@ -34,20 +34,27 @@ box(1.9,1.55,1.5,0xc5382c,-0.2,0.78,-4.5); // red toolbox
 for(let i=0;i<3;i++)box(1.6,0.04,0.05,0xf4efe6,-0.2,0.35+i*0.45,-3.72);
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------
+const hash=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const live=new Map();
 function geometry(o){const [w,h,d]=o.size;
  if(o.shape==='box')return new THREE.BoxGeometry(1,1,1);
  if(o.shape==='sphere')return new THREE.IcosahedronGeometry(.5,1);
  if(o.shape==='cone')return new THREE.ConeGeometry(.5,1,10);
- if(o.shape==='ring')return new THREE.TorusGeometry(.5,.08,6,24);
+ if(o.shape==='ring')return new THREE.TorusGeometry(.5,.02,6,64);
  // cylinder; "cutaway" opens a wedge so the inside is visible, like the reference's cut-open cylinder
  return o.cutaway?new THREE.CylinderGeometry(.5,.5,1,14,1,true,Math.PI*.55,Math.PI*1.5):new THREE.CylinderGeometry(.5,.5,1,14)}
-function make(o){const spin=new THREE.Group(),m=mat(o.color,o.cutaway?{side:THREE.DoubleSide}:{}),geo=geometry(o);
- const body=outlined(geo,m);spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
+function globeGeometry(){ // low-poly planet: ocean faces stay white, land faces are tinted green, so the object colour is the ocean
+ const g=new THREE.IcosahedronGeometry(.5,1),n=g.attributes.position.count/3,c=new Float32Array(n*9);
+ for(let f=0;f<n;f++){const land=hash(f,7)<.38;for(let v=0;v<3;v++){c.set(land?[.62,.9,.55]:[1,1,1],f*9+v*3)}}
+ g.setAttribute('color',new THREE.BufferAttribute(c,3));return g}
+function globeAxis(){const g=new THREE.Group(),w=mat(0xf4efe6);
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.5,6),w);g.add(rod);
+ const north=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),w);north.position.y=.75;g.add(north);return g}
+function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,o.cutaway?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
+ const body=outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
  const e={outer,spin,m,key:o.shape+(o.cutaway?'c':'')};live.set(o.id,e);return e}
 // ---- effects: particles, flow lines, glow. Motion comes from the time value plus deterministic hashes, so a frame
 // is a pure function of the state it is given (reproducible renders). -------------------------------------------------
-const hash=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const fxLive=new Map();
 const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');
  x.beginPath();x.arc(16,16,14,0,6.2832);x.fillStyle='#fff';x.fill();return new THREE.CanvasTexture(c)})();
@@ -84,7 +91,7 @@ window.renderState=s=>{
   e.m.color.set(o.color);e.m.transparent=o.opacity<1;e.m.opacity=o.opacity;
   e.outer.visible=true;e.outer.position.set(...o.pos);
   e.outer.rotation.set(...o.rot.map(d=>d*Math.PI/180));
-  const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(o.shape==='cylinder'||o.shape==='cone'||o.shape==='sphere'?w:d)*k);
+  const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(o.shape==='cylinder'||o.shape==='cone'||o.shape==='sphere'||o.shape==='globe'?w:d)*k);
   e.spin.rotation.y=(o.spin||0)*s.t*Math.PI/180}
  for(const [id,e] of live)if(!seen.has(id))e.outer.visible=false;
  drawFx(s.effects||[],s.t);

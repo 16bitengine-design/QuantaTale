@@ -44,7 +44,7 @@ Health, disease, disasters, war, nuclear, injury and similar topics, plus abstra
 
 Done:
 1. Storyboard `beats` schema (`factflow.beats`).
-2. Persistent workshop scene (`factflow.workshop` + `web/workshop_scene.html`): a warm low-poly workshop, objects added/changed/removed by beat and never swapped, one continuous eased camera that keeps the whole assembly in shot. It renders reproducibly in headless Chromium. Not yet connected to `video_render` (no audio, captions or publishing path), so no topic uses it yet.
+2. Persistent workshop scene (`factflow.workshop` + `web/workshop_scene.html`): a warm low-poly workshop, objects added/changed/removed by beat and never swapped, one continuous eased camera that keeps the whole assembly in shot. It renders reproducibly in headless Chromium.
 
 3. Effects (`factflow.workshop_effects`): particles (e.g. fuel-air mix), flow lines (a coloured path with moving dots) and glow with a light, switched on and off by beats with a short fade. Motion is a pure function of time, so renders are reproducible. The cut-open cylinder option from step 2 is the cutaway helper.
 
@@ -52,6 +52,8 @@ Done:
 
 5. Caption v2 (`factflow.workshop_captions`): at most five words, centred in the top third, optional bold keyword and selection box in the topic accent; shrinks to fit two lines. The existing renderer (`video_render`) now also draws no title, watermark, tagline or "demo" label, and every profile uses captions of at most five words.
 
+6. Connected to `video_render` as the `warm_workshop_low_poly_v1` profile (pilot). `validate_sample_spec` runs `check_workshop_spec`; `beat_spans` places each beat's phrase on the real per-sentence Kokoro timing; each frame is scene, optional overlays, caption, and nothing else. Captions must cover the narration word for word (`check_caption_coverage`) so the video works muted. If headless Chromium is missing the render fails with a clear error instead of substituting a different look. Schema additions the pilot needed: `hold` (caption-only beat), `globe` shape with a visible axis rod, `rot`, `orbit` (exact circle about a centre, so distance never changes), and an optional per-topic `framing`. The pilot is `examples/videos/earth-seasons-workshop.json` (same reviewed narration and sources as the low-poly seasons sample, `editorial_approved` stays false). `choose_visual_style` is unchanged, so a topic uses the profile only when its spec names it.
+
 Planned, each as its own small PR:
-6. Outro card template (optional; it is part of the video, not extra branding).
-7. Connect to `video_render` as a new visual profile and pilot one existing topic; verify in CI and human review, then switch the default for eligible topics.
+7. Outro card template (optional; it is part of the video, not extra branding).
+8. After human review of the pilot, switch the default for eligible topics in `choose_visual_style` (the safety carve-out above stays).
