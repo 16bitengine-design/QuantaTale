@@ -1,0 +1,131 @@
+{
+  "world": "valley",
+  "title": "Layout fixture for the valley world (no factual claims)",
+  "narration": "If you drop a log across a river, you've got a bridge. But it snaps in the middle. So you stand a post in the river. Now the bridge holds.",
+  "theme": {
+    "accent": "#e07a3f"
+  },
+  "objects": {
+    "log": {
+      "shape": "box",
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        10,
+        0.4,
+        1.0
+      ],
+      "color": "#9a6b3f"
+    },
+    "post": {
+      "shape": "cylinder",
+      "pos": [
+        0,
+        -0.8,
+        0
+      ],
+      "size": [
+        1.0,
+        3.2,
+        1.0
+      ],
+      "color": "#c9c4b8"
+    }
+  },
+  "framing": {
+    "frame_all": 0.7,
+    "distance_scale": 1.0
+  },
+  "beats": [
+    {
+      "phrase": "If you drop a log",
+      "role": "hook",
+      "object": {
+        "id": "log",
+        "action": "add"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "across a river",
+      "role": "setup",
+      "object": {
+        "id": "log",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "you've got a bridge",
+      "role": "setup",
+      "object": {
+        "id": "log",
+        "action": "hold"
+      },
+      "camera": "push_in"
+    },
+    {
+      "phrase": "But it snaps",
+      "role": "setup",
+      "object": {
+        "id": "log",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "in the middle",
+      "role": "problem",
+      "object": {
+        "id": "log",
+        "action": "change",
+        "to": {
+          "rot": [
+            0,
+            0,
+            -7
+          ]
+        }
+      },
+      "camera": "hold",
+      "keyword": "middle"
+    },
+    {
+      "phrase": "So you stand a post",
+      "role": "solution",
+      "object": {
+        "id": "post",
+        "action": "add"
+      },
+      "camera": "pull_back"
+    },
+    {
+      "phrase": "in the river",
+      "role": "setup",
+      "object": {
+        "id": "post",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "Now the bridge holds",
+      "role": "payoff",
+      "object": {
+        "id": "log",
+        "action": "change",
+        "to": {
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "camera": "orbit"
+    }
+  ]
+}

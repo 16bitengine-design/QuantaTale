@@ -19,6 +19,7 @@ import re
 from typing import Any
 
 from .beats import check_beats
+from .workshop_worlds import WORLDS, check_world, clamp_shot, world_of
 from .workshop_captions import caption_state, check_caption_coverage, check_captions
 from .workshop_effects import check_effects, effect_states
 from .workshop_overlays import check_overlays, overlay_states
@@ -33,7 +34,7 @@ CAMERA_FRACTION = 0.7  # the camera settles on the new shot in the first 70% of 
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 # Shot offsets from the focused object: azimuth (deg), distance and height above it, in scene units.
-DEFAULT_SHOT = (25.0, 5.5, 1.6)
+DEFAULT_SHOT = WORLDS["workshop"]["default_shot"]  # kept for compatibility; each world has its own opening shot
 
 
 def _vec(value: Any, n: int = 3) -> bool:
@@ -43,7 +44,7 @@ def _vec(value: Any, n: int = 3) -> bool:
 def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     """Beat problems plus checks that every beat object is defined with a drawable shape."""
     problems = check_beats(spec) + check_effects(spec) + check_overlays(spec) + check_captions(spec) \
-        + check_caption_coverage(spec)
+        + check_caption_coverage(spec) + check_world(spec)
     objects = spec.get("objects")
     if not isinstance(objects, dict) or not objects:
         return problems + ["Spec has no 'objects' definitions."]
@@ -129,7 +130,7 @@ def _orbit(pos: list[float], center: list[float], degrees: float) -> list[float]
     return [center[0] + dx * math.cos(a) + dz * math.sin(a), pos[1], center[2] - dx * math.sin(a) + dz * math.cos(a)]
 
 
-def _shot_after(move: str, prev: tuple[float, float, float]) -> tuple[float, float, float]:
+def _shot_after(move: str, prev: tuple[float, float, float], world: str = "workshop") -> tuple[float, float, float]:
     """Resting camera shot (azimuth, distance, height) at the END of a beat's camera move."""
     az, dist, h = prev
     shot = {"hold": prev, "follow": prev,
@@ -137,8 +138,8 @@ def _shot_after(move: str, prev: tuple[float, float, float]) -> tuple[float, flo
             "orbit": (az + 35.0, dist, h),
             "push_in": (az, dist * 0.68, h * 0.8),
             "pull_back": (az, dist * 1.45, h * 1.25)}.get(move, prev)
-    # Keep the camera inside the room (walls are behind and to the left) and not absurdly close or far.
-    return (max(-55.0, min(70.0, shot[0])), max(2.6, min(9.0, shot[1])), max(0.9, min(4.5, shot[2])))
+    # Keep the camera inside the world (the workshop has walls behind and to the left) and not absurdly close or far.
+    return clamp_shot(world, shot)
 
 
 def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, Any]]], t: float) -> dict[str, Any] | None:
@@ -206,16 +207,18 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
     # on the focused object, so cuts are never needed.
     focus_by_beat: list[list[float]] = []
     shots: list[tuple[float, float, float]] = []
-    prev_shot = DEFAULT_SHOT
+    world = world_of(spec)
+    opening = WORLDS[world]["default_shot"]
+    prev_shot = opening
     for i, (s, e) in enumerate(times):
         oid = beats[i]["object"]["id"]
         defn = spec["objects"][oid]
         state_end = _object_at(defn, events.get(oid, []), min(e, duration)) or {"pos": defn["pos"]}
         focus_by_beat.append(list(state_end["pos"]))
-        prev_shot = _shot_after(beats[i].get("camera", "hold"), prev_shot)
+        prev_shot = _shot_after(beats[i].get("camera", "hold"), prev_shot, world)
         shots.append(prev_shot)
     cur_shot = shots[active]
-    before_shot = shots[active - 1] if active > 0 else DEFAULT_SHOT
+    before_shot = shots[active - 1] if active > 0 else opening
     before_focus = focus_by_beat[active - 1] if active > 0 else focus_by_beat[0]
     k = _ease(local / CAMERA_FRACTION)
     focus = [_lerp(a, b, k) for a, b in zip(before_focus, focus_by_beat[active])]
@@ -234,7 +237,7 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
     dist *= framing.get("distance_scale", 1.0)
     rad = math.radians(az)
     cam_pos = [focus[0] + dist * math.sin(rad), focus[1] + height, focus[2] + dist * math.cos(rad)]
-    return {"t": t, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
+    return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
             "objects": objects, "effects": effect_states(spec, times, t), "overlays": overlay_states(spec, times, t),
             "caption": caption_state(spec, times, t),
             "camera": {"pos": cam_pos, "look": focus, "fov": 38}}

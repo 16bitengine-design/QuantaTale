@@ -1,0 +1,52 @@
+"""The world menu (docs/reference-videos.md, section 2).
+
+Every video lives in **one world chosen for its subject** and never leaves it. A spec picks one with
+``"world": "valley"``; the default is ``workshop``, so existing specs are unchanged.
+
+Python knows how the camera may move in each world (limits, opening shot); the three.js page
+(``web/workshop_scene.html``) knows how to draw it. Both sides must list the same names, which a test checks.
+
+The camera shot is ``(azimuth degrees, distance, height)`` around the focused object.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+DEFAULT_WORLD = "workshop"
+
+WORLDS: dict[str, dict[str, Any]] = {
+    "workshop": {
+        "label": "Warm low-poly workshop",
+        "best_for": "machines and mechanisms, small objects you can hold, how things work inside",
+        "default_shot": (25.0, 5.5, 1.6),
+        "limits": {"az": (-55.0, 70.0), "dist": (2.6, 9.0), "height": (0.9, 4.5)},  # walls behind and to the left
+    },
+    "valley": {
+        "label": "Low-poly river valley with a layered cutaway",
+        "best_for": "bridges, dams, tunnels, foundations, water and ground: anything built in, under or across land and water",
+        "default_shot": (14.0, 26.0, 6.0),  # portrait frames are narrow, so the camera stands well back
+        "limits": {"az": (-60.0, 60.0), "dist": (8.0, 52.0), "height": (2.5, 26.0)},  # in front of the cut face (z=4)
+    },
+}
+
+
+def world_names() -> list[str]:
+    return list(WORLDS)
+
+
+def world_of(spec: dict[str, Any]) -> str:
+    return str(spec.get("world", DEFAULT_WORLD))
+
+
+def check_world(spec: dict[str, Any]) -> list[str]:
+    name = spec.get("world", DEFAULT_WORLD)
+    if name not in WORLDS:
+        return [f"world must be one of {', '.join(WORLDS)}, got '{name}'."]
+    return []
+
+
+def clamp_shot(world: str, shot: tuple[float, float, float]) -> tuple[float, float, float]:
+    lim = WORLDS[world]["limits"]
+    az, dist, height = shot
+    return (max(lim["az"][0], min(lim["az"][1], az)), max(lim["dist"][0], min(lim["dist"][1], dist)),
+            max(lim["height"][0], min(lim["height"][1], height)))

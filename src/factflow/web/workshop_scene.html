@@ -16,7 +16,10 @@ function outlined(geo,m,cast=true){const g=new THREE.Group(),mesh=new THREE.Mesh
  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,35),EDGE));return g}
 function box(w,h,d,c,x,y,z){const g=outlined(new THREE.BoxGeometry(w,h,d),mat(c));g.position.set(x,y,z);scene.add(g);return g}
 
-// ---- the room: floor, back and side walls, bench, toolbox, shelf, pegboard, jars -------------------------------
+// ---- worlds: one is built per video (state.world); names must match factflow.workshop_worlds ---------------------
+const WORLDS={};
+// workshop: floor, back and side walls, bench, toolbox, shelf, pegboard, jars
+WORLDS.workshop=()=>{
 scene.add(new THREE.HemisphereLight(0xfff1d6,0x9a8f80,0.95));
 const sun=new THREE.DirectionalLight(0xfff0d0,2.1);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
@@ -32,6 +35,27 @@ box(5.5,0.2,1.6,0xb97a45,-3.6,1.55,-4.5);  // bench top
 for(const x of[-6,-1.2])box(0.2,1.55,1.4,0x3b3b44,x,0.78,-4.5);
 box(1.9,1.55,1.5,0xc5382c,-0.2,0.78,-4.5); // red toolbox
 for(let i=0;i<3;i++)box(1.6,0.04,0.05,0xf4efe6,-0.2,0.35+i*0.45,-3.72);
+};
+// valley: a river between two banks with the ground cut away so the layers (topsoil, clay, rock, riverbed) show,
+// like the bridge reference. Ground top is y=0, the riverbed is at y=-2.4, the water surface at y=-0.3.
+WORLDS.valley=()=>{
+ const sky=0xbfe3f2;scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,22,70);
+ scene.add(new THREE.HemisphereLight(0xfff6e0,0x8aa07a,1.0));
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.2);sun.position.set(8,14,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:50});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
+ const ZF=4,ZB=-40,D=ZF-ZB,Z0=(ZF+ZB)/2; // a diorama slab: its front face (z=+4) is the cut, the land runs back into the fog
+ const layer=(x0,x1,y0,y1,c)=>box(x1-x0,y1-y0,D,c,(x0+x1)/2,(y0+y1)/2,Z0);
+ for(const [x0,x1] of [[-34,-4],[4,34]]){layer(x0,x1,-0.6,0,0x8fbf6a);layer(x0,x1,-2.4,-0.6,0xc9a46a);layer(x0,x1,-4.2,-2.4,0x8a8f98)}
+ layer(-4,4,-3.0,-2.4,0x7a6650);layer(-4,4,-4.2,-3.0,0x8a8f98);   // riverbed: mud over rock
+ const water=outlined(new THREE.BoxGeometry(8,2.1,D),mat(0x4aa3d6,{transparent:true,opacity:.5,depthWrite:false}),false);
+ water.position.set(0,-1.35,Z0);scene.add(water);
+ for(let i=0;i<14;i++){const x=(i%2?1:-1)*(7+hash(i,2)*20),z=-36+hash(i,3)*38,h=1.4+hash(i,4)*1.6;
+  const t=outlined(new THREE.CylinderGeometry(.12,.16,.7,6),mat(0x8b5e3c));t.position.set(x,.35,z);scene.add(t);
+  const k=outlined(new THREE.ConeGeometry(.75,h,7),mat(i%3?0x5da25a:0x7bb662));k.position.set(x,.7+h/2,z);scene.add(k)}
+ for(let i=0;i<6;i++){const h=3+hash(i,9)*3,k=outlined(new THREE.ConeGeometry(4+hash(i,8)*3,h,6),mat(0x9ab8a6));
+  k.position.set(-30+i*12,h/2,-42);scene.add(k)} // distant hills
+};
+let worldBuilt=false;
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------
 const hash=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
@@ -86,6 +110,7 @@ function drawFx(list,t){
    e.glow.material.opacity=.55*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=6*k*pulse}}
  for(const [id,e] of fxLive)if(!on.has(id))e.hide()}
 window.renderState=s=>{
+ if(!worldBuilt){(WORLDS[s.world]||WORLDS.workshop)();worldBuilt=true}
  const seen=new Set();
  for(const o of s.objects){seen.add(o.id);let e=live.get(o.id)||make(o);
   e.m.color.set(o.color);e.m.transparent=o.opacity<1;e.m.opacity=o.opacity;
