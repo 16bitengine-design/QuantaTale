@@ -92,6 +92,11 @@
       "effect": {
         "id": "mix",
         "action": "start"
+      },
+      "overlay": {
+        "kind": "chip",
+        "text": "1",
+        "label": "Lid"
       }
     },
     {
@@ -158,6 +163,15 @@
       "effect": {
         "id": "belt",
         "action": "start"
+      },
+      "overlay": {
+        "kind": "gauge",
+        "value": 120,
+        "max": 360,
+        "text": "120 \u00b0/s",
+        "label": "Spin",
+        "source": "https://github.com/16bitengine-design/QuantaTale",
+        "hold": 2
       }
     },
     {
@@ -226,5 +240,8 @@
       "color": "#c9473a",
       "speed": 1.0
     }
+  },
+  "theme": {
+    "accent": "#e07a3f"
   }
 }

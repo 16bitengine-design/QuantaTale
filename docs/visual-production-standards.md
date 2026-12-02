@@ -10,7 +10,7 @@ These standards apply to **every topic, format, renderer, storyboard and publish
 
 ## 2. Visual identity
 - **Default for new videos:** the warm, physical, low-poly workshop direction described in [video-direction.md](video-direction.md): one continuous 3D take, a mechanism built up step by step, cutaways, particles and flow lines, short top-third captions. The renderer is being moved to this direction in stages; see its roll-out list.
-- **QuantaTale holographic look** (deep navy/black, cyan and violet luminous outlines, transparent layers, particles, scanlines) stays for overlays, data tags and the end card, and as the full visual profile for sensitive, abstract and off-Earth topics.
+- **QuantaTale holographic look** (deep navy/black, cyan and violet luminous outlines, transparent layers, particles, scanlines) stays for the end card, may be used for overlays when it suits the topic, and remains the full visual profile for sensitive, abstract and off-Earth topics.
 - Either way, use camera motion, object motion, transformations and evolving processes. A static image with animated captions is not sufficient.
 - Do not use stock footage or generic decorative visuals as substitutes for explanatory animation.
 

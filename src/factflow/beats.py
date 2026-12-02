@@ -79,7 +79,8 @@ def check_beats(spec: dict[str, Any]) -> list[str]:
         if overlay is not None:
             if not isinstance(overlay, dict) or overlay.get("kind") not in OVERLAY_KINDS:
                 problems.append(f"{tag}: overlay kind must be one of {', '.join(OVERLAY_KINDS)}.")
-            elif re.search(r"\d", str(overlay.get("text", ""))) and not str(overlay.get("source", "")).startswith("https://"):
+            elif overlay.get("kind") != "chip" and re.search(r"\d", str(overlay.get("text", ""))) \
+                    and not str(overlay.get("source", "")).startswith("https://"):  # chips are list markers, not facts
                 problems.append(f"{tag}: overlay shows a number, so it needs an https 'source'.")
 
         # Every problem must be answered by a solution that visibly adds or changes an object.

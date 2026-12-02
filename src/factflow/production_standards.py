@@ -41,7 +41,7 @@ VIDEO_DIRECTION = {
     "story_shape": "build_it_up",  # each "But/So" in the script adds or changes one visible object
     "camera": "one_continuous_take",
     "world": "single_physical_environment",
-    "overlay_style": "holographic_cyan_hud",  # QuantaTale glow is kept for overlays and the end card only
+    "overlays": "optional_per_topic",  # a menu, not a standard set; at most a third of beats; accent follows the topic
     "target_beat_seconds": (2.0, 4.0),
     "caption": {
         "position": "top_third",
