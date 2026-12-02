@@ -57,7 +57,7 @@ Gaps between this direction and what exists, in the order they should be closed 
 
 1. **Script stage (Stage 6).** A structured ladder script (hook, rungs of problem and fix, names, numbers, callback, call to action) plus a linter for it. The beats schema already has the roles (`problem`, `solution`); a *But* maps to a problem, a *So you* to a solution, and a *That's the* to a label tag.
 2. **Label tags and number chips** in the reference look (colour meaning, tilt, pop-in, icon tags), as new overlay kinds.
-3. **Caption v3**: soft dark blur behind the text, word-by-word reveal, selection box with corner handles. Still five words maximum.
+3. **Caption v3**: soft dark blur behind the text, word-by-word reveal, selection box with corner handles. Still five words maximum. *(Done.)*
 4. **A world menu.** Split the hard-coded workshop room into worlds (workshop, valley, harbour, macro, ...) chosen by `world` in the spec; share objects, effects and cutaway planes (water, earth).
 5. **Rendering any length.** The fixed 8-90 s limits are gone (length is decided by the script); what remains is a configurable frame rate (the references use 30 fps) and rendering long videos in segments (matrix jobs, then concatenate) so one GitHub Actions job never has to hold a whole documentary.
 6. **Re-do the pilot** with the ladder script and the new overlays, then review.
