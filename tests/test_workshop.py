@@ -40,8 +40,8 @@ def test_beat_timeline_is_contiguous_and_follows_word_counts_or_audio_spans():
     times = beat_timeline(SPEC["beats"], DURATION)
     assert times[0][0] == 0.0 and times[-1][1] == DURATION
     assert all(a[1] == b[0] for a, b in zip(times, times[1:]))
-    long_beat = [i for i, b in enumerate(SPEC["beats"]) if len(b["phrase"].split()) == 8][0]
-    short_beat = [i for i, b in enumerate(SPEC["beats"]) if len(b["phrase"].split()) == 4][0]
+    long_beat = [i for i, b in enumerate(SPEC["beats"]) if len(b["phrase"].split()) == 5][0]
+    short_beat = [i for i, b in enumerate(SPEC["beats"]) if len(b["phrase"].split()) == 3][0]
     assert times[long_beat][1] - times[long_beat][0] > times[short_beat][1] - times[short_beat][0]
     spans = [(i * 2.0, i * 2.0 + 1.5) for i in range(len(SPEC["beats"]))]
     assert [round(s, 3) for s, _ in beat_timeline(SPEC["beats"], DURATION, spans)] == [i * 2.0 for i in range(len(spans))]

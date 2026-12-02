@@ -29,11 +29,12 @@ Reference measurements: 9:16, 720x1280, 30 fps, 3:00, about -21 LUFS, peak -2.9 
 
 1. **One world, one take.** Objects persist across beats and are added or changed, never swapped out for a new composition.
 2. **Every "But / So" adds or changes an object.** If a script beat has no visible change, rewrite the beat or the visual.
-3. **Beats of about 2-4 seconds.** Each beat maps one narration phrase to one object change, one camera move and, if useful, one overlay.
+3. **Beats of about 2-4 seconds, with a phrase of at most five words.** Each beat maps one narration phrase to one object change, one camera move and, if useful, one overlay.
 4. **Show the mechanism**, using cutaways, particles and flow lines, not labels on a static object.
 5. **Every number on screen is sourced** in the evidence ledger. Overlays are optional, chosen per topic, and take the topic's accent colour (cyan only as a neutral fallback).
-6. **Captions** follow the spec above and stay inside the phone safe area.
-7. **End card** is a short follow-and-send phone card with configurable handle text.
+6. **Captions** follow the spec above (at most five words, top third) and stay inside the phone safe area.
+7. **No other on-screen text.** No video title, channel watermark, tagline or production label. The only text in the frame is the caption, any optional topic overlay, and labels that are part of the explanation itself.
+8. **End card** is a short follow-and-send phone card with configurable handle text.
 
 ## 3. Safety carve-out
 
@@ -49,7 +50,8 @@ Done:
 
 4. Overlay menu (`factflow.workshop_overlays`): numbered chip, gauge, ratio meter, value tag, counter and progress bar. **These are optional tools, not a standard set.** Use one only where the narration gives the viewer something to read off (a quantity, ratio, sequence of numbered steps or measurement); many topics need none. `check_overlays` allows overlays on at most a third of the beats, and the accent colour follows the topic (`spec["theme"]["accent"]`, else a per-overlay `color`, else the QuantaTale cyan as a neutral fallback). A beat shows its overlay for `hold` beats with a fade and a fill animation; overlays sit below the caption zone and leave the bottom of the frame free. Numbers need an https `source`; numbered chips are list markers and are exempt.
 
+5. Caption v2 (`factflow.workshop_captions`): at most five words, centred in the top third, optional bold keyword and selection box in the topic accent; shrinks to fit two lines. The existing renderer (`video_render`) now also draws no title, watermark, tagline or "demo" label, and every profile uses captions of at most five words.
+
 Planned, each as its own small PR:
-5. Caption v2 (top third, short phrases, bold keyword).
-6. Outro card template.
+6. Outro card template (optional; it is part of the video, not extra branding).
 7. Connect to `video_render` as a new visual profile and pilot one existing topic; verify in CI and human review, then switch the default for eligible topics.
