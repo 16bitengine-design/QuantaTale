@@ -18,7 +18,7 @@ Reference measurements: 9:16, 720x1280, 30 fps, 3:00, about -21 LUFS, peak -2.9 
 - Chunky low-poly 3D with thin dark outlines. Cutaway cross-sections show the inside of things.
 - The invisible is made visible: particles, glow and coloured flow lines.
 - The camera follows the idea: dolly, orbit, push in, pull back.
-- Overlays are small and purposeful: numbered chips, gauges, ratio meters, counters, short value tags. No paragraphs on screen.
+- Overlays are small, purposeful and topic-dependent. The reference uses stroke chips, an RPM gauge and an air-fuel ratio because its subject is an engine; other topics will need different ones, or none. No paragraphs on screen.
 
 **Captions**
 - Top third of the frame, centred, large clean sans-serif, white with soft shadow, at most 3 lines.
@@ -31,7 +31,7 @@ Reference measurements: 9:16, 720x1280, 30 fps, 3:00, about -21 LUFS, peak -2.9 
 2. **Every "But / So" adds or changes an object.** If a script beat has no visible change, rewrite the beat or the visual.
 3. **Beats of about 2-4 seconds.** Each beat maps one narration phrase to one object change, one camera move and, if useful, one overlay.
 4. **Show the mechanism**, using cutaways, particles and flow lines, not labels on a static object.
-5. **Every number on screen is sourced** in the evidence ledger. Overlays use the QuantaTale cyan hologram look so the brand stays recognisable.
+5. **Every number on screen is sourced** in the evidence ledger. Overlays are optional, chosen per topic, and take the topic's accent colour (cyan only as a neutral fallback).
 6. **Captions** follow the spec above and stay inside the phone safe area.
 7. **End card** is a short follow-and-send phone card with configurable handle text.
 
@@ -47,7 +47,7 @@ Done:
 
 3. Effects (`factflow.workshop_effects`): particles (e.g. fuel-air mix), flow lines (a coloured path with moving dots) and glow with a light, switched on and off by beats with a short fade. Motion is a pure function of time, so renders are reproducible. The cut-open cylinder option from step 2 is the cutaway helper.
 
-4. Overlay kit (`factflow.workshop_overlays`): numbered chip, gauge, ratio meter, value tag, counter and progress bar in the QuantaTale cyan HUD style, placed below the caption zone and leaving the bottom of the frame free. A beat shows its overlay for `hold` beats with a fade and a fill animation. Numbers need an https `source`; numbered chips are list markers and are exempt.
+4. Overlay menu (`factflow.workshop_overlays`): numbered chip, gauge, ratio meter, value tag, counter and progress bar. **These are optional tools, not a standard set.** Use one only where the narration gives the viewer something to read off (a quantity, ratio, sequence of numbered steps or measurement); many topics need none. `check_overlays` allows overlays on at most a third of the beats, and the accent colour follows the topic (`spec["theme"]["accent"]`, else a per-overlay `color`, else the QuantaTale cyan as a neutral fallback). A beat shows its overlay for `hold` beats with a fade and a fill animation; overlays sit below the caption zone and leave the bottom of the frame free. Numbers need an https `source`; numbered chips are list markers and are exempt.
 
 Planned, each as its own small PR:
 5. Caption v2 (top third, short phrases, bold keyword).

@@ -117,10 +117,6 @@
       "effect": {
         "id": "spark",
         "action": "start"
-      },
-      "overlay": {
-        "kind": "tag",
-        "text": "ONLY ONCE"
       }
     },
     {
@@ -151,14 +147,7 @@
           "color": "#c9473a"
         }
       },
-      "camera": "orbit",
-      "overlay": {
-        "kind": "bar",
-        "value": 0.65,
-        "text": "65 %",
-        "label": "Layout demo",
-        "source": "https://github.com/16bitengine-design/QuantaTale"
-      }
+      "camera": "orbit"
     },
     {
       "phrase": "Then a wheel turns as the piston moves",
@@ -251,5 +240,8 @@
       "color": "#c9473a",
       "speed": 1.0
     }
+  },
+  "theme": {
+    "accent": "#e07a3f"
   }
 }

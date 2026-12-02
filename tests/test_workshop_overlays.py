@@ -97,3 +97,47 @@ def test_invisible_overlay_changes_nothing_and_partial_fill_differs_from_full():
     half = draw_overlays(base, [{**ov, "alpha": 1.0, "fill": 0.3}], fonts)
     full = draw_overlays(base, [{**ov, "alpha": 1.0, "fill": 1.0}], fonts)
     assert half.tobytes() != full.tobytes()
+
+
+def test_overlays_are_optional_and_most_beats_have_none():
+    s = spec()
+    for b in s["beats"]:
+        b.pop("overlay", None)
+    assert check_workshop_spec(s) == []  # a topic with nothing to read off needs no overlays
+    assert scene_state(s, 5.0, DURATION)["overlays"] == []
+    with_overlay = sum(1 for b in SPEC["beats"] if "overlay" in b)
+    assert 0 < with_overlay <= len(SPEC["beats"]) / 3  # the fixture itself shows the restraint
+
+
+def test_too_many_overlays_are_rejected_as_not_purposeful():
+    s = spec()
+    for b in s["beats"]:
+        b["overlay"] = {"kind": "tag", "text": "NOTE"}
+    problems = check_overlays(s)
+    assert any("at most a third" in p for p in problems)
+    assert any("at most a third" in p for p in check_workshop_spec(s))
+
+
+def test_accent_colour_follows_the_topic_theme_unless_overridden():
+    s = spec()
+    start = TIMES[1][0] + 1.0
+    assert overlay_states(s, TIMES, start)[0]["color"] == "#e07a3f"
+    s["beats"][1]["overlay"]["color"] = "#112233"
+    assert overlay_states(s, TIMES, start)[0]["color"] == "#112233"
+    del s["theme"]
+    s["beats"][1]["overlay"].pop("color")
+    assert "color" not in overlay_states(s, TIMES, start)[0]  # falls back to the neutral QuantaTale cyan when drawn
+    s["theme"] = {"accent": "orange"}
+    assert any("theme accent" in p for p in check_overlays(s))
+
+
+def test_themed_overlay_is_drawn_in_the_topic_colour():
+    base, fonts = _frame()
+    ov = {"kind": "tag", "text": "HOT", "alpha": 1.0, "fill": 1.0}
+    themed = draw_overlays(base, [{**ov, "color": "#e07a3f"}], fonts)
+    default = draw_overlays(base, [ov], fonts)
+    assert themed.tobytes() != default.tobytes()
+    def reds(im):
+        raw = im.crop((150, 160, 360, 260)).tobytes()
+        return sum(1 for i in range(0, len(raw), 3) if raw[i] > 200 and 90 < raw[i + 1] < 150 and raw[i + 2] < 90)
+    assert reds(themed) > 20 and reds(default) == 0

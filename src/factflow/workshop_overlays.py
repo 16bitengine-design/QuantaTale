@@ -12,10 +12,16 @@ deterministic (``draw_overlays``). A beat shows its overlay from its start for `
 
 Every number shown needs an https ``source`` (enforced by ``beats.check_beats``); numbered ``chip`` overlays are
 list markers, not facts, and are exempt.
+
+Overlays are a menu, not a requirement. Use one only where the narration gives the viewer something to read off:
+a quantity, a ratio, a sequence of numbered steps or a measurement. Many topics need none. To keep them purposeful,
+``check_overlays`` allows overlays on at most a third of the beats, and the accent colour follows the topic
+(``spec["theme"]["accent"]``, else a per-overlay ``color``, else the QuantaTale cyan as a neutral fallback).
 """
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -31,9 +37,20 @@ def _num(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+MAX_OVERLAY_SHARE = 1 / 3  # overlays on more beats than this stop being purposeful
+
+
 def check_overlays(spec: dict[str, Any]) -> list[str]:
-    """Kind-specific parameter checks (kinds, sources and number rules are in beats.check_beats)."""
+    """Restraint, theme and kind-specific parameter checks (kinds, sources and numbers: beats.check_beats)."""
     problems: list[str] = []
+    beats_list = [b for b in (spec.get("beats") or []) if isinstance(b, dict)]
+    used = sum(1 for b in beats_list if b.get("overlay") is not None)
+    if beats_list and used > MAX_OVERLAY_SHARE * len(beats_list):
+        problems.append(f"{used} of {len(beats_list)} beats have overlays; use them only where the narration gives a "
+                        f"quantity, ratio, sequence or measurement (at most a third of the beats).")
+    accent = (spec.get("theme") or {}).get("accent") if isinstance(spec.get("theme", {}), dict) else None
+    if accent is not None and not re.match(r"^#[0-9a-fA-F]{6}$", str(accent)):
+        problems.append("theme accent must look like #rrggbb.")
     for i, beat in enumerate(spec.get("beats") or [], start=1):
         ov = beat.get("overlay") if isinstance(beat, dict) else None
         if not isinstance(ov, dict):
@@ -74,7 +91,9 @@ def overlay_states(spec: dict[str, Any], times: list[tuple[float, float]], t: fl
             continue
         alpha = min(_ease((t - start) / FADE_IN), _ease((end - t) / FADE_OUT))
         if alpha > 0.001:
-            out.append({**ov, "alpha": alpha, "fill": _ease((t - start) / FILL_SECONDS)})
+            accent = (spec.get("theme") or {}).get("accent")
+            item = {"color": accent, **ov} if accent and "color" not in ov else dict(ov)  # topic colour unless overridden
+            out.append({**item, "alpha": alpha, "fill": _ease((t - start) / FILL_SECONDS)})
     return out
 
 
