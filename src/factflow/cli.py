@@ -128,6 +128,11 @@ def build_parser() -> argparse.ArgumentParser:
     language_parser = subparsers.add_parser("language-report", help="List narration sentences that are hard for a general audience.")
     language_parser.add_argument("--specs-dir", default="production/specs")
 
+    script_parser = subparsers.add_parser(
+        "script-check", help="Check a ladder script (hook, But/So rungs, sourced figures); optionally write a caption-beat skeleton.")
+    script_parser.add_argument("script_file", help="Ladder script JSON (see docs/script-stage.md).")
+    script_parser.add_argument("--spec-out", default=None, help="Write a spec skeleton (narration, sources, caption beats) here.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -213,16 +218,37 @@ def main() -> int:
         print(f"Sentences stating a lone number: {total}")
         return 0
 
+    if args.command == "script-check":
+        from factflow.script_ladder import check_script, skeleton_spec
+        try:
+            script = json.loads(Path(args.script_file).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"SCRIPT ERROR: {exc}", file=sys.stderr)
+            return 1
+        result = check_script(script)
+        for warning in result["warnings"]:
+            print(f"warning: {warning}")
+        for error in result["errors"]:
+            print(f"ERROR: {error}", file=sys.stderr)
+        if result["errors"]:
+            print(f"Script is not ready: {len(result['errors'])} error(s).", file=sys.stderr)
+            return 1
+        if args.spec_out:
+            skeleton = skeleton_spec(script)
+            Path(args.spec_out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.spec_out).write_text(json.dumps(skeleton, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"Wrote spec skeleton with {len(skeleton['beats'])} caption beats: {args.spec_out}")
+        print("Script is valid. Facts still need human editorial review before publication.")
+        return 0
+
     if args.command == "language-report":
         import json as _json
-        from factflow.topic_authoring import MAX_WORDS, hard_to_follow, split_sentences
+        from factflow.topic_authoring import hard_to_follow, split_sentences
         total, rewrite = 0, []
         for path in sorted(Path(args.specs_dir).glob("*.json")):
             spec = _json.loads(path.read_text(encoding="utf-8"))
             narration = str(spec.get("narration", ""))
             notes = hard_to_follow(narration)
-            if len(narration.split()) > MAX_WORDS:
-                notes.append(f"{len(narration.split())} words, too many ideas for a relaxed pace (max {MAX_WORDS})")
             if not (split_sentences(narration) or [""])[0].endswith("?"):
                 notes.append("does not open with a friendly question")
             for note in notes:

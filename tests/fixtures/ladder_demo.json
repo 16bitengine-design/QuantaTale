@@ -1,0 +1,19 @@
+{
+  "title": "How a paper boat floats (layout fixture, not publishable)",
+  "claims": {
+    "c1": {"text": "The boat carries 12 coins before it sinks.", "source": "https://example.org/layout-fixture"}
+  },
+  "hook": "If you fold a sheet of paper, you've got a boat.",
+  "rungs": [
+    {"problem": "But put it in water, and it soaks through.",
+     "fix": "So you rub the paper with wax.",
+     "name": "That's the waterproof layer."},
+    {"problem": "But a gust of wind tips it over.",
+     "fix": "So you add a pebble at the bottom, which keeps it upright.",
+     "name": "That's the ballast.",
+     "more": [{"say": "It carries 12 coins before it sinks.", "claims": ["c1"]}]}
+  ],
+  "payoff": ["Now the little boat floats, stays upright and carries a load."],
+  "callback": "All that came from one folded sheet of paper.",
+  "cta": "Send this to a friend who loves folding things."
+}
