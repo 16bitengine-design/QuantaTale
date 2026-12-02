@@ -6,7 +6,7 @@ This is the standing style for all new QuantaTale output. It was derived from fi
 
 ## 1. What stays the same in every video (the signature)
 
-1. **One continuous vertical take.** 720x1280, 30 fps, no cuts; the camera glides, pushes in, pulls back and orbits through one world. Length is 110-180 s, not a short.
+1. **One continuous vertical take.** 720x1280, 30 fps, no cuts; the camera glides, pushes in, pulls back and orbits through one world. **Length follows the script**: the references happen to run about 110-180 s because their stories needed that long, but there is no minimum or maximum. A story with three rungs is a short video, one with thirty is a documentary.
 2. **A build-it-up script** (section 3). Every idea is a problem that the next object or change solves.
 3. **Captions** in the top third (about 15-25 % down): large light sans, white, centred, over a soft dark blur so they read on any background. One key word is bold, sometimes inside a thin blue selection box with small corner handles. Phrases reveal word by word. **Owner rule: at most five words on screen at a time, and no other text unless it is part of the video.**
 4. **Label tags** name a thing the moment the narration names it: a rounded, bold, all-caps tag in the lower third (about 70 % down), tilted a couple of degrees, with a dark outline and soft shadow. Colour carries meaning: yellow for a named part (`THE COFFERDAM`), light blue for a quantity (`20,000 CONTAINERS`), white for a state (`EMPTY`), and an icon tag for a device such as `REWIND`.
@@ -39,7 +39,7 @@ All five scripts follow the same shape, in plain second person, short sentences,
 2. **Rung 1: a limit.** "But make it longer, and it snaps in the middle."
 3. **Rung 1: the fix**, as an action you perform: "So you stand a post in the river." An object appears or changes.
 4. **Name it after showing it.** "That's the cofferdam." The tag appears here.
-5. **Repeat 6-12 rungs**, each *But* (problem) then *So you* (fix). Vary with a rhetorical question and a blunt answer ("Wait, how do you dig underwater? You don't. So you make the water leave."), an analogy ("squeezing toothpaste underwater"), one number with a chip, and now and then a flashback (`REWIND`) to replay a failed idea.
+5. **Repeat as many rungs as the story needs** (the references use about 6-12, but that is an outcome, not a rule), each *But* (problem) then *So you* (fix). Vary with a rhetorical question and a blunt answer ("Wait, how do you dig underwater? You don't. So you make the water leave."), an analogy ("squeezing toothpaste underwater"), one number with a chip, and now and then a flashback (`REWIND`) to replay a failed idea.
 6. **Payoff and callback**: put the pieces together and return to the opening image.
 7. **Close with one call to action**, personal and specific.
 8. **Responsibility line when the topic touches health or safety**: say when to see a doctor or call a professional, as the eyelid video does ("if it spreads to your cheek or forces your eye shut, go see a doctor").
@@ -59,7 +59,7 @@ Gaps between this direction and what exists, in the order they should be closed 
 2. **Label tags and number chips** in the reference look (colour meaning, tilt, pop-in, icon tags), as new overlay kinds.
 3. **Caption v3**: soft dark blur behind the text, word-by-word reveal, selection box with corner handles. Still five words maximum.
 4. **A world menu.** Split the hard-coded workshop room into worlds (workshop, valley, harbour, macro, ...) chosen by `world` in the spec; share objects, effects and cutaway planes (water, earth).
-5. **Long-form rendering.** 30 fps and 110-180 s videos mean 3,000-5,400 frames; `video_render` currently accepts 8-90 s at 24 fps. Needs raised limits, a configurable frame rate, and rendering in segments (matrix jobs, then concatenate) so GitHub Actions timeouts stay safe.
+5. **Rendering any length.** The fixed 8-90 s limits are gone (length is decided by the script); what remains is a configurable frame rate (the references use 30 fps) and rendering long videos in segments (matrix jobs, then concatenate) so one GitHub Actions job never has to hold a whole documentary.
 6. **Re-do the pilot** with the ladder script and the new overlays, then review.
 7. **Switch the default** (`choose_visual_style`) once a human has approved a pilot.
 
