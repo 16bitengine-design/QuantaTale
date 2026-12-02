@@ -3,7 +3,7 @@ import pytest
 from factflow.beats import check_beats, validate_beats
 
 NARRATION = ("If you light a drop of gasoline inside a can, it explodes. But a piston only pushes once. "
-             "So you add valves that open and close. At three thousand RPM it fires twenty five times a second.")
+             "So you add valves that open and close. At three thousand RPM it fires twenty five times a second.")  # beats use <= 5 words
 
 
 def beat(phrase, role, oid, action="add", camera="hold", **extra):
@@ -12,10 +12,10 @@ def beat(phrase, role, oid, action="add", camera="hold", **extra):
 
 def good_spec():
     return {"narration": NARRATION, "beats": [
-        beat("If you light a drop of gasoline", "hook", "can"),
-        beat("But a piston only pushes once.", "problem", "can", "change", "push_in"),
+        beat("If you light a drop", "hook", "can"),
+        beat("a piston only pushes once", "problem", "can", "change", "push_in"),
         beat("So you add valves", "solution", "valves", "add", "orbit"),
-        beat("fires twenty five times a second", "payoff", "gauge", "add",
+        beat("twenty five times a second", "payoff", "gauge", "add",
              overlay={"kind": "counter", "text": "25 / second", "source": "https://example.org/engine"}),
     ]}
 
@@ -34,7 +34,7 @@ def test_missing_beats_and_non_hook_opening_are_reported():
 
 def test_phrase_must_be_short_and_come_from_the_narration():
     spec = good_spec()
-    spec["beats"][0]["phrase"] = "Hello"
+    spec["beats"][0]["phrase"] = "If you light a drop of"  # six words: over the five-word caption limit
     spec["beats"][2]["phrase"] = "So you add something never said by the narrator at all today"
     problems = check_beats(spec)
     assert any("beat 1" in p and "words" in p for p in problems)

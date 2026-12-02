@@ -1,7 +1,7 @@
 {
   "title": "Layout fixture: a lid, a piston and a wheel",
   "note": "Neutral test storyboard for the workshop renderer. Not a publishable video; makes no factual claims.",
-  "narration": "Here is a can with a loose lid. But the lid only pops once. So you add a piston that slides up and down. Then a wheel turns as the piston moves. That is how a push becomes a spin.",
+  "narration": "Here is a can with a loose lid. But the lid pops once. So you add a piston that slides up and down. Then a wheel turns as the piston moves. That is how a push becomes a spin.",
   "sources": [
     {
       "url": "https://github.com/16bitengine-design/QuantaTale"
@@ -89,18 +89,18 @@
         "action": "add"
       },
       "camera": "dolly",
-      "effect": {
-        "id": "mix",
-        "action": "start"
-      },
       "overlay": {
         "kind": "chip",
         "text": "1",
         "label": "Lid"
+      },
+      "effect": {
+        "id": "mix",
+        "action": "start"
       }
     },
     {
-      "phrase": "But the lid only pops once",
+      "phrase": "But the lid pops once",
       "role": "problem",
       "object": {
         "id": "lid",
@@ -114,6 +114,8 @@
         }
       },
       "camera": "pull_back",
+      "keyword": "pops",
+      "box": true,
       "effect": {
         "id": "spark",
         "action": "start"
@@ -150,7 +152,7 @@
       "camera": "orbit"
     },
     {
-      "phrase": "Then a wheel turns as the piston moves",
+      "phrase": "Then a wheel turns",
       "role": "payoff",
       "object": {
         "id": "wheel",
@@ -160,28 +162,53 @@
         }
       },
       "camera": "pull_back",
-      "effect": {
-        "id": "belt",
-        "action": "start"
-      },
+      "keyword": "turns",
       "overlay": {
         "kind": "gauge",
         "value": 120,
         "max": 360,
-        "text": "120 \u00b0/s",
+        "text": "120 °/s",
         "label": "Spin",
         "source": "https://github.com/16bitengine-design/QuantaTale",
         "hold": 2
+      },
+      "effect": {
+        "id": "belt",
+        "action": "start"
       }
     },
     {
-      "phrase": "That is how a push becomes a spin",
-      "role": "twist",
+      "phrase": "as the piston moves",
+      "role": "setup",
+      "object": {
+        "id": "wheel",
+        "action": "change",
+        "to": {
+          "spin": 240
+        }
+      },
+      "camera": "follow"
+    },
+    {
+      "phrase": "That is how a push",
+      "role": "setup",
       "object": {
         "id": "wheel",
         "action": "change",
         "to": {
           "spin": 360
+        }
+      },
+      "camera": "follow"
+    },
+    {
+      "phrase": "becomes a spin",
+      "role": "twist",
+      "object": {
+        "id": "wheel",
+        "action": "change",
+        "to": {
+          "color": "#7a7a88"
         }
       },
       "camera": "follow"

@@ -45,10 +45,11 @@ VIDEO_DIRECTION = {
     "target_beat_seconds": (2.0, 4.0),
     "caption": {
         "position": "top_third",
-        "max_lines": 3,
-        "words_per_phrase": (2, 8),
+        "max_lines": 2,
+        "words_per_phrase": (1, 5),
         "emphasis": "bold_keyword",
     },
+    "on_screen_text": "captions_and_topic_overlays_only",  # no titles, watermarks, taglines or labels
     "outro": "follow_and_send_phone_card",
     # Sensitive, abstract and off-Earth topics keep the holographic profile (see visual_style.choose_visual_style).
     "holographic_fallback": ["sensitive_topics", "abstract_topics", "off_earth_topics"],

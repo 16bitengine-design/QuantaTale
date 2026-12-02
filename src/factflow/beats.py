@@ -20,7 +20,7 @@ ROLES = ("hook", "setup", "problem", "solution", "payoff", "twist", "cta")
 ACTIONS = ("add", "change", "remove")
 CAMERA_MOVES = ("hold", "dolly", "orbit", "push_in", "pull_back", "follow")
 OVERLAY_KINDS = ("chip", "gauge", "ratio", "tag", "counter", "bar")
-PHRASE_WORDS = (2, 8)  # reference captions show 2-8 words at a time
+PHRASE_WORDS = (1, 5)  # captions show at most five words at a time (owner decision)
 
 
 def _words(text: str) -> list[str]:

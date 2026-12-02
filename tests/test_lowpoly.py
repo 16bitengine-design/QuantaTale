@@ -64,9 +64,27 @@ def test_lowpoly_frames_carry_little_text_and_short_captions():
     long = "In the Northern Hemisphere, winter arrives while Earth is nearest the Sun, and summer arrives when it is farthest."
     chunks = [t for _, _, t in _caption_segments(long, 20.0, None, max_words=5, max_chars=30)]
     assert all(len(c.split()) <= 5 and len(c) <= 30 for c in chunks)
-    early, late = _frame(t=1.0), _frame(t=9.0)
-    # the title fades away after the first seconds, so the top band differs
-    assert early.crop((0, 80, 720, 150)).tobytes() != late.crop((0, 80, 720, 150)).tobytes()
+
+
+def _drawn_text(spec, profile=None, t=3.0, monkeypatch=None):
+    drawn = []
+    real = ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *a, **k):
+        drawn.append(str(text))
+        return real(self, xy, text, *a, **k)
+
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", spy)
+    _draw_frame({**spec, **({"visual_profile": profile} if profile else {})}, t, 12.0, "caption", _fonts(), [])
+    return drawn
+
+
+@pytest.mark.parametrize("profile", ["lowpoly_diorama_v1", "holographic_science_v1"])
+@pytest.mark.parametrize("t", [1.0, 9.0])
+def test_frames_never_show_titles_watermarks_taglines_or_demo_labels(profile, t, monkeypatch):
+    texts = _drawn_text({**SPEC, "production_label": "DEMO LABEL"}, profile, t, monkeypatch)
+    banned = ("Why Is the Sky Blue?".upper(), "QUANTATALE", "KNOW MORE", "DEMO", "Why Is the Sky Blue?")
+    assert not [x for x in texts if any(b in x for b in banned)], texts
 
 
 def test_cue_follows_the_spoken_sentence():

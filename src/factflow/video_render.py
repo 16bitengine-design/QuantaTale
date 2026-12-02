@@ -220,13 +220,6 @@ def _draw_frame(spec: dict[str, Any], seconds: float, duration: float, caption: 
         else:
             from .lowpoly_scenes import draw_lowpoly_scene
             draw_lowpoly_scene(draw, WIDTH, HEIGHT, seconds, spec.get("scenes") or [], str(spec.get("narration", "")), duration)
-        draw.text((40, 40), "QUANTATALE", font=fonts["tiny"], fill=(73, 226, 255, 120))
-        fade = max(0.0, min(1.0, (4.0 - seconds) / 1.0))  # the title shows for ~3 s, then gets out of the way
-        if fade > 0:
-            title_text = spec["title"].upper()
-            title_font = _fit_font(draw, title_text, fonts["title"], WIDTH - 96, min_size=20)
-            draw.text((48, 90), title_text, font=title_font, fill=(255, 255, 255, int(255 * fade)),
-                      stroke_width=1, stroke_fill=(25, 88, 120, int(255 * fade)))
     else:
         # Dark holographic chamber: technical grid, stars and animated scan plane.
         for x in range(24, WIDTH, 48):
@@ -237,13 +230,6 @@ def _draw_frame(spec: dict[str, Any], seconds: float, duration: float, caption: 
             alpha = 110 + int(90 * (0.5 + 0.5 * math.sin(seconds * 2 + x * 0.03)))
             draw.ellipse((x-radius, y-radius, x+radius, y+radius),
                          fill=(93, 204, 255, alpha))
-
-        draw.text((48, 55), "QUANTATALE", font=fonts["small"], fill=CYAN)
-        title_text = spec["title"].upper()
-        title_font = _fit_font(draw, title_text, fonts["title"], WIDTH - 96, min_size=20)
-        draw.text((48, 105), title_text, font=title_font, fill=WHITE,
-                  stroke_width=1, stroke_fill=(25, 88, 120))
-        draw.line((48, 177, WIDTH-48, 177), fill=(73, 226, 255, 150), width=2)
 
 
     scene_index, scene_progress = _scene_state(seconds, duration)
@@ -289,12 +275,6 @@ def _draw_frame(spec: dict[str, Any], seconds: float, duration: float, caption: 
         text_width = bbox[2] - bbox[0]
         draw.text(((WIDTH-text_width)//2, cap_top+14+line_index*42), line,
                   font=fonts["caption"], fill=WHITE)
-
-    draw.text((48, 1230), "KNOW MORE. SEE DIFFERENTLY.", font=fonts["tiny"], fill=MUTED)
-    footer_label = str(spec.get("production_label", "LOW-POLY DEMO" if lowpoly else "HOLOGRAPHIC DEMO"))
-    footer_font = _fit_font(draw, footer_label, fonts["tiny"], 205, min_size=12)
-    draw.text((WIDTH-48-draw.textbbox((0, 0), footer_label, font=footer_font)[2], 1230),
-              footer_label, font=footer_font, fill=VIOLET)
     return image
 
 
@@ -366,10 +346,7 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
     if not 8 <= duration <= 90:
         raise RuntimeError(f"Sample narration duration {duration:.1f}s is outside the safe 8-90s range.")
 
-    if spec.get("visual_profile") == "lowpoly_diorama_v1":  # short, glanceable captions
-        segments = _caption_segments(spec["narration"], duration, spans, max_words=5, max_chars=30)
-    else:
-        segments = _caption_segments(spec["narration"], duration, spans)
+    segments = _caption_segments(spec["narration"], duration, spans, max_words=5, max_chars=30)  # at most five words
     with srt_path.open("w", encoding="utf-8") as handle:
         for index, (start, end, text) in enumerate(segments, 1):
             handle.write(f"{index}\n{_timestamp(start)} --> {_timestamp(end)}\n{text}\n\n")
