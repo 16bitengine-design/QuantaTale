@@ -40,8 +40,8 @@ def validate_sample_spec(spec: dict[str, Any]) -> None:
             raise ValueError(f"Sample specification is missing '{field}'.")
     if not isinstance(spec["title"], str) or not spec["title"].strip():
         raise ValueError("Sample title must be a non-empty string.")
-    if not isinstance(spec["narration"], str) or len(spec["narration"].split()) < 12:
-        raise ValueError("Sample narration must contain at least 12 words.")
+    if not isinstance(spec["narration"], str) or not spec["narration"].strip():
+        raise ValueError("Narration must not be empty.")  # length is decided by the script, not by a fixed range
     if not isinstance(spec["sources"], list) or not spec["sources"]:
         raise ValueError("At least one traceable source is required.")
     for source in spec["sources"]:
@@ -343,8 +343,8 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
     spans = _generate_kokoro_audio(spec["narration"], audio_path, voice=voice)
     import soundfile as sf
     duration = float(sf.info(str(audio_path)).duration)
-    if not 8 <= duration <= 90:
-        raise RuntimeError(f"Sample narration duration {duration:.1f}s is outside the safe 8-90s range.")
+    if duration <= 0:
+        raise RuntimeError("Narration audio is empty; nothing to render.")
 
     segments = _caption_segments(spec["narration"], duration, spans, max_words=5, max_chars=30)  # at most five words
     with srt_path.open("w", encoding="utf-8") as handle:
@@ -402,8 +402,10 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
         raise RuntimeError("Quality check failed: encoded MP4 must contain both video and audio.")
     if (video_stream.get("width"), video_stream.get("height")) != (WIDTH, HEIGHT):
         raise RuntimeError("Quality check failed: video dimensions do not match the 9:16 preset.")
-    if not 8 <= encoded_duration <= 90 or not video_path.stat().st_size:
-        raise RuntimeError("Quality check failed: encoded video duration or file size is invalid.")
+    if abs(encoded_duration - duration) > 1.0 or not video_path.stat().st_size:
+        raise RuntimeError(
+            f"Quality check failed: encoded video lasts {encoded_duration:.1f}s but the narration lasts {duration:.1f}s, "
+            "or the file is empty.")
 
     metadata = {
         "schema_version": 1,

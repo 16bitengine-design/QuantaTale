@@ -117,8 +117,17 @@ def test_shape_requires_title_description_length_and_unique_title():
     assert check_shape(DRAFT, set()) == []
     assert check_shape({**DRAFT, "title": "Short"}, set())
     assert check_shape({**DRAFT, "description": " "}, set())
-    assert check_shape({**DRAFT, "narration": "Too short."}, set())
+    assert check_shape({**DRAFT, "narration": "  "}, set())  # empty is refused, but there is no length window
     assert check_shape(DRAFT, {"why clouds need dust to exist"})
+
+
+def test_narration_length_is_decided_by_the_story_not_by_a_word_window():
+    one_line = "Why do clouds exist?"
+    long_story = " ".join([one_line] + ["Each new idea builds on the idea before it."] * 300)
+    for narration in (one_line, long_story):
+        assert not [p for p in check_shape({**DRAFT, "narration": narration}, set()) if "narration must be" in p or "too long" in p or "too short" in p]
+    assert check_shape({**DRAFT, "scenes": [DRAFT["scenes"][0]]}, set()) == []  # one scene is fine, so are thirty
+    assert check_shape({**DRAFT, "scenes": DRAFT["scenes"][:1] * 30}, set()) == []
 
 
 def test_slugify_is_short_and_safe():

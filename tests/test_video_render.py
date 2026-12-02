@@ -246,3 +246,12 @@ def test_narration_is_paced_slower_than_default_with_longer_pause_after_the_ques
 
     assert vr.NARRATION_SPEED < 1.0
     assert vr.PAUSE_AFTER_QUESTION > vr.PAUSE_AFTER_SENTENCE > 0.4
+
+
+def test_validation_has_no_length_window_only_non_empty_narration():
+    from factflow.video_render import validate_sample_spec
+    base = {"title": "T", "sources": [{"url": "https://example.org/a"}]}
+    validate_sample_spec({**base, "narration": "Why does the sky look blue?"})  # a single sentence is fine
+    validate_sample_spec({**base, "narration": "A short line. " * 500})  # so is a very long script
+    with pytest.raises(ValueError, match="empty"):
+        validate_sample_spec({**base, "narration": "   "})

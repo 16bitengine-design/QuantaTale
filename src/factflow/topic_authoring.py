@@ -29,7 +29,7 @@ from factflow.topic_library import register_production_spec
 from factflow.visual_style import apply_visual_style
 from factflow.visual_motifs import HOLOGRAPHIC_3D, MOTIFS
 
-MIN_WORDS, MAX_WORDS = 50, 110  # fewer ideas, more time on each: the audience is entertained, not lectured
+# No narration word-count window: the story decides the length. Sentence length and grounding limits below still apply.
 MIN_TITLE, MAX_TITLE = 20, 70
 COPY_RUN_WORDS = 8
 MAX_UNCITED_QUESTIONS = 1
@@ -217,9 +217,8 @@ def check_shape(draft: dict[str, Any], existing_titles: set[str]) -> list[str]:
         problems.append(f"title must be {MIN_TITLE}-{MAX_TITLE} characters")
     if _norm(title) in existing_titles:
         problems.append("title duplicates an existing topic")
-    count = len(str(draft.get("narration", "")).split())
-    if not MIN_WORDS <= count <= MAX_WORDS:
-        problems.append(f"narration must be {MIN_WORDS}-{MAX_WORDS} words, got {count}")
+    if not str(draft.get("narration", "")).strip():
+        problems.append("narration is empty")
     if not str(draft.get("description", "")).strip():
         problems.append("description is empty")
     for sentence in lone_number_sentences(str(draft.get("narration", ""))):
@@ -229,9 +228,9 @@ def check_shape(draft: dict[str, Any], existing_titles: set[str]) -> list[str]:
     for note in hard_to_follow(str(draft.get("narration", ""))):
         problems.append(f"hard for a general audience, simplify: {note}")
     scenes = draft.get("scenes")
-    if not isinstance(scenes, list) or not 3 <= len(scenes) <= 5 or not all(
+    if not isinstance(scenes, list) or not scenes or not all(
             isinstance(s, dict) and s.get("visual_description") for s in scenes):
-        problems.append("need 3-5 scenes with visual descriptions")
+        problems.append("need at least one scene, each with a visual description")
     else:
         for number, scene in enumerate(scenes, 1):
             motif = str(scene.get("motif", "none"))
@@ -265,13 +264,13 @@ PROPOSE_SYSTEM = ("You propose evergreen educational science questions for 40-se
 
 WRITE_SYSTEM = ("You write a short educational video script in your OWN WORDS using ONLY the supplied source passages. "
                 "Never copy phrases; never add facts that are not in the passages. Reply with JSON only: "
-                '{"title":"clickable curiosity title, 25-65 characters","narration":"60-100 words, plain sentences, starting with a curious question",'
+                '{"title":"clickable curiosity title, 25-65 characters","narration":"plain sentences, starting with a curious question, as long as the story needs (no fixed length)",'
                 '"description":"1-2 sentence hook for the post","category":"...",'
                 '"claims":[{"sentence":"exact narration sentence","quote":"verbatim 6+ word excerpt from a passage","source":0}],'
                 '"scenes":[{"narration_segment":"...","visual_description":"...","visual_style":"hybrid","motif":"<name or none>"}]}. '
                 "Every narration sentence must have a claim whose quote is copied exactly from the passage with that source index. "
                 "This is an ENTERTAINMENT channel, not a classroom. Write for the general public, never for scientists: sound like a warm, curious friend telling a fascinating story, with a little wonder and humour. Open with a question that makes people curious. Teach ONE main idea and give it room: at most six short sentences, each under 16 words, one thought per sentence, so the narrator never rushes. Use everyday words (say \"leans\", not \"tilts its axis\"; \"pushes\", not \"exerts force\"). Avoid textbook terms; if one is unavoidable, explain it in plain words right away. Never lecture or talk down. "
-                "Do not state numbers (measurements, counts, percentages, fractions) unless the sentence compares two or more situations, such as the speed of light versus the speed of sound; otherwise describe the idea in words. Years of events are fine. visual_style is one of hybrid, 3d, procedural_2d_holographic. 3-4 scenes. motif must be one of these 3D holographic animations: " + ", ".join(sorted(HOLOGRAPHIC_3D)) + ". Choose the one that literally shows what that part of the narration says. If none does, write \"request: <the 3D animation that is needed>\" instead of picking a poor match.")
+                "Do not state numbers (measurements, counts, percentages, fractions) unless the sentence compares two or more situations, such as the speed of light versus the speed of sound; otherwise describe the idea in words. Years of events are fine. visual_style is one of hybrid, 3d, procedural_2d_holographic. As many scenes as the story needs. motif must be one of these 3D holographic animations: " + ", ".join(sorted(HOLOGRAPHIC_3D)) + ". Choose the one that literally shows what that part of the narration says. If none does, write \"request: <the 3D animation that is needed>\" instead of picking a poor match.")
 
 
 SEEDED_PROPOSE_SYSTEM = ("You propose evergreen educational science questions for 40-second videos. Reply with JSON only: "
