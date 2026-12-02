@@ -10,6 +10,9 @@ deterministic (``draw_overlays``). A beat shows its overlay from its start for `
     beat["overlay"] = {"kind": "gauge", "value": 3050, "max": 6000, "text": "3,050 RPM", "label": "ENGINE",
                        "source": "https://...", "hold": 2}
 
+Two further kinds, ``label`` (colour-coded name tag) and ``figure`` (number pill), live in ``workshop_labels`` and follow the
+reference videos' look; a beat's ``tag`` hint is shorthand for a ``part`` label.
+
 Every number shown needs an https ``source`` (enforced by ``beats.check_beats``); numbered ``chip`` overlays are
 list markers, not facts, and are exempt.
 
@@ -24,6 +27,8 @@ import math
 import re
 from pathlib import Path
 from typing import Any
+
+from .workshop_labels import SPRITE_KINDS, check_label_overlay, check_tag_hint, effective_overlay, sprite_layer
 
 FADE_IN, FADE_OUT, FILL_SECONDS = 0.35, 0.25, 0.8
 CYAN, WARM, WHITE, NAVY = (73, 226, 255), (255, 196, 110), (240, 250, 255), (8, 20, 44)
@@ -44,7 +49,7 @@ def check_overlays(spec: dict[str, Any]) -> list[str]:
     """Restraint, theme and kind-specific parameter checks (kinds, sources and numbers: beats.check_beats)."""
     problems: list[str] = []
     beats_list = [b for b in (spec.get("beats") or []) if isinstance(b, dict)]
-    used = sum(1 for b in beats_list if b.get("overlay") is not None)
+    used = sum(1 for b in beats_list if effective_overlay(b) is not None)  # a "tag" hint counts as a label
     if beats_list and used > MAX_OVERLAY_SHARE * len(beats_list):
         problems.append(f"{used} of {len(beats_list)} beats have overlays; use them only where the narration gives a "
                         f"quantity, ratio, sequence or measurement (at most a third of the beats).")
@@ -52,7 +57,9 @@ def check_overlays(spec: dict[str, Any]) -> list[str]:
     if accent is not None and not re.match(r"^#[0-9a-fA-F]{6}$", str(accent)):
         problems.append("theme accent must look like #rrggbb.")
     for i, beat in enumerate(spec.get("beats") or [], start=1):
-        ov = beat.get("overlay") if isinstance(beat, dict) else None
+        if isinstance(beat, dict):
+            problems += check_tag_hint(beat, f"beat {i}")
+        ov = effective_overlay(beat) if isinstance(beat, dict) else None
         if not isinstance(ov, dict):
             continue
         kind, tag = ov.get("kind"), f"beat {i}: overlay"
@@ -68,6 +75,8 @@ def check_overlays(spec: dict[str, Any]) -> list[str]:
             problems.append(f"{tag} counter needs a numeric value.")
         elif kind == "bar" and not (_num(ov.get("value")) and 0 <= ov["value"] <= 1):
             problems.append(f"{tag} bar value must be between 0 and 1.")
+        elif kind in SPRITE_KINDS:
+            problems += check_label_overlay(ov, tag)
         elif kind == "ratio" and not (_num(ov.get("a")) and _num(ov.get("b")) and ov["a"] > 0 and ov["b"] > 0):
             problems.append(f"{tag} ratio needs positive a and b.")
     return problems
@@ -82,7 +91,7 @@ def overlay_states(spec: dict[str, Any], times: list[tuple[float, float]], t: fl
     """Overlays visible at ``t``: the overlay plus ``alpha`` (fade) and ``fill`` (0-1 animation of its value)."""
     beats, out = spec["beats"], []
     for i, beat in enumerate(beats):
-        ov = beat.get("overlay")
+        ov = effective_overlay(beat)
         if not isinstance(ov, dict):
             continue
         start = times[i][0]
@@ -103,7 +112,8 @@ def load_overlay_fonts(width: int = BASE_WIDTH) -> dict[str, Any]:
         raise RuntimeError("DejaVu fonts are required for overlays; install fonts-dejavu-core.")
     u = width / BASE_WIDTH
     return {name: ImageFont.truetype(path, max(8, round(size * u))) for name, (path, size) in {
-        "huge": (BOLD, 60), "big": (BOLD, 44), "text": (BOLD, 28), "label": (BOLD, 19), "small": (REGULAR, 18)}.items()}
+        "huge": (BOLD, 60), "big": (BOLD, 44), "text": (BOLD, 28), "label": (BOLD, 19), "small": (REGULAR, 18),
+        "tag": (BOLD, 36), "figure_num": (BOLD, 66), "figure_unit": (BOLD, 26)}.items()}
 
 
 def _fmt(value: float, decimals: int = 0) -> str:
@@ -192,8 +202,11 @@ def draw_overlays(image: Any, states: list[dict[str, Any]], fonts: dict[str, Any
     fonts = fonts or load_overlay_fonts(image.width)
     base = image.convert("RGBA")
     for ov in states:
-        layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-        _draw_one(ImageDraw.Draw(layer), ov, base.size, fonts)
+        if ov["kind"] in SPRITE_KINDS:
+            layer = sprite_layer(ov, base.size, fonts)
+        else:
+            layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+            _draw_one(ImageDraw.Draw(layer), ov, base.size, fonts)
         layer.putalpha(ImageChops.multiply(layer.getchannel("A"), Image.new("L", base.size, round(255 * ov["alpha"]))))
         slide = round(14 * (base.width / BASE_WIDTH) * (1 - _ease(ov["fill"] * 3)))  # slides up slightly as it fades in
         base = Image.alpha_composite(base, ImageChops.offset(layer, 0, slide))
