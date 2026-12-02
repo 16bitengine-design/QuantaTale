@@ -19,7 +19,7 @@ from typing import Any
 ROLES = ("hook", "setup", "problem", "solution", "payoff", "twist", "cta")
 ACTIONS = ("add", "change", "remove")
 CAMERA_MOVES = ("hold", "dolly", "orbit", "push_in", "pull_back", "follow")
-OVERLAY_KINDS = ("chip", "gauge", "ratio", "tag", "counter", "bar")
+OVERLAY_KINDS = ("chip", "gauge", "ratio", "tag", "counter", "bar", "label", "figure")
 PHRASE_WORDS = (1, 5)  # captions show at most five words at a time (owner decision)
 
 
