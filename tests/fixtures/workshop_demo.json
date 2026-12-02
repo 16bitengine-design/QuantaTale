@@ -92,6 +92,11 @@
       "effect": {
         "id": "mix",
         "action": "start"
+      },
+      "overlay": {
+        "kind": "chip",
+        "text": "1",
+        "label": "Lid"
       }
     },
     {
@@ -112,6 +117,10 @@
       "effect": {
         "id": "spark",
         "action": "start"
+      },
+      "overlay": {
+        "kind": "tag",
+        "text": "ONLY ONCE"
       }
     },
     {
@@ -142,7 +151,14 @@
           "color": "#c9473a"
         }
       },
-      "camera": "orbit"
+      "camera": "orbit",
+      "overlay": {
+        "kind": "bar",
+        "value": 0.65,
+        "text": "65 %",
+        "label": "Layout demo",
+        "source": "https://github.com/16bitengine-design/QuantaTale"
+      }
     },
     {
       "phrase": "Then a wheel turns as the piston moves",
@@ -158,6 +174,15 @@
       "effect": {
         "id": "belt",
         "action": "start"
+      },
+      "overlay": {
+        "kind": "gauge",
+        "value": 120,
+        "max": 360,
+        "text": "120 \u00b0/s",
+        "label": "Spin",
+        "source": "https://github.com/16bitengine-design/QuantaTale",
+        "hold": 2
       }
     },
     {

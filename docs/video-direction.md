@@ -47,8 +47,9 @@ Done:
 
 3. Effects (`factflow.workshop_effects`): particles (e.g. fuel-air mix), flow lines (a coloured path with moving dots) and glow with a light, switched on and off by beats with a short fade. Motion is a pure function of time, so renders are reproducible. The cut-open cylinder option from step 2 is the cutaway helper.
 
+4. Overlay kit (`factflow.workshop_overlays`): numbered chip, gauge, ratio meter, value tag, counter and progress bar in the QuantaTale cyan HUD style, placed below the caption zone and leaving the bottom of the frame free. A beat shows its overlay for `hold` beats with a fade and a fill animation. Numbers need an https `source`; numbered chips are list markers and are exempt.
+
 Planned, each as its own small PR:
-4. Overlay kit (chips, gauge, ratio meter, tag, counter, progress bar).
 5. Caption v2 (top third, short phrases, bold keyword).
 6. Outro card template.
 7. Connect to `video_render` as a new visual profile and pilot one existing topic; verify in CI and human review, then switch the default for eligible topics.
