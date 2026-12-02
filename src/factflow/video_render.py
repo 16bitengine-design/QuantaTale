@@ -406,7 +406,7 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
             seconds = frame_index / FPS
             caption = next((text for start, end, text in segments if start <= seconds < end), segments[-1][2])
             if workshop:
-                frame = _draw_workshop_frame(spec, seconds, duration, beat_times, backdrop)
+                frame = _draw_workshop_frame(spec, seconds, duration, beat_times, web_scene)
             else:
                 frame = _draw_frame(spec, seconds, duration, caption, fonts, stars, backdrop, _cue_at(spec, spans, seconds, duration))
             if frame_index == min(frame_count - 1, FPS):

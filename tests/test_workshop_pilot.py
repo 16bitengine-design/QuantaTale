@@ -123,3 +123,40 @@ def test_missing_chromium_fails_clearly_instead_of_falling_back(monkeypatch):
     monkeypatch.setattr("factflow.webgl_render.WebGLBackdrop", Boom)
     with pytest.raises(RuntimeError, match="needs headless Chromium"):
         video_render._open_backdrop(pilot())
+
+
+def test_full_render_loop_with_stand_in_audio_produces_a_checked_video(tmp_path, monkeypatch):
+    """Runs the real render_sample_video path (frame loop, FFmpeg, quality check) with silent audio at small size."""
+    import shutil
+    import re
+    sf = pytest.importorskip("soundfile")
+    pytest.importorskip("playwright")
+    if any(shutil.which(x) is None for x in ("ffmpeg", "ffprobe", "espeak-ng")) or not Path(
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf").is_file():
+        pytest.skip("FFmpeg, espeak-ng or DejaVu fonts are not installed.")
+    monkeypatch.setattr(video_render, "WIDTH", 270)
+    monkeypatch.setattr(video_render, "HEIGHT", 480)
+    monkeypatch.setattr(video_render, "FPS", 4)
+
+    def fake_audio(text, path, voice="af_heart", **_):
+        spans, t = [], 0.0
+        for sentence in [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]:
+            spans.append((t, t + len(sentence.split()) * 0.32))
+            t = spans[-1][1] + 0.3
+        sf.write(str(path), [0.0] * int(24000 * t), 24000)
+        return spans
+
+    monkeypatch.setattr(video_render, "_generate_kokoro_audio", fake_audio)
+    spec_path = tmp_path / "spec.json"
+    spec_path.write_text(json.dumps(PILOT))
+    try:
+        result = video_render.render_sample_video(spec_path, tmp_path / "out")
+    except RuntimeError as exc:
+        if "Chromium" in str(exc) and not os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            pytest.skip(str(exc))
+        raise
+    meta = json.loads(Path(result["metadata"]).read_text())
+    assert meta["visual_profile"] == "warm_workshop_low_poly_v1" and "workshop" in meta["animation"]
+    srt = Path(result["captions"]).read_text()
+    assert "But that idea is incorrect" in srt and max(len(l.split()) for l in srt.splitlines() if l and not l[0].isdigit()) <= 5
+    assert Path(result["video"]).stat().st_size > 0
