@@ -1,5 +1,7 @@
 # QuantaTale video direction (default for new videos)
 
+> **Update:** four further references (bridge, cargo ship, solar panels, eyelid) now define the standing signature, per-topic worlds and script formula. See [`reference-videos.md`](reference-videos.md); where the two differ, that file wins.
+
 Owner decision (2026-12-01): the style of the reference video "How a car engine works, from one drop of gasoline to 25 explosions per second" is the **default direction for all new QuantaTale videos**.
 
 Reference measurements: 9:16, 720x1280, 30 fps, 3:00, about -21 LUFS, peak -2.9 dBFS. Only one real cut in 180 s (the outro); the rest is one continuous 3D camera take. About 55 narration pauses, so a new beat roughly every 3 s. The script outline below is read from on-screen captions; it is a style model, not a source for facts.
