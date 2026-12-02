@@ -19,12 +19,12 @@ import re
 from typing import Any
 
 from .beats import check_beats
-from .workshop_captions import caption_state, check_captions
+from .workshop_captions import caption_state, check_caption_coverage, check_captions
 from .workshop_effects import check_effects, effect_states
 from .workshop_overlays import check_overlays, overlay_states
 
-SHAPES = ("box", "cylinder", "sphere", "cone", "ring")
-CHANGEABLE = ("pos", "size", "color", "spin", "opacity")
+SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe")  # globe: low-poly planet with a visible axis rod
+CHANGEABLE = ("pos", "size", "color", "spin", "opacity", "rot", "orbit")  # orbit: move on a circle about a centre
 POP_SECONDS = 0.45  # an added object scales in with a small overshoot
 CHANGE_FRACTION = 0.6  # a change finishes in the first 60% of its beat
 FRAME_ALL = 0.4  # how far the camera target moves from the focused object toward the centre of all objects
@@ -42,7 +42,8 @@ def _vec(value: Any, n: int = 3) -> bool:
 
 def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     """Beat problems plus checks that every beat object is defined with a drawable shape."""
-    problems = check_beats(spec) + check_effects(spec) + check_overlays(spec) + check_captions(spec)
+    problems = check_beats(spec) + check_effects(spec) + check_overlays(spec) + check_captions(spec) \
+        + check_caption_coverage(spec)
     objects = spec.get("objects")
     if not isinstance(objects, dict) or not objects:
         return problems + ["Spec has no 'objects' definitions."]
@@ -54,6 +55,8 @@ def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
             problems.append(f"object '{oid}': pos and size must be [x, y, z] numbers.")
         if not _HEX.match(str(d.get("color", ""))):
             problems.append(f"object '{oid}': color must look like #rrggbb.")
+        if "rot" in d and not _vec(d["rot"]):
+            problems.append(f"object '{oid}': rot must be [x, y, z] degrees.")
     for i, beat in enumerate(spec.get("beats") or [], start=1):
         obj = beat.get("object") if isinstance(beat, dict) else None
         if not isinstance(obj, dict):
@@ -66,6 +69,16 @@ def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
                 problems.append(f"beat {i}: 'to' may only set {', '.join(CHANGEABLE)}.")
             elif "color" in to and not _HEX.match(str(to["color"])):
                 problems.append(f"beat {i}: 'to' color must look like #rrggbb.")
+            elif "rot" in to and not _vec(to["rot"]):
+                problems.append(f"beat {i}: 'to' rot must be [x, y, z] degrees.")
+            elif "orbit" in to and not (isinstance(to["orbit"], dict) and _vec(to["orbit"].get("center"))
+                                        and isinstance(to["orbit"].get("degrees"), (int, float)) and "pos" not in to):
+                problems.append(f"beat {i}: 'to' orbit needs center [x, y, z] and degrees, and cannot be combined with pos.")
+    framing = spec.get("framing")
+    if framing is not None:
+        fa, ds = (framing.get("frame_all", 0.5), framing.get("distance_scale", 1.0)) if isinstance(framing, dict) else (None, None)
+        if not (isinstance(fa, (int, float)) and 0 <= fa <= 1 and isinstance(ds, (int, float)) and 0.5 <= ds <= 3):
+            problems.append("framing must be {frame_all: 0-1, distance_scale: 0.5-3}.")
     return problems
 
 
@@ -109,6 +122,13 @@ def _mix_hex(a: str, b: str, k: float) -> str:
     return "#" + "".join(f"{round(_lerp(x, y, k)):02x}" for x, y in zip(ca, cb))
 
 
+def _orbit(pos: list[float], center: list[float], degrees: float) -> list[float]:
+    """Rotate ``pos`` about the vertical axis through ``center``. Positive degrees swing the object toward +z."""
+    a = math.radians(degrees)
+    dx, dz = pos[0] - center[0], pos[2] - center[2]
+    return [center[0] + dx * math.cos(a) + dz * math.sin(a), pos[1], center[2] - dx * math.sin(a) + dz * math.cos(a)]
+
+
 def _shot_after(move: str, prev: tuple[float, float, float]) -> tuple[float, float, float]:
     """Resting camera shot (azimuth, distance, height) at the END of a beat's camera move."""
     az, dist, h = prev
@@ -124,7 +144,7 @@ def _shot_after(move: str, prev: tuple[float, float, float]) -> tuple[float, flo
 def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, Any]]], t: float) -> dict[str, Any] | None:
     """State of one object at time t from its add/change/remove events (start, end, event). None if absent."""
     state = {"pos": list(defn["pos"]), "size": list(defn["size"]), "color": defn["color"],
-             "spin": float(defn.get("spin", 0.0)), "opacity": 1.0}
+             "spin": float(defn.get("spin", 0.0)), "opacity": 1.0, "rot": [float(v) for v in defn.get("rot", [0, 0, 0])]}
     present, added_at, removed_at = False, 0.0, None
     for start, end, ev in events:
         if start > t:
@@ -136,8 +156,11 @@ def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, 
             removed_at = start
         k = _ease((t - start) / max(1e-6, (end - start) * CHANGE_FRACTION))
         for key, target in (ev.get("to") or {}).items():
+            if key == "orbit":  # exact circle about the centre, so the distance to it never changes
+                state["pos"] = _orbit(state["pos"], target["center"], float(target["degrees"]) * k)
+                continue
             cur = state[key]
-            if key in ("pos", "size"):
+            if key in ("pos", "size", "rot"):
                 state[key] = [_lerp(a, b, k) for a, b in zip(cur, target)]
             elif key == "color":
                 state[key] = _mix_hex(cur, target, k)
@@ -145,7 +168,7 @@ def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, 
                 state[key] = _lerp(float(cur), float(target), k)
             # Later events start from where this one ended, so changes accumulate.
             if k >= 1.0:
-                state[key] = target if key in ("color",) else ([float(v) for v in target] if key in ("pos", "size") else float(target))
+                state[key] = target if key in ("color",) else ([float(v) for v in target] if key in ("pos", "size", "rot") else float(target))
     if not present:
         return None
     scale = _pop((t - added_at) / POP_SECONDS)
@@ -200,16 +223,49 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
     # Frame the whole assembly, not just the focused object: aim between the focus and the weighted centre of
     # everything on stage, and back off by how far the objects spread. Weights follow each object's pop-in
     # scale, so the framing stays continuous when something is added.
+    framing = spec.get("framing") or {}  # optional per-topic tuning: {"frame_all": 0..1, "distance_scale": > 0}
     weights = [min(1.0, o["scale"]) for o in objects]
     total_w = sum(weights)
     if total_w > 0:
         centre = [sum(w * o["pos"][i] for w, o in zip(weights, objects)) / total_w for i in range(3)]
-        focus = [_lerp(focus[i], centre[i], FRAME_ALL) for i in range(3)]
+        focus = [_lerp(focus[i], centre[i], framing.get("frame_all", FRAME_ALL)) for i in range(3)]
         spread = max(w * math.dist(o["pos"], focus) for w, o in zip(weights, objects))
         dist += SPREAD_BACKOFF * spread
+    dist *= framing.get("distance_scale", 1.0)
     rad = math.radians(az)
     cam_pos = [focus[0] + dist * math.sin(rad), focus[1] + height, focus[2] + dist * math.cos(rad)]
     return {"t": t, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
             "objects": objects, "effects": effect_states(spec, times, t), "overlays": overlay_states(spec, times, t),
             "caption": caption_state(spec, times, t),
             "camera": {"pos": cam_pos, "look": focus, "fov": 38}}
+
+
+def beat_spans(spec: dict[str, Any], sentence_spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Beat (start, end) seconds from the real per-sentence narration timing.
+
+    Each beat's phrase is located in the narration, and its start is placed proportionally by word position
+    inside the sentence being spoken. A beat lasts until the next one starts, so a caption stays up through the
+    pause after its sentence.
+    """
+    sentences = [p for p in re.split(r"(?<=[.!?])\s+", str(spec["narration"]).strip()) if p.strip()]
+    if len(sentences) != len(sentence_spans):
+        raise ValueError(f"Narration has {len(sentences)} sentences but {len(sentence_spans)} timing spans were given.")
+    counts = [len(_tokens(x)) for x in sentences]
+    bounds = [sum(counts[:i]) for i in range(len(counts) + 1)]
+    words = [w for x in sentences for w in _tokens(x)]
+    starts, cursor = [], 0
+    for i, beat in enumerate(spec["beats"], start=1):
+        phrase = _tokens(str(beat.get("phrase", "")))
+        at = next((j for j in range(cursor, len(words) - len(phrase) + 1) if words[j:j + len(phrase)] == phrase), None)
+        if at is None:
+            raise ValueError(f"beat {i}: phrase '{beat.get('phrase')}' was not found in the narration after the previous beat.")
+        sent = max(k for k in range(len(counts)) if bounds[k] <= at)
+        s0, e0 = sentence_spans[sent]
+        starts.append(s0 + (at - bounds[sent]) / max(1, counts[sent]) * (e0 - s0))
+        cursor = at + len(phrase)
+    ends = starts[1:] + [sentence_spans[-1][1]]
+    return list(zip(starts, ends))
+
+
+def _tokens(text: str) -> list[str]:
+    return [w for w in (re.sub(r"[^\w'’°%]", "", x.casefold()) for x in text.split()) if w]

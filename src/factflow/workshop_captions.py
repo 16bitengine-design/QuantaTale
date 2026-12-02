@@ -41,6 +41,19 @@ def check_captions(spec: dict[str, Any]) -> list[str]:
     return problems
 
 
+def check_caption_coverage(spec: dict[str, Any]) -> list[str]:
+    """Captions must cover the whole narration, in order, so the video stays understandable with the sound off."""
+    narration = [_word_key(w) for w in str(spec.get("narration", "")).split()]
+    phrases = [_word_key(w) for b in spec.get("beats") or [] if isinstance(b, dict) for w in str(b.get("phrase", "")).split()]
+    narration, phrases = [w for w in narration if w], [w for w in phrases if w]
+    if narration == phrases:
+        return []
+    at = next((i for i, (a, b) in enumerate(zip(narration, phrases)) if a != b), min(len(narration), len(phrases)))
+    return [f"beat phrases do not cover the narration word for word; first difference at word {at + 1} "
+            f"(narration: '{narration[at] if at < len(narration) else '<end>'}', "
+            f"captions: '{phrases[at] if at < len(phrases) else '<end>'}')."]
+
+
 def caption_state(spec: dict[str, Any], times: list[tuple[float, float]], t: float) -> dict[str, Any] | None:
     """The caption for the beat active at ``t`` (None before the first beat starts)."""
     active = max((i for i, (s, _) in enumerate(times) if s <= t), default=None)

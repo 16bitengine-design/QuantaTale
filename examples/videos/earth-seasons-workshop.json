@@ -1,0 +1,514 @@
+{
+  "title": "Why Earth Has Seasons, and It Isn't Distance",
+  "category": "earth-science",
+  "voice": "af_heart",
+  "post_title": "Why Earth Has Seasons, and It Isn't Distance | QuantaTale",
+  "post_description": "Why the tilt of Earth's axis, not its distance from the Sun, brings summer and winter, from NASA and NOAA. Sources: National Aeronautics and Space Administration https://spaceplace.nasa.gov/seasons/en/ and National Oceanic and Atmospheric Administration https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons #Science #ScienceFacts #QuantaTale",
+  "content_id_prefix": "qt-earth-has-seasons",
+  "publish_timezone": "Africa/Kampala",
+  "editorial_approved": false,
+  "editorial_status": "sample_for_visual_review_only",
+  "editorial_review_required": false,
+  "narration": "Does summer arrive because Earth swings closer to the Sun? Many people believe summer comes when Earth is closest to the Sun. But that idea is incorrect. In the Northern Hemisphere, winter arrives while Earth is nearest the Sun, and summer arrives when it is farthest. The real reason is that Earth's axis is tilted instead of standing straight up. As Earth travels around the Sun, the axis keeps pointing the same direction. So sometimes the northern half leans toward the Sun, and sometimes the southern half does. The half tilted toward the Sun gets its rays more directly, and that half has summer. Because the two poles are at opposite ends of Earth, the seasons are opposite too.",
+  "sources": [
+    {
+      "publisher": "National Aeronautics and Space Administration",
+      "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "supports": "Many people believe that Earth is closer to the Sun in the summer and that is why it is hotter. | Although this idea makes sense, it is incorrect. | However, in the Northern Hemisphere, we are having winter when Earth is closest to the Sun and summer when it is farthest away! | Earth has seasons because its axis doesn't stand up straight. | As the poles are on opposite ends of Earth, they experience opposite timing for the seasons.",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-11-22"
+    },
+    {
+      "publisher": "National Oceanic and Atmospheric Administration",
+      "title": "Why does Earth have Seasons? | NESDIS | National Environmental Satellite, Data, and Information Service",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+      "supports": "So, here we are, orbiting the sun, but tilted a bit and always with the axis pointed in the same direction. | Thus, sometimes it is the North Pole tilting toward the sun (like in June) and sometimes it is the South Pole tilting toward the sun (like in December). | in summer, the sun's rays hit that region more directly than at any other time of the year.",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-11-22"
+    }
+  ],
+  "source_passage_verification_required_before_publication": false,
+  "source_assessment": "Automated gates passed on 2026-11-22: each sentence tied to a verbatim source quote, numbers matched, no copied word runs, model entailment check passed, independent publishers. Not complete fact verification.",
+  "authored_by": "assistant_session_draft_then_automated_gates",
+  "publishing_enabled": false,
+  "visual_profile": "warm_workshop_low_poly_v1",
+  "note": "Pilot of the reference-video direction (docs/video-direction.md) on an existing topic. Narration and sources are unchanged from earth-seasons-lowpoly.json; only the visuals are new. No overlays: this topic does not need them.",
+  "theme": {
+    "accent": "#e07a3f"
+  },
+  "objects": {
+    "sun": {
+      "shape": "sphere",
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color": "#f2c14e"
+    },
+    "track": {
+      "shape": "ring",
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "size": [
+        4.8,
+        4.8,
+        0.5
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": "#f4efe6"
+    },
+    "earth": {
+      "shape": "globe",
+      "pos": [
+        -2.4,
+        1.2,
+        0
+      ],
+      "size": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "color": "#5a8fd0",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effects": {
+    "sunlight": {
+      "kind": "glow",
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "radius": 0.9,
+      "color": "#ffcf6b",
+      "pulse": 0.5
+    },
+    "rays_dec": {
+      "kind": "flow",
+      "path": [
+        [
+          -0.6,
+          0.95,
+          0
+        ],
+        [
+          -1.95,
+          0.95,
+          0
+        ]
+      ],
+      "count": 10,
+      "color": "#ffcf6b",
+      "speed": 1.0
+    }
+  },
+  "beats": [
+    {
+      "phrase": "Does summer arrive",
+      "role": "hook",
+      "object": {
+        "id": "sun",
+        "action": "add"
+      },
+      "camera": "hold",
+      "effect": {
+        "id": "sunlight",
+        "action": "start"
+      }
+    },
+    {
+      "phrase": "because Earth swings closer",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "add"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "to the Sun",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "Many people believe",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "summer comes when Earth",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "is closest to the Sun",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold",
+      "keyword": "closest"
+    },
+    {
+      "phrase": "But that idea is incorrect",
+      "role": "problem",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold",
+      "keyword": "incorrect",
+      "box": true
+    },
+    {
+      "phrase": "In the Northern Hemisphere",
+      "role": "solution",
+      "object": {
+        "id": "track",
+        "action": "add"
+      },
+      "camera": "pull_back"
+    },
+    {
+      "phrase": "winter arrives while Earth",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "is nearest the Sun",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "and summer arrives when",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "it is farthest",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "The real reason is",
+      "role": "twist",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "that Earth's axis is",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "push_in"
+    },
+    {
+      "phrase": "tilted instead of standing",
+      "role": "solution",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "rot": [
+            0,
+            0,
+            23.5
+          ]
+        }
+      },
+      "camera": "hold",
+      "keyword": "tilted",
+      "box": true
+    },
+    {
+      "phrase": "straight up",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "As Earth travels around",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 45
+          }
+        }
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the Sun",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 45
+          }
+        }
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the axis keeps pointing",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 45
+          }
+        }
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the same direction",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 45
+          }
+        }
+      },
+      "camera": "hold",
+      "keyword": "same"
+    },
+    {
+      "phrase": "So sometimes the northern half",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "leans toward the Sun",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "and sometimes",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 90
+          }
+        }
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the southern half does",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "change",
+        "to": {
+          "orbit": {
+            "center": [
+              0,
+              1.2,
+              0
+            ],
+            "degrees": 90
+          }
+        }
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "The half tilted toward",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the Sun gets its",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold",
+      "effect": {
+        "id": "rays_dec",
+        "action": "start"
+      }
+    },
+    {
+      "phrase": "rays more directly",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "and that half",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "has summer",
+      "role": "payoff",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold",
+      "keyword": "summer"
+    },
+    {
+      "phrase": "Because the two poles",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "pull_back"
+    },
+    {
+      "phrase": "are at opposite ends",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "of Earth",
+      "role": "setup",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold"
+    },
+    {
+      "phrase": "the seasons are opposite too",
+      "role": "payoff",
+      "object": {
+        "id": "earth",
+        "action": "hold"
+      },
+      "camera": "hold",
+      "keyword": "opposite",
+      "box": true
+    }
+  ],
+  "framing": {
+    "frame_all": 1.0,
+    "distance_scale": 1.7
+  }
+}

@@ -29,11 +29,14 @@ WHITE = (232, 246, 255)
 MUTED = (143, 174, 201)
 
 
+WORKSHOP_PROFILE = "warm_workshop_low_poly_v1"
+
+
 def validate_sample_spec(spec: dict[str, Any]) -> None:
     if not isinstance(spec, dict):
         raise ValueError("Sample specification must be a JSON object.")
     visual_profile = spec.get("visual_profile", "sky_blue_v1")
-    if visual_profile not in {"sky_blue_v1", "sunset_red_v1", "holographic_science_v1", "lowpoly_diorama_v1"}:
+    if visual_profile not in {"sky_blue_v1", "sunset_red_v1", "holographic_science_v1", "lowpoly_diorama_v1", WORKSHOP_PROFILE}:
         raise ValueError(f"No renderer exists for visual profile {visual_profile!r}; refusing to reuse an unrelated storyboard.")
     for field in ("title", "narration", "sources"):
         if field not in spec:
@@ -47,6 +50,11 @@ def validate_sample_spec(spec: dict[str, Any]) -> None:
     for source in spec["sources"]:
         if not isinstance(source, dict) or not str(source.get("url", "")).startswith("https://"):
             raise ValueError("Every source must include an HTTPS URL.")
+    if visual_profile == WORKSHOP_PROFILE:
+        from .workshop import check_workshop_spec
+        problems = check_workshop_spec(spec)
+        if problems:
+            raise ValueError("Workshop storyboard is invalid:\n- " + "\n- ".join(problems))
 
 
 def _scene_state(seconds: float, duration: float) -> tuple[int, float]:
@@ -291,8 +299,28 @@ def _cue_at(spec: dict[str, Any], spans: list[tuple[float, float]] | None, secon
     return None, 0.0
 
 
+def _draw_workshop_frame(spec: dict[str, Any], seconds: float, duration: float,
+                         spans: list[tuple[float, float]], backdrop: Any, fonts: dict[str, Any] | None = None) -> Any:
+    """One frame of the warm workshop: 3D scene, optional topic overlays, caption. No other text, ever."""
+    from .workshop import scene_state
+    from .workshop_captions import caption_state, draw_caption
+    from .workshop_overlays import draw_overlays, overlay_states
+    state = scene_state(spec, seconds, duration, spans)
+    image = backdrop.state_frame(state)
+    image = draw_overlays(image, overlay_states(spec, spans, seconds), fonts)
+    return draw_caption(image, caption_state(spec, spans, seconds))
+
+
 def _open_backdrop(spec: dict[str, Any]) -> tuple[Any, Any]:
     """Start the optional three.js backdrop for the low-poly profile; (None, None) means use Pillow."""
+    if spec.get("visual_profile") == WORKSHOP_PROFILE:
+        from .webgl_render import WebGLBackdrop, WebGLUnavailable
+        scene = WebGLBackdrop(WIDTH, HEIGHT, page="workshop_scene.html")
+        try:
+            scene.__enter__()
+        except WebGLUnavailable as exc:  # no Pillow look-alike exists: fail clearly rather than ship a different video
+            raise RuntimeError(f"The workshop profile needs headless Chromium with WebGL: {exc}") from exc
+        return scene, scene.state_frame
     if spec.get("visual_profile") != "lowpoly_diorama_v1":
         return None, None
     from .webgl_render import WebGLBackdrop, WebGLUnavailable
@@ -346,7 +374,14 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
     if not 8 <= duration <= 90:
         raise RuntimeError(f"Sample narration duration {duration:.1f}s is outside the safe 8-90s range.")
 
-    segments = _caption_segments(spec["narration"], duration, spans, max_words=5, max_chars=30)  # at most five words
+    workshop = spec.get("visual_profile") == WORKSHOP_PROFILE
+    if workshop:
+        from .workshop import beat_spans
+        beat_times = beat_spans(spec, spans)
+        beat_times[0] = (0.0, beat_times[0][1])  # the first caption is up from the first frame
+        segments = [(a, b, str(beat["phrase"])) for (a, b), beat in zip(beat_times, spec["beats"])]
+    else:
+        segments = _caption_segments(spec["narration"], duration, spans, max_words=5, max_chars=30)  # at most five words
     with srt_path.open("w", encoding="utf-8") as handle:
         for index, (start, end, text) in enumerate(segments, 1):
             handle.write(f"{index}\n{_timestamp(start)} --> {_timestamp(end)}\n{text}\n\n")
@@ -370,7 +405,10 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
         for frame_index in range(frame_count):
             seconds = frame_index / FPS
             caption = next((text for start, end, text in segments if start <= seconds < end), segments[-1][2])
-            frame = _draw_frame(spec, seconds, duration, caption, fonts, stars, backdrop, _cue_at(spec, spans, seconds, duration))
+            if workshop:
+                frame = _draw_workshop_frame(spec, seconds, duration, beat_times, web_scene)
+            else:
+                frame = _draw_frame(spec, seconds, duration, caption, fonts, stars, backdrop, _cue_at(spec, spans, seconds, duration))
             if frame_index == min(frame_count - 1, FPS):
                 frame.save(thumbnail_path, format="PNG", optimize=True)
             process.stdin.write(frame.tobytes())
@@ -419,11 +457,13 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
         "narration_engine": PRODUCTION_STANDARDS["narration_engine"],
         "production_standards": PRODUCTION_STANDARDS,
         "narration_voice": voice,
-        "animation": "four-scene procedural holographic Python/Pillow storyboard",
+        "animation": ("one continuous three.js workshop take driven by a beat storyboard" if workshop
+                      else "four-scene procedural holographic Python/Pillow storyboard"),
         "visual_profile": spec.get("visual_profile", "sky_blue_v1"),
         "visual_scenes": (
             ["long_sunset_atmospheric_path", "short_wavelength_scattering", "red_orange_light_reaching_observer", "holographic_sunset_horizon"]
             if spec.get("visual_profile", "sky_blue_v1") == "sunset_red_v1"
+            else [str(b["phrase"]) for b in spec["beats"]] if workshop
             else [f"generic_scene_{i + 1}" for i in range(len(spec.get("scenes") or [None] * 4))]
             if spec.get("visual_profile") in {"holographic_science_v1", "lowpoly_diorama_v1"}
             else ["sunlight_visible_spectrum", "atmospheric_molecular_scattering", "holographic_human_eye", "holographic_earth_and_blue_sky"]
