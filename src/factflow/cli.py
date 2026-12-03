@@ -146,6 +146,15 @@ def build_parser() -> argparse.ArgumentParser:
     write_parser.add_argument("--script-out", required=True, help="Write the accepted ladder script here.")
     write_parser.add_argument("--spec-out", required=True, help="Write the planned spec (preview) here.")
 
+    previews_parser = subparsers.add_parser(
+        "ladder-previews", help="Author many gated preview topics (ladder script + planned spec each); never publishes or registers them.")
+    previews_parser.add_argument("--count", type=int, default=3, help="Maximum topics to accept this run.")
+    previews_parser.add_argument("--previews-dir", default="production/previews", help="Where each topic's script.json and spec.json go.")
+    previews_parser.add_argument("--library", default="production/topic-library.json", help="Topic library, read only to avoid repeating titles.")
+    previews_parser.add_argument("--registry", default=None, help="Optional publisher registry JSON.")
+    previews_parser.add_argument("--seeds", default="production/source-seeds.json", help="Verified source pages the writer may use.")
+    previews_parser.add_argument("--output", default="build/ladder-previews.json", help="JSON report path.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -252,6 +261,35 @@ def main() -> int:
             Path(args.spec_out).write_text(json.dumps(skeleton, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"Wrote spec skeleton with {len(skeleton['beats'])} caption beats: {args.spec_out}")
         print("Script is valid. Facts still need human editorial review before publication.")
+        return 0
+
+    if args.command == "ladder-previews":
+        from factflow.ladder_batch import author_previews
+        from factflow.llm_providers import ProviderChain
+        from factflow.topic_authoring import load_seeds
+        try:
+            library = load_library(args.library)
+            registry = load_source_registry(args.registry) if args.registry else load_source_registry()
+            chain = ProviderChain()
+            existing = {str(i.get("title", "")).replace("| QuantaTale", "").strip() for i in library.get("production_specs", [])}
+            report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
+                                     existing_titles=existing)
+            report["provider_failures"] = chain.failures[:40]
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"LADDER PREVIEWS ERROR: {exc}", file=sys.stderr)
+            return 1
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Accepted {len(report['accepted'])}, rejected {len(report['rejected'])}; providers used: {report['provider_usage']}")
+        for item in report["rejected"]:
+            print(f"  rejected: {item['question'][:70]} -> {item['reason'][:160]}")
+        if report.get("note"):
+            print(f"  note: {report['note']}")
+        if report.get("error"):
+            print(f"LADDER PREVIEWS ERROR: {report['error']}", file=sys.stderr)
+            return 1
+        print("Previews only: nothing registered or published; gates are not complete fact verification.")
         return 0
 
     if args.command == "script-write":
