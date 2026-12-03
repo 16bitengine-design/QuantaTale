@@ -6,19 +6,25 @@ bold and, optionally, sit in a rounded selection box::
 
     beat = {"phrase": "But the lid pops once", "keyword": "pops", "box": true, ...}
 
-State is a pure function of time and drawing is deterministic.
+Caption v3 (docs/reference-videos.md): words are revealed one after another, the text sits on a soft dark blur that
+stays inside the top third, and the keyword box is a thin selection rectangle with square corner handles (topic
+accent colour, default blue). State is a pure function of time and drawing is deterministic.
 """
 from __future__ import annotations
 
 import re
 from typing import Any
 
-from .workshop_overlays import BASE_WIDTH, BOLD, NAVY, REGULAR, WARM, WHITE, _accent
+from .workshop_overlays import BASE_WIDTH, BOLD, NAVY, REGULAR, WHITE, _accent
 
 MAX_WORDS = 5
-FADE_IN = 0.15
+WORD_FADE = 0.12  # seconds for one word to fade in
+REVEAL_MAX = 0.9  # a phrase is fully revealed within this long
+BOX_BLUE = (80, 150, 255)
 MAX_LINES = 2
-ZONE = (70, 300)  # top third at 720 wide: captions live between these y values, overlays start at 330
+ZONE = (70, 300)
+TOP_LIMIT = 330  # the shade fades out before this row (overlays start here)
+SHADE_INK = (10, 14, 24)  # top third at 720 wide: captions live between these y values, overlays start at 330
 
 
 def _word_key(word: str) -> str:
@@ -54,8 +60,17 @@ def check_caption_coverage(spec: dict[str, Any]) -> list[str]:
             f"captions: '{phrases[at] if at < len(phrases) else '<end>'}')."]
 
 
+def _ease(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
 def caption_state(spec: dict[str, Any], times: list[tuple[float, float]], t: float) -> dict[str, Any] | None:
-    """The caption for the beat active at ``t`` (None before the first beat starts)."""
+    """The caption for the beat active at ``t`` (None before the first beat starts).
+
+    Words are revealed one after another (``words`` holds each word's opacity); the reveal finishes within
+    ``REVEAL_MAX`` seconds or 60 % of the beat, whichever is shorter. ``alpha`` is the first word's opacity.
+    """
     active = max((i for i, (s, _) in enumerate(times) if s <= t), default=None)
     if active is None:
         return None
@@ -63,10 +78,13 @@ def caption_state(spec: dict[str, Any], times: list[tuple[float, float]], t: flo
     phrase = str(beat.get("phrase", "")).strip()
     if not phrase:
         return None
-    x = max(0.0, min(1.0, (t - times[active][0]) / FADE_IN))
+    start, end = times[active]
+    n = len(phrase.split())
+    span = min(REVEAL_MAX, 0.6 * max(0.0, end - start))
+    words = [_ease((t - start - span * k / n) / WORD_FADE) for k in range(n)]
     accent = (spec.get("theme") or {}).get("accent")
     return {"text": phrase, "keyword": beat.get("keyword"), "box": bool(beat.get("box")),
-            "alpha": x * x * (3 - 2 * x), "color": accent}
+            "alpha": words[0], "words": words, "color": accent}
 
 
 def _layout(draw: Any, words: list[str], keyword: str, size: int, max_w: float) -> tuple[list[list[tuple[str, Any, float]]], int]:
@@ -86,9 +104,42 @@ def _layout(draw: Any, words: list[str], keyword: str, size: int, max_w: float) 
     return lines, size
 
 
+def _shade(size: tuple[int, int], block: tuple[float, float, float, float], u: float, strength: float) -> Any:
+    """Soft dark blur behind the text so it reads on any background. Confined to the top-third band: it fades to
+    nothing before the overlay area (TOP) and at the very top edge."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = size
+    mask = Image.new("L", size, 0)
+    x0, y0, x1, y1 = block
+    ImageDraw.Draw(mask).rounded_rectangle((x0 - 24 * u, y0 - 22 * u, x1 + 24 * u, y1 + 22 * u), radius=40 * u, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(36 * u))
+    top_edge, floor_end, floor_start = 30 * u, TOP_LIMIT * u, ZONE[1] * u
+    rows = Image.new("L", (1, H), 0)
+    for y in range(H):
+        ramp_in = min(1.0, y / top_edge)
+        ramp_out = 1.0 if y <= floor_start else max(0.0, (floor_end - y) / max(1.0, floor_end - floor_start))
+        rows.putpixel((0, y), round(255 * ramp_in * ramp_out))
+    from PIL import ImageChops
+    mask = ImageChops.multiply(mask, rows.resize(size))
+    mask = mask.point(lambda v: round(v * 0.45 * strength))
+    layer = Image.new("RGBA", size, (*SHADE_INK, 0))
+    layer.putalpha(mask)
+    return layer
+
+
+def _selection_box(d: Any, box: tuple[float, float, float, float], u: float, color: tuple[int, int, int], alpha: int) -> None:
+    """Thin selection rectangle with small square corner handles, like a text-selection tool."""
+    x0, y0, x1, y1 = box
+    d.rectangle(box, outline=(*color, alpha), width=max(2, round(3 * u)))
+    h = 8 * u
+    for cx, cy in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        d.rectangle((cx - h / 2, cy - h / 2, cx + h / 2, cy + h / 2), fill=(*WHITE, alpha), outline=(*color, alpha), width=max(2, round(2 * u)))
+
+
 def draw_caption(image: Any, state: dict[str, Any] | None) -> Any:
-    """Return ``image`` (RGB) with the caption in the top third. The bottom of the frame is never touched."""
-    from PIL import Image, ImageChops, ImageDraw
+    """Return ``image`` (RGB) with the caption in the top third, on a soft dark blur, words revealed one by one.
+    Nothing at or below the overlay area (``TOP``) is touched."""
+    from PIL import Image, ImageDraw
     if not state or state["alpha"] <= 0.001:
         return image
     W = image.width
@@ -96,6 +147,7 @@ def draw_caption(image: Any, state: dict[str, Any] | None) -> Any:
     layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     words = str(state["text"]).split()
+    opacity = list(state.get("words") or [state["alpha"]] * len(words))
     keyword = _word_key(str(state["keyword"])) if state.get("keyword") else ""
     max_w = W - 90 * u
     size = round(52 * u)
@@ -108,19 +160,22 @@ def draw_caption(image: Any, state: dict[str, Any] | None) -> Any:
     block_h = line_h * len(lines)
     top = (ZONE[0] + ((ZONE[1] - ZONE[0]) - block_h / u) / 2) * u
     space = d.textlength(" ", font=lines[0][0][1])
-    accent = _accent({"color": state.get("color")}) if state.get("color") else WARM
+    color = _accent({"color": state.get("color")}) if state.get("color") else BOX_BLUE
+    widest = max(sum(w for _, _, w in line) + space * (len(line) - 1) for line in lines)
+    shade = _shade(image.size, ((W - widest) / 2, top, (W + widest) / 2, top + block_h), u, sum(opacity) / len(opacity))  # the shade grows with the revealed words
+    index = 0
     for li, line in enumerate(lines):
         total = sum(w for _, _, w in line) + space * (len(line) - 1)
         x, cy = (W - total) / 2, top + li * line_h + line_h / 2
         for word, font, width in line:
-            is_key = bool(keyword) and _word_key(word) == keyword
-            if is_key and state.get("box"):
-                pad = 10 * u
-                d.rounded_rectangle((x - pad, cy - size * 0.62, x + width + pad, cy + size * 0.62), radius=12 * u, fill=(*accent, 255))
-                d.text((x, cy), word, font=font, fill=(*NAVY, 255), anchor="lm")
-            else:
-                d.text((x, cy), word, font=font, fill=(*WHITE, 255), anchor="lm", stroke_width=max(2, round(3 * u)),
-                       stroke_fill=(*NAVY, 235))
+            a = round(255 * opacity[index])
+            index += 1
+            if a > 0:
+                if keyword and _word_key(word) == keyword and state.get("box"):
+                    pad = 12 * u
+                    _selection_box(d, (x - pad, cy - size * 0.62, x + width + pad, cy + size * 0.62), u, color, a)
+                d.text((x, cy), word, font=font, fill=(*WHITE, a), anchor="lm", stroke_width=max(2, round(3 * u)),
+                       stroke_fill=(*NAVY, min(235, a)))
             x += width + space
-    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), Image.new("L", image.size, round(255 * state["alpha"]))))
-    return Image.alpha_composite(image.convert("RGBA"), layer).convert("RGB")
+    out = Image.alpha_composite(image.convert("RGBA"), shade)
+    return Image.alpha_composite(out, layer).convert("RGB")
