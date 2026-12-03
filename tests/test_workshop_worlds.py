@@ -24,8 +24,9 @@ def test_python_registry_and_three_js_page_list_the_same_worlds():
     assert set(re.findall(r"WORLDS\.(\w+)=\(\)=>", page)) == set(ww.world_names())
 
 
-def test_valley_fixture_is_a_valid_spec():
-    assert check_workshop_spec(valley()) == []
+@pytest.mark.parametrize("name", ["valley_demo", "harbour_demo"])
+def test_world_fixtures_are_valid_specs(name):
+    assert check_workshop_spec(json.loads((FIXTURES / f"{name}.json").read_text())) == []
 
 
 def test_unknown_world_is_refused():
@@ -90,3 +91,21 @@ def test_valley_and_workshop_render_differently_in_real_chromium():
     assert a.tobytes() != b.tobytes()
     sky = a.getpixel((90, 8))
     assert sky[2] > sky[0]  # the valley opens on a pale blue sky, not a workshop wall
+
+
+def test_harbour_shows_a_waterline_that_follows_the_hull_in_real_chromium():
+    pytest.importorskip("PIL")
+    pytest.importorskip("playwright")
+    spec = json.loads((FIXTURES / "harbour_demo.json").read_text())
+    try:
+        backdrop = WebGLBackdrop(180, 320, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        if os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            raise
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        empty = backdrop.state_frame(scene_state(spec, 6.0, 14.0))
+        loaded = backdrop.state_frame(scene_state(spec, 13.5, 14.0))
+    finally:
+        backdrop.__exit__(None, None, None)
+    assert empty.tobytes() != loaded.tobytes()  # the ship sits lower once loaded

@@ -55,6 +55,24 @@ WORLDS.valley=()=>{
  for(let i=0;i<6;i++){const h=3+hash(i,9)*3,k=outlined(new THREE.ConeGeometry(4+hash(i,8)*3,h,6),mat(0x9ab8a6));
   k.position.set(-30+i*12,h/2,-42);scene.add(k)} // distant hills
 };
+// harbour: a quay on the left and open sea on the right, cut away so the water column and seabed show (ships, hulls,
+// buoyancy, ballast). Ground top is y=0, sea surface y=-0.3, seabed y=-5.
+WORLDS.harbour=()=>{
+ const sky=0xd6ecf6;scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,30,90);
+ scene.add(new THREE.HemisphereLight(0xfff6e0,0x7f9aa8,1.0));
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.1);sun.position.set(10,16,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-28,right:28,top:28,bottom:-28,near:1,far:60});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
+ const ZF=4,ZB=-44,D=ZF-ZB,Z0=(ZF+ZB)/2;
+ const layer=(x0,x1,y0,y1,c)=>box(x1-x0,y1-y0,D,c,(x0+x1)/2,(y0+y1)/2,Z0);
+ layer(-36,-8,-0.5,0,0xb9b4a8);layer(-36,-8,-6.2,-0.5,0x8f8a80);        // quay: concrete top, stone body
+ layer(-8,36,-6.2,-5,0xe3cf9a);layer(-8,36,-8,-6.2,0x8a8f98);            // sandy seabed over rock
+ const sea=outlined(new THREE.BoxGeometry(44,4.7,D),mat(0x3f9bd0,{transparent:true,opacity:.5,depthWrite:false}),false);
+ sea.position.set(14,-2.65,Z0);scene.add(sea);
+ for(let i=0;i<4;i++){const b=outlined(new THREE.CylinderGeometry(.22,.28,.5,8),mat(0x4a4f5a));b.position.set(-9.3,.25,1.6-i*3.2);scene.add(b)} // bollards
+ for(let i=0;i<3;i++){const b=outlined(new THREE.SphereGeometry(.3,8,6),mat(i%2?0xe8453c:0xf4efe6),false);b.position.set(8+i*6,-.3,-9-i*6);scene.add(b)} // buoys
+ for(let i=0;i<5;i++){const w=2+hash(i,5)*2,h=1.5+hash(i,6)*3;box(w,h,2,[0xc9c3b6,0xd9a79a,0xa9bccb][i%3],-30+i*4.6,h/2,-12-hash(i,2)*14)} // harbour buildings
+ for(let i=0;i<5;i++){const h=2+hash(i,9)*2,k=outlined(new THREE.ConeGeometry(4+hash(i,8)*3,h,6),mat(0xa9c0c8));k.position.set(-20+i*14,h/2-.2,-52);scene.add(k)} // far hills
+};
 let worldBuilt=false;
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------

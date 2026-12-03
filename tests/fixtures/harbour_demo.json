@@ -1,0 +1,122 @@
+{
+ "world": "harbour",
+ "title": "Layout fixture for the harbour world (no factual claims)",
+ "narration": "If you drop a toy ship in water, it floats. But it is empty, so it rides high. Now load it up. It sinks lower.",
+ "theme": {
+  "accent": "#e07a3f"
+ },
+ "objects": {
+  "hull": {
+   "shape": "box",
+   "pos": [
+    6,
+    -0.1,
+    -2
+   ],
+   "size": [
+    7,
+    1.6,
+    2.6
+   ],
+   "color": "#c5382c"
+  },
+  "cabin": {
+   "shape": "box",
+   "pos": [
+    8,
+    1.2,
+    -2
+   ],
+   "size": [
+    2,
+    1.4,
+    2
+   ],
+   "color": "#f4efe6"
+  }
+ },
+ "framing": {
+  "frame_all": 0.7,
+  "distance_scale": 1.0
+ },
+ "beats": [
+  {
+   "phrase": "If you drop a toy",
+   "role": "hook",
+   "object": {
+    "id": "hull",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "ship in water",
+   "role": "setup",
+   "object": {
+    "id": "cabin",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "it floats",
+   "role": "setup",
+   "object": {
+    "id": "hull",
+    "action": "hold"
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "But it is empty",
+   "role": "problem",
+   "object": {
+    "id": "hull",
+    "action": "hold"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "so it rides high",
+   "role": "solution",
+   "object": {
+    "id": "hull",
+    "action": "change",
+    "to": {
+     "pos": [
+      6,
+      0.3,
+      -2
+     ]
+    }
+   },
+   "camera": "hold",
+   "keyword": "high"
+  },
+  {
+   "phrase": "Now load it up",
+   "role": "setup",
+   "object": {
+    "id": "hull",
+    "action": "hold"
+   },
+   "camera": "pull_back"
+  },
+  {
+   "phrase": "It sinks lower",
+   "role": "payoff",
+   "object": {
+    "id": "hull",
+    "action": "change",
+    "to": {
+     "pos": [
+      6,
+      -0.7,
+      -2
+     ]
+    }
+   },
+   "camera": "hold"
+  }
+ ]
+}
