@@ -109,3 +109,20 @@ def test_planned_spec_draws_in_real_chromium():
     finally:
         backdrop.__exit__(None, None, None)
     assert early.tobytes() != late.tobytes()
+
+
+def test_a_change_before_the_object_exists_becomes_its_addition():
+    s = script()
+    s["rungs"][0]["fix"]["show"] = {"id": "wax", "action": "change"}
+    spec, problems = plan_visuals(s)
+    assert problems == []
+    first = next(b for b in spec["beats"] if b["role"] == "solution")
+    assert first["object"] == {"id": "wax", "action": "add"}
+
+
+def test_hyphenated_words_never_push_a_caption_past_five_words():
+    from factflow.beats import _words
+    from factflow.script_ladder import split_phrases
+    sentence = "A well-known, state-of-the-art, long-term plan of the ocean-going ship worked."
+    phrases = split_phrases(sentence)
+    assert " ".join(phrases) == sentence and all(len(_words(p)) <= 5 for p in phrases)

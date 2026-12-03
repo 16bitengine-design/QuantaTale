@@ -81,6 +81,8 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 action = show.get("action") or ("hold" if show["id"] in live else "add")
                 if action == "add" and show["id"] in live:
                     action = "change"
+                elif action in ("change", "hold") and show["id"] not in live:
+                    action = "add"  # an object cannot change before it exists: its first appearance is its addition
                 focus = show["id"]
                 obj: dict[str, Any] = {"id": focus, "action": action}
                 if show.get("to"):

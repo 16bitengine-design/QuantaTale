@@ -210,17 +210,22 @@ def split_phrases(sentence: str, max_words: int = MAX_PHRASE_WORDS) -> list[str]
 
     The phrases are the sentence's own words in order, so captions always cover the narration word for word.
     """
+    from factflow.beats import _words  # the checkers count words this way, so hyphenated compounds count as several
     words = sentence.split()
     n = len(words)
-    if n <= max_words:
+    weight = [len(_words(w)) for w in words]
+    total_words = sum(weight)
+    if total_words <= max_words:
         return [" ".join(words)] if words else []
-    target = max(2.0, min(float(max_words), n / math.ceil(n / max_words)))
+    target = max(2.0, min(float(max_words), total_words / math.ceil(total_words / max_words)))
     best: list[tuple[float, int]] = [(math.inf, 0)] * (n + 1)
     best[0] = (0.0, 0)
     for end in range(1, n + 1):
-        for size in range(1, max_words + 1):
-            start = end - size
-            if start < 0 or best[start][0] == math.inf:
+        for start in range(end - 1, -1, -1):
+            size = sum(weight[start:end])
+            if size > max_words and start < end - 1:
+                break  # a single over-long token may stand alone, but nothing longer than the limit is grown
+            if best[start][0] == math.inf:
                 continue
             last = re.sub(r"\W", "", words[end - 1]).lower()
             cost = (size - target) ** 2
@@ -231,7 +236,7 @@ def split_phrases(sentence: str, max_words: int = MAX_PHRASE_WORDS) -> list[str]
                     cost += 3.0
                 if re.sub(r"\W", "", words[end]).lower() in _BREAK_BEFORE:
                     cost -= 1.0
-            if size == 1 and n > 1:
+            if size <= 1 and total_words > 1:
                 cost += 2.0  # avoid one-word orphans unless the pause is strong
             total = best[start][0] + cost
             if total < best[end][0]:
