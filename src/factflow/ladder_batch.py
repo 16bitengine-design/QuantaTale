@@ -64,6 +64,11 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
         if len(report["accepted"]) >= count:
             break
         question = str(proposal["question"])
+        if seeds is not None:  # decide from the seed table, before spending fetches on pages that cannot give two groups
+            group_of = {x["url"]: x["group"] for x in seeds}
+            if len({group_of.get(str(u)) for u in proposal["source_urls"][:4]} - {None}) < 2:
+                report["rejected"].append({"question": question, "reason": "proposed pages come from fewer than two independent seed groups"})
+                continue
         sources, groups, why = [], set(), []
         for url in proposal["source_urls"][:4]:
             page = fetch_passages(str(url), registry, fetcher, why)
@@ -71,7 +76,9 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
                 sources.append(page)
                 groups.add(page["group"])
         if len(groups) < 2:
-            report["rejected"].append({"question": question, "reason": "fewer than two independent publisher pages loaded: " + "; ".join(why)[:200]})
+            loaded = ", ".join(f"{pg['publisher']} ({pg['group']})" for pg in sources) or "none"
+            report["rejected"].append({"question": question, "reason": (
+                f"fewer than two independent publisher groups loaded; loaded: {loaded}" + (f"; failed: {'; '.join(why)[:200]}" if why else ""))})
             continue
         result = write_ladder(chain, question, sources)
         if not result["accepted"]:
