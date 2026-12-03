@@ -64,6 +64,11 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
         if len(report["accepted"]) >= count:
             break
         question = str(proposal["question"])
+        if seeds is not None:  # decide from the seed table, before spending fetches on pages that cannot give two groups
+            group_of = {x["url"]: x["group"] for x in seeds}
+            if len({group_of.get(str(u)) for u in proposal["source_urls"][:4]} - {None}) < 2:
+                report["rejected"].append({"question": question, "reason": "proposed pages come from fewer than two independent seed groups"})
+                continue
         sources, groups, why = [], set(), []
         for url in proposal["source_urls"][:4]:
             page = fetch_passages(str(url), registry, fetcher, why)

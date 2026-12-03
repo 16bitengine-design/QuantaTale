@@ -158,3 +158,13 @@ def test_same_publisher_pages_give_a_reason_that_names_what_loaded(tmp_path):
     report = run(tmp_path, FakeChain([same], [DRAFT]), count=1)
     reason = report["rejected"][0]["reason"]
     assert "fewer than two independent publisher groups" in reason and "loaded:" in reason and reason.split("loaded:")[1].strip()
+
+
+def test_a_proposal_from_one_seed_group_is_rejected_before_any_fetch(tmp_path):
+    seeds = [{"url": "https://science.nasa.gov/x", "group": "NASA"}, {"url": "https://science.nasa.gov/y", "group": "NASA"},
+             {"url": "https://www.noaa.gov/y", "group": "NOAA"}]
+    one_group = {**TOPIC, "source_urls": ["https://science.nasa.gov/x", "https://science.nasa.gov/y"]}
+    calls = []
+    report = author_previews(FakeChain([one_group], [DRAFT]), load_source_registry(), tmp_path / "p", fetcher=lambda u, p: calls.append(u),
+                             count=1, seeds=seeds)
+    assert calls == [] and "fewer than two independent seed groups" in report["rejected"][0]["reason"]
