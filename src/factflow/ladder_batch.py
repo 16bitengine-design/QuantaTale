@@ -71,7 +71,9 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
                 sources.append(page)
                 groups.add(page["group"])
         if len(groups) < 2:
-            report["rejected"].append({"question": question, "reason": "fewer than two independent publisher pages loaded: " + "; ".join(why)[:200]})
+            loaded = ", ".join(f"{pg['publisher']} ({pg['group']})" for pg in sources) or "none"
+            report["rejected"].append({"question": question, "reason": (
+                f"fewer than two independent publisher groups loaded; loaded: {loaded}" + (f"; failed: {'; '.join(why)[:200]}" if why else ""))})
             continue
         result = write_ladder(chain, question, sources)
         if not result["accepted"]:

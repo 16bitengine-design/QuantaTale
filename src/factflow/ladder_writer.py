@@ -9,7 +9,7 @@ call to action. Everything the model writes then passes the same gates as every 
    (``check_grounding``); the hook, callback, call to action and responsibility line are framing and need no quote;
 3. a second model pass confirms each quoted sentence is supported and nothing conflicts (``check_entailment``).
 
-The model gets one chance to repair what a gate found. These gates are automated checks, not complete fact
+The model gets up to two chances to repair what the gates found; each repair sees its previous draft and the failures grouped by kind. These gates are automated checks, not complete fact
 verification; the result is a preview candidate and records that.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from factflow.visual_plan import plan_visuals
 from factflow.workshop_worlds import world_names
 
 FRAMING_ROLES = {"hook", "callback", "cta", "responsibility"}
-MAX_REPAIRS = 1
+MAX_REPAIRS = 2
 
 LADDER_SYSTEM = (
     "You write a short educational video script in your OWN WORDS using ONLY the supplied source passages. Never copy phrases "
@@ -122,16 +122,33 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
     return problems, spec
 
 
+def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> str:
+    """The repair request: the previous draft, the checks it failed grouped by kind, and what each kind needs."""
+    import json
+    uncited = [p for p in problems if "no cited quote" in p]
+    other = [p for p in problems if p not in uncited]
+    parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:6000],
+             "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON:"]
+    if uncited:
+        parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage, or rewrite the sentence "
+                     "so a passage supports it, or delete it:\n- " + "\n- ".join(uncited[:10]))
+    if other:
+        parts.append("\nOther problems:\n- " + "\n- ".join(other[:10]))
+    parts.append("\nKeep the structure: title, hook, rungs (But problem, So fix with show, That's the X name), payoff, callback, "
+                 "one call to action last, visuals, claims.")
+    return "".join(parts)
+
+
 def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
-    """Draft, gate and (once) repair a ladder script. Returns ``{"accepted", "script", "spec", "problems", "attempts"}``."""
+    """Draft, gate and repair (up to ``MAX_REPAIRS`` times) a ladder script. Returns ``{"accepted", "script", "spec", "problems", "attempts"}``."""
     passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:3500] for i, s in enumerate(sources))
     prompt = f"Question: {question}\n\n{passages}"
     problems: list[str] = []
     script: dict[str, Any] = {}
     spec: dict[str, Any] = {}
+    draft: dict[str, Any] = {}
     for attempt in range(1, MAX_REPAIRS + 2):
-        user = prompt if not problems else (prompt + "\n\nYour previous draft failed these checks. Fix every one and reply with the full JSON again:\n- "
-                                            + "\n- ".join(problems[:12]))
+        user = prompt if not problems else repair_prompt(prompt, draft, problems)
         try:
             draft = chain.complete_json(_system(), user, max_tokens=2600, temperature=0.4)
         except AllProvidersFailed as exc:

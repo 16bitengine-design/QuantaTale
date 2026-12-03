@@ -67,7 +67,7 @@ def test_a_well_grounded_draft_is_accepted_and_planned():
 def test_a_quote_that_is_not_in_the_source_is_rejected():
     bad = copy.deepcopy(DRAFT)
     bad["claims"][1]["quote"] = "the water always pushes boats up by exactly ten tonnes"
-    result = write_ladder(FakeChain([bad, bad]), "q", SOURCES)
+    result = write_ladder(FakeChain([bad, bad, bad]), "q", SOURCES)
     assert not result["accepted"] and any("quote not found verbatim" in p for p in result["problems"])
     assert result["spec"] == {}
 
@@ -82,7 +82,7 @@ def test_a_failed_draft_is_repaired_once_with_the_problems_fed_back():
 
 
 def test_unsupported_by_the_second_model_pass_is_rejected():
-    result = write_ladder(FakeChain([DRAFT, DRAFT], entail=False), "q", SOURCES)
+    result = write_ladder(FakeChain([DRAFT, DRAFT, DRAFT], entail=False), "q", SOURCES)
     assert not result["accepted"] and any("not supported" in p for p in result["problems"])
 
 
@@ -131,3 +131,28 @@ def test_cli_writes_files_only_when_accepted(monkeypatch, tmp_path, capsys):
     one.write_text(json.dumps(SOURCES[:1]))
     monkeypatch.setattr(sys, "argv", args[:5] + [str(one)] + args[6:])
     assert main() == 1 and "at least two pages" in capsys.readouterr().err
+
+
+def test_repair_prompt_shows_the_previous_draft_and_groups_uncited_sentences():
+    bad = copy.deepcopy(DRAFT)
+    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the ballast."]
+    chain = FakeChain([bad, DRAFT])
+    result = write_ladder(chain, "q", SOURCES)
+    assert result["accepted"] and result["attempts"] == 2
+    text = next(u for _, u in chain.calls if "edit it, do not start over" in u)
+    assert "Why a heavy boat does not sink" in text            # the previous draft is included
+    assert "Sentences with no claim" in text and "ballast" in text
+
+
+def test_a_second_repair_can_still_succeed():
+    bad = copy.deepcopy(DRAFT)
+    bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
+    result = write_ladder(FakeChain([bad, bad, DRAFT]), "q", SOURCES)
+    assert result["accepted"] and result["attempts"] == 3
+
+
+def test_it_gives_up_after_the_repairs_and_reports_the_last_problems():
+    bad = copy.deepcopy(DRAFT)
+    bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
+    result = write_ladder(FakeChain([bad, bad, bad, DRAFT]), "q", SOURCES)
+    assert not result["accepted"] and result["attempts"] == 3 and "quote not found verbatim" in " ".join(result["problems"])

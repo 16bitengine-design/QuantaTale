@@ -84,7 +84,7 @@ def test_a_rejected_draft_writes_nothing_and_is_reported(tmp_path):
     bad = copy.deepcopy(DRAFT)
     for c in bad["claims"]:
         c["quote"] = "words that appear nowhere in any fetched page at all"
-    report = run(tmp_path, FakeChain([TOPIC], [bad, bad]), count=1)
+    report = run(tmp_path, FakeChain([TOPIC], [bad, bad, bad]), count=1)
     assert report["accepted"] == [] and "quote not found verbatim" in report["rejected"][0]["reason"]
     assert not (tmp_path / "previews").exists() or not list((tmp_path / "previews").iterdir())
 
@@ -151,3 +151,10 @@ def test_planned_spec_is_renderable_but_never_publishable():
     assert problems == []
     validate_sample_spec(spec)
     assert spec["publishing_enabled"] is False and spec["editorial_approved"] is False
+
+
+def test_same_publisher_pages_give_a_reason_that_names_what_loaded(tmp_path):
+    same = {**TOPIC, "source_urls": ["https://science.nasa.gov/x", "https://science.nasa.gov/y"]}
+    report = run(tmp_path, FakeChain([same], [DRAFT]), count=1)
+    reason = report["rejected"][0]["reason"]
+    assert "fewer than two independent publisher groups" in reason and "loaded:" in reason and reason.split("loaded:")[1].strip()
