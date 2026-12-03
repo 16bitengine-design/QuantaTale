@@ -27,6 +27,12 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (14.0, 26.0, 6.0),  # portrait frames are narrow, so the camera stands well back
         "limits": {"az": (-60.0, 60.0), "dist": (8.0, 52.0), "height": (2.5, 26.0)},  # in front of the cut face (z=4)
     },
+    "harbour": {
+        "label": "Toy harbour with an underwater cutaway",
+        "best_for": "ships, boats, ports, buoyancy, tides, anything floating, diving or sitting in water",
+        "default_shot": (16.0, 30.0, 6.0),
+        "limits": {"az": (-60.0, 60.0), "dist": (8.0, 56.0), "height": (2.5, 28.0)},  # in front of the cut face (z=4)
+    },
 }
 
 
