@@ -1,0 +1,100 @@
+"""Batch preview authoring: many topics, each with its own ladder script and planned spec.
+
+For every proposed topic the pages are fetched (at least two independent publishers), ``write_ladder`` drafts and gates a
+ladder script in the reference-video style, and an accepted topic is written to ``<previews_dir>/<slug>/script.json`` and
+``spec.json``. Previews never touch the topic library or the publishing ledger: they are samples to judge against the
+reference quality, and publishing stays off until the owner says the quality matches.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from factflow.ladder_writer import write_ladder
+from factflow.llm_providers import AllProvidersFailed, ProviderChain
+from factflow.topic_authoring import (Fetcher, _norm, check_duplicate_subject, default_fetcher, fetch_passages, propose_topics, slugify)
+
+
+def _preview_dirs(previews_dir: Path) -> list[Path]:
+    return sorted(p for p in previews_dir.glob("*/spec.json")) if previews_dir.exists() else []
+
+
+def used_preview_urls(previews_dir: Path) -> set[str]:
+    used: set[str] = set()
+    for path in _preview_dirs(previews_dir):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        used.update(str(s.get("url")) for s in data.get("sources", []) if isinstance(s, dict) and s.get("url"))
+    return used
+
+
+def preview_titles(previews_dir: Path) -> set[str]:
+    titles: set[str] = set()
+    for path in _preview_dirs(previews_dir):
+        try:
+            titles.add(str(json.loads(path.read_text(encoding="utf-8")).get("title", "")))
+        except (OSError, ValueError):
+            continue
+    return {t for t in titles if t}
+
+
+def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir: Path, *, count: int = 3,
+                    fetcher: Fetcher = default_fetcher, seeds: list[dict[str, str]] | None = None,
+                    existing_titles: set[str] | None = None, max_attempts: int | None = None) -> dict[str, Any]:
+    """Write up to ``count`` gated preview topics; returns a report of accepted and rejected topics."""
+    previews_dir = Path(previews_dir)
+    report: dict[str, Any] = {"accepted": [], "rejected": [], "provider_usage": {}}
+    titles = {_norm(t) for t in (existing_titles or set()) | preview_titles(previews_dir)}
+    if seeds is not None:
+        used = used_preview_urls(previews_dir)
+        seeds = [s for s in seeds if s["url"] not in used]
+        if len({s["group"] for s in seeds}) < 2:
+            report["note"] = "no unused verified pages left in the source seeds; run the source probe and add more"
+            return report
+    budget = max_attempts or count * 3
+    try:
+        proposals = propose_topics(chain, sorted(titles), budget, seeds)
+    except AllProvidersFailed as exc:
+        report["error"] = str(exc)
+        return report
+    for proposal in proposals[:budget]:
+        if len(report["accepted"]) >= count:
+            break
+        question = str(proposal["question"])
+        sources, groups, why = [], set(), []
+        for url in proposal["source_urls"][:4]:
+            page = fetch_passages(str(url), registry, fetcher, why)
+            if page and page["url"] not in {s["url"] for s in sources}:
+                sources.append(page)
+                groups.add(page["group"])
+        if len(groups) < 2:
+            report["rejected"].append({"question": question, "reason": "fewer than two independent publisher pages loaded: " + "; ".join(why)[:200]})
+            continue
+        result = write_ladder(chain, question, sources)
+        if not result["accepted"]:
+            report["rejected"].append({"question": question, "reason": "; ".join(result["problems"])[:400]})
+            if any(p.startswith("no model available") for p in result["problems"]):
+                report["error"] = result["problems"][0]
+                break
+            continue
+        title = str(result["script"].get("title", question))
+        dup = check_duplicate_subject(title, titles)
+        if dup:
+            report["rejected"].append({"question": question, "reason": "; ".join(dup)})
+            continue
+        slug = slugify(title)
+        folder = previews_dir / slug
+        n = 2
+        while folder.exists():
+            folder, n = previews_dir / f"{slug}-{n}", n + 1
+        folder.mkdir(parents=True)
+        for name, data in (("script.json", result["script"]), ("spec.json", result["spec"])):
+            (folder / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        titles.add(_norm(title))
+        report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
+                                   "attempts": result["attempts"]})
+    report["provider_usage"] = dict(chain.usage)
+    return report

@@ -1,0 +1,49 @@
+name: QuantaTale ladder previews
+# Authors gated preview topics in the reference-video style. Previews are samples for review: this workflow never
+# registers them in the topic library, never touches the publishing ledger and never publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Maximum preview topics to accept in this run."
+        required: false
+        default: "3"
+permissions:
+  contents: read
+concurrency:
+  group: quantatale-ladder-previews
+  cancel-in-progress: false
+jobs:
+  previews:
+    name: Write and gate preview topics with free LLM providers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install QuantaTale
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Author preview topics (Groq, then OVHcloud, then Cloudflare)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COUNT: ${{ github.event.inputs.count || '3' }}
+        run: quantatale ladder-previews --count "$COUNT" --previews-dir build/previews --output build/ladder-previews.json
+      - name: Upload previews and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantatale-ladder-previews
+          path: |
+            build/previews
+            build/ladder-previews.json
+          retention-days: 14
+          if-no-files-found: warn

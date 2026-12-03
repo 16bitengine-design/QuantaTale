@@ -84,3 +84,15 @@ other topic; nothing is written unless all pass:
 
 The model gets one repair attempt with the failed checks fed back. At least two pages from independent publishers are required. The
 result is a **preview** candidate: these gates are automated checks, not complete fact verification, and the spec says so.
+
+## Many topics: `quantatale ladder-previews`
+
+`quantatale ladder-previews --count N` proposes topics from the verified source seeds, fetches at least two independent pages for
+each, and runs `script-write` on every one (`src/factflow/ladder_batch.py`). Each accepted topic gets its own folder,
+`<previews-dir>/<title-slug>/script.json` and `spec.json`, so every topic has its own script in the reference style. Rejected
+topics are listed with the reason. Topics that repeat an existing subject, or reuse source pages an earlier preview used, are
+skipped.
+
+Previews are **samples for judging quality**: they are not added to the topic library or the publishing ledger, and nothing is
+published. The `QuantaTale ladder previews` workflow (manual) runs this in GitHub Actions and uploads the previews as an artifact
+(kept 14 days). Rendering the previews to video is the next step.
