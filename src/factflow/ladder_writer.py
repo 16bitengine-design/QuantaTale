@@ -27,20 +27,25 @@ MAX_REPAIRS = 1
 
 LADDER_SYSTEM = (
     "You write a short educational video script in your OWN WORDS using ONLY the supplied source passages. Never copy phrases "
-    "and never add facts that are not in the passages. Reply with JSON only, in this shape: "
-    '{"title":"...","hook":"one everyday sentence that opens the story",'
-    '"rungs":[{"problem":"But ... (what goes wrong)","fix":{"say":"So you ... (what you add or change)","show":{"id":"<object id>","action":"add"}},'
-    '"name":"That\'s the <part>.","more":["optional extra sentence"]}],'
-    '"payoff":["the finished thing working"],"callback":"echo the hook","cta":"one personal call to action",'
-    '"responsibility":"only for health or safety topics: say a doctor or professional should be consulted",'
+    "and never add facts that are not in the passages. Reply with JSON only, in this shape (the angle-bracket parts are instructions, "
+    "replace them with real sentences): "
+    '{"title":"<a curious title>","hook":"<one everyday sentence that opens the story>",'
+    '"rungs":[{"problem":"<a But... sentence stating a real difficulty the passages describe>",'
+    '"fix":{"say":"<a So... sentence stating the real answer the passages give>","show":{"id":"<a key of visuals.objects>","action":"add"}},'
+    '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<optional extra sentence>"]}],'
+    '"payoff":["<a sentence showing the finished idea working>"],"callback":"<a sentence that echoes the hook>",'
+    '"cta":"<one personal call to action>","responsibility":"<health or safety topics only: say a doctor or professional should be consulted>",'
     '"visuals":{"world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
-    '"claims":[{"sentence":"exact sentence text","quote":"verbatim 6+ word excerpt from a passage","source":0}]}. '
-    "Method: build the thing up one problem at a time. Every problem starts with But, every fix starts with So and must add or change one "
-    "visible object (its show.id must be a key of visuals.objects; action add or change). Name important parts with \"That's the X.\" "
-    "Write for the general public like a warm, curious friend: everyday words, one thought per sentence, no lecturing. The story decides "
-    "the length. Every sentence except the hook, callback, call to action and responsibility line needs a claim whose quote is copied "
-    "exactly from the passage with that source index. Do not state numbers unless the sentence compares situations and the number is in the quote. "
-    "Objects are simple 3D shapes in a toy-like scene; keep them few and meaningful. Do not invent sources or quotations.")
+    '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]}. '
+    "Method: build the thing up one problem at a time. Each problem starts with But, each fix starts with So. A fix is a TRUE statement "
+    "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
+    "(never \"So you add a sphere\"). The picture is carried by the fix's show: it must add or change one object, and show.id must be a key "
+    "of visuals.objects. Name important parts with \"That's the X.\" Write for the general public like a warm, curious friend: everyday "
+    "words, one thought per sentence, no lecturing. The story decides the length. EVERY sentence except the hook, callback, call to action "
+    "and responsibility line, including every problem, fix, name and payoff, needs its own claim whose quote is copied exactly from the "
+    "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
+    "sentence, do not write it. Do not state numbers unless the number is in the quote. Objects are a few simple 3D shapes in a toy-like "
+    "scene. Do not invent sources or quotations.")
 
 
 def _system() -> str:
