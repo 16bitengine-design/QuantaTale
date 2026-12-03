@@ -69,3 +69,18 @@ object being added or changed (the planner refuses a fix that changes nothing); 
 names, pull back on the payoff; tags come from "That's the X." Overlays are never invented: give one (with a source if it
 shows a number) or leave it out. Everything the planner makes is a **preview**; claims stay unreviewed candidates until
 their sources are checked.
+
+## Automatic writer: `quantatale script-write`
+
+`quantatale script-write --question "..." --sources-file pages.json --script-out script.json --spec-out spec.json` asks the
+language-model chain (free providers, see `llm_providers.py`) to draft a ladder script **and** its `visuals` block from fetched
+source passages (`src/factflow/ladder_writer.py`). It follows the reference-video method and then applies the same gates as every
+other topic; nothing is written unless all pass:
+
+1. `check_script` and `visual-plan` must succeed (every fix visibly adds or changes an object).
+2. Every factual sentence is tied to a quote copied verbatim from a fetched page, and numbers must appear in that quote. The hook,
+   callback, call to action and responsibility line are framing and need no quote.
+3. A second model pass confirms each sentence is supported and reports conflicts.
+
+The model gets one repair attempt with the failed checks fed back. At least two pages from independent publishers are required. The
+result is a **preview** candidate: these gates are automated checks, not complete fact verification, and the spec says so.
