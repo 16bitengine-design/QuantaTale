@@ -40,10 +40,32 @@ Warnings advise: no callback, a hook that is neither a question nor addressed to
 
 ## Output
 
-`--spec-out FILE` writes a **spec skeleton**: the narration, sources, claims and one caption beat per phrase of at most five words (`split_phrases` breaks at commas and natural pauses and keeps every word, so captions always cover the narration). Beats carry roles (`hook`, `problem`, `solution`, `payoff`, `cta`), claim ids, and `tag` hints taken from "That's the ..." for the label-tag stage. Objects, camera moves and overlays come from the visual-planning stage; until then the skeleton is deliberately not a valid storyboard.
+`--spec-out FILE` writes a **spec skeleton**: the narration, sources, claims and one caption beat per phrase of at most five words (`split_phrases` breaks at commas and natural pauses and keeps every word, so captions always cover the narration). Beats carry roles (`hook`, `problem`, `solution`, `payoff`, `cta`), claim ids, and `tag` hints taken from "That's the ..." for the label-tag stage. Objects, camera moves and overlays come from the visual-planning stage (below); until then the skeleton is deliberately not a valid storyboard.
 
 `tests/fixtures/ladder_demo.json` is a layout fixture with no factual content; it is not publishable.
 
 ## Next
 
-Visual planning from a skeleton (objects, camera, worlds), then label tags and number chips for the `tag` and `claims` hints.
+Number chips for the `claims` hints, and more worlds (rooftop/street, macro).
+
+## Visual planning: `quantatale visual-plan`
+
+`quantatale visual-plan script.json --spec-out spec.json` turns a script into a complete, valid workshop spec
+(`src/factflow/visual_plan.py`). It is deterministic: the same script always gives the same spec.
+
+Add a `visuals` block to the script and, per sentence, an optional `show` and `camera`:
+
+```json
+"visuals": {"world": "harbour",                       // optional: otherwise picked from the story's words
+            "objects": {"wax": {"shape": "box", "pos": [6,0.5,-2], "size": [5.2,0.15,2.5], "color": "#e8c34a"}},
+            "framing": {"frame_all": 0.7, "distance_scale": 1.0},      // optional
+            "overlays": {"4": {"kind": "figure", "number": "12", "unit": "coins", "text": "12", "source": "https://..."}}},
+"rungs": [{"problem": "...", "fix": {"say": "So you rub the paper with wax.", "show": {"id": "wax", "action": "add"}, "camera": "orbit"}}]
+```
+
+Rules: one world per video; the hook adds the first object unless it says otherwise; every "So" fix must `show` an
+object being added or changed (the planner refuses a fix that changes nothing); the first beat of each sentence carries its
+`show` and the rest hold, so captions never interrupt the scene; camera defaults to hold on problems, push in on fixes and
+names, pull back on the payoff; tags come from "That's the X." Overlays are never invented: give one (with a source if it
+shows a number) or leave it out. Everything the planner makes is a **preview**; claims stay unreviewed candidates until
+their sources are checked.

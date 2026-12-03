@@ -1,0 +1,98 @@
+{
+  "title": "How a paper boat floats (planned layout fixture, not publishable)",
+  "claims": {
+    "c1": {
+      "text": "The boat carries 12 coins before it sinks.",
+      "source": "https://example.org/layout-fixture"
+    }
+  },
+  "hook": "If you fold a sheet of paper, you've got a boat.",
+  "rungs": [
+    {
+      "problem": "But put it in water, and it soaks through.",
+      "fix": {
+        "say": "So you rub the paper with wax.",
+        "show": {
+          "id": "wax",
+          "action": "add"
+        }
+      },
+      "name": "That's the waterproof layer."
+    },
+    {
+      "problem": "But a gust of wind tips it over.",
+      "fix": {
+        "say": "So you add a pebble at the bottom, which keeps it upright.",
+        "show": {
+          "id": "pebble",
+          "action": "add"
+        },
+        "camera": "orbit"
+      },
+      "name": "That's the ballast.",
+      "more": [
+        {
+          "say": "It carries 12 coins before it sinks.",
+          "claims": [
+            "c1"
+          ]
+        }
+      ]
+    }
+  ],
+  "payoff": [
+    "Now the little boat floats, stays upright and carries a load."
+  ],
+  "callback": "All that came from one folded sheet of paper.",
+  "cta": "Send this to a friend who loves folding things.",
+  "visuals": {
+    "objects": {
+      "boat": {
+        "shape": "box",
+        "pos": [
+          6,
+          -0.1,
+          -2
+        ],
+        "size": [
+          5,
+          1.0,
+          2.4
+        ],
+        "color": "#f4efe6"
+      },
+      "wax": {
+        "shape": "box",
+        "pos": [
+          6,
+          0.5,
+          -2
+        ],
+        "size": [
+          5.2,
+          0.15,
+          2.5
+        ],
+        "color": "#e8c34a"
+      },
+      "pebble": {
+        "shape": "sphere",
+        "pos": [
+          6,
+          -0.5,
+          -2
+        ],
+        "size": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "color": "#8a8f98"
+      }
+    },
+    "framing": {
+      "frame_all": 0.7,
+      "distance_scale": 1.0
+    }
+  }
+}

@@ -1,0 +1,111 @@
+import copy
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+from factflow.cli import main
+from factflow.visual_plan import plan_visuals
+from factflow.webgl_render import WebGLBackdrop, WebGLUnavailable
+from factflow.workshop import check_workshop_spec, scene_state
+from factflow.workshop_worlds import suggest_world
+
+FIXTURE = Path(__file__).parent / "fixtures" / "ladder_planned.json"
+
+
+def script():
+    return json.loads(FIXTURE.read_text())
+
+
+def test_planned_fixture_gives_a_valid_complete_spec():
+    spec, problems = plan_visuals(script())
+    assert problems == [] and check_workshop_spec(spec) == []
+    assert spec["world"] == "harbour"  # picked from the story's words (boat, float, water)
+    assert spec["beats"][0]["role"] == "hook" and spec["beats"][0]["object"]["action"] == "add"
+    assert all(len(b["phrase"].split()) <= 5 for b in spec["beats"])
+
+
+def test_planning_is_deterministic():
+    assert plan_visuals(script()) == plan_visuals(script())
+
+
+def test_every_fix_changes_the_scene_and_tags_come_from_names():
+    spec, _ = plan_visuals(script())
+    solutions = [b for b in spec["beats"] if b["role"] == "solution"]
+    assert solutions and all(b["object"]["action"] in ("add", "change") for b in solutions)
+    assert {b["tag"] for b in spec["beats"] if b.get("tag")} == {"WATERPROOF LAYER", "BALLAST"}
+
+
+def test_camera_follows_role_and_sentence_override():
+    spec, _ = plan_visuals(script())
+    first_fix = next(b for b in spec["beats"] if b["role"] == "solution")
+    assert first_fix["camera"] == "push_in"
+    assert any(b["camera"] == "orbit" for b in spec["beats"])  # the ballast fix asked for an orbit
+    assert spec["beats"][-1]["camera"] == "hold"  # the call to action never moves the camera
+
+
+def test_explicit_world_wins_over_keywords():
+    s = script()
+    s["visuals"]["world"] = "workshop"
+    spec, problems = plan_visuals(s)
+    assert problems == [] and spec["world"] == "workshop"
+    s["visuals"]["world"] = "moon"
+    assert any("visuals.world" in p for p in plan_visuals(s)[1])
+
+
+def test_suggest_world_uses_keywords_and_falls_back_to_the_workshop():
+    assert suggest_world("A bridge crosses the river") == "valley"
+    assert suggest_world("The ship floats in the harbour") == "harbour"
+    assert suggest_world("How a clock works") == "workshop"
+
+
+def test_missing_objects_and_unshown_fix_are_refused():
+    s = script()
+    del s["visuals"]
+    assert any("visuals.objects" in p for p in plan_visuals(s)[1])
+    s = script()
+    s["rungs"][0]["fix"] = s["rungs"][0]["fix"]["say"]  # a fix with no 'show'
+    assert any("must 'show'" in p for p in plan_visuals(s)[1])
+    s = script()
+    s["rungs"][0]["fix"]["show"]["id"] = "ghost"
+    assert any("ghost" in p or "defined in visuals.objects" in p for p in plan_visuals(s)[1])
+
+
+def test_script_errors_are_passed_on_and_numbers_still_need_sources():
+    s = script()
+    s["claims"]["c1"]["source"] = "not-a-url"
+    assert plan_visuals(s)[0] == {} and any(p.startswith("script:") for p in plan_visuals(s)[1])
+
+
+def test_cli_writes_the_planned_spec(monkeypatch, tmp_path, capsys):
+    out = tmp_path / "spec.json"
+    monkeypatch.setattr(sys, "argv", ["quantatale", "visual-plan", str(FIXTURE), "--spec-out", str(out)])
+    assert main() == 0
+    spec = json.loads(out.read_text())
+    assert check_workshop_spec(spec) == [] and "Preview only" in capsys.readouterr().out
+    bad = copy.deepcopy(script())
+    del bad["visuals"]
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad))
+    monkeypatch.setattr(sys, "argv", ["quantatale", "visual-plan", str(path), "--spec-out", str(tmp_path / "x.json")])
+    assert main() == 1 and not (tmp_path / "x.json").exists()
+
+
+def test_planned_spec_draws_in_real_chromium():
+    pytest.importorskip("PIL")
+    pytest.importorskip("playwright")
+    spec, _ = plan_visuals(script())
+    try:
+        backdrop = WebGLBackdrop(180, 320, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        if os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            raise
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        early = backdrop.state_frame(scene_state(spec, 1.0, 30.0))
+        late = backdrop.state_frame(scene_state(spec, 25.0, 30.0))
+    finally:
+        backdrop.__exit__(None, None, None)
+    assert early.tobytes() != late.tobytes()
