@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from factflow.video_render import WORKSHOP_PROFILE
 from factflow.script_ladder import check_script, compile_script, narration_text, skeleton_spec
 from factflow.workshop import check_workshop_spec
 from factflow.workshop_worlds import suggest_world, world_names
@@ -94,7 +95,9 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             obj = {"id": focus, "action": "hold"}
             beat["camera"] = "hold"
         beat["object"] = obj
-    spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME)
+    spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
+                voice=script.get("voice", "af_heart"), publishing_enabled=False, editorial_approved=False,
+                editorial_status="preview_sample_for_quality_review")
     if visuals.get("framing"):
         spec["framing"] = visuals["framing"]
     return spec, check_workshop_spec(spec)

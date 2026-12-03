@@ -155,6 +155,12 @@ def build_parser() -> argparse.ArgumentParser:
     previews_parser.add_argument("--seeds", default="production/source-seeds.json", help="Verified source pages the writer may use.")
     previews_parser.add_argument("--output", default="build/ladder-previews.json", help="JSON report path.")
 
+    render_previews_parser = subparsers.add_parser(
+        "render-previews", help="Render every preview topic's spec to a narrated vertical video (preview samples only).")
+    render_previews_parser.add_argument("--previews-dir", default="production/previews", help="Folder of per-topic previews.")
+    render_previews_parser.add_argument("--output-dir", default="build/preview-videos", help="Where each topic's video goes.")
+    render_previews_parser.add_argument("--output", default="build/render-previews.json", help="JSON report path.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -262,6 +268,19 @@ def main() -> int:
             print(f"Wrote spec skeleton with {len(skeleton['beats'])} caption beats: {args.spec_out}")
         print("Script is valid. Facts still need human editorial review before publication.")
         return 0
+
+    if args.command == "render-previews":
+        from factflow.ladder_batch import render_previews
+        report = render_previews(Path(args.previews_dir), Path(args.output_dir))
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        for item in report["rendered"]:
+            print(f"  rendered {item['topic']}: {item['duration_seconds']} s")
+        for item in report["failed"]:
+            print(f"  FAILED {item['topic']}: {item['error']}", file=sys.stderr)
+        print(f"Rendered {len(report['rendered'])}, failed {len(report['failed'])}. Preview samples only; nothing is published.")
+        return 1 if report["failed"] else 0
 
     if args.command == "ladder-previews":
         from factflow.ladder_batch import author_previews

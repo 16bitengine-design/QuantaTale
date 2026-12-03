@@ -95,4 +95,4 @@ skipped.
 
 Previews are **samples for judging quality**: they are not added to the topic library or the publishing ledger, and nothing is
 published. The `QuantaTale ladder previews` workflow (manual) runs this in GitHub Actions and uploads the previews as an artifact
-(kept 14 days). Rendering the previews to video is the next step.
+(kept 14 days). `quantatale render-previews` renders every preview to a narrated vertical video (the same renderer as the pilot); the workflow runs it after authoring and uploads the videos as the `quantatale-preview-videos` artifact. A failed render is reported and makes the run fail; it is never hidden. Planned specs carry `publishing_enabled: false`.
