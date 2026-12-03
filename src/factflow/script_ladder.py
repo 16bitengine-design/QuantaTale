@@ -54,7 +54,11 @@ def _sentence(item: Any) -> dict[str, Any]:
     if isinstance(item, str):
         return {"say": item.strip(), "claims": [], "tag": None}
     if isinstance(item, dict):
-        return {"say": str(item.get("say", "")).strip(), "claims": list(item.get("claims") or []), "tag": item.get("tag")}
+        out = {"say": str(item.get("say", "")).strip(), "claims": list(item.get("claims") or []), "tag": item.get("tag")}
+        for key in ("show", "camera"):  # visual directions, used only by the visual-planning stage
+            if key in item:
+                out[key] = item[key]
+        return out
     return {"say": "", "claims": [], "tag": None}
 
 

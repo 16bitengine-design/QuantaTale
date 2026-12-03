@@ -1,0 +1,100 @@
+"""Visual-planning stage (pipeline stage 7): ladder script -> a complete workshop spec.
+
+The script stage gives the words, roles and sources. A script also carries a ``visuals`` block with the objects the
+story uses, and each sentence may say what it ``show``s (``{"id", "action", "to"}``) and which ``camera`` move it wants.
+This stage turns those into beats with objects, camera moves and a world, deterministically, so the same script always
+gives the same spec and every topic follows the reference-video method (docs/reference-videos.md).
+
+Rules it applies:
+
+* One persistent world per video: ``visuals.world`` or, if absent, the world whose keywords best match the script.
+* The hook adds the first object (unless it says otherwise); each "So ..." fix must add or change something, because
+  every problem has to be answered by a visible change.
+* A sentence's first beat carries its ``show``; the rest of its beats hold the same object so captions never
+  interrupt the scene. Camera defaults follow the role (hold on problems, push in on fixes and names, pull back on
+  the payoff) and a sentence's ``camera`` overrides it.
+* Tags come from "That's the X." sentences (script stage). Number overlays are never invented: write one in
+  ``visuals.overlays`` (sentence index -> overlay) with its source, or leave it out.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from factflow.script_ladder import check_script, compile_script, narration_text, skeleton_spec
+from factflow.workshop import check_workshop_spec
+from factflow.workshop_worlds import suggest_world, world_names
+
+DEFAULT_CAMERA = {"hook": "hold", "problem": "hold", "fix": "push_in", "name": "push_in", "more": "hold",
+                  "payoff": "pull_back", "callback": "pull_back", "responsibility": "hold", "cta": "hold"}
+DEFAULT_THEME = {"accent": "#e07a3f"}
+
+
+def _show_problems(script: dict[str, Any], sentences: list[dict[str, Any]], objects: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    for index, sentence in enumerate(sentences):
+        show = sentence.get("show")
+        where = f"sentence {index + 1} ('{sentence['say'][:30]}')"
+        if show is None:
+            if sentence["role"] == "fix":
+                problems.append(f"{where}: a fix must 'show' an object being added or changed.")
+            continue
+        if not isinstance(show, dict) or show.get("id") not in objects:
+            problems.append(f"{where}: 'show' needs an 'id' that is defined in visuals.objects.")
+        elif sentence["role"] == "fix" and show.get("action", "change") not in ("add", "change"):
+            problems.append(f"{where}: a fix must add or change an object, not '{show.get('action')}'.")
+    return problems
+
+
+def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """``(spec, problems)``. The spec is only usable when ``problems`` is empty."""
+    checked = check_script(script)
+    if checked["errors"]:
+        return {}, [f"script: {e}" for e in checked["errors"]]
+    visuals = script.get("visuals") if isinstance(script.get("visuals"), dict) else {}
+    objects = visuals.get("objects")
+    if not isinstance(objects, dict) or not objects:
+        return {}, ["script has no 'visuals.objects': name the things the story shows (shape, pos, size, color)."]
+    sentences = compile_script(script)
+    problems = _show_problems(script, sentences, objects)
+    world = visuals.get("world") or suggest_world(narration_text(script) + " " + str(script.get("title", "")))
+    if world not in world_names():
+        problems.append(f"visuals.world must be one of {', '.join(world_names())}, got '{world}'.")
+    if problems:
+        return {}, problems
+
+    spec = skeleton_spec(script)
+    live: set[str] = set()
+    focus: str | None = None
+    overlays = visuals.get("overlays") or {}
+    seen_sentence = -1
+    for beat in spec["beats"]:
+        si = beat["sentence"]
+        sentence = sentences[si]
+        first = si != seen_sentence
+        seen_sentence = si
+        if first:
+            show = sentence.get("show")
+            if show is None and not live:  # the story starts by putting its first object in the world
+                show = {"id": next(iter(objects)), "action": "add"}
+            if show is not None:
+                action = show.get("action") or ("hold" if show["id"] in live else "add")
+                if action == "add" and show["id"] in live:
+                    action = "change"
+                focus = show["id"]
+                obj: dict[str, Any] = {"id": focus, "action": action}
+                if show.get("to"):
+                    obj["to"] = show["to"]
+                live.add(focus)
+            else:
+                obj = {"id": focus, "action": "hold"}
+            beat["camera"] = sentence.get("camera") or DEFAULT_CAMERA.get(sentence["role"], "hold")
+            if str(si) in overlays:
+                beat["overlay"] = overlays[str(si)]
+        else:
+            obj = {"id": focus, "action": "hold"}
+            beat["camera"] = "hold"
+        beat["object"] = obj
+    spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME)
+    if visuals.get("framing"):
+        spec["framing"] = visuals["framing"]
+    return spec, check_workshop_spec(spec)

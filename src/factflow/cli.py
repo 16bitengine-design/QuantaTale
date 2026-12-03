@@ -133,6 +133,11 @@ def build_parser() -> argparse.ArgumentParser:
     script_parser.add_argument("script_file", help="Ladder script JSON (see docs/script-stage.md).")
     script_parser.add_argument("--spec-out", default=None, help="Write a spec skeleton (narration, sources, caption beats) here.")
 
+    plan_parser = subparsers.add_parser(
+        "visual-plan", help="Turn a ladder script with a 'visuals' block into a complete spec (world, objects, camera, tags).")
+    plan_parser.add_argument("script_file", help="Ladder script JSON with a 'visuals' block (see docs/script-stage.md).")
+    plan_parser.add_argument("--spec-out", required=True, help="Write the planned spec here.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -239,6 +244,25 @@ def main() -> int:
             Path(args.spec_out).write_text(json.dumps(skeleton, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"Wrote spec skeleton with {len(skeleton['beats'])} caption beats: {args.spec_out}")
         print("Script is valid. Facts still need human editorial review before publication.")
+        return 0
+
+    if args.command == "visual-plan":
+        from factflow.visual_plan import plan_visuals
+        try:
+            script = json.loads(Path(args.script_file).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"SCRIPT ERROR: {exc}", file=sys.stderr)
+            return 1
+        spec, problems = plan_visuals(script)
+        if problems:
+            for problem in problems:
+                print(f"ERROR: {problem}", file=sys.stderr)
+            print(f"Visual plan is not ready: {len(problems)} problem(s).", file=sys.stderr)
+            return 1
+        Path(args.spec_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.spec_out).write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Planned {len(spec['beats'])} beats in the '{spec['world']}' world: {args.spec_out}")
+        print("Preview only: claims are unreviewed candidates until their sources are checked.")
         return 0
 
     if args.command == "language-report":

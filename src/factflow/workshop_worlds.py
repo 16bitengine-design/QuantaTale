@@ -36,6 +36,21 @@ WORLDS: dict[str, dict[str, Any]] = {
 }
 
 
+# Words that point at a world. Used only when a script does not name its world; an explicit choice always wins.
+KEYWORDS: dict[str, tuple[str, ...]] = {
+    "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "road", "soil", "bedrock", "flood"),
+    "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),
+}
+
+
+def suggest_world(text: str) -> str:
+    """The world whose keywords appear most in ``text``; the workshop when none match (ties go to registry order)."""
+    lowered = text.lower()
+    scores = {name: sum(lowered.count(word) for word in words) for name, words in KEYWORDS.items()}
+    best = max(scores.values(), default=0)
+    return next((name for name, n in scores.items() if n == best), DEFAULT_WORLD) if best else DEFAULT_WORLD
+
+
 def world_names() -> list[str]:
     return list(WORLDS)
 
