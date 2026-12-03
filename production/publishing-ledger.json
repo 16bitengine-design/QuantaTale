@@ -1050,7 +1050,7 @@
     "scheduled_at": "2026-12-01T10:48:46.433432+00:00"
   },
   "qt-spacecraft-nudged-aste-20261203-1330": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/spacecraft-nudged-aste.json",
     "due_at": "2026-12-03T13:30:00+03:00",
     "reserved_at": "2026-12-03T10:10:00+00:00",
@@ -1075,6 +1075,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-03T10:12:21.190652+00:00"
   }
 }
