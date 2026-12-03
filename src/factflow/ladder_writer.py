@@ -40,7 +40,7 @@ LADDER_SYSTEM = (
     "Method: build the thing up one problem at a time. Each problem starts with But, each fix starts with So. A fix is a TRUE statement "
     "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
     "(never \"So you add a sphere\"). The picture is carried by the fix's show: it must add or change one object, and show.id must be a key "
-    "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the "name" field. Write for the general public like a warm, curious friend: everyday "
+    "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the \"name\" field. Write for the general public like a warm, curious friend: everyday "
     "words, one thought per sentence, no lecturing. The story decides the length. EVERY sentence except the hook, callback, call to action "
     "and responsibility line, including every problem, fix, name and payoff, needs its own claim whose quote is copied exactly from the "
     "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
