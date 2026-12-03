@@ -98,3 +98,20 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
                                    "attempts": result["attempts"]})
     report["provider_usage"] = dict(chain.usage)
     return report
+
+
+def render_previews(previews_dir: Path, output_dir: Path, render=None) -> dict[str, Any]:
+    """Render every ``<previews_dir>/<slug>/spec.json`` to ``<output_dir>/<slug>/``. One failure never hides the others:
+    each topic is reported as rendered or failed with its error."""
+    if render is None:
+        from factflow.video_render import render_sample_video as render
+    report: dict[str, Any] = {"rendered": [], "failed": []}
+    for spec_path in _preview_dirs(Path(previews_dir)):
+        slug = spec_path.parent.name
+        try:
+            result = render(spec_path, Path(output_dir) / slug)
+        except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            report["failed"].append({"topic": slug, "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
+            continue
+        report["rendered"].append({"topic": slug, "video": str(result["video"]), "duration_seconds": result["duration_seconds"]})
+    return report

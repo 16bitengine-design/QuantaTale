@@ -1,5 +1,5 @@
 name: QuantaTale ladder previews
-# Authors gated preview topics in the reference-video style. Previews are samples for review: this workflow never
+# Authors gated preview topics in the reference-video style and renders each to a narrated video. Previews are samples for review: this workflow never
 # registers them in the topic library, never touches the publishing ledger and never publishes.
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
   previews:
     name: Write and gate preview topics with free LLM providers
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,10 +26,21 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install QuantaTale
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+      - name: Cache Kokoro model files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: kokoro-82m-af-heart-v1
+      - name: Install CPU-only PyTorch and QuantaTale
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,render,tts,webgl]"
+          python -m playwright install --with-deps chromium
       - name: Author preview topics (Groq, then OVHcloud, then Cloudflare)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -37,6 +48,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           COUNT: ${{ github.event.inputs.count || '3' }}
         run: quantatale ladder-previews --count "$COUNT" --previews-dir build/previews --output build/ladder-previews.json
+      - name: Render preview videos with voice (failures are reported, never hidden)
+        run: quantatale render-previews --previews-dir build/previews --output-dir build/preview-videos --output build/render-previews.json
+      - name: Upload preview videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantatale-preview-videos
+          path: |
+            build/preview-videos
+            build/render-previews.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload previews and report
         if: always()
         uses: actions/upload-artifact@v4

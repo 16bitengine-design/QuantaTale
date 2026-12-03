@@ -114,3 +114,40 @@ def test_sources_already_used_by_a_preview_are_not_offered_again(tmp_path):
 def test_model_outage_is_reported_as_an_error(tmp_path):
     report = run(tmp_path, FakeChain([TOPIC], []), count=1)
     assert report["accepted"] == [] and "no model available" in report["error"]
+
+
+def test_render_previews_reports_each_topic_and_never_hides_a_failure(tmp_path):
+    from factflow.ladder_batch import render_previews
+    root = tmp_path / "previews"
+    for slug in ("a-topic", "b-topic"):
+        (root / slug).mkdir(parents=True)
+        (root / slug / "spec.json").write_text("{}")
+
+    def render(spec, out):
+        if spec.parent.name == "a-topic":
+            raise RuntimeError("Chromium missing")
+        return {"video": str(out / "v.mp4"), "duration_seconds": 31.5}
+
+    report = render_previews(root, tmp_path / "videos", render=render)
+    assert [r["topic"] for r in report["rendered"]] == ["b-topic"]
+    assert report["failed"] == [{"topic": "a-topic", "error": "RuntimeError: Chromium missing"}]
+
+
+def test_cli_render_previews_exits_nonzero_when_any_topic_fails(monkeypatch, tmp_path):
+    import sys
+    from factflow import ladder_batch
+    from factflow.cli import main
+    monkeypatch.setattr(ladder_batch, "render_previews", lambda p, o: {"rendered": [], "failed": [{"topic": "x", "error": "boom"}]})
+    monkeypatch.setattr(sys, "argv", ["quantatale", "render-previews", "--output", str(tmp_path / "r.json")])
+    assert main() == 1
+    monkeypatch.setattr(ladder_batch, "render_previews", lambda p, o: {"rendered": [{"topic": "x", "duration_seconds": 1.0}], "failed": []})
+    assert main() == 0
+
+
+def test_planned_spec_is_renderable_but_never_publishable():
+    from factflow.video_render import validate_sample_spec
+    from factflow.visual_plan import plan_visuals
+    spec, problems = plan_visuals(json.loads((__import__("pathlib").Path(__file__).parent / "fixtures" / "ladder_planned.json").read_text()))
+    assert problems == []
+    validate_sample_spec(spec)
+    assert spec["publishing_enabled"] is False and spec["editorial_approved"] is False
