@@ -1,0 +1,141 @@
+"""Automatic script writer: a language model turns fetched source passages into a ladder script with a ``visuals`` block.
+
+Output follows the reference-video formula (docs/reference-videos.md, docs/script-stage.md): a hook, "But ..." problems
+each answered by a "So ..." fix that visibly changes the scene, "That's the X." names, a payoff, a callback and one
+call to action. Everything the model writes then passes the same gates as every other topic before it is accepted:
+
+1. the ladder script checks (``check_script``) and the visual plan (``plan_visuals``) must succeed;
+2. every factual sentence is tied to a verbatim quote from a fetched page, and numbers must appear in that quote
+   (``check_grounding``); the hook, callback, call to action and responsibility line are framing and need no quote;
+3. a second model pass confirms each quoted sentence is supported and nothing conflicts (``check_entailment``).
+
+The model gets one chance to repair what a gate found. These gates are automated checks, not complete fact
+verification; the result is a preview candidate and records that.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from factflow.llm_providers import AllProvidersFailed, ProviderChain
+from factflow.script_ladder import check_script, compile_script
+from factflow.topic_authoring import check_entailment, check_grounding
+from factflow.visual_plan import plan_visuals
+from factflow.workshop_worlds import world_names
+
+FRAMING_ROLES = {"hook", "callback", "cta", "responsibility"}
+MAX_REPAIRS = 1
+
+LADDER_SYSTEM = (
+    "You write a short educational video script in your OWN WORDS using ONLY the supplied source passages. Never copy phrases "
+    "and never add facts that are not in the passages. Reply with JSON only, in this shape: "
+    '{"title":"...","hook":"one everyday sentence that opens the story",'
+    '"rungs":[{"problem":"But ... (what goes wrong)","fix":{"say":"So you ... (what you add or change)","show":{"id":"<object id>","action":"add"}},'
+    '"name":"That\'s the <part>.","more":["optional extra sentence"]}],'
+    '"payoff":["the finished thing working"],"callback":"echo the hook","cta":"one personal call to action",'
+    '"responsibility":"only for health or safety topics: say a doctor or professional should be consulted",'
+    '"visuals":{"world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
+    '"claims":[{"sentence":"exact sentence text","quote":"verbatim 6+ word excerpt from a passage","source":0}]}. '
+    "Method: build the thing up one problem at a time. Every problem starts with But, every fix starts with So and must add or change one "
+    "visible object (its show.id must be a key of visuals.objects; action add or change). Name important parts with \"That's the X.\" "
+    "Write for the general public like a warm, curious friend: everyday words, one thought per sentence, no lecturing. The story decides "
+    "the length. Every sentence except the hook, callback, call to action and responsibility line needs a claim whose quote is copied "
+    "exactly from the passage with that source index. Do not state numbers unless the sentence compares situations and the number is in the quote. "
+    "Objects are simple 3D shapes in a toy-like scene; keep them few and meaningful. Do not invent sources or quotations.")
+
+
+def _system() -> str:
+    return LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names()))
+
+
+def _text(item: Any) -> str:
+    return str(item.get("say", "") if isinstance(item, dict) else item or "").strip()
+
+
+def _with_claims(item: Any, ids: list[str]) -> Any:
+    if not ids:
+        return item
+    if isinstance(item, dict):
+        return {**item, "claims": ids}
+    return {"say": str(item).strip(), "claims": ids}
+
+
+def assemble(draft: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, Any]:
+    """The model's draft as a ladder script: its quote claims become sourced ``claims`` and are attached to sentences."""
+    by_sentence: dict[str, tuple[str, dict[str, Any]]] = {}
+    claims: dict[str, Any] = {}
+    for raw in draft.get("claims") or []:
+        if not isinstance(raw, dict) or not isinstance(raw.get("source"), int) or not 0 <= raw["source"] < len(sources):
+            continue
+        cid = f"c{len(claims) + 1}"
+        claims[cid] = {"text": str(raw.get("sentence", "")).strip(), "source": sources[raw["source"]]["url"],
+                       "quote": str(raw.get("quote", "")).strip(), "publisher": sources[raw["source"]].get("publisher", "")}
+        by_sentence[" ".join(str(raw.get("sentence", "")).split()).lower()] = (cid, raw)
+
+    def ids_for(item: Any) -> list[str]:
+        hit = by_sentence.get(" ".join(_text(item).split()).lower())
+        return [hit[0]] if hit else []
+
+    script = {k: v for k, v in draft.items() if k not in ("claims", "rungs")}
+    script["claims"] = claims
+    script["rungs"] = []
+    for rung in draft.get("rungs") or []:
+        if not isinstance(rung, dict):
+            continue
+        out = dict(rung)
+        for key in ("problem", "fix", "name"):
+            if key in out:
+                out[key] = _with_claims(out[key], ids_for(out[key]))
+        if rung.get("more"):
+            out["more"] = [_with_claims(m, ids_for(m)) for m in rung["more"]]
+        script["rungs"].append(out)
+    if isinstance(draft.get("payoff"), list):
+        script["payoff"] = [_with_claims(p, ids_for(p)) for p in draft["payoff"]]
+    elif draft.get("payoff"):
+        script["payoff"] = _with_claims(draft["payoff"], ids_for(draft["payoff"]))
+    return script
+
+
+def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
+    """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
+    checked = check_script(script)
+    if checked["errors"]:
+        return [f"script: {e}" for e in checked["errors"]], {}
+    spec, problems = plan_visuals(script)
+    problems = list(problems)
+    index = {s["url"]: i for i, s in enumerate(sources)}
+    claims = script.get("claims") or {}
+    sentences = compile_script(script)
+    factual = [s for s in sentences if s["role"] not in FRAMING_ROLES]
+    entries = []
+    for s in factual:
+        cid = next((c for c in s["claims"] if c in claims), None)
+        if cid is not None and claims[cid]["source"] in index:
+            entries.append({"sentence": s["say"], "quote": claims[cid].get("quote", ""), "source": index[claims[cid]["source"]]})
+    problems += check_grounding(" ".join(s["say"] for s in factual), entries, sources)
+    if chain is not None and entries and not problems:
+        problems += check_entailment(chain, entries, sources)
+    return problems, spec
+
+
+def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
+    """Draft, gate and (once) repair a ladder script. Returns ``{"accepted", "script", "spec", "problems", "attempts"}``."""
+    passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:3500] for i, s in enumerate(sources))
+    prompt = f"Question: {question}\n\n{passages}"
+    problems: list[str] = []
+    script: dict[str, Any] = {}
+    spec: dict[str, Any] = {}
+    for attempt in range(1, MAX_REPAIRS + 2):
+        user = prompt if not problems else (prompt + "\n\nYour previous draft failed these checks. Fix every one and reply with the full JSON again:\n- "
+                                            + "\n- ".join(problems[:12]))
+        try:
+            draft = chain.complete_json(_system(), user, max_tokens=2600, temperature=0.4)
+        except AllProvidersFailed as exc:
+            return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": attempt}
+        script = assemble(draft, sources)
+        problems, spec = check_ladder(script, sources, chain)
+        if not problems:
+            spec["authored_by"] = "automated_ladder_writer"
+            spec["source_assessment"] = ("Automated gates passed: script structure, visual plan, each factual sentence tied to a verbatim source "
+                                         "quote with matching numbers, and a model entailment check. Not complete fact verification; preview only.")
+            return {"accepted": True, "script": script, "spec": spec, "problems": [], "attempts": attempt}
+    return {"accepted": False, "script": script, "spec": {}, "problems": problems, "attempts": MAX_REPAIRS + 1}

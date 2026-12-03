@@ -138,6 +138,14 @@ def build_parser() -> argparse.ArgumentParser:
     plan_parser.add_argument("script_file", help="Ladder script JSON with a 'visuals' block (see docs/script-stage.md).")
     plan_parser.add_argument("--spec-out", required=True, help="Write the planned spec here.")
 
+    write_parser = subparsers.add_parser(
+        "script-write", help="Have the language-model chain draft a ladder script from fetched source passages, gate it, and plan its visuals.")
+    write_parser.add_argument("--question", required=True, help="The topic question the video answers.")
+    write_parser.add_argument("--sources-file", required=True,
+                              help="JSON list of fetched pages: [{publisher, title, url, paragraphs: [...]}].")
+    write_parser.add_argument("--script-out", required=True, help="Write the accepted ladder script here.")
+    write_parser.add_argument("--spec-out", required=True, help="Write the planned spec (preview) here.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -244,6 +252,30 @@ def main() -> int:
             Path(args.spec_out).write_text(json.dumps(skeleton, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"Wrote spec skeleton with {len(skeleton['beats'])} caption beats: {args.spec_out}")
         print("Script is valid. Facts still need human editorial review before publication.")
+        return 0
+
+    if args.command == "script-write":
+        from factflow.ladder_writer import write_ladder
+        from factflow.llm_providers import ProviderChain
+        try:
+            sources = json.loads(Path(args.sources_file).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"SOURCES ERROR: {exc}", file=sys.stderr)
+            return 1
+        if not isinstance(sources, list) or len(sources) < 2:
+            print("SOURCES ERROR: give at least two pages from independent publishers.", file=sys.stderr)
+            return 1
+        result = write_ladder(ProviderChain(), args.question, sources)
+        if not result["accepted"]:
+            for problem in result["problems"]:
+                print(f"REJECTED: {problem}", file=sys.stderr)
+            print(f"Script not accepted after {result['attempts']} attempt(s); nothing written.", file=sys.stderr)
+            return 1
+        for path, data in ((args.script_out, result["script"]), (args.spec_out, result["spec"])):
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Accepted after {result['attempts']} attempt(s): {args.script_out}, {args.spec_out}")
+        print("Preview only: automated gates are not complete fact verification.")
         return 0
 
     if args.command == "visual-plan":
