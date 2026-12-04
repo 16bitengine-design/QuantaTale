@@ -213,7 +213,9 @@ def split_phrases(sentence: str, max_words: int = MAX_PHRASE_WORDS) -> list[str]
     from factflow.beats import _words  # the checkers count words this way, so hyphenated compounds count as several
     words = sentence.split()
     n = len(words)
-    weight = [len(_words(w)) for w in words]
+    # two checkers count words differently: the beat check splits hyphenated compounds, the caption check counts each
+    # whitespace token (even a lone dash); a phrase must satisfy both, so each token weighs the larger of the two
+    weight = [max(1, len(_words(w))) for w in words]
     total_words = sum(weight)
     if total_words <= max_words:
         return [" ".join(words)] if words else []

@@ -126,3 +126,16 @@ def test_hyphenated_words_never_push_a_caption_past_five_words():
     sentence = "A well-known, state-of-the-art, long-term plan of the ocean-going ship worked."
     phrases = split_phrases(sentence)
     assert " ".join(phrases) == sentence and all(len(_words(p)) <= 5 for p in phrases)
+
+
+def test_phrases_satisfy_both_word_counters_even_with_dashes_and_compounds():
+    from factflow.beats import _words
+    from factflow.script_ladder import split_phrases
+    from factflow.workshop_captions import _word_key
+    for sentence in ["The Moon spins once per orbit \u2014 so one side always faces us \u2014 in a locked dance.",
+                     "A tidally-locked, long-term, well-known orbit - not a coincidence - keeps it steady.",
+                     "One two three four five six seven eight nine ten eleven."]:
+        phrases = split_phrases(sentence)
+        assert " ".join(phrases) == sentence
+        for p in phrases:
+            assert len(_words(p)) <= 5 and len(p.split()) <= 5 and all(_word_key(w) is not None for w in p.split())
