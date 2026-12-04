@@ -230,3 +230,18 @@ def test_quotes_must_come_from_two_independent_groups():
     two_groups = [{"source": 0, "quote": "a"}, {"source": 1, "quote": "b"}]
     assert check_source_coverage(one_group, sources)
     assert check_source_coverage(two_groups, sources) == []
+
+
+def test_seeds_are_offered_as_subject_blocks_and_one_publisher_subjects_are_dropped():
+    from factflow.topic_authoring import seed_listing, usable_seeds
+    seeds = [
+        {"url": "https://a/1", "group": "EPA", "topic": "microwave oven"},
+        {"url": "https://a/2", "group": "NASA", "topic": "microwave oven"},
+        {"url": "https://b/1", "group": "NIH", "topic": "human eye"},
+        {"url": "https://b/2", "group": "NIH", "topic": "human eye"},
+        {"url": "https://c/1", "group": "CDC"},
+    ]
+    kept = usable_seeds(seeds)
+    assert [s["url"] for s in kept] == ["https://a/1", "https://a/2", "https://c/1"]  # the eye has one publisher group only
+    text = seed_listing(kept)
+    assert text.startswith("SUBJECT: microwave oven\n  EPA https://a/1\n  NASA https://a/2") and "SUBJECT: other\n  CDC https://c/1" in text
