@@ -24,7 +24,7 @@ def test_python_registry_and_three_js_page_list_the_same_worlds():
     assert set(re.findall(r"WORLDS\.(\w+)=\(\)=>", page)) == set(ww.world_names())
 
 
-@pytest.mark.parametrize("name", ["valley_demo", "harbour_demo", "street_demo", "rooftop_demo"])
+@pytest.mark.parametrize("name", ["valley_demo", "harbour_demo", "street_demo", "rooftop_demo", "macro_demo"])
 def test_world_fixtures_are_valid_specs(name):
     assert check_workshop_spec(json.loads((FIXTURES / f"{name}.json").read_text())) == []
 
@@ -152,3 +152,27 @@ def test_rooftop_shows_its_puddle_shrinking_and_a_skyline_in_real_chromium():
         backdrop.__exit__(None, None, None)
     assert before.tobytes() != after.tobytes()  # the puddle shrinks at the payoff
     assert before.getpixel((100, 30)) != (241, 220, 196)  # a skyline tower, not bare sky, fills the top of the frame
+
+
+def test_body_words_pick_the_macro_world():
+    assert ww.suggest_world("a nerve in your skin sends a pain signal to the muscle") == "macro"
+
+
+def test_macro_is_dark_and_shows_a_glowing_signal_in_real_chromium():
+    pytest.importorskip("PIL")
+    pytest.importorskip("playwright")
+    spec = json.loads((FIXTURES / "macro_demo.json").read_text())
+    try:
+        backdrop = WebGLBackdrop(180, 320, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        if os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            raise
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        before = backdrop.state_frame(scene_state(spec, 1.0, 10.0))
+        after = backdrop.state_frame(scene_state(spec, 9.0, 10.0))
+    finally:
+        backdrop.__exit__(None, None, None)
+    assert before.tobytes() != after.tobytes()  # the signal moves and grows
+    r, g, b = before.getpixel((90, 10))
+    assert max(r, g, b) < 40 and r >= b  # the dark red-black tissue void above the slab, not a bright sky
