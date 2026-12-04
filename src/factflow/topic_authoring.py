@@ -276,8 +276,9 @@ WRITE_SYSTEM = ("You write a short educational video script in your OWN WORDS us
 
 SEEDED_PROPOSE_SYSTEM = ("You propose evergreen educational questions about how everyday things, machines, infrastructure and the human body work: appliances (microwave, refrigerator, oven), engines (two-stroke, jet), the senses and organs (eye, ear, heart, kidney), body events (sneezing, hiccups), power and water (solar power, an electric dam, a canal), weapons and drugs explained only as mechanisms (a gun, a missile, opium, alcohol), and many more. Do NOT default to space, weather or wildlife unless the question is about a machine or the body. Each question is one video, and only pages that really cover its subject may be used. Reply with JSON only: "
                          '{"topics":[{"question":"...","category":"...","source_urls":["https://..."]}]}. '
-                         "You may ONLY use URLs from the supplied list, copied exactly. Each topic needs 2-3 URLs from DIFFERENT "
-                         "groups (the group is shown beside each URL) whose pages are about the same subject as the question. "
+                         "You may ONLY use URLs from the supplied list, copied exactly. The list is split into SUBJECT blocks: take all of a topic's "
+                         "URLs from ONE subject block, 2-3 URLs from DIFFERENT groups (the group is shown beside each URL), and write the "
+                         "question about that subject. "
                          "Before you answer, check the group label beside each URL you chose: a topic whose URLs all share one group label is "
                          "invalid and will be thrown away, so pick URLs with at least two different labels. "
                          "Skip a topic if no two pages from different groups fit it.")
@@ -304,13 +305,32 @@ def used_source_urls(specs_dir: Path) -> set[str]:
     return used
 
 
+def usable_seeds(seeds: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Seeds the writer may be offered: pages that name a subject are kept only when that subject has pages from at least two
+    different publisher groups (the writer needs independent corroboration); pages with no subject are always kept."""
+    groups: dict[str, set[str]] = {}
+    for s in seeds:
+        if s.get("topic"):
+            groups.setdefault(s["topic"], set()).add(s["group"])
+    return [s for s in seeds if not s.get("topic") or len(groups[s["topic"]]) >= 2]
+
+
+def seed_listing(seeds: list[dict[str, str]]) -> str:
+    """Seeds as subject blocks ('SUBJECT: <name>' then 'GROUP url' lines), so a topic's pages all cover one subject."""
+    blocks: dict[str, list[str]] = {}
+    for s in seeds:
+        blocks.setdefault(s.get("topic") or "other", []).append(f"  {s['group']} {s['url']}")
+    return "\n".join(f"SUBJECT: {name}\n" + "\n".join(lines) for name, lines in blocks.items())
+
+
 def propose_topics(chain: ProviderChain, existing_titles: list[str], count: int,
                    seeds: list[dict[str, str]] | None = None) -> list[dict[str, Any]]:
     avoid = "; ".join(existing_titles[-60:])
     if seeds:
-        listing = "\n".join(f"{s['group']} {s['url']}" for s in seeds)
+        seeds = usable_seeds(seeds)
+        listing = seed_listing(seeds)
         reply = chain.complete_json(SEEDED_PROPOSE_SYSTEM,
-                                    f"Propose {count} NEW topics. Do not repeat these: {avoid}\n\nAllowed pages:\n{listing}",
+                                    f"Propose {count} NEW topics, each from a DIFFERENT subject block. Do not repeat these: {avoid}\n\nAllowed pages:\n{listing}",
                                     max_tokens=1800, temperature=0.7)
         allowed = {s["url"] for s in seeds}
         topics = reply.get("topics", [])
