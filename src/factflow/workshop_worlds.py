@@ -33,12 +33,19 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (16.0, 30.0, 6.0),
         "limits": {"az": (-60.0, 60.0), "dist": (8.0, 56.0), "height": (2.5, 28.0)},  # in front of the cut face (z=4)
     },
+    "street": {
+        "label": "City street cut away to its road layers",
+        "best_for": "roads, traffic, lights, cables, pipes, signs, buildings, anything in a town or city",
+        "default_shot": (16.0, 30.0, 6.0),
+        "limits": {"az": (-60.0, 60.0), "dist": (8.0, 56.0), "height": (2.5, 28.0)},  # in front of the cut face (z=4)
+    },
 }
 
 
 # Words that point at a world. Used only when a script does not name its world; an explicit choice always wins.
 KEYWORDS: dict[str, tuple[str, ...]] = {
-    "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "road", "soil", "bedrock", "flood"),
+    "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "soil", "bedrock", "flood"),
+    "street": ("road", "street", "traffic", "city", "town", "pavement", "sidewalk", "lamp", "streetlight", "pothole", "asphalt", "junction", "crossing", "building"),
     "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),
 }
 

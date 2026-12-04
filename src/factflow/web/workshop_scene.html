@@ -73,6 +73,21 @@ WORLDS.harbour=()=>{
  for(let i=0;i<5;i++){const w=2+hash(i,5)*2,h=1.5+hash(i,6)*3;box(w,h,2,[0xc9c3b6,0xd9a79a,0xa9bccb][i%3],-30+i*4.6,h/2,-12-hash(i,2)*14)} // harbour buildings
  for(let i=0;i<5;i++){const h=2+hash(i,9)*2,k=outlined(new THREE.ConeGeometry(4+hash(i,8)*3,h,6),mat(0xa9c0c8));k.position.set(-20+i*14,h/2-.2,-52);scene.add(k)} // far hills
 };
+// street: a city block cut away at the front, so the road layers and pavement show (traffic, lights, pipes, power, signs,
+// anything in a town). Ground top is y=0 (road surface), pavements y=0.3.
+WORLDS.street=()=>{
+ const sky=0xcfe6f5;scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,70,170);
+ scene.add(new THREE.HemisphereLight(0xfff4e0,0x8a96a0,1.0));
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.0);sun.position.set(-12,18,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:70});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
+ const ZF=4,ZB=-44,D=ZF-ZB,Z0=(ZF+ZB)/2;
+ const layer=(x0,x1,y0,y1,c)=>box(x1-x0,y1-y0,D,c,(x0+x1)/2,(y0+y1)/2,Z0);
+ layer(-6,6,-0.5,0,0x4a4d55);layer(-6,6,-1.8,-0.5,0x8a8478);layer(-6,6,-4.2,-1.8,0x9a7a52);   // road: asphalt, gravel base, soil
+ for(const [x0,x1] of [[-36,-6],[6,36]]){layer(x0,x1,-0.5,0.3,0xd0ccc2);layer(x0,x1,-1.8,-0.5,0x8a8478);layer(x0,x1,-4.2,-1.8,0x9a7a52)} // pavements over the same layers
+ for(let i=0;i<9;i++)box(0.25,0.03,2.2,0xf4efe6,0,0.03,2.6-i*5);                                  // dashed centre line
+ for(const sx of [-1,1])for(let i=0;i<5;i++){const h=5+hash(i,sx+3)*9,w=4+hash(i,sx+4)*3;box(w,h,5,[0xd9b38c,0xc98f7a,0xb9c6d0,0xe3d2a8][(i+(sx>0?1:0))%4],sx*(10+w/2),h/2+0.3,-3-i*8)} // buildings
+ for(const sx of [-1,1])for(let i=0;i<4;i++){const p=outlined(new THREE.CylinderGeometry(.08,.1,3.2,6),mat(0x555a63));p.position.set(sx*5.6,1.9,2-i*9);scene.add(p);const l=outlined(new THREE.SphereGeometry(.22,8,6),mat(0xfff2b0),false);l.position.set(sx*5.6,3.6,2-i*9);scene.add(l)} // lamps
+};
 let worldBuilt=false;
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------
