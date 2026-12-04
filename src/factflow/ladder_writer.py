@@ -43,7 +43,7 @@ LADDER_SYSTEM = (
     '"cta":"<one personal call to action>","responsibility":"<health or safety topics only: say a doctor or professional should be consulted>",'
     '"visuals":{"world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
     '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]}. '
-    "Method: build the thing up one problem at a time. Each problem starts with But, each fix starts with So. A fix is a TRUE statement "
+    "Method: build the thing up one problem at a time. Each problem starts with But and each fix starts with So; both are plain statements, never questions (\"But the water has nowhere to go.\", not \"But where does the water go?\"). A fix is a TRUE statement "
     "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
     "(never \"So you add a sphere\"). The picture is carried by the fix's show: it must add or change one object, and show.id must be a key "
     "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the \"name\" field. Write for the general public like a warm, curious friend: everyday "
