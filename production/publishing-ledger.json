@@ -1102,7 +1102,7 @@
         "verification": {
           "status": "awaiting_confirmation",
           "buffer_status": "scheduled",
-          "checked_at": "2026-12-04T07:52:20+00:00"
+          "checked_at": "2026-12-04T08:16:53+00:00"
         }
       },
       "tiktok": {
@@ -1112,7 +1112,7 @@
         "verification": {
           "status": "awaiting_confirmation",
           "buffer_status": "scheduled",
-          "checked_at": "2026-12-04T07:52:20+00:00"
+          "checked_at": "2026-12-04T08:16:53+00:00"
         }
       }
     },
