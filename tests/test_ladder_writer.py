@@ -96,10 +96,25 @@ def test_a_fix_that_changes_nothing_is_rejected_by_the_planner():
 
 def test_a_factual_sentence_without_a_quote_is_rejected_but_framing_needs_none():
     bad = copy.deepcopy(DRAFT)
-    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the ballast."]
+    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the buoyant force."]
     problems, _ = check_ladder(assemble(bad, SOURCES), SOURCES)
-    assert any("no cited quote" in p and "ballast" in p for p in problems)
+    assert any("no cited quote" in p and "buoyant force" in p for p in problems)
     assert not any("hook" in p.lower() or "Send this" in p for p in problems)
+
+
+def test_a_name_sentence_needs_no_quote_when_its_label_is_in_a_passage():
+    draft = copy.deepcopy(DRAFT)
+    draft["claims"] = [c for c in draft["claims"] if c["sentence"] != "That's the ballast."]  # "ballast" is in source 1
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert problems == []
+
+
+def test_an_invented_name_is_still_refused_without_a_quote():
+    draft = copy.deepcopy(DRAFT)
+    draft["rungs"][1]["name"] = "That's the quantum keel."
+    draft["claims"] = [c for c in draft["claims"] if c["sentence"] != "That's the ballast."]
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("no cited quote" in p and "quantum keel" in p for p in problems)
 
 
 def test_no_available_model_is_reported_not_raised():
@@ -135,13 +150,13 @@ def test_cli_writes_files_only_when_accepted(monkeypatch, tmp_path, capsys):
 
 def test_repair_prompt_shows_the_previous_draft_and_groups_uncited_sentences():
     bad = copy.deepcopy(DRAFT)
-    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the ballast."]
+    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the buoyant force."]
     chain = FakeChain([bad, DRAFT])
     result = write_ladder(chain, "q", SOURCES)
     assert result["accepted"] and result["attempts"] == 2
     text = next(u for _, u in chain.calls if "edit it, do not start over" in u)
     assert "Why a heavy boat does not sink" in text            # the previous draft is included
-    assert "Sentences with no claim" in text and "ballast" in text
+    assert "Sentences with no claim" in text and "buoyant force" in text
 
 
 def test_a_second_repair_can_still_succeed():

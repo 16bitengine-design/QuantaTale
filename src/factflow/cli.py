@@ -315,7 +315,9 @@ def main() -> int:
             print(f"  note: {report['note']}")
         if report.get("error"):
             print(f"LADDER PREVIEWS ERROR: {report['error']}", file=sys.stderr)
-            return 1
+            if not report["accepted"]:
+                return 1
+            print(f"  stopped early with {len(report['accepted'])} of {args.count} accepted; the accepted previews are kept and rendered.")
         print("Previews only: nothing registered or published; gates are not complete fact verification.")
         return 0
 
