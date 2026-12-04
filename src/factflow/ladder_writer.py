@@ -14,11 +14,13 @@ verification; the result is a preview candidate and records that.
 """
 from __future__ import annotations
 
+import re
+
 from typing import Any
 
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
 from factflow.script_ladder import check_script, compile_script
-from factflow.topic_authoring import check_entailment, check_grounding
+from factflow.topic_authoring import _norm, check_entailment, check_grounding
 from factflow.visual_plan import plan_visuals
 from factflow.workshop_worlds import world_names
 
@@ -100,6 +102,13 @@ def assemble(draft: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, 
     return script
 
 
+def _is_grounded_name(sentence: dict[str, Any], corpus: str) -> bool:
+    if sentence["role"] != "name" or sentence["claims"]:
+        return False
+    label = _norm(re.sub(r"^\s*that'?s\s+(the\s+|a\s+|an\s+)?", "", sentence["say"].strip(), flags=re.I).rstrip(".!"))
+    return len(label) >= 3 and label in corpus
+
+
 def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
     """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
     checked = check_script(script)
@@ -110,7 +119,10 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
     index = {s["url"]: i for i, s in enumerate(sources)}
     claims = script.get("claims") or {}
     sentences = compile_script(script)
-    factual = [s for s in sentences if s["role"] not in FRAMING_ROLES]
+    corpus = _norm(" ".join(" ".join(src["paragraphs"]) for src in sources))
+    # A name sentence only labels the part the previous sentence just showed. It needs no quote of its own, but the
+    # label itself must appear in a source passage: an invented name is still refused.
+    factual = [s for s in sentences if s["role"] not in FRAMING_ROLES and not _is_grounded_name(s, corpus)]
     entries = []
     for s in factual:
         cid = next((c for c in s["claims"] if c in claims), None)

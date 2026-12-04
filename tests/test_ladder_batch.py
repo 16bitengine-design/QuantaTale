@@ -168,3 +168,19 @@ def test_a_proposal_from_one_seed_group_is_rejected_before_any_fetch(tmp_path):
     report = author_previews(FakeChain([one_group], [DRAFT]), load_source_registry(), tmp_path / "p", fetcher=lambda u, p: calls.append(u),
                              count=1, seeds=seeds)
     assert calls == [] and "fewer than two independent seed groups" in report["rejected"][0]["reason"]
+
+
+def test_cli_ladder_previews_keeps_partial_results_but_fails_when_nothing_was_accepted(monkeypatch, tmp_path, capsys):
+    import sys
+    from factflow import ladder_batch, llm_providers, topic_authoring
+    from factflow.cli import main
+    monkeypatch.setattr(llm_providers, "ProviderChain", lambda: type("C", (), {"failures": []})())
+    monkeypatch.setattr(topic_authoring, "load_seeds", lambda path: None)
+    argv = ["quantatale", "ladder-previews", "--count", "3", "--previews-dir", str(tmp_path / "p"), "--output", str(tmp_path / "r.json")]
+    monkeypatch.setattr(sys, "argv", argv)
+    partial = {"accepted": [{"slug": "a"}], "rejected": [], "provider_usage": {}, "error": "no model available: quota"}
+    monkeypatch.setattr(ladder_batch, "author_previews", lambda *a, **k: dict(partial))
+    assert main() == 0  # one accepted preview survives an early stop and is still rendered
+    assert "stopped early with 1 of 3" in capsys.readouterr().out
+    monkeypatch.setattr(ladder_batch, "author_previews", lambda *a, **k: {**partial, "accepted": []})
+    assert main() == 1  # nothing accepted: a real failure, never hidden
