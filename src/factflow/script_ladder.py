@@ -38,6 +38,18 @@ import math
 import re
 from typing import Any
 
+_SENSITIVE_TOPIC = re.compile(
+    r"\b(?:heart|cardiac|kidney|liver|lung|eye|eyes|ear|ears|brain|blood|artery|vein|nerve|muscle|bone|skin|stomach|disease|illness|infection|"
+    r"cancer|diabetes|medicine|medication|drug|drugs|opium|opioid|opioids|heroin|morphine|alcohol|nicotine|tobacco|caffeine|poison|toxic|"
+    r"overdose|pain|injury|sneeze|sneezing|cough|fever|allergy|vaccine|gun|guns|firearm|firearms|rifle|pistol|bullet|missile|missiles|"
+    r"weapon|weapons|explosive|bomb|radiation|nuclear|electric shock|electrocution|carbon monoxide|fire|burn)\b", re.I)
+
+
+def is_sensitive(*texts: Any) -> bool:
+    """True when a topic touches health, drugs, weapons or other safety matters, so the script needs a responsibility line."""
+    return bool(_SENSITIVE_TOPIC.search(" ".join(str(t or "") for t in texts)))
+
+
 PROBLEM_OPENERS = ("but", "yet", "until", "however")
 FIX_OPENER = "so"
 NAME_PATTERN = re.compile(r"^(?:that's|that is|those are|these are|this is|they're|it's called|we call (?:it|this|that)|meet)\b\s*(?:the |a |an )?(.+?)[.!?]*$", re.I)
