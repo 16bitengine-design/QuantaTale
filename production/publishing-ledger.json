@@ -1085,5 +1085,41 @@
       }
     },
     "scheduled_at": "2026-12-03T10:12:21.190652+00:00"
+  },
+  "qt-your-body-cools-20261204-1200": {
+    "status": "scheduled",
+    "spec": "production/specs/your-body-cools.json",
+    "due_at": "2026-12-04T12:00:00+03:00",
+    "reserved_at": "2026-12-04T07:50:04+00:00",
+    "workflow_run_id": "47292384775",
+    "slot_local": "2026-12-04 12:00",
+    "publish_timezone": "Africa/Kampala",
+    "buffer_posts": {
+      "youtube": {
+        "post_id": "6b127122cdf2d3a0413bca26",
+        "buffer_status": "scheduled",
+        "due_at": "2026-12-04T09:00:00.000Z",
+        "verification": {
+          "status": "published",
+          "buffer_status": "sent",
+          "checked_at": "2026-12-04T10:21:35+00:00",
+          "published_at": "2026-12-04T09:00:10.577Z",
+          "external_link": "https://www.youtube.com/shorts/c45NAoesCMU"
+        }
+      },
+      "tiktok": {
+        "post_id": "6b127122cdf2d3a0413bca6a",
+        "buffer_status": "scheduled",
+        "due_at": "2026-12-04T09:00:00.000Z",
+        "verification": {
+          "status": "published",
+          "buffer_status": "sent",
+          "checked_at": "2026-12-04T10:21:35+00:00",
+          "published_at": "2026-12-04T09:01:57.517Z",
+          "external_link": "https://tiktok.com/@craftmaths/video/7715371037109685505"
+        }
+      }
+    },
+    "scheduled_at": "2026-12-04T07:52:04.298652+00:00"
   }
 }
