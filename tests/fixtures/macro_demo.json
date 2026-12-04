@@ -1,0 +1,94 @@
+{
+ "world": "macro",
+ "title": "Layout fixture for the macro world (no factual claims)",
+ "narration": "A nerve fires. The signal climbs. It reaches the skin. Then the muscle moves.",
+ "theme": {
+  "accent": "#ffb347"
+ },
+ "objects": {
+  "spark": {
+   "shape": "sphere",
+   "pos": [
+    0,
+    -3.4,
+    4.5
+   ],
+   "size": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "color": "#ffd27a"
+  },
+  "pulse": {
+   "shape": "sphere",
+   "pos": [
+    7.6,
+    -0.1,
+    4.5
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "color": "#ffb347"
+  }
+ },
+ "framing": {
+  "frame_all": 0.85,
+  "distance_scale": 1.7
+ },
+ "beats": [
+  {
+   "phrase": "A nerve fires",
+   "role": "hook",
+   "object": {
+    "id": "spark",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "The signal climbs",
+   "role": "setup",
+   "object": {
+    "id": "spark",
+    "action": "change",
+    "to": {
+     "pos": [
+      7.6,
+      -0.1,
+      4.5
+     ]
+    }
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "It reaches the skin",
+   "role": "setup",
+   "object": {
+    "id": "pulse",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "Then the muscle moves",
+   "role": "payoff",
+   "object": {
+    "id": "spark",
+    "action": "change",
+    "to": {
+     "size": [
+      1.4,
+      1.4,
+      1.4
+     ]
+    }
+   },
+   "camera": "pull_back"
+  }
+ ]
+}

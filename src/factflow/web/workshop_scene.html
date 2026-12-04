@@ -108,6 +108,28 @@ WORLDS.rooftop=()=>{
  for(let i=0;i<14;i++){const x=-34+i*5.2+hash(i,3)*2,h=14+hash(i,12)*24,w=4+hash(i,13)*3;box(w,h,w,[0xc9b9a6,0xb7c4cf,0xd9a79a,0xcfcfc4][i%4],x,h/2-9,-34-hash(i,14)*28)} // skyline behind the building
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshLambertMaterial({color:0x8a8f96}));gr.rotation.x=-Math.PI/2;gr.position.y=-9.02;gr.receiveShadow=true;scene.add(gr);
 };
+// macro: a realistic illustrated close-up of tissue, cut away at the front (skin layers over fat and muscle fibres, with
+// nerve threads and a blood vessel; for the body, health, senses, cells, anything too small or too deep to see). Skin
+// surface is y=0. Smooth-shaded and dark with glowing signals, unlike the toy worlds.
+WORLDS.macro=()=>{
+ const bg=0x14070a;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,38,110);
+ scene.add(new THREE.HemisphereLight(0xffd9c8,0x3a1016,0.9));
+ const key=new THREE.DirectionalLight(0xffc9a8,1.9);key.position.set(8,14,12);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ Object.assign(key.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:50});key.shadow.bias=-0.0006;key.shadow.radius=4;scene.add(key);
+ const soft=(geo,c,o={})=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:0,...o}));m.castShadow=true;m.receiveShadow=true;scene.add(m);return m};
+ const glow=(geo,c)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c}));scene.add(m);return m};
+ const ZF=4,ZB=-10,D=ZF-ZB,Z0=(ZF+ZB)/2,X0=-10,X1=10;
+ const layer=(y0,y1,c)=>soft(new THREE.BoxGeometry(X1-X0,y1-y0,D),c).position.set(0,(y0+y1)/2,Z0);
+ layer(-0.45,0,0xe6b9a2);layer(-2.6,-0.45,0xd48f82);layer(-4.6,-2.6,0xe9cf8e);layer(-9,-4.6,0x7a1d24); // epidermis, dermis, fat, muscle
+ for(let i=0;i<22;i++){const r=.35+hash(i,1)*.15,f=soft(new THREE.CapsuleGeometry(r,X1-X0-1.4,4,12),[0x9c2a33,0xb23640,0x8a2029][i%3]);
+  f.rotation.z=Math.PI/2;f.position.set(0,-5.2-(i%4)*.95,ZF-.2-Math.floor(i/4)*.2+(i%2)*.15)}                   // muscle fibres on the cut face
+ for(let i=0;i<30;i++){const b=soft(new THREE.SphereGeometry(.35+hash(i,2)*.3,10,8),0xe6b9a2);b.scale.y=.35;b.position.set(X0+1+hash(i,3)*(X1-X0-2),.02,ZF-1-hash(i,4)*12)} // skin ridges
+ const vessel=soft(new THREE.CylinderGeometry(.5,.5,X1-X0,16),0xa3202c,{roughness:.3});vessel.rotation.z=Math.PI/2;vessel.position.set(0,-3.4,ZF-.1);
+ const nerve=(pts,c=0xffb347)=>{const cur=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));glow(new THREE.TubeGeometry(cur,40,.07,6,false),c)};
+ nerve([[-9,-6.5,4.1],[-4,-5.6,4.1],[0,-3.4,4.1],[4,-2,4.1],[7,-1.1,4.1],[7.6,-.1,4.1]]);                      // a nerve thread rising to the surface
+ nerve([[-9,-1.8,4.1],[-3,-1.5,4.1],[3,-1.7,4.1],[9,-1.4,4.1]],0xffd27a);
+ for(const [x,y,z] of [[7.6,-.1,4.1],[-3,-1.5,4.1],[3,-1.7,4.1],[0,-3.4,4.1]]){glow(new THREE.SphereGeometry(.22,10,8),0xffe2a0).position.set(x,y,z);const l=new THREE.PointLight(0xffa640,10,9);l.position.set(x,y,z+1.2);scene.add(l)} // glowing receptors
+};
 let worldBuilt=false;
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------

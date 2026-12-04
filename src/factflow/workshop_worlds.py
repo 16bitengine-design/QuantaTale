@@ -45,6 +45,12 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (16.0, 28.0, 7.0),
         "limits": {"az": (-60.0, 60.0), "dist": (8.0, 52.0), "height": (2.5, 26.0)},  # in front of the cut face (z=4)
     },
+    "macro": {
+        "label": "Realistic illustrated tissue close-up, cut away through skin, fat and muscle",
+        "best_for": "the body, skin, muscle, nerves, senses, pain, blood, cells, health and anything too small or too deep to see",
+        "default_shot": (12.0, 15.0, 4.0),
+        "limits": {"az": (-50.0, 50.0), "dist": (5.0, 34.0), "height": (1.5, 16.0)},  # in front of the cut face (z=4)
+    },
 }
 
 
@@ -53,6 +59,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "soil", "bedrock", "flood"),
     "street": ("road", "street", "traffic", "city", "town", "pavement", "sidewalk", "lamp", "streetlight", "pothole", "asphalt", "junction", "crossing", "building"),
     "rooftop": ("roof", "rooftop", "skyscraper", "antenna", "chimney", "skyline", "tower", "satellite dish", "gutter", "drain", "solar panel", "rainwater"),
+    "macro": ("skin", "muscle", "nerve", "blood", "vein", "cell", "eyelid", "tissue", "body", "organ", "bone", "heart", "brain", "pain", "touch", "immune"),
     "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),
 }
 
