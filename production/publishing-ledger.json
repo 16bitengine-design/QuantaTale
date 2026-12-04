@@ -1085,5 +1085,14 @@
       }
     },
     "scheduled_at": "2026-12-03T10:12:21.190652+00:00"
+  },
+  "qt-your-body-cools-20261204-1200": {
+    "status": "reserved",
+    "spec": "production/specs/your-body-cools.json",
+    "due_at": "2026-12-04T12:00:00+03:00",
+    "reserved_at": "2026-12-04T07:50:04+00:00",
+    "workflow_run_id": "47292384775",
+    "slot_local": "2026-12-04 12:00",
+    "publish_timezone": "Africa/Kampala"
   }
 }
