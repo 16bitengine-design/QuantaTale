@@ -65,3 +65,16 @@ Planned, each as its own small PR:
 The workshop profile renders at 30 fps, like the reference videos. Other profiles keep 24 fps. A spec may set its own whole-number
 `"fps"` from 12 to 60 (a lower rate renders faster); anything else is refused before rendering starts. The rendered video's
 metadata records the rate used.
+
+## Long videos: segmented rendering
+
+`quantatale render-segmented` renders a workshop video in independent segments so a long script never has to fit in one job:
+
+1. `prepare SPEC --output-dir D --segment-seconds 60` makes the narration once and writes `plan.json` (exact frame ranges) and `captions.srt`.
+2. `segment SPEC --output-dir D --index N` renders one segment's frames to `D/segments/seg-NNN.mp4`. A frame depends only on its time,
+   so segments can run in any order or in parallel on different machines.
+3. `join SPEC --output-dir D` checks every segment exists with exactly its planned frames, concatenates them, adds the narration and
+   runs the same quality check as the single-job render, plus an exact frame-count check.
+
+The manual `QuantaTale segmented render` workflow runs the three steps as `prepare` -> matrix of segment jobs -> `join` and uploads
+the video. Segments are encoded without B-frames so joining never shifts timestamps. Workshop profile only.

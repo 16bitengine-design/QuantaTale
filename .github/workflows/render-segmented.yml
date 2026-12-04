@@ -1,0 +1,152 @@
+name: QuantaTale segmented render
+# Renders a long workshop video as independent segments (one matrix job each) and joins them, so no single job has to hold a
+# whole documentary. Output is a preview sample: it is never published.
+on:
+  workflow_dispatch:
+    inputs:
+      spec_file:
+        description: "Workshop spec JSON in the repository."
+        required: false
+        default: "examples/videos/earth-seasons-workshop.json"
+      segment_seconds:
+        description: "Target segment length in seconds (at least 2)."
+        required: false
+        default: "60"
+  pull_request:
+    # Changes to the segmented renderer itself are proven end to end, with short segments so the matrix path is exercised.
+    paths:
+      - ".github/workflows/render-segmented.yml"
+      - "src/factflow/segmented_render.py"
+permissions:
+  contents: read
+concurrency:
+  group: quantatale-segmented-render
+  cancel-in-progress: false
+env:
+  SPEC_FILE: ${{ github.event.inputs.spec_file || 'examples/videos/earth-seasons-workshop.json' }}
+  SEGMENT_SECONDS: ${{ github.event.inputs.segment_seconds || (github.event_name == 'pull_request' && '15' || '60') }}
+jobs:
+  prepare:
+    name: Make narration and the segment plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      indexes: ${{ steps.plan.outputs.indexes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install free tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+      - name: Cache Kokoro model files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: kokoro-82m-af-heart-v1
+      - name: Install CPU-only PyTorch and QuantaTale
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,render,tts,webgl]"
+      - name: Prepare narration and plan
+        run: quantatale render-segmented prepare "$SPEC_FILE" --output-dir build/segmented --segment-seconds "$SEGMENT_SECONDS"
+      - name: List segments
+        id: plan
+        run: python -c "import json;p=json.load(open('build/segmented/plan.json'));print('indexes='+json.dumps([s['index'] for s in p['segments']]))" >> "$GITHUB_OUTPUT"
+      - name: Keep the plan and narration
+        uses: actions/upload-artifact@v4
+        with:
+          name: segmented-plan
+          path: |
+            build/segmented/plan.json
+            build/segmented/narration.wav
+            build/segmented/captions.srt
+          retention-days: 3
+  segments:
+    name: Render segment ${{ matrix.index }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        index: ${{ fromJSON(needs.prepare.outputs.indexes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install free tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+      - name: Install QuantaTale and Chromium (no speech model needed here)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,render,webgl]"
+          python -m playwright install --with-deps chromium
+      - name: Fetch the plan
+        uses: actions/download-artifact@v4
+        with:
+          name: segmented-plan
+          path: build/segmented
+      - name: Render this segment
+        run: |
+          mkdir -p build/segmented/segments
+          quantatale render-segmented segment "$SPEC_FILE" --output-dir build/segmented --index ${{ matrix.index }}
+      - name: Keep the segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.index }}
+          path: build/segmented/segments/seg-*.mp4
+          retention-days: 3
+          if-no-files-found: error
+  join:
+    name: Join segments and quality-check
+    needs: [prepare, segments]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install free tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+      - name: Install QuantaTale
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,render]"
+      - name: Fetch the plan
+        uses: actions/download-artifact@v4
+        with:
+          name: segmented-plan
+          path: build/segmented
+      - name: Fetch every segment
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: build/segmented/segments
+          merge-multiple: true
+      - name: Join and quality-check
+        run: quantatale render-segmented join "$SPEC_FILE" --output-dir build/segmented
+      - name: Upload the video
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantatale-segmented-video
+          path: |
+            build/segmented/quantatale-sample-vertical.mp4
+            build/segmented/captions.srt
+            build/segmented/thumbnail.png
+            build/segmented/sample-metadata.json
+          retention-days: 14
+          if-no-files-found: error
