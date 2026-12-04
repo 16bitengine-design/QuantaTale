@@ -58,6 +58,7 @@ def test_explicit_world_wins_over_keywords():
 def test_suggest_world_uses_keywords_and_falls_back_to_the_workshop():
     assert suggest_world("A bridge crosses the river") == "valley"
     assert suggest_world("The ship floats in the harbour") == "harbour"
+    assert suggest_world("A road with traffic lights in a city") == "street"
     assert suggest_world("How a clock works") == "workshop"
 
 
