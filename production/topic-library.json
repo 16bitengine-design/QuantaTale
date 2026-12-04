@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T22:28:19.102131+00:00",
+  "updated_at": "2026-12-04T01:52:09.325690+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -3748,6 +3748,94 @@
       "published": "Mon, 15 Jul 2019 12:27:11 Z",
       "description": "An estimated 820 million people did not have enough to eat in 2018, up from 811 million in the previous year, which is the third year of increase in a row. This underscores the immense challenge of achieving the Sustainable Development Goal of Zero Hunger by 2030, says a new edition of the annual The State of Food Security and Nutrition in the World report released today.",
       "discovered_at": "2026-12-02T22:28:19.102075+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000232",
+      "title": "America’s First Homestead Claim",
+      "url": "https://science.nasa.gov/earth/earth-observatory/americas-first-homestead-claim/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 05:01:00 +0000",
+      "description": "The rectangular grid that covers portions of the U.S. Great Plains region is partly the result of the Homestead Act of 1862.",
+      "discovered_at": "2026-12-04T01:52:09.319289+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000233",
+      "title": "APOD: 2026 December 3 – The Dragon’s Egg",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 3 – The… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. The Dragon’s […]",
+      "discovered_at": "2026-12-04T01:52:09.319376+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000234",
+      "title": "Astronaut Installs IROSA",
+      "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 15:40:36 +0000",
+      "description": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab’s available power for research and operations by more than 160kW. Image credit: CSA/Joshua Kutryk",
+      "discovered_at": "2026-12-04T01:52:09.319431+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000235",
+      "title": "Curiosity Blog, Sols 5077-5083: Investigating the Layers",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5077-5083-investigating-the-layers/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 07:12:31 +0000",
+      "description": "Written by Amelie Roberts, Research Scientist at Johns Hopkins University Earth planning date: Friday, Nov. 19, 2026 This week, Curiosity dedicated a large portion of its dedicated science time to image these beautifully striped buttes towering hundreds of meters above the rover. Our observations included a 360-degree Mastcam panorama providing broader context of the buttes […]",
+      "discovered_at": "2026-12-04T01:52:09.319493+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000236",
+      "title": "Curiosity Blog, Sols 5084–5090: A Thanksgiving Plan Overflowing With Great Science",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5084-5090-a-thanksgiving-plan-overflowing-with-great-science/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 07:56:43 +0000",
+      "description": "Written by Catherine O’Connell-Cooper, Research Scientist, APXS Strategic Planner and Payload Uplink/Downlink Lead, University New Brunswick, NB, Canada Earth planning date: Monday, Nov. 23, 2026 This Thursday, our American colleagues will celebrate Thanksgiving, a chance to stop, relax with friends and family, and to give thanks for the year so far. The MSL team certainly […]",
+      "discovered_at": "2026-12-04T01:52:09.319553+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000237",
+      "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+      "url": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 18:00:00 +0000",
+      "description": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with the work at the halfway point, NASA is entering a new phase of its push to bring the technology to market as quickly as possible. When it launched roughly five years […]",
+      "discovered_at": "2026-12-04T01:52:09.319655+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000238",
+      "title": "I Am Artemis: Patricia Ortiz",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 17:00:00 +0000",
+      "description": "When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmospheric entry, helping improve astronaut safety for future missions. Ortiz is acting chief of Space Projects and Partnerships at NASA’s Armstrong Flight […]",
+      "discovered_at": "2026-12-04T01:52:09.319707+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000239",
+      "title": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+      "url": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+      "publisher_id": "NASA",
+      "published": "Thu, 03 Dec 2026 19:27:00 +0000",
+      "description": "When water is scarce, knowing exactly how it’s been used can make all the difference.",
+      "discovered_at": "2026-12-04T01:52:09.319744+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
