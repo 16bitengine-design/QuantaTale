@@ -161,6 +161,14 @@ def build_parser() -> argparse.ArgumentParser:
     render_previews_parser.add_argument("--output-dir", default="build/preview-videos", help="Where each topic's video goes.")
     render_previews_parser.add_argument("--output", default="build/render-previews.json", help="JSON report path.")
 
+    seg_parser = subparsers.add_parser(
+        "render-segmented", help="Render a long workshop video in independent segments: prepare, segment N, join.")
+    seg_parser.add_argument("step", choices=["prepare", "segment", "join"], help="prepare: narration + plan; segment: one segment; join: assemble.")
+    seg_parser.add_argument("spec_file", help="Workshop spec JSON.")
+    seg_parser.add_argument("--output-dir", required=True, help="Working and output folder shared by all three steps.")
+    seg_parser.add_argument("--segment-seconds", type=float, default=60.0, help="Target segment length for 'prepare' (at least 2).")
+    seg_parser.add_argument("--index", type=int, default=None, help="Segment number for 'segment'.")
+
     stock_parser = subparsers.add_parser("topic-stock", help="Report never-used publishable topics.")
     stock_parser.add_argument("--library", default="production/topic-library.json")
     stock_parser.add_argument("--ledger", default="production/publishing-ledger.json")
@@ -506,6 +514,30 @@ def main() -> int:
         print(f"Status report: {output_path}")
         if report["needs_replenishment"]:
             print("WARNING: approved topic reserve is below target; editorial review and approval are required.")
+        return 0
+
+    if args.command == "render-segmented":
+        from factflow import segmented_render as seg
+        try:
+            if args.step == "prepare":
+                plan = seg.prepare(args.spec_file, args.output_dir, args.segment_seconds)
+                print(f"Prepared {len(plan['segments'])} segment(s), {plan['frame_count']} frames at {plan['fps']} fps "
+                      f"({plan['duration']:.1f} s).")
+            elif args.step == "segment":
+                if args.index is None:
+                    print("SEGMENT RENDER ERROR: --index is required for the 'segment' step.", file=sys.stderr)
+                    return 1
+                done = seg.render_segment(args.spec_file, args.output_dir, args.index)
+                print(f"Rendered segment {done['segment']}: {done['frames']} frames.")
+            else:
+                done = seg.join(args.spec_file, args.output_dir)
+                print("SEGMENTED VIDEO JOINED AND QUALITY-CHECKED")
+                print(f"Video: {done['video']}")
+                print(f"Duration: {done['duration_seconds']} seconds in {done['segments']} segment(s), {done['frames']} frames at {done['fps']} fps")
+                print("Preview sample only; not approved for publication.")
+        except (OSError, json.JSONDecodeError, ValueError, RuntimeError) as exc:
+            print(f"SEGMENTED RENDER ERROR: {exc}", file=sys.stderr)
+            return 1
         return 0
 
     if args.command == "render-sample":
