@@ -1,0 +1,105 @@
+{
+ "world": "rooftop",
+ "title": "Layout fixture for the rooftop world (no factual claims)",
+ "narration": "A flat roof collects rain. But the water has nowhere to go. So you add a drain pipe. Now the roof stays dry.",
+ "theme": {
+  "accent": "#e07a3f"
+ },
+ "objects": {
+  "puddle": {
+   "shape": "box",
+   "pos": [
+    0,
+    0.08,
+    -4
+   ],
+   "size": [
+    9,
+    0.16,
+    6
+   ],
+   "color": "#4aa3d6"
+  },
+  "drain": {
+   "shape": "cylinder",
+   "pos": [
+    6,
+    0.5,
+    -1
+   ],
+   "size": [
+    0.9,
+    1.0,
+    0.9
+   ],
+   "color": "#555a63"
+  }
+ },
+ "framing": {
+  "frame_all": 0.8,
+  "distance_scale": 2.0
+ },
+ "beats": [
+  {
+   "phrase": "A flat roof collects rain",
+   "role": "hook",
+   "object": {
+    "id": "puddle",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "But the water has",
+   "role": "setup",
+   "object": {
+    "id": "puddle",
+    "action": "hold"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "nowhere to go",
+   "role": "problem",
+   "object": {
+    "id": "puddle",
+    "action": "hold"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "So you add a",
+   "role": "solution",
+   "object": {
+    "id": "drain",
+    "action": "add"
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "drain pipe",
+   "role": "setup",
+   "object": {
+    "id": "drain",
+    "action": "hold"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "Now the roof stays dry",
+   "role": "payoff",
+   "object": {
+    "id": "puddle",
+    "action": "change",
+    "to": {
+     "size": [
+      2,
+      0.05,
+      1.5
+     ]
+    }
+   },
+   "camera": "pull_back"
+  }
+ ]
+}

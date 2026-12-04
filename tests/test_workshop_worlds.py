@@ -24,7 +24,7 @@ def test_python_registry_and_three_js_page_list_the_same_worlds():
     assert set(re.findall(r"WORLDS\.(\w+)=\(\)=>", page)) == set(ww.world_names())
 
 
-@pytest.mark.parametrize("name", ["valley_demo", "harbour_demo", "street_demo"])
+@pytest.mark.parametrize("name", ["valley_demo", "harbour_demo", "street_demo", "rooftop_demo"])
 def test_world_fixtures_are_valid_specs(name):
     assert check_workshop_spec(json.loads((FIXTURES / f"{name}.json").read_text())) == []
 
@@ -129,3 +129,26 @@ def test_street_shows_its_cars_and_cone_in_real_chromium():
     assert before.tobytes() != after.tobytes()  # the cone appears and the car moves
     r, g, b = before.getpixel((110, 155))  # the road band beside the car
     assert max(r, g, b) < 90 and abs(r - b) < 20  # neutral dark asphalt, not sky, grass or a workshop floor
+
+
+def test_roof_and_drain_words_pick_the_rooftop():
+    assert ww.suggest_world("rain collects on a flat roof until a drain carries it away") == "rooftop"
+
+
+def test_rooftop_shows_its_puddle_shrinking_and_a_skyline_in_real_chromium():
+    pytest.importorskip("PIL")
+    pytest.importorskip("playwright")
+    spec = json.loads((FIXTURES / "rooftop_demo.json").read_text())
+    try:
+        backdrop = WebGLBackdrop(180, 320, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        if os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            raise
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        before = backdrop.state_frame(scene_state(spec, 1.0, 12.0))
+        after = backdrop.state_frame(scene_state(spec, 11.5, 12.0))
+    finally:
+        backdrop.__exit__(None, None, None)
+    assert before.tobytes() != after.tobytes()  # the puddle shrinks at the payoff
+    assert before.getpixel((100, 30)) != (241, 220, 196)  # a skyline tower, not bare sky, fills the top of the frame
