@@ -59,3 +59,9 @@ Done:
 Planned, each as its own small PR:
 7. Outro card template (optional; it is part of the video, not extra branding).
 8. After human review of the pilot, switch the default for eligible topics in `choose_visual_style` (the safety carve-out above stays).
+
+## Frame rate
+
+The workshop profile renders at 30 fps, like the reference videos. Other profiles keep 24 fps. A spec may set its own whole-number
+`"fps"` from 12 to 60 (a lower rate renders faster); anything else is refused before rendering starts. The rendered video's
+metadata records the rate used.

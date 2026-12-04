@@ -137,6 +137,7 @@ def test_full_render_loop_with_stand_in_audio_produces_a_checked_video(tmp_path,
     monkeypatch.setattr(video_render, "WIDTH", 270)
     monkeypatch.setattr(video_render, "HEIGHT", 480)
     monkeypatch.setattr(video_render, "FPS", 4)
+    monkeypatch.setattr(video_render, "WORKSHOP_FPS", 4)
 
     def fake_audio(text, path, voice="af_heart", **_):
         spans, t = [], 0.0
@@ -157,6 +158,24 @@ def test_full_render_loop_with_stand_in_audio_produces_a_checked_video(tmp_path,
         raise
     meta = json.loads(Path(result["metadata"]).read_text())
     assert meta["visual_profile"] == "warm_workshop_low_poly_v1" and "workshop" in meta["animation"]
+    assert meta["fps"] == 4 and result["fps"] == 4
     srt = Path(result["captions"]).read_text()
     assert "But that idea is incorrect" in srt and max(len(l.split()) for l in srt.splitlines() if l and not l[0].isdigit()) <= 5
     assert Path(result["video"]).stat().st_size > 0
+
+
+def test_frame_rate_defaults_to_thirty_for_the_workshop_and_can_be_set_per_spec():
+    assert video_render.fps_for({"visual_profile": video_render.WORKSHOP_PROFILE}) == 30
+    assert video_render.fps_for({"visual_profile": "sky_blue_v1"}) == video_render.FPS == 24
+    assert video_render.fps_for({"visual_profile": video_render.WORKSHOP_PROFILE, "fps": 24}) == 24
+    assert video_render.fps_for({"fps": 60}) == 60
+
+
+@pytest.mark.parametrize("bad", [0, 5, 61, 29.97, "30", True, -30])
+def test_an_unusable_frame_rate_is_refused_before_rendering(bad):
+    with pytest.raises(ValueError, match="fps must be a whole number"):
+        video_render.fps_for({"fps": bad})
+    spec = json.loads(json.dumps(PILOT))
+    spec["fps"] = bad
+    with pytest.raises(ValueError, match="fps must be"):
+        video_render.validate_sample_spec(spec)

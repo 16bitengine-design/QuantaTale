@@ -21,6 +21,8 @@ from typing import Any
 from .production_standards import PRODUCTION_STANDARDS, validate_production_voice
 
 WIDTH, HEIGHT, FPS = 720, 1280, 24
+WORKSHOP_FPS = 30  # the reference videos run at 30 fps; a spec may set its own "fps" (12 to 60)
+MIN_FPS, MAX_FPS = 12, 60
 NAVY = (4, 10, 28)
 CYAN = (73, 226, 255)
 BLUE = (63, 142, 255)
@@ -38,6 +40,7 @@ def validate_sample_spec(spec: dict[str, Any]) -> None:
     visual_profile = spec.get("visual_profile", "sky_blue_v1")
     if visual_profile not in {"sky_blue_v1", "sunset_red_v1", "holographic_science_v1", "lowpoly_diorama_v1", WORKSHOP_PROFILE}:
         raise ValueError(f"No renderer exists for visual profile {visual_profile!r}; refusing to reuse an unrelated storyboard.")
+    fps_for(spec)  # refuses an unusable frame rate before any work starts
     for field in ("title", "narration", "sources"):
         if field not in spec:
             raise ValueError(f"Sample specification is missing '{field}'.")
@@ -299,6 +302,16 @@ def _cue_at(spec: dict[str, Any], spans: list[tuple[float, float]] | None, secon
     return None, 0.0
 
 
+def fps_for(spec: dict[str, Any]) -> int:
+    """Frame rate for a spec: its own whole-number ``fps`` (12 to 60), else 30 for the workshop profile, else the legacy 24."""
+    chosen = spec.get("fps")
+    if chosen is not None:
+        if isinstance(chosen, bool) or not isinstance(chosen, int) or not MIN_FPS <= chosen <= MAX_FPS:
+            raise ValueError(f"fps must be a whole number from {MIN_FPS} to {MAX_FPS}, got {chosen!r}.")
+        return chosen
+    return WORKSHOP_FPS if spec.get("visual_profile") == WORKSHOP_PROFILE else FPS
+
+
 def _draw_workshop_frame(spec: dict[str, Any], seconds: float, duration: float,
                          spans: list[tuple[float, float]], backdrop: Any, fonts: dict[str, Any] | None = None) -> Any:
     """One frame of the warm workshop: 3D scene, optional topic overlays, caption. No other text, ever."""
@@ -388,11 +401,12 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
 
     rng = random.Random(20261114)
     stars = [(rng.randrange(20, WIDTH-20), rng.randrange(190, HEIGHT-80), rng.choice((1, 1, 2))) for _ in range(95)]
-    frame_count = math.ceil(duration * FPS)
+    fps = fps_for(spec)
+    frame_count = math.ceil(duration * fps)
     ffmpeg_command = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
-        "-s:v", f"{WIDTH}x{HEIGHT}", "-r", str(FPS), "-i", "-",
+        "-s:v", f"{WIDTH}x{HEIGHT}", "-r", str(fps), "-i", "-",
         "-i", str(audio_path), "-map", "0:v:0", "-map", "1:a:0",
         "-frames:v", str(frame_count), "-c:v", "libx264", "-preset", "veryfast",
         "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
@@ -403,13 +417,13 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
     try:
         assert process.stdin is not None
         for frame_index in range(frame_count):
-            seconds = frame_index / FPS
+            seconds = frame_index / fps
             caption = next((text for start, end, text in segments if start <= seconds < end), segments[-1][2])
             if workshop:
                 frame = _draw_workshop_frame(spec, seconds, duration, beat_times, web_scene)
             else:
                 frame = _draw_frame(spec, seconds, duration, caption, fonts, stars, backdrop, _cue_at(spec, spans, seconds, duration))
-            if frame_index == min(frame_count - 1, FPS):
+            if frame_index == min(frame_count - 1, fps):
                 frame.save(thumbnail_path, format="PNG", optimize=True)
             process.stdin.write(frame.tobytes())
         process.stdin.close()
@@ -452,7 +466,7 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
         "format": "vertical_9_16",
         "width": WIDTH,
         "height": HEIGHT,
-        "fps": FPS,
+        "fps": fps,
         "duration_seconds": round(encoded_duration, 3),
         "video_codec": video_stream.get("codec_name"),
         "audio_codec": audio_stream.get("codec_name"),
@@ -487,5 +501,5 @@ def render_sample_video(spec_path: str | Path, output_dir: str | Path) -> dict[s
         "size_bytes": video_path.stat().st_size,
         "width": WIDTH,
         "height": HEIGHT,
-        "fps": FPS,
+        "fps": fps,
     }
