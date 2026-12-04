@@ -315,6 +315,23 @@ def usable_seeds(seeds: list[dict[str, str]]) -> list[dict[str, str]]:
     return [s for s in seeds if not s.get("topic") or len(groups[s["topic"]]) >= 2]
 
 
+def complete_subject_groups(urls: list[str], seeds: list[dict[str, str]]) -> list[str]:
+    """If a proposal's pages share one publisher group, add one page of the same subject from a different group.
+
+    The pages in a subject block are all on that subject by construction, so this only repairs the model's pick; the writer
+    still has to ground every sentence in a quote from the pages, so an unhelpful page cannot add an unsupported claim.
+    """
+    by_url = {s["url"]: s for s in seeds}
+    picked = [by_url[u] for u in urls if u in by_url]
+    topics = [p["topic"] for p in picked if p.get("topic")]
+    if not picked or not topics or len({p["group"] for p in picked}) >= 2:
+        return urls
+    subject = max(set(topics), key=topics.count)
+    taken = {p["group"] for p in picked}
+    extra = next((s for s in seeds if s.get("topic") == subject and s["group"] not in taken), None)
+    return urls + [extra["url"]] if extra else urls
+
+
 def seed_listing(seeds: list[dict[str, str]]) -> str:
     """Seeds as subject blocks ('SUBJECT: <name>' then 'GROUP url' lines), so a topic's pages all cover one subject."""
     blocks: dict[str, list[str]] = {}
@@ -336,7 +353,7 @@ def propose_topics(chain: ProviderChain, existing_titles: list[str], count: int,
         topics = reply.get("topics", [])
         for t in topics:
             if isinstance(t, dict) and isinstance(t.get("source_urls"), list):
-                t["source_urls"] = [u for u in t["source_urls"] if u in allowed]
+                t["source_urls"] = complete_subject_groups([u for u in t["source_urls"] if u in allowed], seeds)
         return [t for t in topics if isinstance(t, dict) and t.get("question") and isinstance(t.get("source_urls"), list)]
     reply = chain.complete_json(PROPOSE_SYSTEM, f"Propose {count} NEW topics. Do not repeat these: {avoid}", max_tokens=1500, temperature=0.8)
     topics = reply.get("topics", [])

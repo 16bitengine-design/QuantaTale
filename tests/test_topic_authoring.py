@@ -245,3 +245,12 @@ def test_seeds_are_offered_as_subject_blocks_and_one_publisher_subjects_are_drop
     assert [s["url"] for s in kept] == ["https://a/1", "https://a/2", "https://c/1"]  # the eye has one publisher group only
     text = seed_listing(kept)
     assert text.startswith("SUBJECT: microwave oven\n  EPA https://a/1\n  NASA https://a/2") and "SUBJECT: other\n  CDC https://c/1" in text
+
+
+def test_a_one_publisher_pick_gets_a_second_group_from_the_same_subject():
+    from factflow.topic_authoring import complete_subject_groups
+    seeds = [{"url": "u1", "group": "NIH", "topic": "kidney"}, {"url": "u2", "group": "NIH", "topic": "kidney"},
+             {"url": "u3", "group": "CDC", "topic": "kidney"}, {"url": "u4", "group": "EPA", "topic": "solar"}]
+    assert complete_subject_groups(["u1", "u2"], seeds) == ["u1", "u2", "u3"]  # a CDC kidney page is added
+    assert complete_subject_groups(["u1", "u3"], seeds) == ["u1", "u3"]  # already two groups
+    assert complete_subject_groups(["u4"], seeds) == ["u4"]  # no other group for that subject: left as is
