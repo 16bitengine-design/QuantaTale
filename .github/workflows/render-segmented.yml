@@ -12,6 +12,11 @@ on:
         description: "Target segment length in seconds (at least 2)."
         required: false
         default: "60"
+  pull_request:
+    # Changes to the segmented renderer itself are proven end to end, with short segments so the matrix path is exercised.
+    paths:
+      - ".github/workflows/render-segmented.yml"
+      - "src/factflow/segmented_render.py"
 permissions:
   contents: read
 concurrency:
@@ -19,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 env:
   SPEC_FILE: ${{ github.event.inputs.spec_file || 'examples/videos/earth-seasons-workshop.json' }}
-  SEGMENT_SECONDS: ${{ github.event.inputs.segment_seconds || '60' }}
+  SEGMENT_SECONDS: ${{ github.event.inputs.segment_seconds || (github.event_name == 'pull_request' && '15' || '60') }}
 jobs:
   prepare:
     name: Make narration and the segment plan
