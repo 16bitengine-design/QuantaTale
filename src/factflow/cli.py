@@ -154,6 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     previews_parser.add_argument("--registry", default=None, help="Optional publisher registry JSON.")
     previews_parser.add_argument("--seeds", default="production/source-seeds.json", help="Verified source pages the writer may use.")
     previews_parser.add_argument("--output", default="build/ladder-previews.json", help="JSON report path.")
+    previews_parser.add_argument("--seen-file", default=None, help="JSON list of titles from earlier runs (read, then extended with this run's accepted titles) so topics are not repeated across runs.")
 
     render_previews_parser = subparsers.add_parser(
         "render-previews", help="Render every preview topic's spec to a narrated vertical video (preview samples only).")
@@ -193,6 +194,24 @@ def build_parser() -> argparse.ArgumentParser:
     render_parser.add_argument("--output-dir", default="build/sample-video", help="Directory for MP4 and sidecar files.")
 
     return parser
+
+
+def _load_seen(path: str | None) -> set[str]:
+    if not path:
+        return set()
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {str(t) for t in data} if isinstance(data, list) else set()
+
+
+def _save_seen(path: str | None, seen: set[str], accepted: list[dict]) -> None:
+    if not path:
+        return
+    titles = seen | {str(a.get("title", "")) for a in accepted if a.get("title")}
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(sorted(titles), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -299,8 +318,9 @@ def main() -> int:
             registry = load_source_registry(args.registry) if args.registry else load_source_registry()
             chain = ProviderChain()
             existing = {str(i.get("title", "")).replace("| QuantaTale", "").strip() for i in library.get("production_specs", [])}
+            seen = _load_seen(args.seen_file)
             report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
-                                     existing_titles=existing)
+                                     existing_titles=existing | seen)
             report["provider_failures"] = chain.failures[:40]
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             print(f"LADDER PREVIEWS ERROR: {exc}", file=sys.stderr)
@@ -308,6 +328,7 @@ def main() -> int:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        _save_seen(args.seen_file, seen, report["accepted"])
         print(f"Accepted {len(report['accepted'])}, rejected {len(report['rejected'])}; providers used: {report['provider_usage']}")
         for item in report["rejected"]:
             print(f"  rejected: {item['question'][:70]} -> {item['reason'][:160]}")

@@ -184,3 +184,25 @@ def test_cli_ladder_previews_keeps_partial_results_but_fails_when_nothing_was_ac
     assert "stopped early with 1 of 3" in capsys.readouterr().out
     monkeypatch.setattr(ladder_batch, "author_previews", lambda *a, **k: {**partial, "accepted": []})
     assert main() == 1  # nothing accepted: a real failure, never hidden
+
+
+def test_cli_seen_file_carries_titles_across_runs(monkeypatch, tmp_path):
+    import sys
+    from factflow import ladder_batch, llm_providers, topic_authoring
+    from factflow.cli import main
+    seen_file = tmp_path / "seen.json"
+    seen_file.write_text(json.dumps(["Ocean swings like a pendulum"]))
+    got = {}
+
+    def fake_author(chain, registry, previews_dir, **kwargs):
+        got["existing"] = kwargs["existing_titles"]
+        return {"accepted": [{"title": "Volcanoes explode"}], "rejected": [], "provider_usage": {}}
+
+    monkeypatch.setattr(llm_providers, "ProviderChain", lambda: type("C", (), {"failures": []})())
+    monkeypatch.setattr(topic_authoring, "load_seeds", lambda path: None)
+    monkeypatch.setattr(ladder_batch, "author_previews", fake_author)
+    monkeypatch.setattr(sys, "argv", ["quantatale", "ladder-previews", "--previews-dir", str(tmp_path / "p"),
+                                      "--output", str(tmp_path / "r.json"), "--seen-file", str(seen_file)])
+    assert main() == 0
+    assert "Ocean swings like a pendulum" in got["existing"]  # earlier runs' titles are avoided
+    assert json.loads(seen_file.read_text()) == ["Ocean swings like a pendulum", "Volcanoes explode"]  # and this run's are remembered
