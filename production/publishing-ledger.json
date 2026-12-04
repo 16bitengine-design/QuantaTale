@@ -1123,7 +1123,7 @@
     "scheduled_at": "2026-12-04T07:52:04.298652+00:00"
   },
   "qt-your-heart-keeps-20261204-2015": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/your-heart-keeps.json",
     "due_at": "2026-12-04T20:15:03+03:00",
     "reserved_at": "2026-12-04T16:55:03+00:00",
@@ -1148,6 +1148,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-04T16:57:09.842932+00:00"
   }
 }
