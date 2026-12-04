@@ -39,6 +39,12 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (16.0, 30.0, 6.0),
         "limits": {"az": (-60.0, 60.0), "dist": (8.0, 56.0), "height": (2.5, 28.0)},  # in front of the cut face (z=4)
     },
+    "rooftop": {
+        "label": "Rooftop against a skyline, cut away to the roof layers",
+        "best_for": "roofs, rain and drains, antennas, tanks, solar panels, wind, heat, skyscrapers, anything high up in a city",
+        "default_shot": (16.0, 28.0, 7.0),
+        "limits": {"az": (-60.0, 60.0), "dist": (8.0, 52.0), "height": (2.5, 26.0)},  # in front of the cut face (z=4)
+    },
 }
 
 
@@ -46,6 +52,7 @@ WORLDS: dict[str, dict[str, Any]] = {
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "soil", "bedrock", "flood"),
     "street": ("road", "street", "traffic", "city", "town", "pavement", "sidewalk", "lamp", "streetlight", "pothole", "asphalt", "junction", "crossing", "building"),
+    "rooftop": ("roof", "rooftop", "skyscraper", "antenna", "chimney", "skyline", "tower", "satellite dish", "gutter", "drain", "solar panel", "rainwater"),
     "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),
 }
 
