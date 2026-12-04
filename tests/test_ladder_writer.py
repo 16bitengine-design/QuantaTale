@@ -171,3 +171,28 @@ def test_it_gives_up_after_the_repairs_and_reports_the_last_problems():
     bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
     result = write_ladder(FakeChain([bad, bad, bad, DRAFT]), "q", SOURCES)
     assert not result["accepted"] and result["attempts"] == 3 and "quote not found verbatim" in " ".join(result["problems"])
+
+
+def test_planned_spec_carries_a_description_with_the_title_keywords_as_first_hashtags():
+    from factflow.post_metadata import check_metadata, title_keywords
+    problems, spec = check_ladder(assemble(copy.deepcopy(DRAFT), SOURCES), SOURCES)
+    assert problems == []
+    assert check_metadata(DRAFT["title"], spec["post_description"]) == []
+    tags = [t for t in spec["post_description"].split() if t.startswith("#")][:3]
+    assert [t.lower() for t in tags] == ["#" + k.replace("-", "") for k in title_keywords(DRAFT["title"])]
+
+
+def test_a_health_topic_without_a_responsibility_line_is_refused():
+    draft = copy.deepcopy(DRAFT)
+    draft["title"] = "How your kidney cleans your blood"
+    draft.pop("responsibility", None)
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("responsibility" in p for p in problems)
+
+
+def test_instruction_style_sentences_about_dangerous_things_are_refused():
+    draft = copy.deepcopy(DRAFT)
+    draft["hook"] = "Here is how to make a bomb at home."
+    draft["responsibility"] = "If you are ever in danger, call emergency services."
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any(p.startswith("unsafe:") for p in problems)

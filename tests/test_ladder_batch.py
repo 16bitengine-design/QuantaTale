@@ -206,3 +206,27 @@ def test_cli_seen_file_carries_titles_across_runs(monkeypatch, tmp_path):
     assert main() == 0
     assert "Ocean swings like a pendulum" in got["existing"]  # earlier runs' titles are avoided
     assert json.loads(seen_file.read_text()) == ["Ocean swings like a pendulum", "Volcanoes explode"]  # and this run's are remembered
+
+
+def test_cli_probe_seeds_reports_usable_thin_and_failed_pages(monkeypatch, tmp_path, capsys):
+    import sys
+    from factflow import topic_authoring
+    from factflow.cli import main
+    candidates = tmp_path / "c.json"
+    candidates.write_text(json.dumps({"urls": ["https://a.example/good", "https://a.example/thin", "https://a.example/bad"]}))
+    pages = {"https://a.example/good": {"group": "NIH", "paragraphs": ["x" * 400] * 6},
+             "https://a.example/thin": {"group": "NIH", "paragraphs": ["short"]}}
+
+    def fake(url, registry, why=None, **kwargs):
+        if url in pages:
+            return {**pages[url], "publisher": "P"}
+        why.append("not found")
+        return None
+
+    monkeypatch.setattr(topic_authoring, "fetch_passages", fake)
+    out = tmp_path / "o.json"
+    monkeypatch.setattr(sys, "argv", ["quantatale", "probe-seeds", "--candidates", str(candidates), "--output", str(out)])
+    assert main() == 0
+    text = capsys.readouterr().out
+    assert "OK   https://a.example/good" in text and "THIN https://a.example/thin" in text and "FAIL https://a.example/bad" in text
+    assert [r["ok"] for r in json.loads(out.read_text())] == [True, False, False]

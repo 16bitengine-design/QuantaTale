@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from factflow.post_metadata import post_fields
 from factflow.video_render import WORKSHOP_PROFILE
 from factflow.script_ladder import check_script, compile_script, narration_text, skeleton_spec
 from factflow.workshop import check_workshop_spec
@@ -44,6 +45,17 @@ def _show_problems(script: dict[str, Any], sentences: list[dict[str, Any]], obje
         elif sentence["role"] == "fix" and show.get("action", "change") not in ("add", "change"):
             problems.append(f"{where}: a fix must add or change an object, not '{show.get('action')}'.")
     return problems
+
+
+def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
+    hook = script.get("hook")
+    summary = hook.get("say", "") if isinstance(hook, dict) else str(hook or "")
+    sources: list[tuple[str, str]] = []
+    for claim in (script.get("claims") or {}).values():
+        pair = (str(claim.get("publisher", "")), str(claim.get("source", "")))
+        if pair[1] and pair not in sources:
+            sources.append(pair)
+    return post_fields(str(script.get("title", "")), summary, sources)
 
 
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
@@ -102,4 +114,5 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 editorial_status="preview_sample_for_quality_review")
     if visuals.get("framing"):
         spec["framing"] = visuals["framing"]
+    spec.update(_post_fields(script))
     return spec, check_workshop_spec(spec)

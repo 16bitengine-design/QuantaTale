@@ -114,6 +114,12 @@ def build_parser() -> argparse.ArgumentParser:
                                help="Publishing ledger; topics listed there are locked and cannot be rewritten.")
     ingest_parser.add_argument("--output", default="build/draft-ingest.json")
 
+    seeds_probe = subparsers.add_parser("probe-seeds", help="Fetch candidate source pages and report which yield usable text.")
+    seeds_probe.add_argument("--candidates", default="production/seed-candidates.json")
+    seeds_probe.add_argument("--output", default="build/seed-probe.json")
+    seeds_probe.add_argument("--registry", default=None)
+    seeds_probe.add_argument("--min-paragraphs", type=int, default=5)
+    seeds_probe.add_argument("--min-chars", type=int, default=1500)
     probe_parser = subparsers.add_parser("source-text", help="Print the paragraphs the evidence gates would see for page URLs.")
     probe_parser.add_argument("urls", nargs="+")
     probe_parser.add_argument("--registry", default=None)
@@ -402,6 +408,27 @@ def main() -> int:
                 rewrite.append(path.stem)
         print(f"Sentences hard for a general audience: {total}")
         print(f"Topics to rewrite for a friendlier, slower pace: {len(rewrite)}")
+        return 0
+
+    if args.command == "probe-seeds":
+        from factflow.topic_authoring import fetch_passages
+        registry = load_source_registry(args.registry) if args.registry else load_source_registry()
+        urls = json.loads(Path(args.candidates).read_text(encoding="utf-8"))["urls"]
+        results = []
+        for url in urls:
+            why: list[str] = []
+            page = fetch_passages(url, registry, why=why)
+            if page is None:
+                results.append({"url": url, "ok": False, "why": " | ".join(why)[:200]})
+                print(f"FAIL {url}: {results[-1]['why']}")
+                continue
+            chars = sum(len(p) for p in page["paragraphs"])
+            usable = len(page["paragraphs"]) >= args.min_paragraphs and chars >= args.min_chars
+            results.append({"url": url, "ok": usable, "group": page["group"], "paragraphs": len(page["paragraphs"]), "chars": chars})
+            print(f"{'OK  ' if usable else 'THIN'} {url} group={page['group']} paragraphs={len(page['paragraphs'])} chars={chars}")
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.output).write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+        print(f"{sum(r['ok'] for r in results)} of {len(results)} pages usable")
         return 0
 
     if args.command == "source-text":

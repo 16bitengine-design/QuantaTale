@@ -19,11 +19,15 @@ import re
 from typing import Any
 
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
-from factflow.script_ladder import check_script, compile_script
+from factflow.post_metadata import check_metadata
+from factflow.script_ladder import check_script, compile_script, is_sensitive, narration_text
 from factflow.topic_authoring import _norm, check_entailment, check_grounding
 from factflow.visual_plan import plan_visuals
 from factflow.workshop_worlds import world_names
 
+UNSAFE_HOWTO = re.compile(
+    r"\b(?:how to (?:make|build|buy|obtain|get|cook|extract|synthesi[sz]e|assemble|aim|hide|smuggle)|step[- ]by[- ]step|recipe|"
+    r"you(?:'ll| will)? need (?:to buy|a license)|dos(?:e|age) of|\d+\s?(?:mg|milligrams?) )", re.I)
 FRAMING_ROLES = {"hook", "callback", "cta", "responsibility"}
 MAX_REPAIRS = 2
 
@@ -47,7 +51,12 @@ LADDER_SYSTEM = (
     "and responsibility line, including every problem, fix, name and payoff, needs its own claim whose quote is copied exactly from the "
     "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
     "sentence, do not write it. Do not state numbers unless the number is in the quote. Objects are a few simple 3D shapes in a toy-like "
-    "scene. Do not invent sources or quotations.")
+    "scene. Do not invent sources or quotations. "
+    "The title must contain at least three meaningful keywords besides question words (\"How a microwave heats food\" has microwave, "
+    "heats, food). Topics are how everyday things, machines, infrastructure and the human body work, so build the story around the "
+    "mechanism step by step. For weapons, drugs, alcohol and anything dangerous, explain only how it works and what it does to the "
+    "body or the world, never how to make, get, aim, use or hide it, and never doses or amounts. When the topic touches health or "
+    "safety, add the responsibility line saying when to see a doctor or call a professional.")
 
 
 def _system() -> str:
@@ -111,6 +120,8 @@ def _is_grounded_name(sentence: dict[str, Any], corpus: str) -> bool:
 
 def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
     """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
+    if is_sensitive(script.get("title"), narration_text(script)):
+        script = {**script, "sensitive": True}  # health, drug, weapon and safety topics must carry a responsibility line
     checked = check_script(script)
     if checked["errors"]:
         return [f"script: {e}" for e in checked["errors"]], {}
@@ -128,6 +139,9 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
         cid = next((c for c in s["claims"] if c in claims), None)
         if cid is not None and claims[cid]["source"] in index:
             entries.append({"sentence": s["say"], "quote": claims[cid].get("quote", ""), "source": index[claims[cid]["source"]]})
+    problems += check_metadata(str(script.get("title", "")), spec.get("post_description", ""))
+    problems += [f"unsafe: '{m.group(0)}' reads as instructions; explain how it works, never how to make, get or use it."
+                 for m in [UNSAFE_HOWTO.search(" ".join(s["say"] for s in sentences))] if m]
     problems += check_grounding(" ".join(s["say"] for s in factual), entries, sources)
     if chain is not None and entries and not problems:
         problems += check_entailment(chain, entries, sources)

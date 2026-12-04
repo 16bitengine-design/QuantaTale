@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 
 from factflow.fact_research import _ArticleParser, _publisher_for_url, fetch_article
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
+from factflow.post_metadata import build_description
 from factflow.topic_library import register_production_spec
 from factflow.visual_style import apply_visual_style
 from factflow.visual_motifs import HOLOGRAPHIC_3D, MOTIFS
@@ -257,7 +258,7 @@ def check_entailment(chain: ProviderChain, claims: list[dict[str, Any]], sources
 
 # ---------------------------------------------------------------- model steps
 
-PROPOSE_SYSTEM = ("You propose evergreen educational science questions for 40-second videos. Reply with JSON only: "
+PROPOSE_SYSTEM = ("You propose evergreen educational questions about how everyday things, machines, infrastructure and the human body work: appliances (microwave, refrigerator, oven), engines (two-stroke, jet), the senses and organs (eye, ear, heart, kidney), body events (sneezing, hiccups), power and water (solar power, an electric dam, a canal), weapons and drugs explained only as mechanisms (a gun, a missile, opium, alcohol), and many more. Do NOT default to space, weather or wildlife unless the question is about a machine or the body. Each question is one video. Reply with JSON only: "
                   '{"topics":[{"question":"...","category":"...","source_urls":["https://..."]}]}. '
                   "Give 2-3 real page URLs per topic from DIFFERENT official publishers (e.g. nasa.gov, noaa.gov, usgs.gov, "
                   "esa.int, nps.gov, nist.gov, who.int, universities). Only URLs you are confident exist.")
@@ -273,7 +274,7 @@ WRITE_SYSTEM = ("You write a short educational video script in your OWN WORDS us
                 "Do not state numbers (measurements, counts, percentages, fractions) unless the sentence compares two or more situations, such as the speed of light versus the speed of sound; otherwise describe the idea in words. Years of events are fine. visual_style is one of hybrid, 3d, procedural_2d_holographic. As many scenes as the story needs. motif must be one of these 3D holographic animations: " + ", ".join(sorted(HOLOGRAPHIC_3D)) + ". Choose the one that literally shows what that part of the narration says. If none does, write \"request: <the 3D animation that is needed>\" instead of picking a poor match.")
 
 
-SEEDED_PROPOSE_SYSTEM = ("You propose evergreen educational science questions for 40-second videos. Reply with JSON only: "
+SEEDED_PROPOSE_SYSTEM = ("You propose evergreen educational questions about how everyday things, machines, infrastructure and the human body work: appliances (microwave, refrigerator, oven), engines (two-stroke, jet), the senses and organs (eye, ear, heart, kidney), body events (sneezing, hiccups), power and water (solar power, an electric dam, a canal), weapons and drugs explained only as mechanisms (a gun, a missile, opium, alcohol), and many more. Do NOT default to space, weather or wildlife unless the question is about a machine or the body. Each question is one video, and only pages that really cover its subject may be used. Reply with JSON only: "
                          '{"topics":[{"question":"...","category":"...","source_urls":["https://..."]}]}. '
                          "You may ONLY use URLs from the supplied list, copied exactly. Each topic needs 2-3 URLs from DIFFERENT "
                          "groups (the group is shown beside each URL) whose pages are about the same subject as the question. "
@@ -344,7 +345,7 @@ def _build_spec(draft: dict[str, Any], sources: list[dict[str, Any]], today: str
     return {
         "title": title, "category": str(draft.get("category") or "science"), "voice": "af_heart",
         "production_label": "QUANTATALE ORIGINAL", "post_title": f"{title} | QuantaTale",
-        "post_description": f"{draft['description'].strip()} Sources: {urls} #Science #ScienceFacts #QuantaTale",
+        "post_description": build_description(title, draft["description"].strip(), [(x["publisher"], x["url"]) for x in sources[:2]]),
         "content_id_prefix": f"qt-{slugify(title)}", "publish_timezone": "Africa/Kampala",
         "editorial_approved": True, "editorial_status": "automated_gate_passed",
         "editorial_review_required": False, "narration": draft["narration"].strip(),

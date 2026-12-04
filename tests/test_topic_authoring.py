@@ -63,7 +63,7 @@ def test_accepts_topic_and_writes_spec_with_title_description_and_sources(tmp_pa
     assert len(report["accepted"]) == 1, report
     spec = json.loads((tmp_path / "specs" / "clouds-need-dust.json").read_text())
     assert spec["post_title"] == "Why Clouds Need Dust to Exist | QuantaTale"
-    assert spec["post_description"].startswith("A cloud starts with a speck.") and "https://" in spec["post_description"]
+    assert "A cloud starts with a speck." in spec["post_description"] and "https://" in spec["post_description"]
     assert spec["source_passage_verification_required_before_publication"] is False
     assert len(spec["sources"]) == 2 and all(s["supports"] for s in spec["sources"])
     assert lib["production_specs"][0]["content_id_prefix"] == spec["content_id_prefix"]
