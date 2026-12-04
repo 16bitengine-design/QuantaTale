@@ -277,6 +277,8 @@ SEEDED_PROPOSE_SYSTEM = ("You propose evergreen educational science questions fo
                          '{"topics":[{"question":"...","category":"...","source_urls":["https://..."]}]}. '
                          "You may ONLY use URLs from the supplied list, copied exactly. Each topic needs 2-3 URLs from DIFFERENT "
                          "groups (the group is shown beside each URL) whose pages are about the same subject as the question. "
+                         "Before you answer, check the group label beside each URL you chose: a topic whose URLs all share one group label is "
+                         "invalid and will be thrown away, so pick URLs with at least two different labels. "
                          "Skip a topic if no two pages from different groups fit it.")
 
 

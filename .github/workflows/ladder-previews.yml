@@ -35,6 +35,12 @@ jobs:
         with:
           path: ~/.cache/huggingface/hub
           key: kokoro-82m-af-heart-v1
+      - name: Restore titles from earlier runs so topics are not repeated
+        uses: actions/cache@v4
+        with:
+          path: build/seen-titles.json
+          key: quantatale-seen-titles-${{ github.run_id }}
+          restore-keys: quantatale-seen-titles-
       - name: Install CPU-only PyTorch and QuantaTale
         run: |
           python -m pip install --upgrade pip
@@ -47,7 +53,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           COUNT: ${{ github.event.inputs.count || '3' }}
-        run: quantatale ladder-previews --count "$COUNT" --previews-dir build/previews --output build/ladder-previews.json
+        run: quantatale ladder-previews --count "$COUNT" --previews-dir build/previews --output build/ladder-previews.json --seen-file build/seen-titles.json
       - name: Render preview videos with voice (failures are reported, never hidden)
         run: quantatale render-previews --previews-dir build/previews --output-dir build/preview-videos --output build/render-previews.json
       - name: Upload preview videos
