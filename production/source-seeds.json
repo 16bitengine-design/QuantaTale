@@ -442,6 +442,61 @@
    "url": "https://www.leedsth.nhs.uk/services/hearing-and-balance-service-audiology/the-ear/",
    "group": "NHS",
    "topic": "human ear"
+  },
+  {
+   "url": "https://www.cdc.gov/kidney-disease/about/index.html",
+   "group": "CDC",
+   "topic": "kidney"
+  },
+  {
+   "url": "https://www.nhsbt.nhs.uk/organ-transplantation/kidney/is-a-kidney-transplant-right-for-you/kidneys-and-kidney-failure/",
+   "group": "NHS",
+   "topic": "kidney"
+  },
+  {
+   "url": "https://www.uhleicester.nhs.uk/services/kidney/kidney-disease/",
+   "group": "NHS",
+   "topic": "kidney"
+  },
+  {
+   "url": "https://www.moorfields.nhs.uk/for-patients/your-eye-health/anatomy",
+   "group": "NHS",
+   "topic": "human eye"
+  },
+  {
+   "url": "https://www.cdc.gov/heart-disease/about/index.html",
+   "group": "CDC",
+   "topic": "heart"
+  },
+  {
+   "url": "https://www.nhs.uk/conditions/heart-failure/",
+   "group": "NHS",
+   "topic": "heart"
+  },
+  {
+   "url": "https://www.nhs.uk/conditions/cardiovascular-disease/",
+   "group": "NHS",
+   "topic": "heart"
+  },
+  {
+   "url": "https://www.guysandstthomas.nhs.uk/health-information/abdominal-breathing",
+   "group": "NHS",
+   "topic": "lungs"
+  },
+  {
+   "url": "https://www.epa.gov/re-powering/appendix-b-renewable-energy-technology-basics",
+   "group": "EPA",
+   "topic": "wind turbine"
+  },
+  {
+   "url": "https://oceanexplorer.noaa.gov/expedition-feature/19express-background-wind/",
+   "group": "NOAA",
+   "topic": "wind turbine"
+  },
+  {
+   "url": "https://www.gosh.nhs.uk/wards-and-departments/departments/clinical-specialties/gastroenterology-information-parents-and-visitors/how-our-digestive-system-works-and-keeping-it-healthy/",
+   "group": "NHS",
+   "topic": "digestion"
   }
  ]
 }
