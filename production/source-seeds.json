@@ -1,6 +1,6 @@
 {
- "note": "Pages confirmed to load and yield text through the source probe. The automatic topic writer may only use these URLs; add new ones by running the source-probe workflow.",
- "pages": [
+ "note": "Pages confirmed to load and yield text through the seed probe (quantatale probe-seeds). The automatic topic writer may only use these URLs; add new ones by adding candidates to production/seed-candidates.json and running the probe. Focus: how everyday things, machines, infrastructure and the body work. legacy_pages are earlier science/space seeds, kept for reference and not loaded.",
+ "legacy_pages": [
   {
    "url": "https://gml.noaa.gov/ozwv/faq_cat-2.html",
    "group": "NOAA"
@@ -260,6 +260,152 @@
   {
    "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Saturn_s_rings",
    "group": "ESA"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens",
+   "group": "EPA"
+  },
+  {
+   "url": "https://science.nasa.gov/ems/06_microwaves/",
+   "group": "NASA"
+  },
+  {
+   "url": "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/nei-for-kids/about-eye",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.usgs.gov/water-science-school/science/hydroelectric-power-how-it-works",
+   "group": "USGS"
+  },
+  {
+   "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.energy.gov/eere/solar/articles/pv-cells-101-primer-solar-photovoltaic-cell",
+   "group": "DOE"
+  },
+  {
+   "url": "https://archive.epa.gov/climatechange/kids/solutions/technologies/solar.html",
+   "group": "EPA"
+  },
+  {
+   "url": "https://nida.nih.gov/publications/drugfacts/prescription-opioids",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohols-effects-body",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.niaaa.nih.gov/publications/alcohol-metabolism",
+   "group": "NIH"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12098519/",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.nist.gov/spo/forensic-science-program/forensic-science-research/firearms-and-toolmarks",
+   "group": "NIST"
+  },
+  {
+   "url": "https://www.nps.gov/articles/000/the-power-of-water-transportation.htm",
+   "group": "NPS"
+  },
+  {
+   "url": "https://www.nps.gov/choh/learn/historyculture/lift-locks.htm",
+   "group": "NPS"
+  },
+  {
+   "url": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+   "group": "NIH"
+  },
+  {
+   "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+   "group": "DOE"
+  },
+  {
+   "url": "https://archive.epa.gov/climatechange/kids/solutions/technologies/nuclear.html",
+   "group": "EPA"
+  },
+  {
+   "url": "https://www.energy.gov/cmei/systems/how-do-wind-turbines-work",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.energy.gov/eere/wind/wind-energy-basics",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.energy.gov/science/doe-explainsbatteries",
+   "group": "DOE"
+  },
+  {
+   "url": "https://www.nist.gov/news-events/news/2021/11/impeding-impedance-research-reveals-how-design-better-next-generation",
+   "group": "NIST"
+  },
+  {
+   "url": "https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use",
+   "group": "WHO"
+  },
+  {
+   "url": "https://www.nhs.uk/conditions/alcohol-misuse/risks/",
+   "group": "NHS"
+  },
+  {
+   "url": "https://www.who.int/news-room/fact-sheets/detail/opioid-overdose",
+   "group": "WHO"
+  },
+  {
+   "url": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
+   "group": "CDC"
+  },
+  {
+   "url": "https://guides.loc.gov/military-sidearms-from-revolvers-to-semiautomatic-pistols",
+   "group": "LOC"
+  },
+  {
+   "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+   "group": "CDC"
+  },
+  {
+   "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+   "group": "EPA"
+  },
+  {
+   "url": "https://www.cdc.gov/common-cold/about/index.html",
+   "group": "CDC"
+  },
+  {
+   "url": "https://www.leedsth.nhs.uk/services/hearing-and-balance-service-audiology/the-ear/",
+   "group": "NHS"
   }
  ]
 }
