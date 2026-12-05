@@ -496,7 +496,7 @@ def main() -> int:
             print(f"  provider skipped: {failure}")
         print(f"Accepted {len(report['accepted'])}, rejected {len(report['rejected'])}; providers used: {report['provider_usage']}")
         for item in report["rejected"]:
-            print(f"  rejected: {item['question'][:70]} -> {item['reason'][:160]}")
+            print(f"  rejected: {item['question'][:70]} -> {item['reason'][:900]}")
         if report.get("note"):
             print(f"  note: {report['note']}")
         if report.get("error"):

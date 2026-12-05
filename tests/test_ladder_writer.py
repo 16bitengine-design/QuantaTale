@@ -241,3 +241,17 @@ def test_cli_writes_files_only_when_accepted(monkeypatch, tmp_path, capsys):
     one.write_text(json.dumps(SOURCES[:1]))
     monkeypatch.setattr(sys, "argv", args[:5] + [str(one)] + args[6:])
     assert main() == 1 and "at least two pages" in capsys.readouterr().err
+
+
+def test_a_short_ending_is_allowed_but_the_whole_script_still_needs_eight_rungs():
+    short_end = {**ENDING, "rungs": ENDING["rungs"][:1], "claims": ENDING["claims"][:2] + ENDING["claims"][-1:]}
+    assert check_part("ending", short_end, OPENING["visuals"], SOURCES) == []
+    assert any("needs 1 to 3 rungs" in p for p in check_part("ending", {**ENDING, "rungs": []}, OPENING["visuals"], SOURCES))
+    result = write_ladder(FakeChain([[OPENING], [MIDDLE], [short_end]]), "q", SOURCES)
+    assert not result["accepted"] and any("only 7 rungs" in p for p in result["problems"])
+
+
+def test_repair_tells_the_writer_to_delete_a_rung_no_passage_supports():
+    from factflow.ladder_writer import repair_prompt
+    text = repair_prompt("P", ENDING, ["sentence has no cited quote: 'But x.'"])
+    assert "DELETE THE WHOLE RUNG" in text
