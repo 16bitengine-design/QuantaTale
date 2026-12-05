@@ -1158,5 +1158,14 @@
       }
     },
     "scheduled_at": "2026-12-04T16:57:09.842932+00:00"
+  },
+  "qt-what-really-happens-20261205-1200": {
+    "status": "reserved",
+    "spec": "production/specs/what-really-happens.json",
+    "due_at": "2026-12-05T12:00:00+03:00",
+    "reserved_at": "2026-12-05T07:32:13+00:00",
+    "workflow_run_id": "47494533577",
+    "slot_local": "2026-12-05 12:00",
+    "publish_timezone": "Africa/Kampala"
   }
 }
