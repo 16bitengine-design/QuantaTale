@@ -1160,7 +1160,7 @@
     "scheduled_at": "2026-12-04T16:57:09.842932+00:00"
   },
   "qt-what-really-happens-20261205-1200": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/what-really-happens.json",
     "due_at": "2026-12-05T12:00:00+03:00",
     "reserved_at": "2026-12-05T07:32:13+00:00",
@@ -1184,6 +1184,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-05T07:34:20.167857+00:00"
   }
 }
