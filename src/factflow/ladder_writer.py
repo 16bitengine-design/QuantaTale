@@ -46,7 +46,7 @@ LADDER_SYSTEM = (
     "Method: build the thing up one problem at a time. Each problem starts with But and each fix starts with So; both are plain statements, never questions (\"But the water has nowhere to go.\", not \"But where does the water go?\"). A fix is a TRUE statement "
     "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
     "(never \"So you add a sphere\"). The picture is carried by the fix's show: it must add or change one object, and show.id must be a key "
-    "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the \"name\" field. Write for the general public like a warm, curious friend: everyday "
+    "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the \"name\" field. Follow the reference videos: open the hook as \"If you [do something simple], you've got [the basic thing].\", then climb rung by rung (as many rungs as the passages support, up to 12, usually 6 or more). After a fix or a name you may add one short everyday comparison as a \"more\" sentence that starts with \"Like\" (\"Like a straw sinking in a milkshake.\"); a comparison has no numbers and needs no claim. The payoff states the finished idea as a closing principle, the callback is an unanswered question that echoes the hook, and the call to action reads \"Follow us and send this to a friend who ...\". Write for the general public like a warm, curious friend: everyday "
     "words, one thought per sentence, no lecturing. The story decides the length. EVERY sentence except the hook, callback, call to action "
     "and responsibility line, including every problem, fix, name and payoff, needs its own claim whose quote is copied exactly from the "
     "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
@@ -111,6 +111,17 @@ def assemble(draft: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, 
     return script
 
 
+_ANALOGY = re.compile(r"^(?:it'?s |that'?s |just )?like (?:a|an|the|your|you|two|toy|squeezing|pushing|stepping|shoving|hanging|drawing)\b", re.I)
+
+
+def _is_analogy(sentence: dict[str, Any]) -> bool:
+    """An everyday comparison ("Like a straw sinking in a milkshake.") is a figure of speech, not a claim about the topic: no
+    quote needed, but it must be short, carry no figures and not stand in for a claim."""
+    say = sentence["say"].strip()
+    return (sentence["role"] == "more" and not sentence["claims"] and bool(_ANALOGY.match(say))
+            and not re.search(r"\d", say) and len(say.split()) <= 14)
+
+
 def _is_grounded_name(sentence: dict[str, Any], corpus: str) -> bool:
     if sentence["role"] != "name" or sentence["claims"]:
         return False
@@ -133,7 +144,7 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
     corpus = _norm(" ".join(" ".join(src["paragraphs"]) for src in sources))
     # A name sentence only labels the part the previous sentence just showed. It needs no quote of its own, but the
     # label itself must appear in a source passage: an invented name is still refused.
-    factual = [s for s in sentences if s["role"] not in FRAMING_ROLES and not _is_grounded_name(s, corpus)]
+    factual = [s for s in sentences if s["role"] not in FRAMING_ROLES and not _is_grounded_name(s, corpus) and not _is_analogy(s)]
     entries = []
     for s in factual:
         cid = next((c for c in s["claims"] if c in claims), None)
