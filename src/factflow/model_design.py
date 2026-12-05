@@ -24,7 +24,7 @@ DESIGN_SYSTEM = (
     "Use ONLY parts that the passages name or clearly describe. Reply with JSON only: "
     '{"label":"<one line: what the picture shows>","world":"stage|organ","parts":{"<part_id>":{"shape":"box|cylinder|sphere|cone|ring|capsule|torus|bean|coil|tube",'
     '"pos":[x,y,z],"size":[x,y,z],"color":"#rrggbb","note":"<what this part is and does, 4-12 words>","path":[[x,y,z],[x,y,z]],"radius":0.3}}}. '
-    "Rules: 6 to 14 parts; ids are lower_snake_case; x runs left-right within -8..8, y is height 0..16, z depth -3..3; sizes 0.3..7; "
+    "Rules: 6 to 14 parts; ids are lower_snake_case; x runs left-right within -8..8, y is height 0..16, z depth -3..3; sizes 0.1..9 (thin panels may be 0.1-0.3); "
     "lay the parts out the way the real thing is arranged, spread so none hides another; use 'organ' for body parts and 'stage' for "
     "machines and structures; give every part a clearly different colour from its neighbours; 'path' and 'radius' only for tube "
     "(pipes, vessels, wires, flows), with 2 to 5 points."
@@ -74,8 +74,8 @@ def check_design(design: Any) -> list[str]:
             continue
         if abs(p["pos"][0]) > 9 or p["pos"][1] < -1 or p["pos"][1] > 18 or abs(p["pos"][2]) > 4:
             problems.append(f"{pid}: position is outside the frame (x -9..9, y -1..18, z -4..4).")
-        if not all(0.3 <= s <= 7 for s in p["size"]):
-            problems.append(f"{pid}: every size must be 0.3-7.")
+        if not all(0.1 <= s <= 9 for s in p["size"]):
+            problems.append(f"{pid}: every size must be 0.1-9.")
         key = (tuple(round(n) for n in p["pos"]), p["shape"])
         if key in seen:
             problems.append(f"{pid} sits where {seen[key]} already is; spread the parts out.")
@@ -103,7 +103,7 @@ def register_design(name: str, design: dict[str, Any]) -> None:
                     "framing": {"frame_all": 0.3, "distance_scale": 0.75}, "parts": parts}
 
 
-def design_model(chain: ProviderChain, question: str, sources: list[dict[str, Any]], *, attempts: int = 2) -> dict[str, Any]:
+def design_model(chain: ProviderChain, question: str, sources: list[dict[str, Any]], *, attempts: int = 3) -> dict[str, Any]:
     """``{"name", "problems"}``; the model is registered only when ``problems`` is empty."""
     passages = "\n".join(f"- {p}" for s in sources for p in s["paragraphs"][:12])
     user = f"QUESTION: {question}\nPASSAGES:\n{passages[:7000]}"
