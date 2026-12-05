@@ -68,3 +68,11 @@ def test_design_gives_up_after_attempts():
     bad = {"parts": {}}
     r = design_model(Chain([bad, bad]), "How does a fridge work?", [{"paragraphs": ["x"]}])
     assert r["name"] is None and r["problems"]
+
+
+def test_thin_panels_are_allowed():
+    d = copy.deepcopy(GOOD)
+    d["parts"]["cabinet"]["size"] = [4, 6, 0.15]
+    assert check_design(d) == []
+    d["parts"]["cabinet"]["size"] = [4, 6, 0.05]
+    assert any("size" in p for p in check_design(d))
