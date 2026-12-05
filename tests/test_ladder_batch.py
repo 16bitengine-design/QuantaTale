@@ -261,3 +261,8 @@ def test_catalog_model_is_used_when_the_question_names_one():
     from factflow.ladder_batch import catalog_model_for
     assert catalog_model_for("How does a kidney clean blood?") == "kidney"
     assert catalog_model_for("How does a ship float?") is None
+
+
+def test_refrigerator_question_uses_the_catalog_model():
+    from factflow.ladder_batch import catalog_model_for
+    assert catalog_model_for("How does a refrigerator work?") == "refrigerator"
