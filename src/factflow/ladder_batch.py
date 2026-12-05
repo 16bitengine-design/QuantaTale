@@ -8,9 +8,11 @@ reference quality, and publishing stays off until the owner says the quality mat
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
+from factflow.ladder_structure import check_video_seconds
 from factflow.ladder_writer import write_ladder
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
 from factflow.topic_authoring import (Fetcher, _norm, check_duplicate_subject, default_fetcher, fetch_passages, propose_topics, slugify)
@@ -115,10 +117,18 @@ def render_previews(previews_dir: Path, output_dir: Path, render=None) -> dict[s
     report: dict[str, Any] = {"rendered": [], "failed": []}
     for spec_path in _preview_dirs(Path(previews_dir)):
         slug = spec_path.parent.name
+        started = time.monotonic()
         try:
             result = render(spec_path, Path(output_dir) / slug)
         except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
             report["failed"].append({"topic": slug, "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
             continue
-        report["rendered"].append({"topic": slug, "video": str(result["video"]), "duration_seconds": result["duration_seconds"]})
+        seconds = result["duration_seconds"]
+        estimated = (json.loads(spec_path.read_text(encoding="utf-8")) or {}).get("estimated_seconds")
+        late = check_video_seconds(seconds)  # the measured length is the authority; the script-stage estimate only predicts it
+        if late:
+            report["failed"].append({"topic": slug, "error": late[0], "video": str(result["video"]), "estimated_seconds": estimated})
+            continue
+        report["rendered"].append({"topic": slug, "video": str(result["video"]), "duration_seconds": seconds, "estimated_seconds": estimated,
+                                   "render_seconds": round(time.monotonic() - started, 1)})
     return report

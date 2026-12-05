@@ -17,7 +17,7 @@ jobs:
   previews:
     name: Write and gate preview topics with free LLM providers
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150  # 110-180 s videos at 30 fps take far longer to render than the old short previews
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

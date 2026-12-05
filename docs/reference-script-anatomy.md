@@ -30,10 +30,10 @@ Length follows the story: the references run about 2 to 3 minutes (roughly 350 t
 | Hook, But/So/That's the, payoff, callback, CTA | Same ladder format and gates |
 | Everyday comparison per rung | Allowed: a short "Like ..." sentence with no figures needs no quote (it is a figure of speech, not a claim) |
 | On-screen NAME labels | From "That's the X." tags |
-| Number chips ("27,572 WIRES PER CABLE") | Only when a script supplies a sourced overlay; **not yet created automatically from claims** |
-| 2 to 3 minute length | Depth limited by the pages fetched per topic (2 to 3), so free-model scripts run shorter, about 40 to 90 s |
+| Number chips ("27,572 WIRES PER CABLE") | Created automatically from sourced figures (a claim sentence whose number is in its quote; at most four; years excluded) |
+| 2 to 3 minute length | **Enforced:** 110 to 180 s. The writer drafts three parts (3-4 + 3-4 + 2-3 rungs); the estimated narration must fit the window, and the measured video is checked again after rendering |
 | Stories (kite, Tubby) | Only if a fetched page contains them |
 
 ## Next
 
-Auto-create sourced number chips from claims that contain a figure; fetch more pages per subject so rungs can run to 8 or more.
+Fixed beats are now gated (hook "If you ..., you've got ...", at least 8 rungs, 4 names, 3 comparisons, a callback that is an open question, "Follow us and send this to that friend who ..."). Still open: stories/anecdotes appear only if a fetched page has one; calibrate the length estimate against the first measured renders (the report records estimated and real seconds).

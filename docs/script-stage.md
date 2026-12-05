@@ -4,7 +4,7 @@ The script stage turns a researched topic into a **ladder script**, the story sh
 
 ## Length
 
-**There is no length rule.** No minimum or maximum for words, rungs, scenes or seconds. One rung is a short video, thirty is a documentary. The renderer only checks that the narration is not empty and that the encoded video matches the narration's duration. The automated topic writer (`author-topics`) likewise no longer has a word window or scene count; its sentence-length, grounding and originality gates remain.
+**Length: every automatically written video must run 110 to 180 seconds** (owner rule, 2026-12-05). The script stage itself still accepts any hand-written ladder, but `script-write` and `ladder-previews` apply `ladder_structure.py`: the narration is estimated with the renderer's own pacing (words at 0.9x speed plus the sentence pauses) and must land at least 6 s inside the window, and after rendering the measured duration is checked again; a video outside 110-180 s is reported as failed, never as rendered. The writer drafts in three parts (opening, middle, ending) so a 300 to 380 word script fits a free-model reply.
 
 ## Format
 

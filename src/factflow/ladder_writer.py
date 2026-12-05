@@ -20,6 +20,7 @@ from typing import Any
 
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
 from factflow.post_metadata import check_metadata
+from factflow.ladder_structure import ANALOGY, check_length, check_structure, estimate_seconds
 from factflow.script_ladder import check_script, compile_script, is_sensitive, narration_text
 from factflow.topic_authoring import _norm, check_entailment, check_grounding
 from factflow.visual_plan import plan_visuals
@@ -32,41 +33,65 @@ UNSAFE_HOWTO = re.compile(
 FRAMING_ROLES = {"hook", "callback", "cta", "responsibility"}
 MAX_REPAIRS = 2
 
+RUNG_SHAPE = (
+    '{"problem":"<a But... sentence stating a real difficulty the passages describe>",'
+    '"fix":{"say":"<a So... sentence stating the real answer the passages give>","show":{"id":"<a part id or key of visuals.objects>","action":"add"}},'
+    '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<a short everyday comparison starting with Like>"]}')
+CLAIM_SHAPE = '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]'
+PASSES = ("opening", "middle", "ending")
+PASS_RUNGS = {"opening": (3, 4), "middle": (3, 4), "ending": (2, 3)}
+
 LADDER_SYSTEM = (
-    "You write a short educational video script in your OWN WORDS using ONLY the supplied source passages. Never copy phrases "
-    "and never add facts that are not in the passages. Reply with JSON only, in this shape (the angle-bracket parts are instructions, "
-    "replace them with real sentences): "
-    '{"title":"<a curious title>","hook":"<one everyday sentence that opens the story>",'
-    '"rungs":[{"problem":"<a But... sentence stating a real difficulty the passages describe>",'
-    '"fix":{"say":"<a So... sentence stating the real answer the passages give>","show":{"id":"<a key of visuals.objects>","action":"add"}},'
-    '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<optional extra sentence>"]}],'
-    '"payoff":["<a sentence showing the finished idea working>"],"callback":"<a sentence that echoes the hook>",'
-    '"cta":"<one personal call to action>","responsibility":"<health or safety topics only: say a doctor or professional should be consulted>",'
-    '"visuals":{"model":"<a topic model from MODELNAMES, or omit>","world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
-    '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]}. '
-    "Method: build the thing up one problem at a time. Each problem starts with But and each fix starts with So; both are plain statements, never questions (\"But the water has nowhere to go.\", not \"But where does the water go?\"). A fix is a TRUE statement "
-    "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
-    "(never \"So you add a sphere\"). The picture is carried by the fix's show: it must add or change one object, and show.id must be a key "
-    "of visuals.objects. Add a name sentence, \"That's the X.\", ONLY when a passage gives a real named part or idea; otherwise omit the \"name\" field. Follow the reference videos: open the hook as \"If you [do something simple], you've got [the basic thing].\", then climb rung by rung (as many rungs as the passages support, up to 12, usually 6 or more). After a fix or a name you may add one short everyday comparison as a \"more\" sentence that starts with \"Like\" (\"Like a straw sinking in a milkshake.\"); a comparison has no numbers and needs no claim. The payoff states the finished idea as a closing principle, the callback is an unanswered question that echoes the hook, and the call to action reads \"Follow us and send this to a friend who ...\". Write for the general public like a warm, curious friend: everyday "
-    "words, one thought per sentence, no lecturing. The story decides the length. EVERY sentence except the hook, callback, call to action "
-    "and responsibility line, including every problem, fix, name and payoff, needs its own claim whose quote is copied exactly from the "
-    "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
-    "sentence, do not write it. Do not state numbers unless the number is in the quote. Objects are a few simple 3D shapes in a toy-like "
-    "scene. Do not invent sources or quotations. "
+    "You write one part of a 2 to 3 minute educational video script in your OWN WORDS using ONLY the supplied source passages. "
+    "Never copy phrases and never add facts that are not in the passages. The script is written in three parts (opening, middle, "
+    "ending) and the whole script must come to 300 to 380 spoken words, so write every part at full length. Reply with JSON only. "
+    "Method of the reference videos: build the thing up one problem at a time. Each problem starts with But and each fix starts with So; both "
+    "are plain statements, never questions (\"But the water has nowhere to go.\", not \"But where does the water go?\"). A fix is a TRUE "
+    "statement from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the "
+    "picture. The picture is carried by the fix's show: it must add or change one part, and show.id must be a part id. Add a name "
+    "sentence, \"That's the X.\", right after showing a part, ONLY when a passage gives that real name. After a fix or a name add one short "
+    "everyday comparison as a \"more\" sentence that starts with \"Like\" (\"Like a straw sinking in a milkshake.\"); a comparison has "
+    "no numbers and needs no claim. Where a passage gives a real number, state it in a fix or a \"more\" sentence so it can appear on screen. "
+    "Write for the general public like a warm, curious friend: everyday words, one thought per sentence, no lecturing. EVERY sentence "
+    "except the hook, callback, call to action, responsibility line and the comparisons, including every problem, fix, name and "
+    "payoff, needs its own claim whose quote is copied exactly from the passage with that source index, and the claim's sentence must "
+    "equal the script sentence exactly. If the passages do not support a sentence, do not write it. Do not state numbers unless the number "
+    "is in the quote. Do not invent sources or quotations. "
     "TOPIC MODELS: when the topic matches one of these models, set visuals.model to its name and omit world and objects; every fix's "
     "show.id must then be one of that model's part ids, and the part you show must be the part the sentence is about. Add the parts "
     "in the order the story needs them. Models:\nMODELCATALOG\n"
-    "Without a matching model, define your own objects. The callback must echo the hook's idea in different words, never repeat it. "
-    "The title must contain at least three meaningful keywords besides question words (\"How a microwave heats food\" has microwave, "
-    "heats, food). Topics are how everyday things, machines, infrastructure and the human body work, so build the story around the "
-    "mechanism step by step. For weapons, drugs, alcohol and anything dangerous, explain only how it works and what it does to the "
-    "body or the world, never how to make, get, aim, use or hide it, and never doses or amounts. When the topic touches health or "
-    "safety, add the responsibility line saying when to see a doctor or call a professional.")
+    "Without a matching model, define your own objects (shape box|cylinder|sphere|cone|ring|globe, pos, size, color) in a toy-like "
+    "scene in a world from: WORLDS. The title must contain at least three meaningful keywords besides question words (\"How a microwave "
+    "heats food\" has microwave, heats, food). Topics are how everyday things, machines, infrastructure and the human body work, so "
+    "build the story around the mechanism step by step. For weapons, drugs, alcohol and anything dangerous, explain only how it works "
+    "and what it does to the body or the world, never how to make, get, aim, use or hide it, and never doses or amounts.")
+
+PASS_SHAPES = {
+    "opening": (
+        "PART 1 OF 3, the opening, about 110 to 130 words. Reply with "
+        '{"title":"<a curious title>","hook":"<If you [do the simplest possible thing], you\'ve got [the basic thing].>",'
+        '"visuals":{"model":"<a topic model from MODELNAMES, or omit>","world":"<omit with a model>","objects":{}},'
+        '"rungs":[<3 or 4 rungs>],' + CLAIM_SHAPE + "}. Rung: " + RUNG_SHAPE + ". The hook is the simplest everyday version of the "
+        "thing, and the first rungs add its first parts."),
+    "middle": (
+        "PART 2 OF 3, the middle, about 110 to 130 words. Continue the story without repeating anything. Reply with "
+        '{"rungs":[<3 or 4 more rungs>],"objects":{<only if you need new objects and have no model>},' + CLAIM_SHAPE + "}. Rung: "
+        + RUNG_SHAPE + ". Each rung adds a part the story now needs; use facts from passages not yet used. Somewhere here you may "
+        "include a real number in a fix."),
+    "ending": (
+        "PART 3 OF 3, the ending, about 90 to 110 words. Reply with "
+        '{"rungs":[<2 or 3 final rungs>],"payoff":["<one closing principle sentence the passages support>"],'
+        '"callback":"<an unanswered question that echoes the hook in different words>","cta":"<Follow us and send this to that friend who ...>",'
+        '"responsibility":"<health or safety topics only: say when to see a doctor or call a professional>","objects":{},' + CLAIM_SHAPE
+        + "}. Rung: " + RUNG_SHAPE + ". Finish building the idea, then the payoff says what the finished thing really is. The callback "
+        "is a question, never the hook repeated. The call to action reads \"Follow us and send this to that friend who ...\"."),
+}
 
 
-def _system() -> str:
+def _system(pass_name: str = "opening") -> str:
+    shape = PASS_SHAPES[pass_name].replace("MODELNAMES", ", ".join(model_names()))
     return (LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names())).replace("MODELCATALOG", model_catalog_text())
-            .replace("MODELNAMES", ", ".join(model_names())))
+            + "\n\n" + shape)
 
 
 def _text(item: Any) -> str:
@@ -117,14 +142,13 @@ def assemble(draft: dict[str, Any], sources: list[dict[str, Any]]) -> dict[str, 
     return script
 
 
-_ANALOGY = re.compile(r"^(?:it'?s |that'?s |just )?like (?:a|an|the|your|you|two|toy|squeezing|pushing|stepping|shoving|hanging|drawing)\b", re.I)
 
 
 def _is_analogy(sentence: dict[str, Any]) -> bool:
     """An everyday comparison ("Like a straw sinking in a milkshake.") is a figure of speech, not a claim about the topic: no
     quote needed, but it must be short, carry no figures and not stand in for a claim."""
     say = sentence["say"].strip()
-    return (sentence["role"] == "more" and not sentence["claims"] and bool(_ANALOGY.match(say))
+    return (sentence["role"] == "more" and not sentence["claims"] and bool(ANALOGY.match(say))
             and not re.search(r"\d", say) and len(say.split()) <= 14)
 
 
@@ -143,15 +167,8 @@ def _callback_problems(script: dict[str, Any]) -> list[str]:
     return []
 
 
-def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
-    """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
-    if is_sensitive(script.get("title"), narration_text(script)):
-        script = {**script, "sensitive": True}  # health, drug, weapon and safety topics must carry a responsibility line
-    checked = check_script(script)
-    if checked["errors"]:
-        return [f"script: {e}" for e in checked["errors"]], {}
-    spec, problems = plan_visuals(script)
-    problems = list(problems)
+def factual_entries(script: dict[str, Any], sources: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The sentences that state facts, and their ``{sentence, quote, source}`` entries for the grounding and entailment gates."""
     index = {s["url"]: i for i, s in enumerate(sources)}
     claims = script.get("claims") or {}
     sentences = compile_script(script)
@@ -164,7 +181,22 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
         cid = next((c for c in s["claims"] if c in claims), None)
         if cid is not None and claims[cid]["source"] in index:
             entries.append({"sentence": s["say"], "quote": claims[cid].get("quote", ""), "source": index[claims[cid]["source"]]})
+    return factual, entries
+
+
+def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
+    """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
+    if is_sensitive(script.get("title"), narration_text(script)):
+        script = {**script, "sensitive": True}  # health, drug, weapon and safety topics must carry a responsibility line
+    checked = check_script(script)
+    if checked["errors"]:
+        return [f"script: {e}" for e in checked["errors"]], {}
+    spec, problems = plan_visuals(script)
+    problems = list(problems)
+    sentences = compile_script(script)
+    factual, entries = factual_entries(script, sources)
     problems += _callback_problems(script)
+    problems += check_structure(script) + check_length(script)
     problems += check_metadata(str(script.get("title", "")), spec.get("post_description", ""))
     problems += [f"unsafe: '{m.group(0)}' reads as instructions; explain how it works, never how to make, get or use it."
                  for m in [UNSAFE_HOWTO.search(" ".join(s["say"] for s in sentences))] if m]
@@ -180,39 +212,120 @@ def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> st
     uncited = [p for p in problems if "no cited quote" in p]
     other = [p for p in problems if p not in uncited]
     parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:6000],
-             "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON:"]
+             "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON of this part:"]
     if uncited:
         parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage, or rewrite the sentence "
                      "so a passage supports it, or delete it:\n- " + "\n- ".join(uncited[:10]))
     if other:
         parts.append("\nOther problems:\n- " + "\n- ".join(other[:10]))
-    parts.append("\nKeep the structure: title, hook, rungs (But problem, So fix with show, That's the X name), payoff, callback, "
-                 "one call to action last, visuals, claims.")
+    parts.append("\nKeep this part's structure and length.")
     return "".join(parts)
 
 
+def _part_ids(visuals: dict[str, Any]) -> set[str]:
+    """The ids a fix may show: the chosen model's parts, or the objects the script defines."""
+    from factflow.workshop_models import MODELS
+    ids = set((visuals.get("objects") or {}))
+    if visuals.get("model") in MODELS:
+        ids |= set(MODELS[visuals["model"]]["parts"])
+    return ids
+
+
+def check_part(pass_name: str, part: dict[str, Any], visuals: dict[str, Any], sources: list[dict[str, Any]]) -> list[str]:
+    """Gates one drafted part before the next is written: rung count, But/So openers, a shown part per fix, and grounding."""
+    lo, hi = PASS_RUNGS[pass_name]
+    rungs = [r for r in (part.get("rungs") or []) if isinstance(r, dict)]
+    problems: list[str] = []
+    if not lo <= len(rungs) <= hi:
+        problems.append(f"this part needs {lo} to {hi} rungs, got {len(rungs)}.")
+    ids = _part_ids({**visuals, "objects": {**(visuals.get("objects") or {}), **(part.get("objects") or {})}})
+    for n, rung in enumerate(rungs, start=1):
+        problem, fix = _text(rung.get("problem")), rung.get("fix")
+        if not problem.lower().startswith(("but", "yet", "until", "however")) or problem.endswith("?"):
+            problems.append(f"rung {n}: the problem must be a statement starting with But.")
+        if not _text(fix).lower().startswith("so") or _text(fix).endswith("?"):
+            problems.append(f"rung {n}: the fix must be a statement starting with So.")
+        show = fix.get("show") if isinstance(fix, dict) else None
+        if not isinstance(show, dict) or show.get("id") not in ids:
+            problems.append(f"rung {n}: fix.show.id must be one of: {', '.join(sorted(ids)) or '(define objects first)'}.")
+    script = assemble({k: v for k, v in part.items() if k in ("hook", "rungs", "payoff", "claims", "callback", "cta")}, sources)
+    _, entries = factual_entries(script, sources)
+    text = " ".join(s["say"] for s in compile_script(script) if s["role"] not in FRAMING_ROLES and not _is_analogy(s)
+                    and not _is_grounded_name(s, _norm(" ".join(" ".join(src["paragraphs"]) for src in sources))))
+    if text:
+        problems += check_grounding(text, entries, sources)
+    return problems
+
+
+def _context(parts: list[dict[str, Any]], sources: list[dict[str, Any]]) -> str:
+    """What the next part must know: the narration so far, the quotes already used and the parts it can still show."""
+    merged = merge_parts(parts)
+    script = assemble(merged, sources)
+    said = " ".join(s["say"] for s in compile_script(script))
+    quotes = [c.get("quote", "")[:60] for c in script.get("claims", {}).values()]
+    shown = [(r.get("fix") or {}).get("show", {}).get("id") for r in merged.get("rungs", []) if isinstance(r.get("fix"), dict)]
+    ids = sorted(_part_ids(merged.get("visuals") or {}) - set(shown))
+    return (f"\n\nScript so far (continue from here, never repeat it):\n{said}\n\nQuotes already used (find new facts): "
+            + " | ".join(quotes) + f"\n\nParts already shown: {', '.join(x for x in shown if x)}. Parts still available: {', '.join(ids) or 'define new objects'}.")
+
+
+def merge_parts(parts: list[dict[str, Any]]) -> dict[str, Any]:
+    """The three drafted parts as one draft: rungs and claims joined, objects merged, closing fields from the ending."""
+    merged: dict[str, Any] = {"rungs": [], "claims": []}
+    visuals: dict[str, Any] = {}
+    for part in parts:
+        merged["rungs"] += [r for r in (part.get("rungs") or []) if isinstance(r, dict)]
+        merged["claims"] += [c for c in (part.get("claims") or []) if isinstance(c, dict)]
+        for key in ("title", "hook", "payoff", "callback", "cta", "responsibility"):
+            if part.get(key):
+                merged[key] = part[key]
+        if isinstance(part.get("visuals"), dict):
+            visuals = {**visuals, **part["visuals"]}
+        if isinstance(part.get("objects"), dict) and part["objects"]:
+            visuals["objects"] = {**(visuals.get("objects") or {}), **part["objects"]}
+    if visuals:
+        merged["visuals"] = {k: v for k, v in visuals.items() if v not in ({}, None, "")}
+    return merged
+
+
 def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
-    """Draft, gate and repair (up to ``MAX_REPAIRS`` times) a ladder script. Returns ``{"accepted", "script", "spec", "problems", "attempts"}``."""
+    """Write a 110-180 s ladder script in three parts, gating each, then gate the whole. Returns
+    ``{"accepted", "script", "spec", "problems", "attempts"}``; ``attempts`` counts model calls for drafting and repairs."""
     passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:3500] for i, s in enumerate(sources))
     prompt = f"Question: {question}\n\n{passages}"
-    problems: list[str] = []
-    script: dict[str, Any] = {}
-    spec: dict[str, Any] = {}
-    draft: dict[str, Any] = {}
-    for attempt in range(1, MAX_REPAIRS + 2):
-        user = prompt if not problems else repair_prompt(prompt, draft, problems)
-        try:
-            draft = chain.complete_json(_system(), user, max_tokens=2600, temperature=0.4)
-        except AllProvidersFailed as exc:
-            return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": attempt}
-        script = assemble(draft, sources)
-        try:
-            problems, spec = check_ladder(script, sources, chain)
-        except AllProvidersFailed as exc:  # the entailment check also needs a model; running out of quota there is not a crash
-            return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": attempt}
-        if not problems:
-            spec["authored_by"] = "automated_ladder_writer"
-            spec["source_assessment"] = ("Automated gates passed: script structure, visual plan, each factual sentence tied to a verbatim source "
-                                         "quote with matching numbers, and a model entailment check. Not complete fact verification; preview only.")
-            return {"accepted": True, "script": script, "spec": spec, "problems": [], "attempts": attempt}
-    return {"accepted": False, "script": script, "spec": {}, "problems": problems, "attempts": MAX_REPAIRS + 1}
+    parts: list[dict[str, Any]] = []
+    calls = 0
+    for pass_name in PASSES:
+        base = prompt + (_context(parts, sources) if parts else "")
+        visuals = merge_parts(parts).get("visuals") or {}
+        problems: list[str] = []
+        draft: dict[str, Any] = {}
+        for attempt in range(MAX_REPAIRS + 1):
+            user = base if not problems else repair_prompt(base, draft, problems)
+            calls += 1
+            try:
+                draft = chain.complete_json(_system(pass_name), user, max_tokens=2600, temperature=0.4)
+            except AllProvidersFailed as exc:
+                return {"accepted": False, "script": {}, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": calls}
+            if not isinstance(draft, dict):
+                problems = ["reply must be a JSON object."]
+                continue
+            problems = check_part(pass_name, draft, {**visuals, **(draft.get("visuals") or {})} if pass_name == "opening" else visuals, sources)
+            if not problems:
+                break
+        if problems:
+            return {"accepted": False, "script": assemble(merge_parts(parts + [draft]), sources), "spec": {},
+                    "problems": [f"{pass_name} part: {p}" for p in problems], "attempts": calls}
+        parts.append(draft)
+    script = assemble(merge_parts(parts), sources)
+    try:
+        problems, spec = check_ladder(script, sources, chain)
+    except AllProvidersFailed as exc:  # the entailment check also needs a model; running out of quota there is not a crash
+        return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": calls}
+    if problems:
+        return {"accepted": False, "script": script, "spec": {}, "problems": problems, "attempts": calls}
+    spec["authored_by"] = "automated_ladder_writer"
+    spec["estimated_seconds"] = round(estimate_seconds(script), 1)
+    spec["source_assessment"] = ("Automated gates passed: script structure, visual plan, length window, each factual sentence tied to a verbatim source "
+                                 "quote with matching numbers, and a model entailment check. Not complete fact verification; preview only.")
+    return {"accepted": True, "script": script, "spec": spec, "problems": [], "attempts": calls}
