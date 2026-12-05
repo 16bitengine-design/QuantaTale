@@ -140,6 +140,14 @@ WORLDS.organ=()=>{
  const rim=new THREE.DirectionalLight(0xff8a6a,1.1);rim.position.set(-14,8,-10);scene.add(rim);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x2c1218,roughness:.8}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-14;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
+};WORLDS.stage=()=>{
+ const bg=0x0b1624;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,40,120);
+ scene.add(new THREE.HemisphereLight(0xe0ecff,0x14243a,1.0));
+ const key=new THREE.DirectionalLight(0xfff0dc,2.2);key.position.set(8,18,14);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:60});key.shadow.bias=-0.0006;key.shadow.radius=4;scene.add(key);
+ const rim=new THREE.DirectionalLight(0x7aa8ff,1.1);rim.position.set(-14,8,-10);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x16263a,roughness:.8}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-1.2;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
 };
 let worldBuilt=false;
 
