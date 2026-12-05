@@ -363,7 +363,9 @@ def main() -> int:
         _save_seen(args.seen_file, seen, report["accepted"])
         print(f"Accepted {len(report['accepted'])}, rejected {len(report['rejected'])}; providers used: {report['provider_usage']}")
         for item in report["rejected"]:
-            print(f"  rejected: {item['question'][:70]} -> {item['reason'][:160]}")
+            print(f"  rejected: {item['question'][:70]} -> {item['reason'][:900]}")
+        for failure in report.get("provider_failures", [])[:12]:
+            print(f"  provider failure: {str(failure)[:300]}")
         if report.get("note"):
             print(f"  note: {report['note']}")
         if report.get("error"):
