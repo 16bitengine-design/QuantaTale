@@ -24,6 +24,7 @@ from factflow.post_metadata import post_fields
 from factflow.video_render import WORKSHOP_PROFILE
 from factflow.script_ladder import check_script, compile_script, narration_text, skeleton_spec
 from factflow.workshop import check_workshop_spec
+from factflow.workshop_models import MODELS, model_names, model_visuals
 from factflow.workshop_worlds import suggest_world, world_names
 
 DEFAULT_CAMERA = {"hook": "hold", "problem": "hold", "fix": "push_in", "name": "push_in", "more": "hold",
@@ -64,6 +65,10 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     if checked["errors"]:
         return {}, [f"script: {e}" for e in checked["errors"]]
     visuals = script.get("visuals") if isinstance(script.get("visuals"), dict) else {}
+    if visuals.get("model"):
+        if visuals["model"] not in MODELS:
+            return {}, [f"visuals.model must be one of {', '.join(model_names())}, got '{visuals['model']}'."]
+        visuals = {**visuals, **{k: v for k, v in model_visuals(visuals["model"]).items() if not visuals.get(k)}}  # explicit keys still win
     objects = visuals.get("objects")
     if not isinstance(objects, dict) or not objects:
         return {}, ["script has no 'visuals.objects': name the things the story shows (shape, pos, size, color)."]

@@ -14,6 +14,7 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,flatShading:true,rou
 const EDGE=new THREE.LineBasicMaterial({color:0x2a2622,transparent:true,opacity:.55});
 function outlined(geo,m,cast=true){const g=new THREE.Group(),mesh=new THREE.Mesh(geo,m);mesh.castShadow=cast;mesh.receiveShadow=true;g.add(mesh);
  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,35),EDGE));return g}
+function smooth(geo,m){const g=new THREE.Group(),mesh=new THREE.Mesh(geo,m);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return g}
 function box(w,h,d,c,x,y,z){const g=outlined(new THREE.BoxGeometry(w,h,d),mat(c));g.position.set(x,y,z);scene.add(g);return g}
 
 // ---- worlds: one is built per video (state.world); names must match factflow.workshop_worlds ---------------------
@@ -130,6 +131,16 @@ WORLDS.macro=()=>{
  nerve([[-9,-1.8,4.1],[-3,-1.5,4.1],[3,-1.7,4.1],[9,-1.4,4.1]],0xffd27a);
  for(const [x,y,z] of [[7.6,-.1,4.1],[-3,-1.5,4.1],[3,-1.7,4.1],[0,-3.4,4.1]]){glow(new THREE.SphereGeometry(.22,10,8),0xffe2a0).position.set(x,y,z);const l=new THREE.PointLight(0xffa640,10,9);l.position.set(x,y,z+1.2);scene.add(l)} // glowing receptors
 };
+// organ: a dark, softly lit stage for body parts shown whole (kidney, heart, lungs ...) with the surface at y=0.
+WORLDS.organ=()=>{
+ const bg=0x1b0b10;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,40,120);
+ scene.add(new THREE.HemisphereLight(0xffe0d0,0x3a1520,1.0));
+ const key=new THREE.DirectionalLight(0xffd2b8,2.2);key.position.set(8,18,14);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:60});key.shadow.bias=-0.0006;key.shadow.radius=4;scene.add(key);
+ const rim=new THREE.DirectionalLight(0xff8a6a,1.1);rim.position.set(-14,8,-10);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x2c1218,roughness:.8}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-14;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
+};
 let worldBuilt=false;
 
 // ---- explanatory objects, created on first sight and then updated every frame ------------------------------------
@@ -140,6 +151,14 @@ function geometry(o){const [w,h,d]=o.size;
  if(o.shape==='sphere')return new THREE.IcosahedronGeometry(.5,1);
  if(o.shape==='cone')return new THREE.ConeGeometry(.5,1,10);
  if(o.shape==='ring')return new THREE.TorusGeometry(.5,.02,6,64);
+ if(o.shape==='capsule')return new THREE.CapsuleGeometry(.25,.5,6,14);
+ if(o.shape==='torus')return new THREE.TorusGeometry(.5,.13,12,36);
+ if(o.shape==='bean'){const g=new THREE.IcosahedronGeometry(.5,3),p=g.attributes.position; // a kidney bean: a sphere pinched on its -x side
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=Math.exp(-Math.pow(y/.26,2))*Math.exp(-Math.pow(z/.45,2));p.setX(i,x+(x<0?.42*n*(1+x/.5):0))}
+  g.computeVertexNormals();return g}
+ if(o.shape==='tube'){const c=new THREE.CatmullRomCurve3(o.path.map(q=>new THREE.Vector3(...q)));return new THREE.TubeGeometry(c,Math.max(16,o.path.length*14),o.radius||.1,10,false)}
+ if(o.shape==='coil'){const n=o.turns||5,pts=[];for(let i=0;i<=n*14;i++){const a=i/14*Math.PI*2,y=i/(n*14)-.5;pts.push(new THREE.Vector3(.5*Math.cos(a),y,.5*Math.sin(a)))}
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n*28,.07,8,false)}
  // cylinder; "cutaway" opens a wedge so the inside is visible, like the reference's cut-open cylinder
  return o.cutaway?new THREE.CylinderGeometry(.5,.5,1,14,1,true,Math.PI*.55,Math.PI*1.5):new THREE.CylinderGeometry(.5,.5,1,14)}
 function globeGeometry(){ // low-poly planet: ocean faces stay white, land faces are tinted green, so the object colour is the ocean
@@ -150,7 +169,8 @@ function globeAxis(){const g=new THREE.Group(),w=mat(0xf4efe6);
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.5,6),w);g.add(rod);
  const north=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),w);north.position.y=.75;g.add(north);return g}
 function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,o.cutaway?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
- const body=outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
+ const organic=['capsule','torus','bean','tube','coil'].includes(o.shape);if(organic){m.flatShading=false;m.roughness=.45}
+ const body=organic?smooth(geo,m):outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
  const e={outer,spin,m,key:o.shape+(o.cutaway?'c':'')};live.set(o.id,e);return e}
 // ---- effects: particles, flow lines, glow. Motion comes from the time value plus deterministic hashes, so a frame
 // is a pure function of the state it is given (reproducible renders). -------------------------------------------------
@@ -191,7 +211,7 @@ window.renderState=s=>{
   e.m.color.set(o.color);e.m.transparent=o.opacity<1;e.m.opacity=o.opacity;
   e.outer.visible=true;e.outer.position.set(...o.pos);
   e.outer.rotation.set(...o.rot.map(d=>d*Math.PI/180));
-  const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(o.shape==='cylinder'||o.shape==='cone'||o.shape==='sphere'||o.shape==='globe'?w:d)*k);
+  const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(['cylinder','cone','sphere','globe','capsule','bean'].includes(o.shape)&&o.shape!=='bean'?w:d)*k);
   e.spin.rotation.y=(o.spin||0)*s.t*Math.PI/180}
  for(const [id,e] of live)if(!seen.has(id))e.outer.visible=false;
  drawFx(s.effects||[],s.t);
