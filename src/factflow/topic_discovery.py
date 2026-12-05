@@ -45,7 +45,7 @@ def relevance(page: dict[str, Any], topic_words: list[str]) -> float:
     return sum(1 for w in topic_words if _stem(w) in stems) / len(topic_words)
 
 
-def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int = 2) -> list[str]:
+def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int = 3) -> list[str]:
     """External reference URLs found on the best-matching Wikipedia articles (leads only)."""
     q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": " ".join(keywords(question)), "srlimit": pages,
                                 "format": "json"})
@@ -61,7 +61,7 @@ def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int 
 
 
 def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonGetter = http_json, fetcher: Fetcher = default_fetcher,
-                     max_pages: int = 4, min_relevance: float = 0.5, max_fetches: int = 14) -> dict[str, Any]:
+                     max_pages: int = 5, min_relevance: float = 0.5, max_fetches: int = 24) -> dict[str, Any]:
     """``{"sources", "groups", "notes"}``. ``sources`` are fetched, relevant pages; usable only when ``groups`` has two or more."""
     notes: list[str] = []
     try:
@@ -70,13 +70,13 @@ def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonG
         return {"sources": [], "groups": [], "notes": [f"lead search failed: {type(exc).__name__}: {str(exc)[:150]}"]}
     candidates = [u for u in leads if _publisher_for_url(u, registry)]
     notes.append(f"{len(leads)} leads, {len(candidates)} from registered publishers")
-    words, sources, groups, fetched = keywords(question), [], [], 0
+    words, scored, fetched = keywords(question), [], 0
     for url in candidates:
-        if len(sources) >= max_pages or fetched >= max_fetches:
+        if fetched >= max_fetches:
             break
         publisher = _publisher_for_url(url, registry)
         group = publisher.get("independence_group") or publisher.get("id")
-        if sum(1 for s in sources if s["group"] == group) >= 2:
+        if sum(1 for s, _ in scored if s["group"] == group) >= 2:
             continue  # two pages from one publisher add no independence
         fetched += 1
         why: list[str] = []
@@ -84,11 +84,16 @@ def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonG
         if page is None:
             notes.append("; ".join(why)[:160])
             continue
-        score = relevance(page, words)
-        if score < min_relevance:
-            notes.append(f"{url}: off topic (relevance {score:.2f})")
+        score = relevance(page, words) + min(len(page["paragraphs"]), 30) / 300  # on-topic first, then pages with more to quote
+        if relevance(page, words) < min_relevance:
+            notes.append(f"{url}: off topic (relevance {relevance(page, words):.2f})")
             continue
-        sources.append(page)
-        if page["group"] not in groups:
-            groups.append(page["group"])
+        scored.append((page, score))
+    scored.sort(key=lambda t: -t[1])
+    sources, groups = [], []
+    for page, _ in scored:
+        if len(sources) < max_pages:
+            sources.append(page)
+            if page["group"] not in groups:
+                groups.append(page["group"])
     return {"sources": sources, "groups": groups, "notes": notes}
