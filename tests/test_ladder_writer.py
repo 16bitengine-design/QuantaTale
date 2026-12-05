@@ -1,136 +1,231 @@
 import copy
-import re
+import json
 
-from factflow.ladder_writer import LADDER_SYSTEM, assemble, check_ladder, write_ladder
+import pytest
+from ladder_fixture import ENDING, MIDDLE, OPENING, SOURCES, FakeChain, full_draft, parts
+
+from factflow.ladder_structure import check_length, check_structure, check_video_seconds, estimate_seconds
+from factflow.ladder_writer import LADDER_SYSTEM, _system, assemble, check_ladder, check_part, merge_parts, write_ladder
 from factflow.llm_providers import AllProvidersFailed
 
-SOURCES = [
-    {"publisher": "Example Science Museum", "title": "Why boats float", "url": "https://museum.example.org/boats",
-     "paragraphs": ["A boat floats because the water pushes up on its hull with a force equal to the weight of the water it moves aside.",
-                    "Cargo placed low in the hull keeps a boat upright because it lowers the weight that could tip it over."]},
-    {"publisher": "Example University", "title": "Ballast", "url": "https://university.example.edu/ballast",
-     "paragraphs": ["Ships carry ballast so that they sit steady in rough water and do not roll over."]},
-]
 
-DRAFT = {
-    "title": "Why a heavy boat does not sink",
-    "hook": "If you push a boat onto the water, it just sits there.",
-    "rungs": [{
-        "problem": "But a boat is heavy, so why does it not sink?",
-        "fix": {"say": "So the water pushes up on the hull.", "show": {"id": "hull", "action": "add"}},
-        "name": "That's the buoyant force.",
-    }, {
-        "problem": "But a gust of wind could tip it over.",
-        "fix": {"say": "So you keep the cargo low in the hull.", "show": {"id": "cargo", "action": "add"}},
-        "name": "That's the ballast.",
-    }],
-    "payoff": ["Now the boat floats and stays upright."],
-    "callback": "All that for one little boat.",
-    "cta": "Send this to a friend who loves boats.",
-    "visuals": {"world": "harbour", "objects": {
-        "hull": {"shape": "box", "pos": [6, -0.1, -2], "size": [5, 1, 2.4], "color": "#c5382c"},
-        "cargo": {"shape": "box", "pos": [6, -0.5, -2], "size": [3, 0.6, 1.6], "color": "#8a8f98"}}},
-    "claims": [
-        {"sentence": "But a boat is heavy, so why does it not sink?", "quote": "A boat floats because the water pushes up on its hull", "source": 0},
-        {"sentence": "So the water pushes up on the hull.", "quote": "the water pushes up on its hull with a force equal to the weight", "source": 0},
-        {"sentence": "That's the buoyant force.", "quote": "with a force equal to the weight of the water it moves aside", "source": 0},
-        {"sentence": "But a gust of wind could tip it over.", "quote": "lowers the weight that could tip it over", "source": 0},
-        {"sentence": "So you keep the cargo low in the hull.", "quote": "Cargo placed low in the hull keeps a boat upright", "source": 0},
-        {"sentence": "That's the ballast.", "quote": "Ships carry ballast so that they sit steady in rough water", "source": 1},
-        {"sentence": "Now the boat floats and stays upright.", "quote": "keeps a boat upright because it lowers the weight", "source": 0},
-    ],
-}
-
-
-class FakeChain:
-    def __init__(self, drafts, entail=True):
-        self.drafts, self.entail, self.calls = list(drafts), entail, []
-
-    def complete_json(self, system, user, **kwargs):
-        self.calls.append((system, user))
-        if system.startswith("You write a short educational video script"):
-            if not self.drafts:
-                raise AllProvidersFailed({"fake": "no drafts left"})
-            return copy.deepcopy(self.drafts.pop(0))
-        count = len(re.findall(r"SENTENCE:", user))
-        return {"results": [{"i": i, "supported": self.entail} for i in range(count)], "conflicts": []}
-
-
-def test_a_well_grounded_draft_is_accepted_and_planned():
-    result = write_ladder(FakeChain([DRAFT]), "Why does a heavy boat float?", SOURCES)
+def test_a_full_three_part_script_is_accepted_planned_and_inside_the_window():
+    chain = FakeChain()
+    result = write_ladder(chain, "Why does a heavy boat float?", SOURCES)
     assert result["accepted"], result["problems"]
-    assert result["attempts"] == 1 and result["spec"]["world"] == "harbour"
-    assert result["spec"]["authored_by"] == "automated_ladder_writer" and "Not complete fact verification" in result["spec"]["source_assessment"]
+    assert result["attempts"] == 3  # one draft per part, no repairs
+    spec = result["spec"]
+    assert spec["world"] == "harbour" and spec["authored_by"] == "automated_ladder_writer"
+    assert 116 <= spec["estimated_seconds"] <= 174
     assert all(c["source"].startswith("https://") and c["quote"] for c in result["script"]["claims"].values())
+    systems = [s for s, _ in chain.calls if s.startswith("You write one part")]
+    assert [("PART 1 OF 3" in s, "PART 2 OF 3" in s, "PART 3 OF 3" in s) for s in systems] == [(True, False, False), (False, True, False), (False, False, True)]
 
 
-def test_a_quote_that_is_not_in_the_source_is_rejected():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"][1]["quote"] = "the water always pushes boats up by exactly ten tonnes"
-    result = write_ladder(FakeChain([bad, bad, bad]), "q", SOURCES)
-    assert not result["accepted"] and any("quote not found verbatim" in p for p in result["problems"])
-    assert result["spec"] == {}
+def test_later_parts_see_the_story_so_far_and_the_quotes_already_used():
+    chain = FakeChain()
+    write_ladder(chain, "q", SOURCES)
+    middle_user = next(u for s, u in chain.calls if "PART 2 OF 3" in s)
+    assert "If you press a bowl onto the water" in middle_user and "Quotes already used" in middle_user
+    assert "Parts still available" in middle_user and "keel" in middle_user
+    assert "PART 3 OF 3" in next(s for s, _ in chain.calls if "PART 3 OF 3" in s)
 
 
-def test_a_failed_draft_is_repaired_once_with_the_problems_fed_back():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"][3]["quote"] = "a gust of wind will always flip every boat"
-    chain = FakeChain([bad, DRAFT])
+def test_automatic_number_chips_come_from_sourced_figures_only():
+    result = write_ladder(FakeChain(), "q", SOURCES)
+    chips = [b["overlay"] for b in result["spec"]["beats"] if b.get("overlay", {}).get("kind") == "figure"]
+    assert {c["number"] for c in chips} == {"200", "20,000"}
+    assert all(c["source"] == "https://university.example.edu/ships" and c["text"].startswith(c["number"]) for c in chips)
+    assert "TONS OF FUEL" in {c["unit"] for c in chips} and all(not c["unit"].endswith(" THE") for c in chips)
+
+
+def test_a_script_that_is_too_short_is_refused_with_how_much_to_add():
+    short = copy.deepcopy(full_draft())
+    short["rungs"] = short["rungs"][:5]
+    script = assemble(short, SOURCES)
+    problems = check_length(script)
+    assert problems and problems[0].startswith("too short") and "110-180" in problems[0] and "more rungs" in problems[0]
+    problems, _ = check_ladder(script, SOURCES)
+    assert any(p.startswith("too short") for p in problems) and any("only 5 rungs" in p for p in problems)
+
+
+def test_a_script_that_is_too_long_is_refused():
+    long = copy.deepcopy(full_draft())
+    long["rungs"] = long["rungs"] * 2
+    assert check_length(assemble(long, SOURCES))[0].startswith("too long")
+
+
+def test_estimate_uses_the_renderers_pacing():
+    from factflow.script_ladder import narration_text
+    script = assemble(full_draft(), SOURCES)
+    words = len(narration_text(script).split())
+    assert 300 <= words <= 420 and 116 <= estimate_seconds(script) <= 174
+
+
+def test_video_duration_is_checked_after_rendering():
+    assert check_video_seconds(110) == [] and check_video_seconds(180) == [] and check_video_seconds(143.2) == []
+    assert "every video must run 110-180 s" in check_video_seconds(74.0)[0]
+    assert check_video_seconds(181)
+
+
+@pytest.mark.parametrize("field,value,fragment", [
+    ("hook", "A boat floats on water.", "hook must open like the reference"),
+    ("callback", "That is the end of the boat.", "callback must be an open question"),
+    ("cta", "Send this to a friend who loves boats.", "cta must read"),
+])
+def test_the_fixed_beats_of_the_reference_procedure_are_enforced(field, value, fragment):
+    draft = full_draft()
+    draft[field] = value
+    assert any(fragment in p for p in check_structure(assemble(draft, SOURCES)))
+
+
+def test_the_reference_beats_need_names_comparisons_and_enough_rungs():
+    draft = full_draft()
+    for rung in draft["rungs"]:
+        rung.pop("name", None)
+        rung["more"] = [m for m in rung.get("more", []) if not m.startswith("Like")]
+    problems = check_structure(assemble(draft, SOURCES))
+    assert any("That's the NAME" in p for p in problems) and any("everyday comparisons" in p for p in problems)
+
+
+def test_a_failed_part_is_repaired_with_its_problems_fed_back():
+    bad = copy.deepcopy(MIDDLE)
+    bad["claims"][0]["quote"] = "a gust of wind will always flip every boat"
+    chain = FakeChain([[OPENING], [bad, MIDDLE], [ENDING]])
     result = write_ladder(chain, "q", SOURCES)
-    assert result["accepted"] and result["attempts"] == 2
-    assert "failed these checks" in chain.calls[1][1] and "quote not found verbatim" in chain.calls[1][1]
+    assert result["accepted"] and result["attempts"] == 4
+    text = next(u for _, u in chain.calls if "edit it, do not start over" in u)
+    assert "quote not found verbatim" in text and "Keep this part's structure" in text
 
 
-def test_unsupported_by_the_second_model_pass_is_rejected():
-    result = write_ladder(FakeChain([DRAFT, DRAFT, DRAFT], entail=False), "q", SOURCES)
+def test_a_part_that_keeps_failing_rejects_the_script_naming_the_part():
+    bad = copy.deepcopy(MIDDLE)
+    bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
+    result = write_ladder(FakeChain([[OPENING], [bad], [ENDING]]), "q", SOURCES)
+    assert not result["accepted"] and result["attempts"] == 4 and result["spec"] == {}
+    assert result["problems"][0].startswith("middle part:") and "quote not found verbatim" in " ".join(result["problems"])
+
+
+def test_part_gates_check_rung_count_openers_and_shown_part():
+    visuals = OPENING["visuals"]
+    two = {**MIDDLE, "rungs": MIDDLE["rungs"][:2]}
+    assert any("needs 3 to 4 rungs" in p for p in check_part("middle", two, visuals, SOURCES))
+    bad = copy.deepcopy(MIDDLE)
+    bad["rungs"][0]["problem"] = "Why can the wind push a boat sideways?"
+    bad["rungs"][1]["fix"]["say"] = "Now a rudder turns it."
+    bad["rungs"][2]["fix"]["show"]["id"] = "warp_drive"
+    problems = check_part("middle", bad, visuals, SOURCES)
+    assert any("rung 1: the problem must be a statement starting with But" in p for p in problems)
+    assert any("rung 2: the fix must be a statement starting with So" in p for p in problems)
+    assert any("rung 3: fix.show.id must be one of" in p and "keel" in p for p in problems)
+
+
+def test_unsupported_by_the_entailment_pass_is_rejected():
+    result = write_ladder(FakeChain(entail=False), "q", SOURCES)
     assert not result["accepted"] and any("not supported" in p for p in result["problems"])
 
 
-def test_a_fix_that_changes_nothing_is_rejected_by_the_planner():
-    bad = copy.deepcopy(DRAFT)
-    del bad["rungs"][0]["fix"]["show"]
-    problems, spec = check_ladder(assemble(bad, SOURCES), SOURCES)
-    assert spec == {} or problems
-    assert any("must 'show'" in p for p in problems)
-
-
 def test_a_factual_sentence_without_a_quote_is_rejected_but_framing_needs_none():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the buoyant force."]
+    bad = full_draft()
+    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "So a propeller pushes the water backwards."]
     problems, _ = check_ladder(assemble(bad, SOURCES), SOURCES)
-    assert any("no cited quote" in p and "buoyant force" in p for p in problems)
-    assert not any("hook" in p.lower() or "Send this" in p for p in problems)
+    assert any("no cited quote" in p and "propeller" in p for p in problems)
+    assert not any("If you press" in p or "Follow us" in p for p in problems)
 
 
-def test_a_name_sentence_needs_no_quote_when_its_label_is_in_a_passage():
-    draft = copy.deepcopy(DRAFT)
-    draft["claims"] = [c for c in draft["claims"] if c["sentence"] != "That's the ballast."]  # "ballast" is in source 1
+def test_a_name_sentence_needs_no_quote_when_its_label_is_in_a_passage_but_an_invented_one_does():
+    draft = full_draft()
+    draft["rungs"][2]["name"] = "That's the quantum ballast."
     problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert problems == []
-
-
-def test_an_invented_name_is_still_refused_without_a_quote():
-    draft = copy.deepcopy(DRAFT)
-    draft["rungs"][1]["name"] = "That's the quantum keel."
-    draft["claims"] = [c for c in draft["claims"] if c["sentence"] != "That's the ballast."]
-    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert any("no cited quote" in p and "quantum keel" in p for p in problems)
+    assert any("no cited quote" in p and "quantum ballast" in p for p in problems)
+    assert check_ladder(assemble(full_draft(), SOURCES), SOURCES)[0] == []
 
 
 def test_no_available_model_is_reported_not_raised():
-    result = write_ladder(FakeChain([]), "q", SOURCES)
+    result = write_ladder(FakeChain([[], [], []]), "q", SOURCES)
     assert not result["accepted"] and "no model available" in result["problems"][0]
 
 
-def test_prompt_lists_every_world_and_states_the_method():
-    from factflow.ladder_writer import _system
-    text = _system()
-    assert "harbour" in text and "valley" in text and "workshop" in text
-    assert "WORLDS" not in text and "But" in LADDER_SYSTEM and "So" in LADDER_SYSTEM
+class QuotaOutAtEntailment(FakeChain):
+    def complete_json(self, system, user, **kwargs):
+        if not system.startswith("You write one part"):
+            raise AllProvidersFailed({"groq": "HTTP 429", "ovhcloud": "HTTP 429", "cloudflare": "HTTP 429"})
+        return super().complete_json(system, user, **kwargs)
+
+
+def test_running_out_of_quota_during_entailment_is_reported_not_raised():
+    result = write_ladder(QuotaOutAtEntailment(), "q", SOURCES)
+    assert not result["accepted"] and result["problems"][0].startswith("no model available")
+
+
+def test_prompt_states_the_reference_method_the_window_and_every_world_and_model():
+    text = _system("opening")
+    assert "harbour" in text and "kidney" in text and "WORLDS" not in text and "MODELNAMES" not in text and "MODELCATALOG" not in text
+    assert "300 to 380 spoken words" in LADDER_SYSTEM and "But" in LADDER_SYSTEM and "So" in LADDER_SYSTEM
+    assert "If you [do the simplest possible thing]" in text and "Follow us and send this to that friend who" in _system("ending")
+
+
+def test_merge_parts_joins_rungs_claims_and_visuals():
+    merged = merge_parts(parts())
+    assert len(merged["rungs"]) == 9 and len(merged["claims"]) == 20 and merged["callback"].endswith("?")
+    assert merged["visuals"]["world"] == "harbour" and "engine" in merged["visuals"]["objects"]
+
+
+def test_model_parts_survive_when_a_later_part_adds_its_own_objects():
+    from factflow.visual_plan import plan_visuals
+    draft = full_draft()
+    draft["visuals"] = {"model": "kidney", "objects": {"extra_cup": {"shape": "sphere", "pos": [0, 1, 0], "size": [1, 1, 1], "color": "#ffffff"}}}
+    for rung, pid in zip(draft["rungs"], ["kidney", "renal_artery", "glomerulus", "bowmans_capsule", "proximal_tubule", "loop_of_henle",
+                                          "ureter", "bladder", "extra_cup"]):
+        rung["fix"]["show"]["id"] = pid
+    spec, problems = plan_visuals(assemble(draft, SOURCES))
+    assert problems == [] and spec["world"] == "organ" and "glomerulus" in spec["objects"] and "extra_cup" in spec["objects"]
+
+
+def test_planned_spec_carries_a_description_with_the_title_keywords_as_first_hashtags():
+    from factflow.post_metadata import check_metadata, title_keywords
+    problems, spec = check_ladder(assemble(full_draft(), SOURCES), SOURCES)
+    assert problems == []
+    title = OPENING["title"]
+    assert check_metadata(title, spec["post_description"]) == []
+    tags = [t for t in spec["post_description"].split() if t.startswith("#")][:3]
+    assert [t.lower() for t in tags] == ["#" + k.replace("-", "") for k in title_keywords(title)]
+
+
+def test_a_health_topic_without_a_responsibility_line_is_refused():
+    draft = full_draft()
+    draft["title"] = "How your kidney cleans your blood"
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("responsibility" in p for p in problems)
+
+
+def test_instruction_style_sentences_about_dangerous_things_are_refused():
+    draft = full_draft()
+    draft["hook"] = "If you want a bomb, here is how to make a bomb at home, you've got one."
+    draft["responsibility"] = "If you are ever in danger, call emergency services."
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any(p.startswith("unsafe:") for p in problems)
+
+
+def test_an_everyday_comparison_needs_no_quote_but_a_claim_dressed_as_one_does():
+    draft = full_draft()
+    draft["rungs"][0]["more"] = ["Like a straw sinking in a milkshake."]
+    assert check_ladder(assemble(draft, SOURCES), SOURCES)[0] == []
+    draft["rungs"][0]["more"] = ["Like a straw, it holds 27 thousand wires."]
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("states a figure without citing a claim" in p for p in problems)
+
+
+def test_callback_must_not_repeat_the_hook():
+    draft = full_draft()
+    draft["callback"] = draft["hook"].replace("press a bowl onto the water, you've got a boat.", "press a bowl onto the water, you've got a boat?")
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("callback repeats the hook" in p for p in problems)
 
 
 def test_cli_writes_files_only_when_accepted(monkeypatch, tmp_path, capsys):
-    import json, sys
+    import sys
+
     from factflow import ladder_writer
     from factflow.cli import main
     sources = tmp_path / "s.json"
@@ -146,76 +241,3 @@ def test_cli_writes_files_only_when_accepted(monkeypatch, tmp_path, capsys):
     one.write_text(json.dumps(SOURCES[:1]))
     monkeypatch.setattr(sys, "argv", args[:5] + [str(one)] + args[6:])
     assert main() == 1 and "at least two pages" in capsys.readouterr().err
-
-
-def test_repair_prompt_shows_the_previous_draft_and_groups_uncited_sentences():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"] = [c for c in bad["claims"] if c["sentence"] != "That's the buoyant force."]
-    chain = FakeChain([bad, DRAFT])
-    result = write_ladder(chain, "q", SOURCES)
-    assert result["accepted"] and result["attempts"] == 2
-    text = next(u for _, u in chain.calls if "edit it, do not start over" in u)
-    assert "Why a heavy boat does not sink" in text            # the previous draft is included
-    assert "Sentences with no claim" in text and "buoyant force" in text
-
-
-def test_a_second_repair_can_still_succeed():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
-    result = write_ladder(FakeChain([bad, bad, DRAFT]), "q", SOURCES)
-    assert result["accepted"] and result["attempts"] == 3
-
-
-def test_it_gives_up_after_the_repairs_and_reports_the_last_problems():
-    bad = copy.deepcopy(DRAFT)
-    bad["claims"][0]["quote"] = "words that appear nowhere in any fetched page at all"
-    result = write_ladder(FakeChain([bad, bad, bad, DRAFT]), "q", SOURCES)
-    assert not result["accepted"] and result["attempts"] == 3 and "quote not found verbatim" in " ".join(result["problems"])
-
-
-def test_planned_spec_carries_a_description_with_the_title_keywords_as_first_hashtags():
-    from factflow.post_metadata import check_metadata, title_keywords
-    problems, spec = check_ladder(assemble(copy.deepcopy(DRAFT), SOURCES), SOURCES)
-    assert problems == []
-    assert check_metadata(DRAFT["title"], spec["post_description"]) == []
-    tags = [t for t in spec["post_description"].split() if t.startswith("#")][:3]
-    assert [t.lower() for t in tags] == ["#" + k.replace("-", "") for k in title_keywords(DRAFT["title"])]
-
-
-def test_a_health_topic_without_a_responsibility_line_is_refused():
-    draft = copy.deepcopy(DRAFT)
-    draft["title"] = "How your kidney cleans your blood"
-    draft.pop("responsibility", None)
-    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert any("responsibility" in p for p in problems)
-
-
-def test_instruction_style_sentences_about_dangerous_things_are_refused():
-    draft = copy.deepcopy(DRAFT)
-    draft["hook"] = "Here is how to make a bomb at home."
-    draft["responsibility"] = "If you are ever in danger, call emergency services."
-    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert any(p.startswith("unsafe:") for p in problems)
-
-
-def test_an_everyday_comparison_needs_no_quote_but_a_claim_dressed_as_one_does():
-    draft = copy.deepcopy(DRAFT)
-    draft["rungs"][0]["more"] = ["Like a straw sinking in a milkshake."]
-    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert problems == []
-    draft["rungs"][0]["more"] = ["Like a straw, it holds 27 thousand wires."]  # a figure: not a pure comparison, so it needs a quote
-    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
-    assert any("states a figure without citing a claim" in p for p in problems)
-
-
-class QuotaOutAtEntailment(FakeChain):
-    """Writes a good draft, then every provider is out of quota when the entailment check needs a model."""
-    def complete_json(self, system, user, **kwargs):
-        if not system.startswith("You write a short educational video script"):
-            raise AllProvidersFailed({"groq": "HTTP 429", "ovhcloud": "HTTP 429", "cloudflare": "HTTP 429"})
-        return super().complete_json(system, user, **kwargs)
-
-
-def test_running_out_of_quota_during_entailment_is_reported_not_raised():
-    result = write_ladder(QuotaOutAtEntailment([DRAFT]), "Why does a heavy boat float?", SOURCES)
-    assert not result["accepted"] and result["problems"][0].startswith("no model available")

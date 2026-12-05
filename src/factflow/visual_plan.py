@@ -18,6 +18,7 @@ Rules it applies:
 """
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from factflow.post_metadata import post_fields
@@ -59,6 +60,35 @@ def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
     return post_fields(str(script.get("title", "")), summary, sources)
 
 
+_FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(%?)(?![\w.]*\d)")
+MAX_FIGURES = 4
+_TRAILING = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "across", "per", "with", "by", "from", "is", "are", "that", "it"}
+
+
+def figure_overlays(script: dict[str, Any], sentences: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Number chips from sourced figures: a sentence with a claim and a number (grounding already proved the number is in the
+    quote) gets a ``figure`` overlay on its first beat, like the references' "27,572 WIRES PER CABLE". Years are not figures."""
+    claims = script.get("claims") or {}
+    out: dict[str, dict[str, Any]] = {}
+    for si, sentence in enumerate(sentences):
+        if len(out) >= MAX_FIGURES or sentence["role"] in ("name", "hook", "callback", "cta", "responsibility"):
+            continue
+        cid = next((c for c in sentence["claims"] if c in claims), None)
+        match = _FIGURE.search(sentence["say"]) if cid else None
+        source = str((claims.get(cid) or {}).get("source", "")) if cid else ""
+        if not match or not source.startswith("https://"):
+            continue
+        number = match.group(1) + match.group(2)
+        if re.fullmatch(r"(?:1[5-9]|20)\d\d", match.group(1)):
+            continue
+        words = re.findall(r"[A-Za-z]+", sentence["say"][match.end():])[:3]
+        while words and words[-1].lower() in _TRAILING:
+            words.pop()
+        unit = " ".join(words)
+        out[str(si)] = {"kind": "figure", "number": number, "unit": unit.upper(), "text": f"{number} {unit.upper()}".strip(), "source": source}
+    return out
+
+
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     """``(spec, problems)``. The spec is only usable when ``problems`` is empty."""
     checked = check_script(script)
@@ -68,7 +98,8 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     if visuals.get("model"):
         if visuals["model"] not in MODELS:
             return {}, [f"visuals.model must be one of {', '.join(model_names())}, got '{visuals['model']}'."]
-        visuals = {**visuals, **{k: v for k, v in model_visuals(visuals["model"]).items() if not visuals.get(k)}}  # explicit keys still win
+        base = model_visuals(visuals["model"])
+        visuals = {**base, **{k: v for k, v in visuals.items() if v}, "objects": {**base["objects"], **(visuals.get("objects") or {})}}  # explicit keys win; the model's parts stay
     objects = visuals.get("objects")
     if not isinstance(objects, dict) or not objects:
         return {}, ["script has no 'visuals.objects': name the things the story shows (shape, pos, size, color)."]
@@ -83,7 +114,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     spec = skeleton_spec(script)
     live: set[str] = set()
     focus: str | None = None
-    overlays = visuals.get("overlays") or {}
+    overlays = {**figure_overlays(script, sentences), **(visuals.get("overlays") or {})}  # a chip written by hand wins over an automatic one
     seen_sentence = -1
     for beat in spec["beats"]:
         si = beat["sentence"]
