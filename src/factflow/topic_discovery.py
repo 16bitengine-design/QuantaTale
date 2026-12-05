@@ -45,6 +45,29 @@ def relevance(page: dict[str, Any], topic_words: list[str]) -> float:
     return sum(1 for w in topic_words if _stem(w) in stems) / len(topic_words)
 
 
+def lead_vocabulary(question: str, get_json: JsonGetter = http_json, size: int = 14) -> list[str]:
+    """Words the top Wikipedia article's introduction repeats (compressor, condenser ...): a lens for choosing pages that explain the
+    mechanism. The words only rank pages; Wikipedia text is never quoted or used as evidence."""
+    q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": " ".join(keywords(question)), "srlimit": 1, "format": "json"})
+    hits = (get_json(f"{API}?{q}").get("query") or {}).get("search") or []
+    if not hits:
+        return []
+    p = urllib.parse.urlencode({"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "titles": hits[0]["title"], "format": "json"})
+    pages = (get_json(f"{API}?{p}").get("query") or {}).get("pages") or {}
+    text = " ".join(str(v.get("extract", "")) for v in pages.values())
+    counts: dict[str, int] = {}
+    for w in keywords(text):
+        if len(w) >= 6:
+            counts[w] = counts.get(w, 0) + 1
+    topic = set(keywords(question))
+    return [w for w, c in sorted(counts.items(), key=lambda t: -t[1]) if c >= 2 and w not in topic][:size]
+
+
+def mechanism_hits(page: dict[str, Any], vocabulary: list[str]) -> int:
+    text = " ".join(page["paragraphs"]).lower()
+    return sum(1 for w in vocabulary if w in text)
+
+
 def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int = 3) -> list[str]:
     """External reference URLs found on the best-matching Wikipedia articles (leads only)."""
     q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": " ".join(keywords(question)), "srlimit": pages,
@@ -70,6 +93,10 @@ def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonG
         return {"sources": [], "groups": [], "notes": [f"lead search failed: {type(exc).__name__}: {str(exc)[:150]}"]}
     candidates = [u for u in leads if _publisher_for_url(u, registry)]
     notes.append(f"{len(leads)} leads, {len(candidates)} from registered publishers")
+    try:
+        vocabulary = lead_vocabulary(question, get_json)
+    except Exception:  # ranking aid only; discovery still works without it
+        vocabulary = []
     words, scored, fetched = keywords(question), [], 0
     for url in candidates:
         if fetched >= max_fetches:
@@ -84,7 +111,7 @@ def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonG
         if page is None:
             notes.append("; ".join(why)[:160])
             continue
-        score = relevance(page, words) + min(len(page["paragraphs"]), 30) / 300  # on-topic first, then pages with more to quote
+        score = relevance(page, words) + mechanism_hits(page, vocabulary) / max(1, len(vocabulary)) + min(len(page["paragraphs"]), 30) / 300  # on-topic, explains the mechanism, has more to quote
         if relevance(page, words) < min_relevance:
             notes.append(f"{url}: off topic (relevance {relevance(page, words):.2f})")
             continue

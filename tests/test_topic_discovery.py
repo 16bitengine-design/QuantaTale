@@ -42,3 +42,15 @@ def test_discovery_reports_api_failure_instead_of_guessing():
 def test_relevance_scores_topic_words():
     page = {"title": "x", "paragraphs": PARA}
     assert relevance(page, ["microwave", "oven"]) == 1.0 and relevance(page, ["volcano"]) == 0.0
+
+
+def test_vocabulary_ranks_mechanism_pages_first():
+    from factflow.topic_discovery import lead_vocabulary, mechanism_hits
+
+    def wiki(url):
+        if "prop=extracts" in url:
+            return {"query": {"pages": {"1": {"extract": "A refrigerator uses a compressor. The compressor drives refrigerant through the condenser and the condenser sheds heat."}}}}
+        return api(url)
+    vocab = lead_vocabulary("How does a refrigerator work?", wiki)
+    assert "compressor" in vocab and "condenser" in vocab and "refrigerator" not in vocab
+    assert mechanism_hits({"paragraphs": ["the compressor and condenser"]}, vocab) == 2
