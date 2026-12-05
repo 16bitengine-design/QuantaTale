@@ -1,6 +1,6 @@
 {
-  "registry_version": 1,
-  "description": "Curated starting list of reputable publishers. Inclusion is a research aid, not an automatic endorsement of every page or claim.",
+  "registry_version": 2,
+  "description": "Curated starting list of reputable publishers. Inclusion is a research aid, not an automatic endorsement of every page or claim. Pages on institutional suffix domains (.edu, .gov, .ac.uk and similar) that are not listed above are accepted as their own independence group, one per registrable domain.",
   "publishers": [
     {
       "id": "NASA",
@@ -319,6 +319,252 @@
         "nature"
       ],
       "independence_group": "USFWS"
+    },
+    {
+      "id": "MAYO_CLINIC",
+      "name": "Mayo Clinic",
+      "domains": [
+        "mayoclinic.org"
+      ],
+      "areas": [
+        "health",
+        "medicine",
+        "body"
+      ],
+      "independence_group": "MAYO_CLINIC"
+    },
+    {
+      "id": "CLEVELAND_CLINIC",
+      "name": "Cleveland Clinic",
+      "domains": [
+        "clevelandclinic.org"
+      ],
+      "areas": [
+        "health",
+        "medicine",
+        "body"
+      ],
+      "independence_group": "CLEVELAND_CLINIC"
+    },
+    {
+      "id": "JOHNS_HOPKINS_MEDICINE",
+      "name": "Johns Hopkins Medicine",
+      "domains": [
+        "hopkinsmedicine.org"
+      ],
+      "areas": [
+        "health",
+        "medicine",
+        "body"
+      ],
+      "independence_group": "JOHNS_HOPKINS_MEDICINE"
+    },
+    {
+      "id": "AMERICAN_HEART_ASSOCIATION",
+      "name": "American Heart Association",
+      "domains": [
+        "heart.org"
+      ],
+      "areas": [
+        "heart",
+        "health"
+      ],
+      "independence_group": "AMERICAN_HEART_ASSOCIATION"
+    },
+    {
+      "id": "KHAN_ACADEMY",
+      "name": "Khan Academy",
+      "domains": [
+        "khanacademy.org"
+      ],
+      "areas": [
+        "education",
+        "science",
+        "mathematics"
+      ],
+      "independence_group": "KHAN_ACADEMY"
+    },
+    {
+      "id": "IEA",
+      "name": "International Energy Agency",
+      "domains": [
+        "iea.org"
+      ],
+      "areas": [
+        "energy",
+        "power"
+      ],
+      "independence_group": "IEA"
+    },
+    {
+      "id": "EIA",
+      "name": "U.S. Energy Information Administration",
+      "domains": [
+        "eia.gov"
+      ],
+      "areas": [
+        "energy",
+        "power"
+      ],
+      "independence_group": "EIA"
+    },
+    {
+      "id": "NREL",
+      "name": "National Renewable Energy Laboratory",
+      "domains": [
+        "nrel.gov"
+      ],
+      "areas": [
+        "energy",
+        "solar",
+        "wind"
+      ],
+      "independence_group": "NREL"
+    },
+    {
+      "id": "USBR",
+      "name": "U.S. Bureau of Reclamation",
+      "domains": [
+        "usbr.gov"
+      ],
+      "areas": [
+        "dams",
+        "water",
+        "infrastructure"
+      ],
+      "independence_group": "USBR"
+    },
+    {
+      "id": "USACE",
+      "name": "U.S. Army Corps of Engineers",
+      "domains": [
+        "usace.army.mil"
+      ],
+      "areas": [
+        "canals",
+        "locks",
+        "dams",
+        "infrastructure"
+      ],
+      "independence_group": "USACE"
+    },
+    {
+      "id": "PANAMA_CANAL",
+      "name": "Panama Canal Authority",
+      "domains": [
+        "pancanal.com"
+      ],
+      "areas": [
+        "canals",
+        "locks",
+        "shipping"
+      ],
+      "independence_group": "PANAMA_CANAL"
+    },
+    {
+      "id": "FAA",
+      "name": "Federal Aviation Administration",
+      "domains": [
+        "faa.gov"
+      ],
+      "areas": [
+        "aviation",
+        "engineering"
+      ],
+      "independence_group": "FAA"
+    },
+    {
+      "id": "ASME",
+      "name": "American Society of Mechanical Engineers",
+      "domains": [
+        "asme.org"
+      ],
+      "areas": [
+        "engineering",
+        "machines"
+      ],
+      "independence_group": "ASME"
+    },
+    {
+      "id": "IEEE",
+      "name": "Institute of Electrical and Electronics Engineers",
+      "domains": [
+        "ieee.org"
+      ],
+      "areas": [
+        "electronics",
+        "engineering"
+      ],
+      "independence_group": "IEEE"
+    },
+    {
+      "id": "AMERICAN_CHEMICAL_SOCIETY",
+      "name": "American Chemical Society",
+      "domains": [
+        "acs.org"
+      ],
+      "areas": [
+        "chemistry"
+      ],
+      "independence_group": "AMERICAN_CHEMICAL_SOCIETY"
+    },
+    {
+      "id": "ROYAL_SOCIETY_OF_CHEMISTRY",
+      "name": "Royal Society of Chemistry",
+      "domains": [
+        "rsc.org"
+      ],
+      "areas": [
+        "chemistry"
+      ],
+      "independence_group": "ROYAL_SOCIETY_OF_CHEMISTRY"
+    },
+    {
+      "id": "SCIENCE_MUSEUM",
+      "name": "Science Museum Group",
+      "domains": [
+        "sciencemuseum.org.uk",
+        "sciencemuseumgroup.org.uk"
+      ],
+      "areas": [
+        "technology",
+        "history of science",
+        "machines"
+      ],
+      "independence_group": "SCIENCE_MUSEUM"
+    },
+    {
+      "id": "NATIONAL_GEOGRAPHIC",
+      "name": "National Geographic",
+      "domains": [
+        "nationalgeographic.com"
+      ],
+      "areas": [
+        "science",
+        "nature",
+        "exploration"
+      ],
+      "independence_group": "NATIONAL_GEOGRAPHIC"
+    },
+    {
+      "id": "HARVARD_HEALTH",
+      "name": "Harvard Health Publishing",
+      "domains": [
+        "health.harvard.edu"
+      ],
+      "areas": [
+        "health",
+        "medicine"
+      ],
+      "independence_group": "HARVARD_HEALTH"
     }
+  ],
+  "institutional_suffixes": [
+    ".edu",
+    ".gov",
+    ".ac.uk",
+    ".gov.uk",
+    ".edu.au",
+    ".gov.au"
   ]
 }

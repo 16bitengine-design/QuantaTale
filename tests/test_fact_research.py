@@ -58,3 +58,13 @@ def test_candidate_limit_is_validated():
         assert "max_candidates" in str(exc)
     else:
         raise AssertionError("Expected max_candidates validation")
+
+
+def test_institutional_suffix_domains_are_their_own_group():
+    from factflow.fact_research import _publisher_for_url
+    from factflow.research import load_source_registry
+    reg = load_source_registry()
+    a, b = _publisher_for_url("https://web.mit.edu/x", reg), _publisher_for_url("https://www.cs.ox.ac.uk/y", reg)
+    assert a["independence_group"] == "mit.edu" and b["independence_group"] == "ox.ac.uk"
+    assert _publisher_for_url("https://evil.edu.example.com/x", reg) is None
+    assert _publisher_for_url("https://example.com/x", reg) is None

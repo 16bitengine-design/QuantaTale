@@ -110,7 +110,25 @@ def _publisher_for_url(url: str, registry: dict[str, Any]) -> dict[str, Any] | N
             parsed.hostname, publisher.get("domains", [])
         ):
             return publisher
-    return None
+    return _institutional_publisher(parsed.hostname, registry)
+
+
+_TWO_PART_SUFFIXES = (".ac.uk", ".gov.uk", ".edu.au", ".gov.au")
+
+
+def _institutional_publisher(host: str, registry: dict[str, Any]) -> dict[str, Any] | None:
+    """A university or government site that the registry does not list: accepted as its own independence group.
+
+    Pages are still only research material: every sentence must carry a verbatim quote and the human-review flags stay."""
+    host = host.lower().rstrip(".")
+    suffix = next((s for s in registry.get("institutional_suffixes", []) if host.endswith(s)), None)
+    if suffix is None:
+        return None
+    labels = host.split(".")
+    base = ".".join(labels[-3:] if suffix in _TWO_PART_SUFFIXES else labels[-2:])
+    if base.count(".") < 1 or base == suffix.lstrip("."):
+        return None
+    return {"id": base.upper(), "name": base, "domains": [base], "areas": [], "independence_group": base, "tier": "institutional_suffix"}
 
 
 def fetch_article(url: str, publisher: dict[str, Any], timeout: int = DEFAULT_TIMEOUT) -> dict[str, Any]:
