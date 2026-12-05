@@ -196,3 +196,13 @@ def test_instruction_style_sentences_about_dangerous_things_are_refused():
     draft["responsibility"] = "If you are ever in danger, call emergency services."
     problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
     assert any(p.startswith("unsafe:") for p in problems)
+
+
+def test_an_everyday_comparison_needs_no_quote_but_a_claim_dressed_as_one_does():
+    draft = copy.deepcopy(DRAFT)
+    draft["rungs"][0]["more"] = ["Like a straw sinking in a milkshake."]
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert problems == []
+    draft["rungs"][0]["more"] = ["Like a straw, it holds 27 thousand wires."]  # a figure: not a pure comparison, so it needs a quote
+    problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
+    assert any("states a figure without citing a claim" in p for p in problems)
