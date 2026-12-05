@@ -76,3 +76,10 @@ def test_thin_panels_are_allowed():
     assert check_design(d) == []
     d["parts"]["cabinet"]["size"] = [4, 6, 0.05]
     assert any("size" in p for p in check_design(d))
+
+
+def test_oversized_parts_are_clamped_not_rejected():
+    from factflow.model_design import normalize_design
+    d = copy.deepcopy(GOOD)
+    d["parts"]["cabinet"]["size"] = [4, 14, 0.4]
+    assert check_design(normalize_design(d)) == [] and d["parts"]["cabinet"]["size"][1] == 9.0

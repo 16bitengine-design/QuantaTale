@@ -85,6 +85,15 @@ def check_design(design: Any) -> list[str]:
     return problems
 
 
+def normalize_design(design: Any) -> Any:
+    """Clamp sizes into the drawable range before checking: a model that draws a 12-unit-tall body is right in spirit, only too big."""
+    if isinstance(design, dict) and isinstance(design.get("parts"), dict):
+        for p in design["parts"].values():
+            if isinstance(p, dict) and _vec(p.get("size")):
+                p["size"] = [min(9.0, max(0.1, float(n))) for n in p["size"]]
+    return design
+
+
 def slug_name(question: str) -> str:
     words = [w for w in re.findall(r"[a-z]+", question.lower()) if w not in {"how", "does", "do", "a", "an", "the", "work", "works", "why", "what", "is", "are"}]
     return "designed-" + "-".join(words[:3] or ["topic"])
@@ -110,6 +119,7 @@ def design_model(chain: ProviderChain, question: str, sources: list[dict[str, An
     problems: list[str] = ["no design attempted"]
     for _ in range(attempts):
         draft = chain.complete_json(DESIGN_SYSTEM, user, max_tokens=2200, temperature=0.3)
+        draft = normalize_design(draft)
         problems = check_design(draft)
         if not problems:
             name = slug_name(question)
