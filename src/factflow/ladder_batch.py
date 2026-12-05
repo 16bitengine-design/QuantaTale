@@ -15,7 +15,7 @@ from typing import Any
 from factflow.ladder_structure import check_video_seconds
 from factflow.ladder_writer import write_ladder
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
-from factflow.workshop_models import model_for_subject
+from factflow.workshop_models import MODELS, model_for_subject
 from factflow.topic_authoring import (subject_of, Fetcher, _norm, check_duplicate_subject, default_fetcher, fetch_passages, propose_topics, slugify)
 
 
@@ -99,17 +99,83 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
         if dup:
             report["rejected"].append({"question": question, "reason": "; ".join(dup)})
             continue
-        slug = slugify(title)
-        folder = previews_dir / slug
-        n = 2
-        while folder.exists():
-            folder, n = previews_dir / f"{slug}-{n}", n + 1
-        folder.mkdir(parents=True)
-        for name, data in (("script.json", result["script"]), ("spec.json", result["spec"])):
-            (folder / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        folder = _save_preview(previews_dir, title, result)
         titles.add(_norm(title))
         report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
                                    "attempts": result["attempts"]})
+    report["provider_usage"] = dict(chain.usage)
+    return report
+
+
+def _save_preview(previews_dir: Path, title: str, result: dict[str, Any]) -> Path:
+    slug = slugify(title)
+    folder = previews_dir / slug
+    n = 2
+    while folder.exists():
+        folder, n = previews_dir / f"{slug}-{n}", n + 1
+    folder.mkdir(parents=True)
+    for name, data in (("script.json", result["script"]), ("spec.json", result["spec"])):
+        (folder / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return folder
+
+
+def catalog_model_for(question: str) -> str | None:
+    """A catalog model whose name or ``best_for`` words the question uses, else None (then a model is designed for it)."""
+    from factflow.topic_discovery import keywords
+    words = set(keywords(question))
+    best, score = None, 0
+    for name, m in MODELS.items():
+        if m.get("source") == "designed":
+            continue
+        terms = set(keywords(name + " " + m.get("best_for", "")))
+        hits = len(words & terms)
+        if hits > score:
+            best, score = name, hits
+    return best
+
+
+def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_dir: Path, questions: list[str], *,
+                     get_json=None, fetcher: Fetcher = default_fetcher) -> dict[str, Any]:
+    """Preview topics for questions the owner asks for, any subject: sources are discovered, a catalog model is used when one fits
+    and a model is designed otherwise, then the same writer gates apply. Every failure is reported with its reason."""
+    from factflow.model_design import design_model
+    from factflow.topic_discovery import discover_sources, http_json
+    previews_dir = Path(previews_dir)
+    report: dict[str, Any] = {"accepted": [], "rejected": [], "provider_usage": {}}
+    titles = {_norm(t) for t in preview_titles(previews_dir)}
+    for question in questions:
+        found = discover_sources(question, registry, get_json=get_json or http_json, fetcher=fetcher)
+        if len(found["groups"]) < 2:
+            report["rejected"].append({"question": question, "reason": f"fewer than two independent publisher groups found ({', '.join(found['groups']) or 'none'}); " + " | ".join(found["notes"])[:500]})
+            continue
+        try:
+            model = catalog_model_for(question)
+            designed = None
+            if model is None:
+                designed = design_model(chain, question, found["sources"])
+                if designed["problems"]:
+                    report["rejected"].append({"question": question, "reason": "model design failed: " + "; ".join(designed["problems"])[:400]})
+                    continue
+                model = designed["name"]
+            result = write_ladder(chain, question, found["sources"], model)
+        except AllProvidersFailed as exc:
+            report["rejected"].append({"question": question, "reason": f"no model available: {exc}"})
+            report["error"] = str(exc)
+            break
+        if not result["accepted"]:
+            report["rejected"].append({"question": question, "reason": "; ".join(result["problems"])[:900]})
+            continue
+        title = str(result["script"].get("title", question))
+        dup = check_duplicate_subject(title, titles)
+        if dup:
+            report["rejected"].append({"question": question, "reason": "; ".join(dup)})
+            continue
+        folder = _save_preview(previews_dir, title, result)
+        if designed:
+            (folder / "model.json").write_text(json.dumps(designed["design"], indent=2) + "\n", encoding="utf-8")
+        titles.add(_norm(title))
+        report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
+                                   "attempts": result["attempts"], "model": model, "model_source": "designed" if designed else "catalog"})
     report["provider_usage"] = dict(chain.usage)
     return report
 

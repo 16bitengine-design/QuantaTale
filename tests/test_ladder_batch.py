@@ -213,3 +213,51 @@ def test_cli_probe_seeds_reports_usable_thin_and_failed_pages(monkeypatch, tmp_p
     text = capsys.readouterr().out
     assert "OK   https://a.example/good" in text and "THIN https://a.example/thin" in text and "FAIL https://a.example/bad" in text
     assert [r["ok"] for r in json.loads(out.read_text())] == [True, False, False]
+
+
+# ---- any-topic requests: discovered sources, designed model
+
+def _boat_design():
+    spots = {"hull": ("box", [0, 3, 0], "#c5382c"), "water": ("box", [0, 0.5, 0], "#3d7fc4"), "cargo": ("box", [0, 4.5, 0], "#8a8f98"),
+             "keel": ("box", [0, 1.5, 0], "#555b66"), "rudder": ("box", [-4, 2, 0], "#7a5b66"), "propeller": ("cylinder", [-4, 0.5, 1], "#e0a020"),
+             "deck": ("box", [0, 6, 0], "#b9b4aa"), "anchor": ("cone", [5, 2, 0], "#3a3f48"), "engine": ("cylinder", [-2, 4, 0], "#4f6fa0")}
+    return {"label": "A boat", "world": "stage", "parts": {k: {"shape": sh, "pos": pos, "size": [2, 1.5, 2], "color": c,
+            "note": f"the {k} of the boat"} for k, (sh, pos, c) in spots.items()}}
+
+
+class DesignChain(_Fake):
+    def complete_json(self, system, user, **kw):
+        if system.startswith("You design"):
+            return _boat_design()
+        return super().complete_json(system, user, **kw)
+
+
+def _api(url):
+    if "list=search" in url:
+        return {"query": {"search": [{"title": "Boat"}]}}
+    return {"parse": {"externallinks": ["https://science.nasa.gov/x", "https://www.noaa.gov/y"]}}
+
+
+def test_a_requested_topic_without_a_catalog_model_gets_a_designed_one(tmp_path):
+    from factflow.ladder_batch import author_requested
+    from factflow.workshop_models import MODELS
+    report = author_requested(DesignChain(), load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
+    MODELS.pop("designed-ship-float", None)
+    assert [a["model_source"] for a in report["accepted"]] == ["designed"], report["rejected"]
+    folder = next((tmp_path / "previews").iterdir())
+    assert (folder / "model.json").exists() and (folder / "spec.json").exists()
+
+
+def test_a_requested_topic_with_one_publisher_is_rejected_with_the_reason(tmp_path):
+    from factflow.ladder_batch import author_requested
+
+    def one(url):
+        return {"query": {"search": [{"title": "Boat"}]}} if "list=search" in url else {"parse": {"externallinks": ["https://science.nasa.gov/x"]}}
+    report = author_requested(DesignChain(), load_source_registry(), tmp_path / "p", ["How does a ship float?"], get_json=one, fetcher=fetcher)
+    assert report["accepted"] == [] and "fewer than two" in report["rejected"][0]["reason"]
+
+
+def test_catalog_model_is_used_when_the_question_names_one():
+    from factflow.ladder_batch import catalog_model_for
+    assert catalog_model_for("How does a kidney clean blood?") == "kidney"
+    assert catalog_model_for("How does a ship float?") is None

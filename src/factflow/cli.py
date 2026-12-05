@@ -160,7 +160,14 @@ def build_parser() -> argparse.ArgumentParser:
     previews_parser.add_argument("--registry", default=None, help="Optional publisher registry JSON.")
     previews_parser.add_argument("--seeds", default="production/source-seeds.json", help="Verified source pages the writer may use.")
     previews_parser.add_argument("--output", default="build/ladder-previews.json", help="JSON report path.")
+    previews_parser.add_argument("--topic", action="append", default=[], help="Make a preview for this question (any topic; repeatable). Sources are discovered and a model is chosen or designed; seeds are not used.")
+    previews_parser.add_argument("--queue", default=None, help="JSON file with a list of topic questions to make (same as repeated --topic).")
     previews_parser.add_argument("--seen-file", default=None, help="JSON list of titles from earlier runs (read, then extended with this run's accepted titles) so topics are not repeated across runs.")
+
+    discover_parser = subparsers.add_parser(
+        "discover-sources", help="Find registered-publisher pages for a topic question (no language model, no key needed) and report what was found.")
+    discover_parser.add_argument("--topic", required=True, help="The topic question, e.g. How does a refrigerator work?")
+    discover_parser.add_argument("--output", default="build/discovered-sources.json", help="JSON report path.")
 
     render_previews_parser = subparsers.add_parser(
         "render-previews", help="Render every preview topic's spec to a narrated vertical video (preview samples only).")
@@ -315,8 +322,20 @@ def main() -> int:
         print(f"Rendered {len(report['rendered'])}, failed {len(report['failed'])}. Preview samples only; nothing is published.")
         return 1 if report["failed"] else 0
 
+    if args.command == "discover-sources":
+        from factflow.topic_discovery import discover_sources
+        found = discover_sources(args.topic, load_source_registry())
+        found["sources"] = [{k: v for k, v in s.items() if k != "paragraphs"} | {"paragraph_count": len(s["paragraphs"])} for s in found["sources"]]
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(found, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"{len(found['sources'])} pages in {len(found['groups'])} independent groups: {', '.join(found['groups']) or 'none'}")
+        for note in found["notes"]:
+            print(f"  {note}")
+        return 0 if len(found["groups"]) >= 2 else 1
+
     if args.command == "ladder-previews":
-        from factflow.ladder_batch import author_previews
+        from factflow.ladder_batch import author_previews, author_requested
         from factflow.llm_providers import ProviderChain
         from factflow.topic_authoring import load_seeds
         try:
@@ -325,8 +344,15 @@ def main() -> int:
             chain = ProviderChain()
             existing = {str(i.get("title", "")).replace("| QuantaTale", "").strip() for i in library.get("production_specs", [])}
             seen = _load_seen(args.seen_file)
-            report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
-                                     existing_titles=existing | seen)
+            requested = [t.strip() for t in args.topic if t.strip()]
+            if args.queue:
+                queued = json.loads(Path(args.queue).read_text(encoding="utf-8"))
+                requested += [str(q if isinstance(q, str) else q.get("question", "")).strip() for q in queued]
+            if requested:
+                report = author_requested(chain, registry, Path(args.previews_dir), requested[:args.count] if args.count else requested)
+            else:
+                report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
+                                         existing_titles=existing | seen)
             report["provider_failures"] = chain.failures[:40]
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             print(f"LADDER PREVIEWS ERROR: {exc}", file=sys.stderr)
