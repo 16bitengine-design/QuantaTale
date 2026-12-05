@@ -23,6 +23,7 @@ from factflow.post_metadata import check_metadata
 from factflow.script_ladder import check_script, compile_script, is_sensitive, narration_text
 from factflow.topic_authoring import _norm, check_entailment, check_grounding
 from factflow.visual_plan import plan_visuals
+from factflow.workshop_models import model_catalog_text, model_names
 from factflow.workshop_worlds import world_names
 
 UNSAFE_HOWTO = re.compile(
@@ -41,7 +42,7 @@ LADDER_SYSTEM = (
     '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<optional extra sentence>"]}],'
     '"payoff":["<a sentence showing the finished idea working>"],"callback":"<a sentence that echoes the hook>",'
     '"cta":"<one personal call to action>","responsibility":"<health or safety topics only: say a doctor or professional should be consulted>",'
-    '"visuals":{"world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
+    '"visuals":{"model":"<a topic model from MODELNAMES, or omit>","world":"<one of: WORLDS>","objects":{"<id>":{"shape":"box|cylinder|sphere|cone|ring|globe","pos":[x,y,z],"size":[w,h,d],"color":"#rrggbb"}}},'
     '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]}. '
     "Method: build the thing up one problem at a time. Each problem starts with But and each fix starts with So; both are plain statements, never questions (\"But the water has nowhere to go.\", not \"But where does the water go?\"). A fix is a TRUE statement "
     "from the passages about how the thing works (\"So the water pushes up on the hull.\"), never an instruction about the picture "
@@ -52,6 +53,10 @@ LADDER_SYSTEM = (
     "passage with that source index, and the claim's sentence must equal the script sentence exactly. If the passages do not support a "
     "sentence, do not write it. Do not state numbers unless the number is in the quote. Objects are a few simple 3D shapes in a toy-like "
     "scene. Do not invent sources or quotations. "
+    "TOPIC MODELS: when the topic matches one of these models, set visuals.model to its name and omit world and objects; every fix's "
+    "show.id must then be one of that model's part ids, and the part you show must be the part the sentence is about. Add the parts "
+    "in the order the story needs them. Models:\nMODELCATALOG\n"
+    "Without a matching model, define your own objects. The callback must echo the hook's idea in different words, never repeat it. "
     "The title must contain at least three meaningful keywords besides question words (\"How a microwave heats food\" has microwave, "
     "heats, food). Topics are how everyday things, machines, infrastructure and the human body work, so build the story around the "
     "mechanism step by step. For weapons, drugs, alcohol and anything dangerous, explain only how it works and what it does to the "
@@ -60,7 +65,8 @@ LADDER_SYSTEM = (
 
 
 def _system() -> str:
-    return LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names()))
+    return (LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names())).replace("MODELCATALOG", model_catalog_text())
+            .replace("MODELNAMES", ", ".join(model_names())))
 
 
 def _text(item: Any) -> str:
@@ -118,6 +124,14 @@ def _is_grounded_name(sentence: dict[str, Any], corpus: str) -> bool:
     return len(label) >= 3 and label in corpus
 
 
+def _callback_problems(script: dict[str, Any]) -> list[str]:
+    """The callback echoes the hook's idea; saying the hook again word for word is a repeat, not a callback."""
+    hook, callback = (_norm(str(script.get(k, ""))).strip(". ") for k in ("hook", "callback"))
+    if hook and callback and (callback == hook or hook in callback):
+        return ["callback repeats the hook word for word; echo the idea in different words."]
+    return []
+
+
 def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
     """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
     if is_sensitive(script.get("title"), narration_text(script)):
@@ -139,6 +153,7 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
         cid = next((c for c in s["claims"] if c in claims), None)
         if cid is not None and claims[cid]["source"] in index:
             entries.append({"sentence": s["say"], "quote": claims[cid].get("quote", ""), "source": index[claims[cid]["source"]]})
+    problems += _callback_problems(script)
     problems += check_metadata(str(script.get("title", "")), spec.get("post_description", ""))
     problems += [f"unsafe: '{m.group(0)}' reads as instructions; explain how it works, never how to make, get or use it."
                  for m in [UNSAFE_HOWTO.search(" ".join(s["say"] for s in sentences))] if m]

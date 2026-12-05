@@ -24,7 +24,7 @@ from .workshop_captions import caption_state, check_caption_coverage, check_capt
 from .workshop_effects import check_effects, effect_states
 from .workshop_overlays import check_overlays, overlay_states
 
-SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe")  # globe: low-poly planet with a visible axis rod
+SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe", "capsule", "torus", "bean", "tube", "coil")  # globe: low-poly planet with a visible axis rod
 CHANGEABLE = ("pos", "size", "color", "spin", "opacity", "rot", "orbit")  # orbit: move on a circle about a centre
 POP_SECONDS = 0.45  # an added object scales in with a small overshoot
 CHANGE_FRACTION = 0.6  # a change finishes in the first 60% of its beat
@@ -41,6 +41,11 @@ def _vec(value: Any, n: int = 3) -> bool:
     return isinstance(value, (list, tuple)) and len(value) == n and all(isinstance(v, (int, float)) for v in value)
 
 
+def _is_path(path: Any) -> bool:
+    return (isinstance(path, list) and len(path) >= 2
+            and all(isinstance(p, list) and len(p) == 3 and all(isinstance(v, (int, float)) for v in p) for p in path))
+
+
 def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     """Beat problems plus checks that every beat object is defined with a drawable shape."""
     problems = check_beats(spec) + check_effects(spec) + check_overlays(spec) + check_captions(spec) \
@@ -51,6 +56,8 @@ def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     for oid, d in objects.items():
         if not isinstance(d, dict) or d.get("shape") not in SHAPES:
             problems.append(f"object '{oid}': shape must be one of {', '.join(SHAPES)}.")
+        elif d["shape"] == "tube" and not _is_path(d.get("path")):
+            problems.append(f"object '{oid}': a tube needs 'path', a list of at least two [x, y, z] points.")
             continue
         if not _vec(d.get("pos")) or not _vec(d.get("size")):
             problems.append(f"object '{oid}': pos and size must be [x, y, z] numbers.")
@@ -145,7 +152,7 @@ def _shot_after(move: str, prev: tuple[float, float, float], world: str = "works
 def _object_at(defn: dict[str, Any], events: list[tuple[float, float, dict[str, Any]]], t: float) -> dict[str, Any] | None:
     """State of one object at time t from its add/change/remove events (start, end, event). None if absent."""
     state = {"pos": list(defn["pos"]), "size": list(defn["size"]), "color": defn["color"],
-             "spin": float(defn.get("spin", 0.0)), "opacity": 1.0, "rot": [float(v) for v in defn.get("rot", [0, 0, 0])]}
+             "spin": float(defn.get("spin", 0.0)), "opacity": float(defn.get("opacity", 1.0)), "rot": [float(v) for v in defn.get("rot", [0, 0, 0])]}
     present, added_at, removed_at = False, 0.0, None
     for start, end, ev in events:
         if start > t:
@@ -201,7 +208,8 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         st = _object_at(defn, events.get(oid, []), t)
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
-                            "cutaway": bool(defn.get("cutaway", False)), **st})
+                            "cutaway": bool(defn.get("cutaway", False)),
+                            **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **st})
 
     # Camera: one continuous path. It eases from the previous shot to this beat's shot while keeping its target
     # on the focused object, so cuts are never needed.

@@ -1,0 +1,385 @@
+{
+ "world": "organ",
+ "title": "Kidney layout fixture (no factual claims)",
+ "narration": "Blood reaches the kidney. An artery brings it. A tiny filter cleans it. A cup catches the fluid. A coiled tube takes back. A hairpin saves water. Urine leaves the kidney.",
+ "theme": {
+  "accent": "#e8b84f"
+ },
+ "objects": {
+  "kidney": {
+   "shape": "bean",
+   "pos": [
+    0,
+    15,
+    0
+   ],
+   "size": [
+    3.8,
+    5.6,
+    2.8
+   ],
+   "color": "#a8353f"
+  },
+  "renal_artery": {
+   "shape": "tube",
+   "pos": [
+    -4.6000000000000005,
+    16.76666666666667,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#d0393f",
+   "radius": 0.26,
+   "path": [
+    [
+     -2.4,
+     0.833,
+     0.0
+    ],
+    [
+     0.0,
+     0.033,
+     0.0
+    ],
+    [
+     2.4,
+     -0.867,
+     0.0
+    ]
+   ]
+  },
+  "renal_vein": {
+   "shape": "tube",
+   "pos": [
+    -4.6000000000000005,
+    13.299999999999999,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#3f6fb5",
+   "radius": 0.3,
+   "path": [
+    [
+     -2.4,
+     -0.7,
+     0.0
+    ],
+    [
+     0.0,
+     -0.1,
+     0.0
+    ],
+    [
+     2.4,
+     0.8,
+     0.0
+    ]
+   ]
+  },
+  "ureter": {
+   "shape": "tube",
+   "pos": [
+    0.3666666666666667,
+    10.833333333333334,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#e3c35a",
+   "radius": 0.22,
+   "path": [
+    [
+     -0.167,
+     1.267,
+     0.0
+    ],
+    [
+     0.533,
+     -0.033,
+     0.0
+    ],
+    [
+     -0.367,
+     -1.233,
+     0.0
+    ]
+   ]
+  },
+  "bladder": {
+   "shape": "sphere",
+   "pos": [
+    0,
+    8.5,
+    0
+   ],
+   "size": [
+    2.0,
+    1.8,
+    2.0
+   ],
+   "color": "#efd98a"
+  },
+  "afferent_arteriole": {
+   "shape": "tube",
+   "pos": [
+    -5.733333333333333,
+    2.6666666666666665,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#d0393f",
+   "radius": 0.22,
+   "path": [
+    [
+     -1.767,
+     0.533,
+     0.0
+    ],
+    [
+     0.233,
+     0.133,
+     0.0
+    ],
+    [
+     1.533,
+     -0.667,
+     0.0
+    ]
+   ]
+  },
+  "glomerulus": {
+   "shape": "sphere",
+   "pos": [
+    -3,
+    1.2,
+    0
+   ],
+   "size": [
+    1.7,
+    1.7,
+    1.7
+   ],
+   "color": "#d94f5c"
+  },
+  "bowmans_capsule": {
+   "shape": "sphere",
+   "pos": [
+    -3,
+    1.2,
+    0
+   ],
+   "size": [
+    2.8,
+    2.8,
+    2.8
+   ],
+   "color": "#f4cfa8",
+   "opacity": 0.35
+  },
+  "efferent_arteriole": {
+   "shape": "tube",
+   "pos": [
+    1.375,
+    -0.3,
+    1.35
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#d0393f",
+   "radius": 0.2,
+   "path": [
+    [
+     -3.175,
+     0.9,
+     -0.15
+    ],
+    [
+     -1.375,
+     0.5,
+     0.45
+    ],
+    [
+     1.125,
+     -0.7,
+     0.05
+    ],
+    [
+     3.425,
+     -0.7,
+     -0.35
+    ]
+   ]
+  },
+  "proximal_tubule": {
+   "shape": "coil",
+   "pos": [
+    -1,
+    -2.4,
+    0
+   ],
+   "size": [
+    2.4,
+    3.2,
+    2.4
+   ],
+   "color": "#e8b84f",
+   "turns": 5
+  },
+  "loop_of_henle": {
+   "shape": "tube",
+   "pos": [
+    3.0,
+    -5.75,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#e8b84f",
+   "radius": 0.24,
+   "path": [
+    [
+     -1.0,
+     2.25,
+     0.0
+    ],
+    [
+     -1.0,
+     -2.25,
+     0.0
+    ],
+    [
+     1.0,
+     -2.25,
+     0.0
+    ],
+    [
+     1.0,
+     2.25,
+     0.0
+    ]
+   ]
+  },
+  "collecting_duct": {
+   "shape": "tube",
+   "pos": [
+    5.6000000000000005,
+    -5.5,
+    0.0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "color": "#c99a3f",
+   "radius": 0.32,
+   "path": [
+    [
+     -1.6,
+     2.0,
+     0.0
+    ],
+    [
+     0.8,
+     2.0,
+     0.0
+    ],
+    [
+     0.8,
+     -4.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "framing": {
+  "frame_all": 0.25,
+  "distance_scale": 0.62
+ },
+ "beats": [
+  {
+   "phrase": "Blood reaches the kidney",
+   "role": "hook",
+   "object": {
+    "id": "kidney",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "An artery brings it",
+   "role": "setup",
+   "object": {
+    "id": "renal_artery",
+    "action": "add"
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "A tiny filter cleans it",
+   "role": "setup",
+   "object": {
+    "id": "glomerulus",
+    "action": "add"
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "A cup catches the fluid",
+   "role": "setup",
+   "object": {
+    "id": "bowmans_capsule",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "A coiled tube takes back",
+   "role": "setup",
+   "object": {
+    "id": "proximal_tubule",
+    "action": "add"
+   },
+   "camera": "push_in"
+  },
+  {
+   "phrase": "A hairpin saves water",
+   "role": "setup",
+   "object": {
+    "id": "loop_of_henle",
+    "action": "add"
+   },
+   "camera": "hold"
+  },
+  {
+   "phrase": "Urine leaves the kidney",
+   "role": "payoff",
+   "object": {
+    "id": "ureter",
+    "action": "add"
+   },
+   "camera": "pull_back"
+  }
+ ]
+}

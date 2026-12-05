@@ -45,6 +45,12 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (16.0, 28.0, 7.0),
         "limits": {"az": (-60.0, 60.0), "dist": (8.0, 52.0), "height": (2.5, 26.0)},  # in front of the cut face (z=4)
     },
+    "organ": {
+        "label": "Dark stage for a whole organ or body system, magnified parts beside it",
+        "best_for": "kidney, heart, lungs, liver, stomach, bladder, blood vessels, any organ and how its parts work",
+        "default_shot": (4.0, 22.0, 6.0),
+        "limits": {"az": (-45.0, 45.0), "dist": (6.0, 40.0), "height": (1.0, 20.0)},
+    },
     "macro": {
         "label": "Realistic illustrated tissue close-up, cut away through skin, fat and muscle",
         "best_for": "the body, skin, muscle, nerves, senses, pain, blood, cells, health and anything too small or too deep to see",
@@ -59,7 +65,8 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     "valley": ("bridge", "river", "dam", "tunnel", "foundation", "canyon", "valley", "soil", "bedrock", "flood"),
     "street": ("road", "street", "traffic", "city", "town", "pavement", "sidewalk", "lamp", "streetlight", "pothole", "asphalt", "junction", "crossing", "building"),
     "rooftop": ("roof", "rooftop", "skyscraper", "antenna", "chimney", "skyline", "tower", "satellite dish", "gutter", "drain", "solar panel", "rainwater"),
-    "macro": ("skin", "muscle", "nerve", "blood", "vein", "cell", "eyelid", "tissue", "body", "organ", "bone", "heart", "brain", "pain", "touch", "immune"),
+    "organ": ("kidney", "nephron", "heart", "lung", "liver", "stomach", "bladder", "artery", "vein", "organ", "ureter", "glomerulus"),
+    "macro": ("skin", "muscle", "nerve", "blood", "cell", "eyelid", "tissue", "body", "bone", "brain", "pain", "touch", "immune"),
     "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),
 }
 
