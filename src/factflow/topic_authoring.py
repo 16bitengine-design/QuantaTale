@@ -315,6 +315,19 @@ def usable_seeds(seeds: list[dict[str, str]]) -> list[dict[str, str]]:
     return [s for s in seeds if not s.get("topic") or len(groups[s["topic"]]) >= 2]
 
 
+def modelled_seeds(seeds: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Only subjects a topic model can draw. A subject without a model would be shown as plain boxes, so it is not offered."""
+    from factflow.workshop_models import model_for_subject
+    return [s for s in seeds if not s.get("topic") or model_for_subject(s["topic"])]  # unlabelled seeds are the legacy path
+
+
+def subject_of(urls: list[str], seeds: list[dict[str, str]]) -> str | None:
+    """The subject most of a proposal's pages are about."""
+    by_url = {s["url"]: s.get("topic") for s in seeds}
+    topics = [by_url[u] for u in urls if by_url.get(u)]
+    return max(set(topics), key=topics.count) if topics else None
+
+
 def complete_subject_groups(urls: list[str], seeds: list[dict[str, str]]) -> list[str]:
     """If a proposal's pages share one publisher group, add one page of the same subject from a different group.
 
@@ -344,7 +357,7 @@ def propose_topics(chain: ProviderChain, existing_titles: list[str], count: int,
                    seeds: list[dict[str, str]] | None = None) -> list[dict[str, Any]]:
     avoid = "; ".join(existing_titles[-60:])
     if seeds:
-        seeds = usable_seeds(seeds)
+        seeds = modelled_seeds(usable_seeds(seeds))
         listing = seed_listing(seeds)
         reply = chain.complete_json(SEEDED_PROPOSE_SYSTEM,
                                     f"Propose {count} NEW topics, each from a DIFFERENT subject block. Do not repeat these: {avoid}\n\nAllowed pages:\n{listing}",

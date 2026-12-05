@@ -57,6 +57,12 @@ LADDER_SYSTEM = (
     "payoff, needs its own claim whose quote is copied exactly from the passage with that source index, and the claim's sentence must "
     "equal the script sentence exactly. If the passages do not support a sentence, do not write it. Do not state numbers unless the number "
     "is in the quote. Do not invent sources or quotations. "
+    "REAL PROJECTS: where a passage names a real, existing project that does exactly what you are explaining (for example the Panama Canal "
+    "locks, the Three Gorges Dam, a named wind farm), make one rung about it with its own claim and quote, naming it exactly as the passage "
+    "does, and show its part. Never name a project that no passage names. EVERYTHING you say must be drawn: every problem is understood from "
+    "the picture so far, every fix shows the part it is about, and when a part must move or change (a ship rising, water filling) use its "
+    "named pose: show {\"id\":\"ship\",\"action\":\"change\",\"to\":\"raised\"}. Never rely on a number or a label to carry the idea; "
+    "the picture must. "
     "TOPIC MODELS: when the topic matches one of these models, set visuals.model to its name and omit world and objects; every fix's "
     "show.id must then be one of that model's part ids, and the part you show must be the part the sentence is about. Add the parts "
     "in the order the story needs them. Models:\nMODELCATALOG\n"
@@ -88,10 +94,13 @@ PASS_SHAPES = {
 }
 
 
-def _system(pass_name: str = "opening") -> str:
+def _system(pass_name: str = "opening", model: str | None = None) -> str:
     shape = PASS_SHAPES[pass_name].replace("MODELNAMES", ", ".join(model_names()))
-    return (LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names())).replace("MODELCATALOG", model_catalog_text())
-            + "\n\n" + shape)
+    text = LADDER_SYSTEM.replace("WORLDS", ", ".join(world_names())).replace("MODELCATALOG", model_catalog_text(model))
+    if model:
+        text += (f"\n\nTHIS TOPIC'S MODEL IS \"{model}\". Set visuals.model to \"{model}\" and omit world and objects. Every show.id must be "
+                 "one of its part ids; write nothing the parts cannot draw.")
+    return text + "\n\n" + shape
 
 
 def _text(item: Any) -> str:
@@ -184,7 +193,8 @@ def factual_entries(script: dict[str, Any], sources: list[dict[str, Any]]) -> tu
     return factual, entries
 
 
-def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None) -> tuple[list[str], dict[str, Any]]:
+def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: ProviderChain | None = None,
+                 model: str | None = None) -> tuple[list[str], dict[str, Any]]:
     """All gates for a drafted script. Returns ``(problems, planned_spec)``; the spec is only meaningful when no problems."""
     if is_sensitive(script.get("title"), narration_text(script)):
         script = {**script, "sensitive": True}  # health, drug, weapon and safety topics must carry a responsibility line
@@ -196,6 +206,8 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
     sentences = compile_script(script)
     factual, entries = factual_entries(script, sources)
     problems += _callback_problems(script)
+    if model and (script.get("visuals") or {}).get("model") != model:
+        problems.append(f"visuals.model must be '{model}': every topic is drawn from a model of its real parts, never plain boxes.")
     problems += check_structure(script) + check_length(script)
     problems += check_metadata(str(script.get("title", "")), spec.get("post_description", ""))
     problems += [f"unsafe: '{m.group(0)}' reads as instructions; explain how it works, never how to make, get or use it."
@@ -249,6 +261,11 @@ def check_part(pass_name: str, part: dict[str, Any], visuals: dict[str, Any], so
         show = fix.get("show") if isinstance(fix, dict) else None
         if not isinstance(show, dict) or show.get("id") not in ids:
             problems.append(f"rung {n}: fix.show.id must be one of: {', '.join(sorted(ids)) or '(define objects first)'}.")
+        elif isinstance(show.get("to"), str):
+            from factflow.workshop_models import MODELS
+            poses = (MODELS.get(visuals.get("model"), {}).get("parts", {}).get(show["id"], {}).get("poses") or {})
+            if show["to"] not in poses:
+                problems.append(f"rung {n}: part '{show['id']}' has no pose '{show['to']}' (poses: {', '.join(poses) or 'none'}).")
     script = assemble({k: v for k, v in part.items() if k in ("hook", "rungs", "payoff", "claims", "callback", "cta")}, sources)
     _, entries = factual_entries(script, sources)
     text = " ".join(s["say"] for s in compile_script(script) if s["role"] not in FRAMING_ROLES and not _is_analogy(s)
@@ -289,7 +306,7 @@ def merge_parts(parts: list[dict[str, Any]]) -> dict[str, Any]:
     return merged
 
 
-def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]]) -> dict[str, Any]:
+def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]], model: str | None = None) -> dict[str, Any]:
     """Write a 110-180 s ladder script in three parts, gating each, then gate the whole. Returns
     ``{"accepted", "script", "spec", "problems", "attempts"}``; ``attempts`` counts model calls for drafting and repairs."""
     passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:3500] for i, s in enumerate(sources))
@@ -305,12 +322,14 @@ def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, An
             user = base if not problems else repair_prompt(base, draft, problems)
             calls += 1
             try:
-                draft = chain.complete_json(_system(pass_name), user, max_tokens=2600, temperature=0.4)
+                draft = chain.complete_json(_system(pass_name, model), user, max_tokens=2600, temperature=0.4)
             except AllProvidersFailed as exc:
                 return {"accepted": False, "script": {}, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": calls}
             if not isinstance(draft, dict):
                 problems = ["reply must be a JSON object."]
                 continue
+            if model and pass_name == "opening":
+                draft["visuals"] = {"model": model}  # the topic's model is fixed; the writer only chooses the story
             problems = check_part(pass_name, draft, {**visuals, **(draft.get("visuals") or {})} if pass_name == "opening" else visuals, sources)
             if not problems:
                 break
@@ -318,9 +337,12 @@ def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, An
             return {"accepted": False, "script": assemble(merge_parts(parts + [draft]), sources), "spec": {},
                     "problems": [f"{pass_name} part: {p}" for p in problems], "attempts": calls}
         parts.append(draft)
-    script = assemble(merge_parts(parts), sources)
+    merged = merge_parts(parts)
+    if model:
+        merged["visuals"] = {**(merged.get("visuals") or {}), "model": model}
+    script = assemble(merged, sources)
     try:
-        problems, spec = check_ladder(script, sources, chain)
+        problems, spec = check_ladder(script, sources, chain, model)
     except AllProvidersFailed as exc:  # the entailment check also needs a model; running out of quota there is not a crash
         return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": calls}
     if problems:

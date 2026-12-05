@@ -117,6 +117,85 @@ MODELS: dict[str, dict[str, Any]] = {
             "to_home": tube([[8.1, 1.4, 0], [10, 2.6, 0], [11.5, 2.6, 0]], 0.1, "#ffd24a", "the wire that carries power into the home"),
         },
     },
+    "canal locks": {
+        "label": "A canal lock in side view: upper canal on the left, lower canal on the right, a chamber with a gate at each end and a ship that rises",
+        "world": "stage", "best_for": "canal locks, ships climbing or descending, water levels, the Panama Canal",
+        "framing": {"frame_all": 0.9, "distance_scale": 1.9},
+        "parts": {
+            "ground": part("box", [0, -0.5, 0], [20, 1, 6], "#8a7a5c", "the land the canal is cut into"),
+            "upper_canal": part("box", [-6.5, 2.75, 0], [7, 5.5, 4.6], "#3d7fc4", "the high water of the canal", opacity=0.85),
+            "lower_canal": part("box", [6.5, 1.0, 0], [7, 2, 4.6], "#3d7fc4", "the low water of the canal", opacity=0.85),
+            "ship": {**part("box", [6.5, 2.5, 0], [4.6, 1.3, 1.6], "#c5382c", "the ship that has to change level"),
+                     "poses": {"in_chamber": {"pos": [0, 2.5, 0]}, "raised": {"pos": [0, 6.0, 0]}, "upper_canal": {"pos": [-6.5, 6.0, 0]}}},
+            "lock_chamber": part("box", [0, 1.0, 0], [5.7, 2, 4.6], "#3d7fc4", "the lock chamber, a long box of water between two gates", opacity=0.85),
+            "lower_gate": part("box", [3, 3.1, 0], [0.3, 6.2, 4.6], "#6b5b45", "the gate at the low end of the chamber"),
+            "upper_gate": part("box", [-3, 2.75, 0], [0.3, 5.5, 4.6], "#6b5b45", "the gate at the high end of the chamber"),
+            "culvert": tube([[-4.5, 0.8, 2.5], [-2, 0.8, 2.5], [0, 1.0, 2.4]], 0.3, "#7a838f", "the underground pipe that lets water flow into or out of the chamber"),
+            "chamber_water_full": part("box", [0, 2.75, 0], [5.7, 5.5, 4.6], "#4a90d9", "the chamber once it has filled up to the high level", opacity=0.85),
+        },
+    },
+    "wind turbine": {
+        "label": "A wind turbine seen from the front: tower, nacelle, three blades, wind and the power cable",
+        "world": "stage", "best_for": "wind turbines, wind power, generators",
+        "framing": {"frame_all": 0.3, "distance_scale": 0.7},
+        "parts": {
+            "tower": part("cylinder", [0, 5, 0], [0.8, 10, 0.8], "#e8ebef", "the tall tower that lifts everything into faster wind"),
+            "nacelle": part("box", [0, 10.5, 0], [2.6, 1.1, 1.1], "#d0d4da", "the housing on top that holds the machinery", opacity=0.45),
+            "generator": part("cylinder", [-0.5, 10.5, 0], [1.0, 1.4, 1.0], "#4f6fa0", "the generator that turns spinning into electricity", rot=[0, 0, 90]),
+            "hub": part("sphere", [1.4, 10.5, 0.6], [0.9, 0.9, 0.9], "#f2f4f6", "the hub the blades are fixed to"),
+            "blade_a": part("box", [1.4, 13.1, 0.6], [0.4, 5, 0.1], "#f2f4f6", "one of the three long blades", rot=[0, 0, 0]),
+            "blade_b": part("box", [-0.85, 9.2, 0.6], [0.4, 5, 0.1], "#f2f4f6", "the second blade", rot=[0, 0, 120]),
+            "blade_c": part("box", [3.65, 9.2, 0.6], [0.4, 5, 0.1], "#f2f4f6", "the third blade", rot=[0, 0, 240]),
+            "wind": tube([[-9, 9, 1.2], [-6, 9.6, 1.2], [-3.2, 10.2, 1.2]], 0.12, "#bfe6ff", "the moving air that pushes the blades"),
+            "power_cable": tube([[0, 10.2, -0.6], [0, 0.4, -0.6], [3.5, 0.2, 0]], 0.14, "#ffd24a", "the cable that carries the electricity down and away"),
+        },
+    },
+    "battery": {
+        "label": "A battery cell cut open: two electrodes with a chemical paste between them, a wire and a bulb",
+        "world": "stage", "best_for": "batteries, chemical energy, electric current, electrons",
+        "framing": {"frame_all": 0.3, "distance_scale": 0.6},
+        "parts": {
+            "case": part("cylinder", [0, 3.5, 0], [3.4, 7, 3.4], "#9aa5b5", "the metal can around the cell", opacity=0.22),
+            "negative_electrode": part("box", [-1.2, 3.5, 0], [1.3, 5, 2.4], "#5a6072", "the side that gives up electrons"),
+            "positive_electrode": part("box", [1.2, 3.5, 0], [1.3, 5, 2.4], "#c97b3a", "the side that takes electrons in"),
+            "electrolyte": part("box", [0, 3.5, 0], [1.0, 5, 2.4], "#e9e3a8", "the paste between them that lets only charged atoms through", opacity=0.6),
+            "wire": tube([[-1.2, 6.2, 0], [-1.2, 8.6, 0], [1.2, 8.6, 0], [1.2, 6.2, 0]], 0.13, "#d0d4da", "the wire that joins the two sides outside the cell"),
+            "electron_flow": tube([[-1.0, 8.8, 0.35], [0, 8.8, 0.35], [1.0, 8.8, 0.35]], 0.09, "#ffd24a", "the electrons travelling along the wire"),
+            "bulb": part("sphere", [0, 9.7, 0], [1.4, 1.4, 1.4], "#ffe58a", "the bulb that the current lights"),
+        },
+    },
+    "lungs": {
+        "label": "Lungs from the front: windpipe, two branching tubes, two lungs, a magnified air sac wrapped in a blood vessel, and the diaphragm",
+        "world": "organ", "best_for": "lungs, breathing, oxygen, the diaphragm",
+        "framing": {"frame_all": 0.3, "distance_scale": 0.62},
+        "parts": {
+            "trachea": tube([[0, 16.5, 0], [0, 14.2, 0], [0, 12.6, 0]], 0.5, "#e8b8a0", "the windpipe that carries air down"),
+            "left_bronchus": tube([[0, 12.6, 0], [-1.8, 11.2, 0], [-3, 9.4, 0]], 0.38, "#e8b8a0", "the tube that carries air into the left lung"),
+            "right_bronchus": tube([[0, 12.6, 0], [1.8, 11.2, 0], [3, 9.4, 0]], 0.38, "#e8b8a0", "the tube that carries air into the right lung"),
+            "left_lung": part("sphere", [-3.2, 8.4, 0], [4.6, 7.4, 3.2], "#e58a8f", "the left lung", opacity=0.55),
+            "right_lung": part("sphere", [3.2, 8.4, 0], [4.6, 7.4, 3.2], "#e58a8f", "the right lung", opacity=0.55),
+            "bronchioles": tube([[-3, 9.4, 0], [-3.4, 7.4, 0.3], [-4.2, 5.8, 0.4]], 0.16, "#e8b8a0", "the thin branching tubes inside the lung"),
+            "diaphragm": part("cylinder", [0, 3.9, 0], [8.6, 0.6, 3.4], "#b86a5a", "the muscle under the lungs that pulls them open"),
+            "air_sac": part("sphere", [0, 1.4, 0], [2.4, 2.4, 2.4], "#f4a6b0", "one tiny air sac at the end of a tube, magnified", opacity=0.5),
+            "blood_vessel": part("coil", [0, 1.4, 0], [2.7, 2.7, 2.7], "#d0393f", "the tiny blood vessel wrapped around the air sac", turns=4),
+        },
+    },
+    "water treatment": {
+        "label": "A water treatment plant from left to right: intake pipe, screen, settling basin, sand filter, chlorine tank, clean water pipe",
+        "world": "stage", "best_for": "water treatment, clean drinking water, filtering, disinfecting",
+        "framing": {"frame_all": 0.3, "distance_scale": 0.9},
+        "parts": {
+            "intake_pipe": tube([[-9.5, 2, 0], [-7.5, 2, 0], [-6.2, 2, 0]], 0.4, "#7a838f", "the pipe that brings in river water"),
+            "screen": part("box", [-5.9, 2, 0], [0.2, 3, 3], "#555b66", "the mesh that catches sticks and leaves", opacity=0.7),
+            "settling_basin": part("box", [-1.7, 1.2, 0], [5.4, 2.4, 3.4], "#3d7fc4", "the big basin where dirt sinks to the bottom", opacity=0.6),
+            "sludge": part("box", [-1.7, 0.25, 0], [5.0, 0.5, 3.0], "#7a5c3a", "the dirt that has sunk to the bottom"),
+            "filter_tank": part("box", [4, 1.6, 0], [3.2, 3.2, 3.4], "#9aa5b5", "the tank the water seeps down through", opacity=0.3),
+            "sand_layer": part("box", [4, 0.95, 0], [3.0, 1.0, 3.2], "#e3c98a", "the sand that traps tiny particles"),
+            "gravel_layer": part("box", [4, 0.3, 0], [3.0, 0.6, 3.2], "#8a8f98", "the gravel that holds the sand up"),
+            "chlorine_tank": part("cylinder", [8.4, 1.4, 0], [2.4, 2.8, 2.4], "#4a90d9", "the tank where a little chlorine kills germs"),
+            "clean_water_pipe": tube([[9.8, 1, 0], [11.5, 1, 0], [13, 1.6, 0]], 0.4, "#7a838f", "the pipe that sends clean water to homes"),
+        },
+    },
 }
 
 
@@ -124,12 +203,16 @@ def model_names() -> list[str]:
     return sorted(MODELS)
 
 
-def model_catalog_text() -> str:
-    """The catalog as the writer reads it: each model, its world, and its parts with one-line notes."""
+def model_catalog_text(only: str | None = None) -> str:
+    """The catalog as the writer reads it: each model, its world, and its parts with one-line notes (and named poses)."""
     lines = []
-    for name in model_names():
+    for name in ([only] if only else model_names()):
         m = MODELS[name]
-        lines.append(f"{name} ({m['label']}); parts: " + "; ".join(f"{pid} = {p['note']}" for pid, p in m["parts"].items()))
+        parts = []
+        for pid, p in m["parts"].items():
+            poses = f" [poses: {', '.join(p['poses'])}]" if p.get("poses") else ""
+            parts.append(f"{pid} = {p['note']}{poses}")
+        lines.append(f"{name} ({m['label']}); parts: " + "; ".join(parts))
     return "\n".join(lines)
 
 
@@ -137,3 +220,33 @@ def model_visuals(name: str) -> dict[str, Any]:
     """The ``visuals`` block a model stands for: its world, its objects (every part) and its framing."""
     m = MODELS[name]
     return {"world": m["world"], "objects": {pid: dict(p["obj"]) for pid, p in m["parts"].items()}, "framing": dict(m["framing"])}
+
+
+MODEL_SUBJECTS = {
+    "kidney": ("kidney",), "heart": ("heart",), "eye": ("human eye",), "microwave oven": ("microwave oven",),
+    "hydroelectric dam": ("hydroelectric dam",), "solar panel": ("solar panel",), "canal locks": ("canal locks",),
+    "wind turbine": ("wind turbine",), "battery": ("battery",), "lungs": ("lungs",), "water treatment": ("water treatment",),
+}
+
+
+def model_for_subject(subject: str | None) -> str | None:
+    """The model that draws a seed subject, or None: a topic without a model is not made, because it would be grey boxes."""
+    return next((m for m, names in MODEL_SUBJECTS.items() if subject in names), None)
+
+
+def _squeeze(name: str, k: float) -> None:
+    """Narrow a wide model along x so it fits a portrait frame: positions, box widths, tube paths and poses scale; round parts keep their shape."""
+    for p in MODELS[name]["parts"].values():
+        o = p["obj"]
+        o["pos"][0] = round(o["pos"][0] * k, 3)
+        if o["shape"] == "box":
+            o["size"][0] = round(o["size"][0] * k, 3)
+        for pt in o.get("path", []):
+            pt[0] = round(pt[0] * k, 3)
+        for pose in p.get("poses", {}).values():
+            if "pos" in pose:
+                pose["pos"][0] = round(pose["pos"][0] * k, 3)
+
+
+_squeeze("canal locks", 0.42)
+_squeeze("water treatment", 0.55)

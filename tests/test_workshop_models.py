@@ -55,3 +55,48 @@ def test_callback_must_not_repeat_hook():
     assert _callback_problems({"hook": "Your blood passes a tiny filter.", "callback": "Your blood passes a tiny filter."})
     assert _callback_problems({"hook": "Your blood passes a tiny filter.", "callback": "So now your blood passes a tiny filter!"})
     assert _callback_problems({"hook": "Your blood passes a tiny filter.", "callback": "That filter never rests."}) == []
+
+
+def test_new_models_cover_the_seed_subjects_they_name():
+    from factflow.workshop_models import MODEL_SUBJECTS, model_for_subject
+    assert model_for_subject("canal locks") == "canal locks" and model_for_subject("human eye") == "eye"
+    assert model_for_subject("opioids and opium") is None and model_for_subject(None) is None
+    assert set(MODEL_SUBJECTS) <= set(model_names())
+
+
+def test_the_ship_in_the_lock_rises_by_named_pose():
+    from ladder_fixture import SOURCES
+    from factflow.ladder_writer import assemble
+    from factflow.visual_plan import plan_visuals
+    draft = {"title": "How canal locks lift a ship", "hook": "If you pour water into a box, you've got a lift.",
+             "visuals": {"model": "canal locks"},
+             "rungs": [{"problem": "But a ship cannot climb a hill.", "fix": {"say": "So the ship sails into a lock chamber.", "show": {"id": "ship", "action": "add"}}},
+                       {"problem": "But the ship is still low.", "fix": {"say": "So the chamber fills with water.", "show": {"id": "ship", "action": "change", "to": "raised"}}}],
+             "payoff": ["The water lifts the ship."], "callback": "So what else could water lift?", "cta": "Follow us and send this to that friend who loves ships.",
+             "claims": []}
+    script = assemble(draft, SOURCES)
+    spec, problems = plan_visuals(script)
+    raised = [b for b in spec["beats"] if b["object"].get("to")]
+    assert problems == [] and raised and raised[0]["object"]["to"] == {"pos": [0.0, 6.0, 0.0]}
+    draft["rungs"][1]["fix"]["show"]["to"] = "flying"
+    assert any("has no pose 'flying'" in p for p in plan_visuals(assemble(draft, SOURCES))[1])
+
+
+def test_the_writer_names_the_topic_model_real_projects_and_poses():
+    from factflow.ladder_writer import _system
+    text = _system("middle", "canal locks")
+    assert 'THIS TOPIC\'S MODEL IS "canal locks"' in text and "REAL PROJECTS" in text and "Panama Canal" in text
+    assert "poses: in_chamber, raised, upper_canal" in text and "kidney" not in text
+
+
+def test_a_topic_without_a_model_is_not_proposed_or_written():
+    from factflow.topic_authoring import modelled_seeds, subject_of
+    seeds = [{"url": "u1", "group": "a", "topic": "heart"}, {"url": "u2", "group": "b", "topic": "opioids and opium"}]
+    assert [s["topic"] for s in modelled_seeds(seeds)] == ["heart"] and subject_of(["u1"], seeds) == "heart"
+
+
+def test_forced_model_must_appear_in_the_script():
+    from ladder_fixture import SOURCES, FakeChain, full_draft
+    from factflow.ladder_writer import assemble, check_ladder
+    problems, _ = check_ladder(assemble(full_draft(), SOURCES), SOURCES, None, "kidney")
+    assert any("visuals.model must be 'kidney'" in p for p in problems)
