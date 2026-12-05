@@ -206,7 +206,10 @@ def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, An
         except AllProvidersFailed as exc:
             return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": attempt}
         script = assemble(draft, sources)
-        problems, spec = check_ladder(script, sources, chain)
+        try:
+            problems, spec = check_ladder(script, sources, chain)
+        except AllProvidersFailed as exc:  # the entailment check also needs a model; running out of quota there is not a crash
+            return {"accepted": False, "script": script, "spec": {}, "problems": [f"no model available: {exc}"], "attempts": attempt}
         if not problems:
             spec["authored_by"] = "automated_ladder_writer"
             spec["source_assessment"] = ("Automated gates passed: script structure, visual plan, each factual sentence tied to a verbatim source "

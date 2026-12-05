@@ -206,3 +206,16 @@ def test_an_everyday_comparison_needs_no_quote_but_a_claim_dressed_as_one_does()
     draft["rungs"][0]["more"] = ["Like a straw, it holds 27 thousand wires."]  # a figure: not a pure comparison, so it needs a quote
     problems, _ = check_ladder(assemble(draft, SOURCES), SOURCES)
     assert any("states a figure without citing a claim" in p for p in problems)
+
+
+class QuotaOutAtEntailment(FakeChain):
+    """Writes a good draft, then every provider is out of quota when the entailment check needs a model."""
+    def complete_json(self, system, user, **kwargs):
+        if not system.startswith("You write a short educational video script"):
+            raise AllProvidersFailed({"groq": "HTTP 429", "ovhcloud": "HTTP 429", "cloudflare": "HTTP 429"})
+        return super().complete_json(system, user, **kwargs)
+
+
+def test_running_out_of_quota_during_entailment_is_reported_not_raised():
+    result = write_ladder(QuotaOutAtEntailment([DRAFT]), "Why does a heavy boat float?", SOURCES)
+    assert not result["accepted"] and result["problems"][0].startswith("no model available")
