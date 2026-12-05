@@ -164,6 +164,22 @@ MODELS: dict[str, dict[str, Any]] = {
             "bulb": part("sphere", [0, 9.7, 0], [1.4, 1.4, 1.4], "#ffe58a", "the bulb that the current lights"),
         },
     },
+    "refrigerator": {
+        "label": "A refrigerator cut open: the cold cabinet with its cooling coil inside, and the compressor, hot coil and narrow valve around it",
+        "world": "stage", "best_for": "refrigerators, fridges, cooling, refrigerant, heat pumps, freezers",
+        "framing": {"frame_all": 0.3, "distance_scale": 0.7},
+        "parts": {
+            "cabinet": part("box", [3, 6, 0], [5, 9, 3.4], "#dfe5ec", "the insulated box that keeps the cold in", opacity=0.3),
+            "food": part("box", [3, 4.2, 0], [3, 1.2, 2], "#7bb661", "the food that has to stay cold"),
+            "evaporator": part("coil", [3, 8.6, 0], [2.4, 2.4, 2], "#5fb7d4", "the cold coil inside the cabinet where the liquid takes in heat", turns=5),
+            "compressor": part("cylinder", [-5, 1.6, 0], [2.4, 3, 2.4], "#4f6fa0", "the pump that squeezes the refrigerant gas"),
+            "condenser": part("coil", [-5, 8.6, 0], [2.4, 3.6, 2], "#e07a3f", "the hot coil on the back where the gas lets its heat out", turns=6),
+            "expansion_valve": part("cone", [-1, 11.6, 0], [1.0, 1.4, 1.0], "#e0a020", "the narrow valve where the pressure suddenly drops"),
+            "hot_pipe": tube([[-5, 2.8, 0], [-5.6, 5.0, 0], [-5, 6.8, 0]], 0.2, "#d0393f", "the pipe that carries hot high-pressure gas to the coil"),
+            "cold_pipe": tube([[-1, 11.2, 0], [1, 10.6, 0], [3, 9.8, 0]], 0.2, "#5fb7d4", "the pipe that carries the cold liquid into the cabinet"),
+            "return_pipe": tube([[3, 7.4, 0], [0, 3.2, 0], [-3.4, 1.8, 0]], 0.2, "#9ac7e0", "the pipe that brings the warmed gas back to the pump"),
+        },
+    },
     "lungs": {
         "label": "Lungs from the front: windpipe, two branching tubes, two lungs, a magnified air sac wrapped in a blood vessel, and the diaphragm",
         "world": "organ", "best_for": "lungs, breathing, oxygen, the diaphragm",
@@ -225,7 +241,7 @@ def model_visuals(name: str) -> dict[str, Any]:
 MODEL_SUBJECTS = {
     "kidney": ("kidney",), "heart": ("heart",), "eye": ("human eye",), "microwave oven": ("microwave oven",),
     "hydroelectric dam": ("hydroelectric dam",), "solar panel": ("solar panel",), "canal locks": ("canal locks",),
-    "wind turbine": ("wind turbine",), "battery": ("battery",), "lungs": ("lungs",), "water treatment": ("water treatment",),
+    "wind turbine": ("wind turbine",), "refrigerator": ("refrigerator",), "battery": ("battery",), "lungs": ("lungs",), "water treatment": ("water treatment",),
 }
 
 
