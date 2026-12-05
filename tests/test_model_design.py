@@ -66,7 +66,7 @@ def test_design_registers_a_usable_model_and_repairs_once():
 
 def test_design_gives_up_after_attempts():
     bad = {"parts": {}}
-    r = design_model(Chain([bad, bad]), "How does a fridge work?", [{"paragraphs": ["x"]}])
+    r = design_model(Chain([bad, bad, bad]), "How does a fridge work?", [{"paragraphs": ["x"]}])
     assert r["name"] is None and r["problems"]
 
 
