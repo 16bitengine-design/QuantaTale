@@ -39,7 +39,7 @@ RUNG_SHAPE = (
     '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<a short everyday comparison starting with Like>"]}')
 CLAIM_SHAPE = '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]'
 PASSES = ("opening", "middle", "ending")
-PASS_RUNGS = {"opening": (3, 4), "middle": (3, 4), "ending": (2, 3)}
+PASS_RUNGS = {"opening": (3, 4), "middle": (3, 4), "ending": (1, 3)}  # the whole script still needs 8 rungs; a short ending just means the passages ran out
 
 LADDER_SYSTEM = (
     "You write one part of a 2 to 3 minute educational video script in your OWN WORDS using ONLY the supplied source passages. "
@@ -80,7 +80,7 @@ PASS_SHAPES = {
         "include a real number in a fix."),
     "ending": (
         "PART 3 OF 3, the ending, about 90 to 110 words. Reply with "
-        '{"rungs":[<2 or 3 final rungs>],"payoff":["<one closing principle sentence the passages support>"],'
+        '{"rungs":[<1 to 3 final rungs, only as many as the unused passages support>],"payoff":["<one closing principle sentence the passages support>"],'
         '"callback":"<an unanswered question that echoes the hook in different words>","cta":"<Follow us and send this to that friend who ...>",'
         '"responsibility":"<health or safety topics only: say when to see a doctor or call a professional>","objects":{},' + CLAIM_SHAPE
         + "}. Rung: " + RUNG_SHAPE + ". Finish building the idea, then the payoff says what the finished thing really is. The callback "
@@ -214,8 +214,9 @@ def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> st
     parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:6000],
              "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON of this part:"]
     if uncited:
-        parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage, or rewrite the sentence "
-                     "so a passage supports it, or delete it:\n- " + "\n- ".join(uncited[:10]))
+        parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage. If no passage supports "
+                     "the sentence, DELETE THE WHOLE RUNG that contains it (its problem, fix, name and comparison) rather than "
+                     "keeping or inventing support:\n- " + "\n- ".join(uncited[:10]))
     if other:
         parts.append("\nOther problems:\n- " + "\n- ".join(other[:10]))
     parts.append("\nKeep this part's structure and length.")
