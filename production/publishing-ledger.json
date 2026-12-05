@@ -1196,7 +1196,7 @@
     "scheduled_at": "2026-12-05T07:34:20.167857+00:00"
   },
   "qt-some-volcanoes-explode-20261205-1938": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/some-volcanoes-explode.json",
     "due_at": "2026-12-05T19:38:34+03:00",
     "reserved_at": "2026-12-05T16:18:34+00:00",
@@ -1221,6 +1221,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-05T16:20:09.537406+00:00"
   }
 }
