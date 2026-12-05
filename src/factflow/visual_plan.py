@@ -89,6 +89,23 @@ def figure_overlays(script: dict[str, Any], sentences: list[dict[str, Any]]) -> 
     return out
 
 
+def _expand_poses(sentences: list[dict[str, Any]], model: str | None) -> list[str]:
+    """A fix may move a part to a named pose of its model (``{"id": "ship", "action": "change", "to": "raised"}``); the pose
+    becomes the plain ``to`` the renderer understands. A pose the model does not define is a problem, never a guess."""
+    problems: list[str] = []
+    parts = MODELS[model]["parts"] if model in MODELS else {}
+    for index, sentence in enumerate(sentences):
+        show = sentence.get("show")
+        if isinstance(show, dict) and isinstance(show.get("to"), str):
+            pose = (parts.get(show.get("id"), {}).get("poses") or {}).get(show["to"])
+            if pose is None:
+                known = ", ".join(sorted((parts.get(show.get("id"), {}).get("poses") or {}))) or "none"
+                problems.append(f"sentence {index + 1}: part '{show.get('id')}' has no pose '{show['to']}' (poses: {known}).")
+            else:
+                sentence["show"] = {**show, "to": dict(pose)}
+    return problems
+
+
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     """``(spec, problems)``. The spec is only usable when ``problems`` is empty."""
     checked = check_script(script)
@@ -105,6 +122,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         return {}, ["script has no 'visuals.objects': name the things the story shows (shape, pos, size, color)."]
     sentences = compile_script(script)
     problems = _show_problems(script, sentences, objects)
+    problems += _expand_poses(sentences, visuals.get("model"))
     world = visuals.get("world") or suggest_world(narration_text(script) + " " + str(script.get("title", "")))
     if world not in world_names():
         problems.append(f"visuals.world must be one of {', '.join(world_names())}, got '{world}'.")

@@ -55,7 +55,7 @@ WORLDS: dict[str, dict[str, Any]] = {
         "label": "Plain dark-blue stage for a machine or device shown as named parts, nothing else in the frame",
         "best_for": "microwave oven, engine, dam, solar panel, any machine or device explained as a set of parts",
         "default_shot": (4.0, 22.0, 6.0),
-        "limits": {"az": (-45.0, 45.0), "dist": (6.0, 40.0), "height": (1.0, 20.0)},
+        "limits": {"az": (-45.0, 45.0), "dist": (6.0, 70.0), "height": (1.0, 20.0)},
     },
     "macro": {
         "label": "Realistic illustrated tissue close-up, cut away through skin, fat and muscle",

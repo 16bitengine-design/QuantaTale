@@ -15,7 +15,8 @@ from typing import Any
 from factflow.ladder_structure import check_video_seconds
 from factflow.ladder_writer import write_ladder
 from factflow.llm_providers import AllProvidersFailed, ProviderChain
-from factflow.topic_authoring import (Fetcher, _norm, check_duplicate_subject, default_fetcher, fetch_passages, propose_topics, slugify)
+from factflow.workshop_models import model_for_subject
+from factflow.topic_authoring import (subject_of, Fetcher, _norm, check_duplicate_subject, default_fetcher, fetch_passages, propose_topics, slugify)
 
 
 def _preview_dirs(previews_dir: Path) -> list[Path]:
@@ -82,7 +83,11 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
             report["rejected"].append({"question": question, "reason": (
                 f"fewer than two independent publisher groups loaded; loaded: {loaded}" + (f"; failed: {'; '.join(why)[:200]}" if why else ""))})
             continue
-        result = write_ladder(chain, question, sources)
+        model = model_for_subject(subject_of([str(u) for u in proposal["source_urls"]], seeds)) if seeds is not None else None
+        if seeds is not None and not model:
+            report["rejected"].append({"question": question, "reason": "no topic model draws this subject yet; plain boxes would not explain it"})
+            continue
+        result = write_ladder(chain, question, sources, model)
         if not result["accepted"]:
             report["rejected"].append({"question": question, "reason": "; ".join(result["problems"])[:400]})
             if any(p.startswith("no model available") for p in result["problems"]):
