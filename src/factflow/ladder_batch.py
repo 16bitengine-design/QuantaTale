@@ -135,7 +135,7 @@ def catalog_model_for(question: str) -> str | None:
 
 
 def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_dir: Path, questions: list[str], *,
-                     get_json=None, fetcher: Fetcher = default_fetcher) -> dict[str, Any]:
+                     get_json=None, fetcher: Fetcher = default_fetcher, extra_urls: list[str] | None = None) -> dict[str, Any]:
     """Preview topics for questions the owner asks for, any subject. Language models write only the words (title, description, script);
     every picture is made by code: a hand-built model when one fits, otherwise a model built on the spot from the script's part names."""
     from factflow.topic_discovery import discover_sources, http_json
@@ -144,7 +144,7 @@ def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_di
     titles = {_norm(t) for t in preview_titles(previews_dir)}
     for question in questions:
         model = catalog_model_for(question)  # None: code builds a model from the part names in the script
-        found = discover_sources(question, registry, get_json=get_json or http_json, fetcher=fetcher)
+        found = discover_sources(question, registry, get_json=get_json or http_json, fetcher=fetcher, extra_urls=extra_urls, chain=chain)
         if len(found["groups"]) < 2:
             report["rejected"].append({"question": question, "reason": f"fewer than two independent publisher groups found ({', '.join(found['groups']) or 'none'}); " + " | ".join(found["notes"])[:500]})
             continue

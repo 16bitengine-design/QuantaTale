@@ -54,3 +54,22 @@ def test_vocabulary_ranks_mechanism_pages_first():
     vocab = lead_vocabulary("How does a refrigerator work?", wiki)
     assert "compressor" in vocab and "condenser" in vocab and "refrigerator" not in vocab
     assert mechanism_hits({"paragraphs": ["the compressor and condenser"]}, vocab) == 2
+
+
+def test_owner_pages_and_suggested_pages_join_the_leads():
+    class Chain:
+        def complete_json(self, system, user, **kw):
+            return {"urls": ["https://www.energy.gov/suggested", "http://insecure.example/x", "https://spam.example.com/q"]}
+    def empty(url):
+        return {"query": {"search": []}}
+    r = discover_sources("How does a microwave oven work?", REG, get_json=empty, fetcher=fetcher,
+                         extra_urls=["https://www.mayoclinic.org/mine"], chain=Chain())
+    assert {"MAYO_CLINIC", "DOE"} <= set(r["groups"])
+
+
+def test_a_failing_suggestion_call_is_ignored():
+    class Broken:
+        def complete_json(self, *a, **k):
+            raise RuntimeError("quota")
+    r = discover_sources("How does a microwave oven work?", REG, get_json=api, fetcher=fetcher, chain=Broken())
+    assert len(r["groups"]) >= 2
