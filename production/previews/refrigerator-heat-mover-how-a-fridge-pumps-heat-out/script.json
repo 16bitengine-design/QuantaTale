@@ -1,0 +1,348 @@
+{
+  "title": "Refrigerator heat mover: how a fridge pumps heat out",
+  "hook": "If you put your hand behind a fridge, you've got a warm surprise.",
+  "visuals": {
+    "model": "refrigerator"
+  },
+  "payoff": [
+    {
+      "say": "A refrigerator does not make cold, it moves heat out of the box and into your kitchen.",
+      "claims": [
+        "c20"
+      ]
+    }
+  ],
+  "callback": "So what else in your kitchen is quietly moving heat?",
+  "cta": "Follow us and send this to that friend who keeps the fridge door open.",
+  "responsibility": "If you still own an old Servel gas refrigerator, stop using it and call a professional, because it can leak carbon monoxide.",
+  "claims": {
+    "c1": {
+      "text": "But a fridge does not really make things cold.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "it does the opposite",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c2": {
+      "text": "So it pushes heat from the cool inside out into the warmer kitchen.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Its job is to extract thermal energy from the cool interior and push it out into the warmer kitchen",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c3": {
+      "text": "But heat naturally flows from hot to cold, so moving it backwards takes work.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Because heat naturally wants to flow from hot to cold, moving it in the reverse direction requires work",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c4": {
+      "text": "So a compressor squeezes the refrigerant gas and its temperature inevitably rises.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "the compressor is also compressing gas with pressure so the temperature inevitably rises",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c5": {
+      "text": "But now the refrigerant is a high pressure vapor.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Now we've converted the refrigerant into high pressure vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c6": {
+      "text": "So it flows to a heat exchanger fitted outside of the refrigerator.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "we introduce another heat exchanger which is fitted outside of the refrigerator",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c7": {
+      "text": "But that vapor has to become a liquid again.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "To convert the vapor into a liquid state",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c8": {
+      "text": "So the condenser liberates its heat to the surroundings.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "it will liberate heat to the surroundings",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c9": {
+      "text": "But the refrigerant is still a liquid at high pressure.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "the refrigerant should be in a liquid state at high pressure",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c10": {
+      "text": "So it is forced through a throttling device that is a huge obstruction to the flow.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "The throttling device is a huge obstruction to the flow",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c11": {
+      "text": "But a huge pressure drop happens when the liquid passes through.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "a huge pressure drop occurs when liquid passes through the throttling device",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c12": {
+      "text": "So the boiling point of the liquid drops and it turns into vapor.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Due to the drop in pressure, the boiling point of the liquid drops and turns it into vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c13": {
+      "text": "But only a small portion of the liquid has evaporated.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "only a small portion of the liquid is evaporated",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c14": {
+      "text": "So the refrigerant further evaporates as it absorbs heat from the food.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "During the heat absorption proces, the refrigerant further evaporates",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c15": {
+      "text": "But the vapor is now cold and at low pressure.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "cold low pressure vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c16": {
+      "text": "So the compressor takes it in and the cycle repeats again and again.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Just by repeating this process again and again we will be able to achieve a continuous cooling effect",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c17": {
+      "text": "But warm air rises and cold air sinks.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "warm air rises and cold air sinks",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c18": {
+      "text": "So a freezer on the bottom takes advantage of this to conserve energy.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "A bottom-freezer design takes advantage of this natural behavior to conserve energy",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c19": {
+      "text": "Old Servel gas refrigerators caused 22 carbon monoxide-related deaths.",
+      "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly",
+      "quote": "involving these old Servel gas refrigerators, causing 22 carbon monoxide-related deaths",
+      "publisher": "U.S. Consumer Product Safety Commission"
+    },
+    "c20": {
+      "text": "A refrigerator does not make cold, it moves heat out of the box and into your kitchen.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "A refrigerator is a heat mover",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c21": {
+      "text": "If you still own an old Servel gas refrigerator, stop using it and call a professional, because it can leak carbon monoxide.",
+      "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly",
+      "quote": "stop using Servel gas refrigerators manufactured between 1933 and 1957 due to the risk of carbon monoxide leakage",
+      "publisher": "U.S. Consumer Product Safety Commission"
+    }
+  },
+  "rungs": [
+    {
+      "problem": {
+        "say": "But a fridge does not really make things cold.",
+        "claims": [
+          "c1"
+        ]
+      },
+      "fix": {
+        "say": "So it pushes heat from the cool inside out into the warmer kitchen.",
+        "show": {
+          "id": "cabinet",
+          "action": "add"
+        },
+        "claims": [
+          "c2"
+        ]
+      },
+      "name": "That's the refrigerator.",
+      "more": [
+        "Like bailing water out of a leaky boat."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But heat naturally flows from hot to cold, so moving it backwards takes work.",
+        "claims": [
+          "c3"
+        ]
+      },
+      "fix": {
+        "say": "So a compressor squeezes the refrigerant gas and its temperature inevitably rises.",
+        "show": {
+          "id": "compressor",
+          "action": "add"
+        },
+        "claims": [
+          "c4"
+        ]
+      },
+      "name": "That's the compressor.",
+      "more": [
+        "Like pumping up a bicycle tyre."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But now the refrigerant is a high pressure vapor.",
+        "claims": [
+          "c5"
+        ]
+      },
+      "fix": {
+        "say": "So it flows to a heat exchanger fitted outside of the refrigerator.",
+        "show": {
+          "id": "hot_pipe",
+          "action": "add"
+        },
+        "claims": [
+          "c6"
+        ]
+      },
+      "more": [
+        "Like hot water running to a radiator."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But that vapor has to become a liquid again.",
+        "claims": [
+          "c7"
+        ]
+      },
+      "fix": {
+        "say": "So the condenser liberates its heat to the surroundings.",
+        "show": {
+          "id": "condenser",
+          "action": "add"
+        },
+        "claims": [
+          "c8"
+        ]
+      },
+      "name": "That's the condenser.",
+      "more": [
+        "Like the warm grille on the back of a freezer."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But the refrigerant is still a liquid at high pressure.",
+        "claims": [
+          "c9"
+        ]
+      },
+      "fix": {
+        "say": "So it is forced through a throttling device that is a huge obstruction to the flow.",
+        "show": {
+          "id": "expansion_valve",
+          "action": "add"
+        },
+        "claims": [
+          "c10"
+        ]
+      },
+      "name": "That's the throttling device.",
+      "more": [
+        "Like a thumb over a garden hose."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But a huge pressure drop happens when the liquid passes through.",
+        "claims": [
+          "c11"
+        ]
+      },
+      "fix": {
+        "say": "So the boiling point of the liquid drops and it turns into vapor.",
+        "show": {
+          "id": "cold_pipe",
+          "action": "add"
+        },
+        "claims": [
+          "c12"
+        ]
+      },
+      "more": [
+        "Like a soda fizzing when you open the cap."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But only a small portion of the liquid has evaporated.",
+        "claims": [
+          "c13"
+        ]
+      },
+      "fix": {
+        "say": "So the refrigerant further evaporates as it absorbs heat from the food.",
+        "show": {
+          "id": "evaporator",
+          "action": "add"
+        },
+        "claims": [
+          "c14"
+        ]
+      },
+      "name": "That's the evaporator.",
+      "more": [
+        "Like sweat cooling your skin."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But the vapor is now cold and at low pressure.",
+        "claims": [
+          "c15"
+        ]
+      },
+      "fix": {
+        "say": "So the compressor takes it in and the cycle repeats again and again.",
+        "show": {
+          "id": "return_pipe",
+          "action": "add"
+        },
+        "claims": [
+          "c16"
+        ]
+      },
+      "more": [
+        "Like a lap around a running track."
+      ]
+    },
+    {
+      "problem": {
+        "say": "But warm air rises and cold air sinks.",
+        "claims": [
+          "c17"
+        ]
+      },
+      "fix": {
+        "say": "So a freezer on the bottom takes advantage of this to conserve energy.",
+        "show": {
+          "id": "food",
+          "action": "add"
+        },
+        "claims": [
+          "c18"
+        ]
+      },
+      "more": [
+        {
+          "say": "Old Servel gas refrigerators caused 22 carbon monoxide-related deaths.",
+          "claims": [
+            "c19"
+          ]
+        },
+        "Like cold soup sinking to the bottom of a pot."
+      ]
+    }
+  ]
+}
