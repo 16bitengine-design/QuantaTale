@@ -15,7 +15,7 @@ def test_a_full_three_part_script_is_accepted_planned_and_inside_the_window():
     assert result["accepted"], result["problems"]
     assert result["attempts"] == 3  # one draft per part, no repairs
     spec = result["spec"]
-    assert spec["world"] == "harbour" and spec["authored_by"] == "automated_ladder_writer"
+    assert spec["world"] == "stage" and spec["authored_by"] == "automated_ladder_writer"
     assert 116 <= spec["estimated_seconds"] <= 174
     assert all(c["source"].startswith("https://") and c["quote"] for c in result["script"]["claims"].values())
     systems = [s for s, _ in chain.calls if s.startswith("You write one part")]
@@ -160,7 +160,7 @@ def test_running_out_of_quota_during_entailment_is_reported_not_raised():
 
 def test_prompt_states_the_reference_method_the_window_and_every_world_and_model():
     text = _system("opening")
-    assert "harbour" in text and "kidney" in text and "WORLDS" not in text and "MODELNAMES" not in text and "MODELCATALOG" not in text
+    assert "AUTO MODEL" in text and "kidney" in text and "WORLDS" not in text and "MODELNAMES" not in text and "MODELCATALOG" not in text
     assert "300 to 380 spoken words" in LADDER_SYSTEM and "But" in LADDER_SYSTEM and "So" in LADDER_SYSTEM
     assert "If you [do the simplest possible thing]" in text and "Follow us and send this to that friend who" in _system("ending")
 
@@ -255,3 +255,24 @@ def test_repair_tells_the_writer_to_delete_a_rung_no_passage_supports():
     from factflow.ladder_writer import repair_prompt
     text = repair_prompt("P", ENDING, ["sentence has no cited quote: 'But x.'"])
     assert "DELETE THE WHOLE RUNG" in text
+
+
+def test_a_script_without_a_hand_built_model_gets_a_model_built_by_code_and_is_kept():
+    from factflow.workshop_models import MODELS
+    result = write_ladder(FakeChain(), "Why does a heavy boat float?", SOURCES)
+    try:
+        assert result["accepted"], result["problems"]
+        built = result["built_model"]
+        assert built["name"] == "auto-heavy-boat-float" and built["model"]["source"] == "procedural"
+        assert set(built["model"]["parts"]) >= {"hull", "keel", "propeller", "anchor"}
+        assert all(p["obj"]["shape"] in ("box", "cylinder", "sphere", "coil", "cone", "torus", "capsule", "tube") for p in built["model"]["parts"].values())
+        assert result["script"]["visuals"] == {"model": "auto-heavy-boat-float"}  # the writer's own geometry never survives
+        assert "hull" in result["spec"]["objects"]
+    finally:
+        MODELS.pop("auto-heavy-boat-float", None)
+
+
+def test_declared_parts_are_words_only_and_can_grow_in_later_parts():
+    from factflow.procedural_model import parts_from_visuals
+    v = {"parts": [{"id": "pump", "label": "the pump"}], "objects": {"pump": {"shape": "box"}, "wire": {"shape": "sphere", "pos": [9, 9, 9]}}}
+    assert parts_from_visuals(v) == [{"id": "pump", "label": "the pump"}, {"id": "wire", "label": ""}]

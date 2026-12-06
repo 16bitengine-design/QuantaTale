@@ -16,9 +16,11 @@ or run the **ladder previews** workflow with the `topic` input. Without a topic 
    institutional domain (`.edu`, `.gov`, `.ac.uk`, ...), each registrable domain counting as its own independence group.
    Pages are fetched, scored for how many of the topic's words they use, and kept only if at least two independent groups remain.
    Run `discover-sources` (or the **discover sources** workflow) to see this stage alone; it needs no language model.
-2. **Model (code only).** Language models write words: titles, descriptions and scripts. Every picture is drawn by code from a hand-built
-   model in `workshop_models.py` (sound is Kokoro). A catalog model is chosen when the question uses its `best_for` words. A subject with
-   no coded model is rejected with that reason, never drawn by a language model; add the model to `workshop_models.py` and re-run.
+2. **Model (code only, never skipped).** Language models write words: titles, descriptions and scripts. Every picture is drawn by code and
+   sound is Kokoro. A hand-built model in `workshop_models.py` is used when the question uses its `best_for` words. Otherwise the writer
+   only *names* the parts it will show (`visuals.parts`: id and a short label, no shapes or colours) and `procedural_model.py` builds the
+   model on the spot: shape from the part's name (coil, pipe, pump, valve ...), colour, and a deterministic layout in the order the story
+   shows the parts. The built model is saved as `model.json` beside the preview. A script is never discarded for lack of a model.
 3. **Script, gates and render** are unchanged: 110-180 s, hook/rungs/names/comparisons/callback/CTA, quote grounding and entailment,
    and the measured-length check after rendering.
 
@@ -26,6 +28,6 @@ or run the **ladder previews** workflow with the `topic` input. Without a topic 
 
 * A topic fails, with its reason in the report, when fewer than two independent publishers can be found, when the free language models are
   out of quota, or when the writer cannot satisfy the gates.
-* Each new subject needs one coded model first (about nine parts); the catalog grows topic by topic.
+* A model built on the spot is plainer than a hand-built one (generic shapes in a zigzag). Hand-built models stay the best quality; the catalog can grow topic by topic.
 * Dangerous subjects (weapons, drugs): mechanism only, no doses, recipes or instructions; the editorial reviewer must check them.
 * Everything remains a preview: publishing stays off and human editorial approval is required.
