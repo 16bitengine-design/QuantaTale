@@ -74,14 +74,18 @@ def check_effects(spec: dict[str, Any]) -> list[str]:
             if "pulse" in d and not (isinstance(d["pulse"], (int, float)) and d["pulse"] >= 0):
                 problems.append(f"effect '{eid}': pulse must be zero or a positive number (cycles per second).")
     for i, beat in enumerate(spec.get("beats") or [], start=1):
-        ev = beat.get("effect") if isinstance(beat, dict) else None
-        if ev is None:
-            continue
-        if not isinstance(ev, dict) or ev.get("action") not in ACTIONS:
-            problems.append(f"beat {i}: effect needs {{id, action}} with action in {', '.join(ACTIONS)}.")
-        elif ev.get("id") not in effects:
-            problems.append(f"beat {i}: effect '{ev.get('id')}' has no definition in 'effects'.")
+        for ev in _beat_events(beat):
+            if not isinstance(ev, dict) or ev.get("action") not in ACTIONS:
+                problems.append(f"beat {i}: effect needs {{id, action}} with action in {', '.join(ACTIONS)}.")
+            elif ev.get("id") not in effects:
+                problems.append(f"beat {i}: effect '{ev.get('id')}' has no definition in 'effects'.")
     return problems
+
+
+def _beat_events(beat: Any) -> list[Any]:
+    """A beat's effect events: one ``{id, action}`` or a list of them (several pipes can start flowing at the same sentence)."""
+    ev = beat.get("effect") if isinstance(beat, dict) else None
+    return [] if ev is None else (list(ev) if isinstance(ev, list) else [ev])
 
 
 def _ease(x: float) -> float:
@@ -104,9 +108,9 @@ def effect_states(spec: dict[str, Any], times: list[tuple[float, float]], t: flo
     """Effects visible at time ``t`` (intensity > 0), each as its definition plus ``id`` and ``intensity``."""
     events: dict[str, list[tuple[float, str]]] = {}
     for (start, _), beat in zip(times, spec["beats"]):
-        ev = beat.get("effect")
-        if isinstance(ev, dict):
-            events.setdefault(ev["id"], []).append((start, ev["action"]))
+        for ev in _beat_events(beat):
+            if isinstance(ev, dict):
+                events.setdefault(ev["id"], []).append((start, ev["action"]))
     out = []
     for eid, defn in (spec.get("effects") or {}).items():
         level = _intensity(events.get(eid, []), t)

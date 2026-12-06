@@ -45,3 +45,21 @@ def test_physics_sets_part_flow_from_temperatures():
     assert objs["hot_pipe"]["flow"]["from"] != objs["cold_pipe"]["flow"]["from"]
     assert objs["hot_pipe"]["flow_speed"] > objs["cold_pipe"]["flow_speed"]  # gas moves faster than the cold mix
     apply_physics("no such physics", objs)  # unknown name: nothing changes
+
+
+def test_whole_view_frames_every_part_and_ghosts_unshown_ones():
+    import json
+    from factflow.workshop import scene_state
+    from factflow.visual_plan import plan_visuals
+    d = "production/previews/refrigerator-heat-mover-how-a-fridge-pumps-heat-out/"
+    spec, problems = plan_visuals(json.load(open(d + "script.json")))
+    assert problems == [] and spec["framing"] == {"whole": True}
+    early = scene_state(spec, 1.0, 160.0)
+    opacity = {o["id"]: o["opacity"] for o in early["objects"]}
+    assert set(opacity) == set(spec["objects"])  # the whole machine is on screen from the start
+    assert opacity["liquid_pipe"] == 1.0  # never narrated: part of the machine, solid
+    assert min(opacity.values()) < 0.2  # parts still waiting for their sentence are faint outlines
+    assert early["camera"]["pos"][0] == early["camera"]["look"][0]  # straight-on front view
+    late = scene_state(spec, 150.0, 160.0)
+    assert min(o["opacity"] for o in late["objects"]) == 1.0
+    assert len(late["effects"]) >= 5  # every pipe and coil running
