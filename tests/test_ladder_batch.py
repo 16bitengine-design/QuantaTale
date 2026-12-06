@@ -215,22 +215,7 @@ def test_cli_probe_seeds_reports_usable_thin_and_failed_pages(monkeypatch, tmp_p
     assert [r["ok"] for r in json.loads(out.read_text())] == [True, False, False]
 
 
-# ---- any-topic requests: discovered sources, designed model
-
-def _boat_design():
-    spots = {"hull": ("box", [0, 3, 0], "#c5382c"), "water": ("box", [0, 0.5, 0], "#3d7fc4"), "cargo": ("box", [0, 4.5, 0], "#8a8f98"),
-             "keel": ("box", [0, 1.5, 0], "#555b66"), "rudder": ("box", [-4, 2, 0], "#7a5b66"), "propeller": ("cylinder", [-4, 0.5, 1], "#e0a020"),
-             "deck": ("box", [0, 6, 0], "#b9b4aa"), "anchor": ("cone", [5, 2, 0], "#3a3f48"), "engine": ("cylinder", [-2, 4, 0], "#4f6fa0")}
-    return {"label": "A boat", "world": "stage", "parts": {k: {"shape": sh, "pos": pos, "size": [2, 1.5, 2], "color": c,
-            "note": f"the {k} of the boat"} for k, (sh, pos, c) in spots.items()}}
-
-
-class DesignChain(_Fake):
-    def complete_json(self, system, user, **kw):
-        if system.startswith("You design"):
-            return _boat_design()
-        return super().complete_json(system, user, **kw)
-
+# ---- any-topic requests: discovered sources, coded model only
 
 def _api(url):
     if "list=search" in url:
@@ -238,14 +223,24 @@ def _api(url):
     return {"parse": {"externallinks": ["https://science.nasa.gov/x", "https://www.noaa.gov/y"]}}
 
 
-def test_a_requested_topic_without_a_catalog_model_gets_a_designed_one(tmp_path):
+def test_a_requested_topic_without_a_coded_model_is_reported_not_drawn_by_a_model(tmp_path):
     from factflow.ladder_batch import author_requested
-    from factflow.workshop_models import MODELS
-    report = author_requested(DesignChain(), load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
-    MODELS.pop("designed-ship-float", None)
-    assert [a["model_source"] for a in report["accepted"]] == ["designed"], report["rejected"]
-    folder = next((tmp_path / "previews").iterdir())
-    assert (folder / "model.json").exists() and (folder / "spec.json").exists()
+    chain = _Fake()
+    report = author_requested(chain, load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
+    assert report["accepted"] == [] and "coded model" in report["rejected"][0]["reason"] and chain.calls == []
+
+
+def test_a_requested_topic_with_a_coded_model_is_written(tmp_path):
+    from factflow.ladder_batch import author_requested
+    from factflow.workshop_models import MODELS, part
+    MODELS["ship"] = {"label": "A ship", "world": "stage", "best_for": "ships, boats, floating", "framing": {"frame_all": 0.3, "distance_scale": 0.75},
+                      "parts": {k: part("box", [i * 1.5 - 6, 3, 0], [1, 1, 1], f"#{(i * 37 + 40) % 200 + 30:02x}5a7a", f"the {k}") for i, k in enumerate(
+                          ["hull", "water", "cargo", "keel", "rudder", "propeller", "deck", "anchor", "engine"])}}
+    try:
+        report = author_requested(_Fake(), load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
+    finally:
+        MODELS.pop("ship")
+    assert [a["model"] for a in report["accepted"]] == ["ship"], report["rejected"]
 
 
 def test_a_requested_topic_with_one_publisher_is_rejected_with_the_reason(tmp_path):
@@ -253,7 +248,7 @@ def test_a_requested_topic_with_one_publisher_is_rejected_with_the_reason(tmp_pa
 
     def one(url):
         return {"query": {"search": [{"title": "Boat"}]}} if "list=search" in url else {"parse": {"externallinks": ["https://science.nasa.gov/x"]}}
-    report = author_requested(DesignChain(), load_source_registry(), tmp_path / "p", ["How does a ship float?"], get_json=one, fetcher=fetcher)
+    report = author_requested(_Fake(), load_source_registry(), tmp_path / "p", ["How does a kidney work?"], get_json=one, fetcher=fetcher)
     assert report["accepted"] == [] and "fewer than two" in report["rejected"][0]["reason"]
 
 
