@@ -104,7 +104,7 @@ def test_groq_default_uses_low_reasoning_and_room_to_answer():
 
     groq = default_providers({"GROQ_API_KEY": "k"})[0]
     assert groq.model == "openai/gpt-oss-120b"
-    assert groq.extra_payload == {"reasoning_effort": "low", "response_format": {"type": "json_object"}} and groq.min_tokens >= 4000
+    assert groq.extra_payload == {"reasoning_effort": "low"} and groq.min_tokens >= 4000
 
 
 def test_rate_limit_waits_and_retries_the_same_provider():
