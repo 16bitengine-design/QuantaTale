@@ -100,3 +100,11 @@ def test_effects_change_real_pixels_when_chromium_is_present():
     assert a.tobytes() == b.tobytes()  # deterministic
     assert a.tobytes() != c.tobytes()  # the glow and particles are actually drawn
     assert a.tobytes() != d.tobytes()  # and they move over time
+
+
+def test_flow_colour_end_and_size_are_validated():
+    from factflow.workshop_effects import check_effects
+    base = {"kind": "flow", "path": [[0, 0, 0], [1, 0, 0]], "count": 5, "color": "#ff0000"}
+    assert check_effects({"effects": {"f": {**base, "color_end": "#0000ff", "size": 0.3}}}) == []
+    bad = check_effects({"effects": {"f": {**base, "color_end": "blue", "size": -1}}})
+    assert any("color_end" in p for p in bad) and any("size" in p for p in bad)

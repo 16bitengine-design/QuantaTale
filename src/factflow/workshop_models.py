@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Any
 
 
-def tube(path: list[list[float]], radius: float, color: str, note: str) -> dict[str, Any]:
+def tube(path: list[list[float]], radius: float, color: str, note: str, **extra: Any) -> dict[str, Any]:
     """A curved pipe through ``path`` (absolute points). The object sits at the path's centre so the camera can focus on it."""
     cx, cy, cz = (sum(p[i] for p in path) / len(path) for i in range(3))
     return {"note": note, "obj": {"shape": "tube", "pos": [cx, cy, cz], "size": [1, 1, 1], "color": color, "radius": radius,
-                                  "path": [[round(p[0] - cx, 3), round(p[1] - cy, 3), round(p[2] - cz, 3)] for p in path]}}
+                                  "path": [[round(p[0] - cx, 3), round(p[1] - cy, 3), round(p[2] - cz, 3)] for p in path], **extra}}
 
 
 def part(shape: str, pos: list[float], size: list[float], color: str, note: str, **extra: Any) -> dict[str, Any]:
@@ -169,15 +169,15 @@ MODELS: dict[str, dict[str, Any]] = {
         "world": "stage", "best_for": "refrigerators, fridges, cooling, refrigerant, heat pumps, freezers",
         "framing": {"frame_all": 0.3, "distance_scale": 0.7},
         "parts": {
-            "cabinet": part("box", [3, 6, 0], [5, 9, 3.4], "#dfe5ec", "the insulated box that keeps the cold in", opacity=0.3),
-            "food": part("box", [3, 4.2, 0], [3, 1.2, 2], "#7bb661", "the food that has to stay cold"),
-            "evaporator": part("coil", [3, 8.6, 0], [2.4, 2.4, 2], "#5fb7d4", "the cold coil inside the cabinet where the liquid takes in heat", turns=5),
+            "cabinet": part("shell", [3, 6, 0], [5, 9, 3.4], "#c9d3de", "the insulated box that keeps the cold in, cut open so the inside shows"),
+            "food": part("box", [3, 2.3, 0.2], [3, 1.4, 2], "#7bb661", "the food that has to stay cold"),
+            "evaporator": part("coil", [3, 8.6, 0], [2.4, 2.4, 2], "#5fb7d4", "the cold coil inside the cabinet where the liquid takes in heat", turns=5, flow={"from": "#2f80ed", "to": "#9fe0ff"}),
             "compressor": part("cylinder", [-5, 1.6, 0], [2.4, 3, 2.4], "#4f6fa0", "the pump that squeezes the refrigerant gas"),
-            "condenser": part("coil", [-5, 8.6, 0], [2.4, 3.6, 2], "#e07a3f", "the hot coil on the back where the gas lets its heat out", turns=6),
+            "condenser": part("coil", [-5, 8.6, 0], [2.4, 3.6, 2], "#e07a3f", "the hot coil on the back where the gas lets its heat out", turns=6, flow={"from": "#ff3b30", "to": "#ff9f40"}),
             "expansion_valve": part("cone", [-1, 11.6, 0], [1.0, 1.4, 1.0], "#e0a020", "the narrow valve where the pressure suddenly drops"),
-            "hot_pipe": tube([[-5, 2.8, 0], [-5.6, 5.0, 0], [-5, 6.8, 0]], 0.2, "#d0393f", "the pipe that carries hot high-pressure gas to the coil"),
-            "cold_pipe": tube([[-1, 11.2, 0], [1, 10.6, 0], [3, 9.8, 0]], 0.2, "#5fb7d4", "the pipe that carries the cold liquid into the cabinet"),
-            "return_pipe": tube([[3, 7.4, 0], [0, 3.2, 0], [-3.4, 1.8, 0]], 0.2, "#9ac7e0", "the pipe that brings the warmed gas back to the pump"),
+            "hot_pipe": tube([[-5, 2.8, 0], [-5.6, 5.0, 0], [-5, 6.8, 0]], 0.2, "#d0393f", "the pipe that carries hot high-pressure gas to the coil", flow={"from": "#ff3b30", "to": "#ff5a3a"}),
+            "cold_pipe": tube([[-1, 11.2, 0], [1, 10.6, 0], [3, 9.8, 0]], 0.2, "#5fb7d4", "the pipe that carries the cold liquid into the cabinet", flow={"from": "#4aa8ff", "to": "#2f80ed"}),
+            "return_pipe": tube([[3, 7.4, 0], [0, 3.2, 0], [-3.4, 1.8, 0]], 0.2, "#9ac7e0", "the pipe that brings the warmed gas back to the pump", flow={"from": "#9fe0ff", "to": "#b0c4ff"}),
         },
     },
     "lungs": {
