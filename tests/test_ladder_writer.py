@@ -276,3 +276,11 @@ def test_declared_parts_are_words_only_and_can_grow_in_later_parts():
     from factflow.procedural_model import parts_from_visuals
     v = {"parts": [{"id": "pump", "label": "the pump"}], "objects": {"pump": {"shape": "box"}, "wire": {"shape": "sphere", "pos": [9, 9, 9]}}}
     assert parts_from_visuals(v) == [{"id": "pump", "label": "the pump"}, {"id": "wire", "label": ""}]
+
+
+def test_passages_share_a_fixed_budget_so_requests_stay_small():
+    big = [{"publisher": f"P{i}", "title": "t", "url": f"https://x{i}.example.org/a", "paragraphs": ["word " * 400] * 10} for i in range(5)]
+    chain = FakeChain()
+    write_ladder(chain, "q", big)
+    users = [u for s, u in chain.calls if s.startswith("You write one part")]
+    assert users and all(len(u) < 8000 + 6000 for u in users)

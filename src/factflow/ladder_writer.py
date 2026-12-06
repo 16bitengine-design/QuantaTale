@@ -38,6 +38,7 @@ RUNG_SHAPE = (
     '"fix":{"say":"<a So... sentence stating the real answer the passages give>","show":{"id":"<a part id or key of visuals.objects>","action":"add"}},'
     '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<a short everyday comparison starting with Like>"]}')
 CLAIM_SHAPE = '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]'
+PASSAGE_BUDGET = 8000  # characters of source text per request
 PASSES = ("opening", "middle", "ending")
 PASS_RUNGS = {"opening": (3, 4), "middle": (3, 4), "ending": (1, 3)}  # the whole script still needs 8 rungs; a short ending just means the passages ran out
 
@@ -314,7 +315,8 @@ def merge_parts(parts: list[dict[str, Any]]) -> dict[str, Any]:
 def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, Any]], model: str | None = None) -> dict[str, Any]:
     """Write a 110-180 s ladder script in three parts, gating each, then gate the whole. Returns
     ``{"accepted", "script", "spec", "problems", "attempts"}``; ``attempts`` counts model calls for drafting and repairs."""
-    passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:3500] for i, s in enumerate(sources))
+    each = max(1500, PASSAGE_BUDGET // max(1, len(sources)))  # free tiers refuse oversized requests (HTTP 413), so the passages share a fixed budget
+    passages = "\n\n".join(f"[Source {i}] ({s['publisher']}) " + " ".join(s["paragraphs"])[:each] for i, s in enumerate(sources))
     prompt = f"Question: {question}\n\n{passages}"
     parts: list[dict[str, Any]] = []
     calls = 0
