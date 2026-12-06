@@ -18,6 +18,8 @@ Rules it applies:
 """
 from __future__ import annotations
 
+import math
+
 import re
 from typing import Any
 
@@ -116,8 +118,21 @@ def flow_effect(obj: dict[str, Any]) -> dict[str, Any]:
     """The simulation of a pipe, vessel or wire: dots travelling along its path, so what the story says moves is seen moving."""
     cx, cy, cz = obj["pos"]
     lift = float(obj.get("radius", 0.25)) + 0.12  # dots ride on the pipe's front surface; inside it they would be hidden
-    path = [[round(cx + p[0], 3), round(cy + p[1], 3), round(cz + p[2] + lift, 3)] for p in obj["path"]]
-    return {"kind": "flow", "path": path, "count": 14, "color": _lighter(obj["color"]), "speed": 0.8}
+    if obj.get("shape") == "coil":  # follow the winding: the same helix the renderer draws
+        sx, sy, sz = obj["size"]
+        turns = int(obj.get("turns") or 5)
+        n = turns * 12
+        raw = [[0.5 * sx * math.cos(i / 12 * 2 * math.pi), sy * (i / n - 0.5), 0.5 * sz * math.sin(i / 12 * 2 * math.pi)]
+               for i in range(n + 1)]
+        lift, count = 0.35, 22
+    else:
+        raw, count = obj["path"], 14
+    path = [[round(cx + p[0], 3), round(cy + p[1], 3), round(cz + p[2] + lift, 3)] for p in raw]
+    fx = {"kind": "flow", "path": path, "count": count, "color": _lighter(obj["color"]), "speed": 0.8}
+    colours = obj.get("flow")  # {"from": "#rrggbb", "to": "#rrggbb"}: the dots change colour along the path, e.g. hot red to cold blue
+    if isinstance(colours, dict) and colours.get("from") and colours.get("to"):
+        fx["color"], fx["color_end"] = colours["from"], colours["to"]
+    return fx
 
 
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
@@ -173,7 +188,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 obj = {"id": focus, "action": "hold"}
             beat["camera"] = sentence.get("camera") or DEFAULT_CAMERA.get(sentence["role"], "hold")
             shown = objects.get(focus) or {}
-            if shown.get("shape") == "tube" and action == "add" and f"flow_{focus}" not in effects and len(effects) < MAX_FLOWS:
+            if (shown.get("shape") == "tube" or (shown.get("shape") == "coil" and shown.get("flow"))) and action == "add" and f"flow_{focus}" not in effects and len(effects) < MAX_FLOWS:
                 effects[f"flow_{focus}"] = flow_effect(shown)  # simulation: the pipe starts carrying its flow the moment it appears
                 beat["effect"] = {"id": f"flow_{focus}", "action": "start"}
             if str(si) in overlays:

@@ -55,6 +55,10 @@ def check_effects(spec: dict[str, Any]) -> list[str]:
                 problems.append(f"effect '{eid}': count must be a whole number from 1 to {MAX_COUNT}.")
             if "speed" in d and not _positive(d["speed"]):
                 problems.append(f"effect '{eid}': speed must be a positive number.")
+            if "color_end" in d and not _HEX.match(str(d["color_end"])):
+                problems.append(f"effect '{eid}': color_end must look like #rrggbb (dots change colour along the path).")
+            if "size" in d and not _positive(d["size"]):
+                problems.append(f"effect '{eid}': size must be a positive number.")
         if kind == "particles":
             region = d.get("region")
             if not isinstance(region, dict) or not _vec(region.get("center")) or not _vec(region.get("size")) \

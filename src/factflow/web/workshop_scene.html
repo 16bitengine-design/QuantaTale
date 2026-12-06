@@ -156,6 +156,9 @@ const hash=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.fl
 const live=new Map();
 function geometry(o){const [w,h,d]=o.size;
  if(o.shape==='box')return new THREE.BoxGeometry(1,1,1);
+ if(o.shape==='shell'){const g=new THREE.BoxGeometry(1,1,1),ix=g.index.array,keep=[];  // a box with its front (+z) face left off: a cutaway cabinet
+  for(const grp of g.groups)if(grp.materialIndex!==4)for(let i=grp.start;i<grp.start+grp.count;i++)keep.push(ix[i]);
+  g.setIndex(keep);g.clearGroups();return g}
  if(o.shape==='sphere')return new THREE.IcosahedronGeometry(.5,1);
  if(o.shape==='cone')return new THREE.ConeGeometry(.5,1,10);
  if(o.shape==='ring')return new THREE.TorusGeometry(.5,.02,6,64);
@@ -176,7 +179,7 @@ function globeGeometry(){ // low-poly planet: ocean faces stay white, land faces
 function globeAxis(){const g=new THREE.Group(),w=mat(0xf4efe6);
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.5,6),w);g.add(rod);
  const north=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),w);north.position.y=.75;g.add(north);return g}
-function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,o.cutaway?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
+function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,(o.cutaway||o.shape==='shell')?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
  const organic=['capsule','torus','bean','tube','coil'].includes(o.shape);if(organic){m.flatShading=false;m.roughness=.45}
  const body=organic?smooth(geo,m):outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
  const e={outer,spin,m,key:o.shape+(o.cutaway?'c':'')};live.set(o.id,e);return e}
@@ -185,16 +188,17 @@ function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{v
 const fxLive=new Map();
 const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');
  x.beginPath();x.arc(16,16,14,0,6.2832);x.fillStyle='#fff';x.fill();return new THREE.CanvasTexture(c)})();
-function dots(n,color,size){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
- const m=new THREE.PointsMaterial({color,size,map:dotTex,alphaTest:.4,sizeAttenuation:true,transparent:true,depthWrite:false});
+function dots(n,color,size,glow){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+ g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
+ const m=new THREE.PointsMaterial({color:glow?0xffffff:color,size,map:dotTex,alphaTest:.4,sizeAttenuation:true,transparent:true,depthWrite:false,vertexColors:!!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending});
  const p=new THREE.Points(g,m);p.frustumCulled=false;scene.add(p);return p}
 function makeFx(f){
  if(f.kind==='particles'){const p=dots(f.count,f.color,.1);return{kind:f.kind,n:f.count,obj:p,hide:()=>p.visible=false}}
  if(f.kind==='flow'){const pts=f.path.map(q=>new THREE.Vector3(...q)),lens=[0];
   for(let i=1;i<pts.length;i++)lens.push(lens[i-1]+pts[i].distanceTo(pts[i-1]));
   const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:f.color,transparent:true,opacity:.3}));
-  scene.add(line);const p=dots(f.count,f.color,.16);
-  return{kind:f.kind,n:f.count,obj:p,line,pts,lens,hide:()=>{p.visible=false;line.visible=false}}}
+  scene.add(line);const p=dots(f.count,f.color,f.size||.62,true);
+  return{kind:f.kind,n:f.count,obj:p,line,pts,lens,c0:new THREE.Color(f.color),c1:new THREE.Color(f.color_end||f.color),hide:()=>{p.visible=false;line.visible=false}}}
  const glow=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:f.color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
  const light=new THREE.PointLight(f.color,0,8);scene.add(glow,light);
  return{kind:f.kind,glow,light,hide:()=>{glow.visible=false;light.intensity=0}}}
@@ -205,10 +209,11 @@ function drawFx(list,t){
    for(let i=0;i<e.n;i++){const rise=((hash(i,4)+t*sp*.12)%1+1)%1;
     a.setXYZ(i,cx+(hash(i,1)-.5)*w+Math.sin(t*sp*1.7+hash(i,5)*6.283)*.05*w,cy+(rise-.5)*h,cz+(hash(i,3)-.5)*d+Math.cos(t*sp*1.3+hash(i,6)*6.283)*.05*d)}
    a.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true}
-  else if(f.kind==='flow'){const a=e.obj.geometry.attributes.position,total=e.lens[e.lens.length-1];
+  else if(f.kind==='flow'){const a=e.obj.geometry.attributes.position,ca=e.obj.geometry.attributes.color,total=e.lens[e.lens.length-1];
    for(let i=0;i<e.n;i++){const u=(((i/e.n+t*sp*.15)%1)+1)%1*total;let j=1;while(j<e.lens.length-1&&e.lens[j]<u)j++;
-    const q=(u-e.lens[j-1])/Math.max(1e-6,e.lens[j]-e.lens[j-1]);const A=e.pts[j-1],B=e.pts[j];a.setXYZ(i,A.x+(B.x-A.x)*q,A.y+(B.y-A.y)*q,A.z+(B.z-A.z)*q)}
-   a.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true;e.line.material.opacity=.3*k;e.line.visible=true}
+    const q=(u-e.lens[j-1])/Math.max(1e-6,e.lens[j]-e.lens[j-1]);const A=e.pts[j-1],B=e.pts[j];a.setXYZ(i,A.x+(B.x-A.x)*q,A.y+(B.y-A.y)*q,A.z+(B.z-A.z)*q);
+    const c=e.c0.clone().lerp(e.c1,u/total);ca.setXYZ(i,c.r,c.g,c.b)}  // the dots change colour along the path, e.g. hot red to cold blue
+   a.needsUpdate=true;ca.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true;e.line.material.opacity=.5*k;e.line.visible=true}
   else{const pulse=f.pulse?1+.12*Math.sin(t*f.pulse*6.283):1;e.glow.position.set(...f.pos);e.glow.scale.setScalar(f.radius*pulse*(.4+.6*k));
    e.glow.material.opacity=.55*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=6*k*pulse}}
  for(const [id,e] of fxLive)if(!on.has(id))e.hide()}

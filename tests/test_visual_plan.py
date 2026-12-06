@@ -164,3 +164,22 @@ def test_planned_spec_switches_on_a_flow_for_each_pipe_shown():
     assert problems == [] and check_workshop_spec(spec) == []
     started = [b["effect"]["id"] for b in spec["beats"] if "effect" in b]
     assert set(started) == {"flow_renal_artery", "flow_ureter", "flow_renal_vein", "flow_loop_of_henle", "flow_collecting_duct"}
+
+
+def test_flow_effect_carries_colour_change_and_follows_a_coil():
+    from factflow.visual_plan import flow_effect
+    pipe = {"shape": "tube", "pos": [0, 0, 0], "radius": 0.2, "color": "#d0393f", "path": [[0, 0, 0], [1, 0, 0]],
+            "flow": {"from": "#ff3b30", "to": "#4aa8ff"}}
+    fx = flow_effect(pipe)
+    assert (fx["color"], fx["color_end"]) == ("#ff3b30", "#4aa8ff")
+    coil = {"shape": "coil", "pos": [0, 5, 0], "size": [2, 4, 2], "turns": 3, "color": "#e07a3f"}
+    path = flow_effect(coil)["path"]
+    assert len(path) == 37 and path[0][1] < path[-1][1]  # winds upward, one point per twelfth of a turn
+
+
+def test_refrigerator_cabinet_is_open_and_flows_change_colour():
+    from factflow.workshop_models import MODELS
+    parts = MODELS["refrigerator"]["parts"]
+    assert parts["cabinet"]["obj"]["shape"] == "shell" and "opacity" not in parts["cabinet"]["obj"]
+    assert parts["food"]["obj"]["pos"][1] < parts["cabinet"]["obj"]["pos"][1]
+    assert parts["hot_pipe"]["obj"]["flow"]["from"] != parts["cold_pipe"]["obj"]["flow"]["from"]

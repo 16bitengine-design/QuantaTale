@@ -24,7 +24,7 @@ from .workshop_captions import caption_state, check_caption_coverage, check_capt
 from .workshop_effects import check_effects, effect_states
 from .workshop_overlays import check_overlays, overlay_states
 
-SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe", "capsule", "torus", "bean", "tube", "coil")  # globe: low-poly planet with a visible axis rod
+SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe", "capsule", "torus", "bean", "tube", "coil", "shell")  # shell: a box without its front face, so the inside shows  # globe: low-poly planet with a visible axis rod
 CHANGEABLE = ("pos", "size", "color", "spin", "opacity", "rot", "orbit")  # orbit: move on a circle about a centre
 POP_SECONDS = 0.45  # an added object scales in with a small overshoot
 CHANGE_FRACTION = 0.6  # a change finishes in the first 60% of its beat
