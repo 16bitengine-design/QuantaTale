@@ -17,8 +17,9 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 DEFAULT_TIMEOUT = 90
-RATE_LIMIT_RETRIES = 2
-RATE_LIMIT_MAX_WAIT = 30.0
+RATE_LIMIT_RETRIES = 3
+RATE_LIMIT_MAX_WAIT = 65.0  # per-minute token limits reset within a minute: waiting beats falling back to a weaker model
+RATE_LIMIT_GIVE_UP = 120.0  # a longer Retry-After means a daily quota: fall back at once instead of waiting
 
 
 class ProviderError(RuntimeError):
@@ -68,7 +69,7 @@ class Provider:
                     body = json.loads(response.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as exc:  # 429 quota, 5xx outage, 4xx bad model
-                if exc.code == 429 and wait_round < RATE_LIMIT_RETRIES:
+                if exc.code == 429 and wait_round < RATE_LIMIT_RETRIES and _retry_after(exc) is not None:
                     sleeper(_retry_after(exc))  # free tiers reset per minute: wait, then ask again
                     continue
                 raise ProviderError(f"HTTP {exc.code}") from exc
@@ -83,12 +84,14 @@ class Provider:
         return text
 
 
-def _retry_after(exc: Any) -> float:
-    """Seconds to wait after HTTP 429: the Retry-After header when present, else a short default, capped."""
+def _retry_after(exc: Any) -> float | None:
+    """Seconds to wait after HTTP 429: the Retry-After header when present, else a default, capped; None when the wait would be hours."""
     try:
         value = float(exc.headers.get("Retry-After"))
     except (AttributeError, TypeError, ValueError):
-        value = 20.0
+        value = 30.0
+    if value > RATE_LIMIT_GIVE_UP:
+        return None
     return max(1.0, min(value, RATE_LIMIT_MAX_WAIT))
 
 
