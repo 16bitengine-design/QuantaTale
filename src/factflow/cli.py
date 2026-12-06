@@ -39,6 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     discover_parser.add_argument("--feeds", default=None, help="Optional discovery feed configuration.")
     discover_parser.add_argument("--registry", default=None, help="Optional publisher registry JSON.")
     discover_parser.add_argument("--limit", type=int, default=30, help="Maximum candidate leads (1-200).")
+    discover_parser.add_argument("--source-url", action="append", default=[], help="A page you trust for this topic (repeatable).")
     discover_parser.add_argument("--output", default="build/discovery-candidates.json", help="JSON output path.")
 
     candidates_parser = subparsers.add_parser(
@@ -161,6 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     previews_parser.add_argument("--seeds", default="production/source-seeds.json", help="Verified source pages the writer may use.")
     previews_parser.add_argument("--output", default="build/ladder-previews.json", help="JSON report path.")
     previews_parser.add_argument("--topic", action="append", default=[], help="Make a preview for this question (any topic; repeatable). Sources are discovered and a model is chosen or designed; seeds are not used.")
+    previews_parser.add_argument("--source-url", action="append", default=[], help="A page you trust for the requested topic (repeatable). It must belong to a registered publisher.")
     previews_parser.add_argument("--queue", default=None, help="JSON file with a list of topic questions to make (same as repeated --topic).")
     previews_parser.add_argument("--seen-file", default=None, help="JSON list of titles from earlier runs (read, then extended with this run's accepted titles) so topics are not repeated across runs.")
 
@@ -324,7 +326,7 @@ def main() -> int:
 
     if args.command == "discover-sources":
         from factflow.topic_discovery import discover_sources
-        found = discover_sources(args.topic, load_source_registry())
+        found = discover_sources(args.topic, load_source_registry(), extra_urls=args.source_url)
         found["sources"] = [{k: v for k, v in s.items() if k != "paragraphs"} | {"paragraph_count": len(s["paragraphs"])} for s in found["sources"]]
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -349,7 +351,7 @@ def main() -> int:
                 queued = json.loads(Path(args.queue).read_text(encoding="utf-8"))
                 requested += [str(q if isinstance(q, str) else q.get("question", "")).strip() for q in queued]
             if requested:
-                report = author_requested(chain, registry, Path(args.previews_dir), requested[:args.count] if args.count else requested)
+                report = author_requested(chain, registry, Path(args.previews_dir), requested[:args.count] if args.count else requested, extra_urls=args.source_url)
             else:
                 report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
                                          existing_titles=existing | seen)

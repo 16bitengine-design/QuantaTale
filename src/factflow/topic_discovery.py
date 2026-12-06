@@ -68,7 +68,7 @@ def mechanism_hits(page: dict[str, Any], vocabulary: list[str]) -> int:
     return sum(1 for w in vocabulary if w in text)
 
 
-def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int = 3) -> list[str]:
+def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int = 6) -> list[str]:
     """External reference URLs found on the best-matching Wikipedia articles (leads only)."""
     q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": " ".join(keywords(question)), "srlimit": pages,
                                 "format": "json"})
@@ -83,15 +83,34 @@ def wikipedia_leads(question: str, get_json: JsonGetter = http_json, pages: int 
     return urls
 
 
+SUGGEST_SYSTEM = ("You suggest reading, you do not answer. Reply with JSON only: {\"urls\":[\"https://...\"]}. List up to 10 web pages from reputable "
+                  "institutions (universities, government agencies, science museums, engineering and scientific societies, standards bodies) that "
+                  "explain how the thing in the question works, step by step. Only pages you believe exist; never invent addresses.")
+
+
+def suggested_urls(chain: Any, question: str) -> list[str]:
+    """Leads from a language model. They are only addresses to try: each is fetched, must belong to a registered publisher and must talk
+    about the topic, so a made-up address simply fails to load and is dropped."""
+    try:
+        reply = chain.complete_json(SUGGEST_SYSTEM, f"Question: {question}", max_tokens=700, temperature=0.2)
+    except Exception:  # quota or network trouble: discovery goes on with the other leads
+        return []
+    return [u for u in (reply.get("urls") if isinstance(reply, dict) else None) or [] if isinstance(u, str) and u.startswith("https://")][:10]
+
+
 def discover_sources(question: str, registry: dict[str, Any], *, get_json: JsonGetter = http_json, fetcher: Fetcher = default_fetcher,
-                     max_pages: int = 5, min_relevance: float = 0.5, max_fetches: int = 24) -> dict[str, Any]:
+                     max_pages: int = 5, min_relevance: float = 0.5, max_fetches: int = 30, extra_urls: list[str] | None = None,
+                     chain: Any = None) -> dict[str, Any]:
     """``{"sources", "groups", "notes"}``. ``sources`` are fetched, relevant pages; usable only when ``groups`` has two or more."""
     notes: list[str] = []
+    leads: list[str] = list(extra_urls or [])  # the owner's own pages come first
     try:
-        leads = wikipedia_leads(question, get_json)
-    except Exception as exc:  # network or API trouble: say so, never guess sources
-        return {"sources": [], "groups": [], "notes": [f"lead search failed: {type(exc).__name__}: {str(exc)[:150]}"]}
-    candidates = [u for u in leads if _publisher_for_url(u, registry)]
+        leads += wikipedia_leads(question, get_json)
+    except Exception as exc:  # network or API trouble is reported; the other leads still count
+        notes.append(f"lead search failed: {type(exc).__name__}: {str(exc)[:150]}")
+    if chain is not None:
+        leads += suggested_urls(chain, question)
+    candidates = [u for i, u in enumerate(leads) if u not in leads[:i] and _publisher_for_url(u, registry)]
     notes.append(f"{len(leads)} leads, {len(candidates)} from registered publishers")
     try:
         vocabulary = lead_vocabulary(question, get_json)
