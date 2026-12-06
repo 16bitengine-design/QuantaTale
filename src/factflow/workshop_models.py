@@ -167,6 +167,7 @@ MODELS: dict[str, dict[str, Any]] = {
     "refrigerator": {
         "label": "A refrigerator cut open: the cold cabinet with its cooling coil inside, and the compressor, hot coil and narrow valve around it",
         "world": "stage", "best_for": "refrigerators, fridges, cooling, refrigerant, heat pumps, freezers",
+        "physics": "refrigeration_cycle",  # flow colours and speeds come from factflow.physics, not from the hex values below
         "framing": {"frame_all": 0.3, "distance_scale": 0.7},
         "parts": {
             "cabinet": part("shell", [3, 6, 0], [5, 9, 3.4], "#c9d3de", "the insulated box that keeps the cold in, cut open so the inside shows"),

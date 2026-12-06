@@ -1,0 +1,47 @@
+import pytest
+
+from factflow.physics import (apply_physics, cabinet_temperature, refrigeration_cycle, saturation_pressure_kpa,
+                              temperature_colour)
+from factflow.workshop_models import MODELS, model_visuals
+
+
+@pytest.mark.parametrize("celsius,kpa", [(-26.4, 101.3), (0.0, 292.8), (20.0, 571.7), (40.0, 1016.6)])
+def test_saturation_pressure_matches_published_r134a_table(celsius, kpa):
+    assert saturation_pressure_kpa(celsius) == pytest.approx(kpa, rel=0.02)
+
+
+def test_cycle_obeys_energy_balance_and_cop():
+    r = refrigeration_cycle()
+    assert r["heat_given_out"] == pytest.approx(r["heat_taken_in"] + r["work"])  # first law: what leaves = what came in + work
+    assert r["cop"] == pytest.approx(r["heat_taken_in"] / r["work"])
+    assert r["cop"] < (273.15 - 10) / 50  # never better than the Carnot limit between the same two temperatures
+
+
+def test_cycle_temperatures_run_hot_to_cold_in_the_right_places():
+    r = refrigeration_cycle()
+    assert r["points"]["2_compressor_exit"]["c"] > 40 > r["points"]["4_valve_exit"]["c"]
+    assert 0.2 < r["points"]["4_valve_exit"]["vapour_fraction"] < 0.5  # a third or so flashes to vapour at the valve
+    assert r["pressure_kpa"]["high"] > 4 * r["pressure_kpa"]["low"]
+
+
+def test_cycle_rejects_a_cold_condenser():
+    with pytest.raises(ValueError):
+        refrigeration_cycle(evaporator_c=10, condenser_c=5)
+
+
+def test_colour_scale_is_blue_when_cold_red_when_hot():
+    cold, hot = temperature_colour(-20), temperature_colour(60)
+    assert int(cold[5:], 16) > int(cold[1:3], 16) and int(hot[1:3], 16) > int(hot[5:], 16)
+
+
+def test_cabinet_cools_towards_target_and_never_below():
+    assert cabinet_temperature(0) == 25 and cabinet_temperature(600) == pytest.approx(4, abs=0.1)
+    assert cabinet_temperature(30) > cabinet_temperature(60) > 4
+
+
+def test_physics_sets_part_flow_from_temperatures():
+    objs = model_visuals("refrigerator")["objects"]
+    apply_physics(MODELS["refrigerator"]["physics"], objs)
+    assert objs["hot_pipe"]["flow"]["from"] != objs["cold_pipe"]["flow"]["from"]
+    assert objs["hot_pipe"]["flow_speed"] > objs["cold_pipe"]["flow_speed"]  # gas moves faster than the cold mix
+    apply_physics("no such physics", objs)  # unknown name: nothing changes
