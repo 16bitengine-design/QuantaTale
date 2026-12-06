@@ -39,7 +39,7 @@ def test_an_accepted_topic_gets_its_own_folder_with_script_and_spec(tmp_path):
     folders = list((tmp_path / "previews").iterdir())
     assert len(folders) == 1
     spec = json.loads((folders[0] / "spec.json").read_text())
-    assert (folders[0] / "script.json").exists() and spec["world"] == "harbour" and spec["authored_by"] == "automated_ladder_writer"
+    assert (folders[0] / "script.json").exists() and spec["world"] == "stage" and spec["authored_by"] == "automated_ladder_writer"
     assert all(len(b["phrase"].split()) <= 5 for b in spec["beats"])
 
 
@@ -223,11 +223,14 @@ def _api(url):
     return {"parse": {"externallinks": ["https://science.nasa.gov/x", "https://www.noaa.gov/y"]}}
 
 
-def test_a_requested_topic_without_a_coded_model_is_reported_not_drawn_by_a_model(tmp_path):
+def test_a_requested_topic_without_a_hand_built_model_is_built_by_code_and_kept(tmp_path):
     from factflow.ladder_batch import author_requested
-    chain = _Fake()
-    report = author_requested(chain, load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
-    assert report["accepted"] == [] and "coded model" in report["rejected"][0]["reason"] and chain.calls == []
+    from factflow.workshop_models import MODELS
+    report = author_requested(_Fake(), load_source_registry(), tmp_path / "previews", ["How does a ship float?"], get_json=_api, fetcher=fetcher)
+    MODELS.pop("auto-ship-float", None)
+    assert [a["model_source"] for a in report["accepted"]] == ["procedural"], report["rejected"]
+    folder = next((tmp_path / "previews").iterdir())
+    assert (folder / "model.json").exists() and (folder / "spec.json").exists()
 
 
 def test_a_requested_topic_with_a_coded_model_is_written(tmp_path):

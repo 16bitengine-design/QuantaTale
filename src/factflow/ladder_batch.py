@@ -84,9 +84,6 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
                 f"fewer than two independent publisher groups loaded; loaded: {loaded}" + (f"; failed: {'; '.join(why)[:200]}" if why else ""))})
             continue
         model = model_for_subject(subject_of([str(u) for u in proposal["source_urls"]], seeds)) if seeds is not None else None
-        if seeds is not None and not model:
-            report["rejected"].append({"question": question, "reason": "no topic model draws this subject yet; plain boxes would not explain it"})
-            continue
         result = write_ladder(chain, question, sources, model)
         if not result["accepted"]:
             report["rejected"].append({"question": question, "reason": "; ".join(result["problems"])[:400]})
@@ -102,7 +99,7 @@ def author_previews(chain: ProviderChain, registry: dict[str, Any], previews_dir
         folder = _save_preview(previews_dir, title, result)
         titles.add(_norm(title))
         report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
-                                   "attempts": result["attempts"]})
+                                   "attempts": result["attempts"], "model_source": "procedural" if result.get("built_model") else "catalog"})
     report["provider_usage"] = dict(chain.usage)
     return report
 
@@ -114,7 +111,10 @@ def _save_preview(previews_dir: Path, title: str, result: dict[str, Any]) -> Pat
     while folder.exists():
         folder, n = previews_dir / f"{slug}-{n}", n + 1
     folder.mkdir(parents=True)
-    for name, data in (("script.json", result["script"]), ("spec.json", result["spec"])):
+    files = [("script.json", result["script"]), ("spec.json", result["spec"])]
+    if result.get("built_model"):
+        files.append(("model.json", result["built_model"]))  # kept so the picture can be reviewed and reproduced
+    for name, data in files:
         (folder / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return folder
 
@@ -125,6 +125,8 @@ def catalog_model_for(question: str) -> str | None:
     words = set(keywords(question))
     best, score = None, 0
     for name, m in MODELS.items():
+        if m.get("source") == "procedural":
+            continue
         terms = set(keywords(name + " " + m.get("best_for", "")))
         hits = len(words & terms)
         if hits > score:
@@ -135,16 +137,13 @@ def catalog_model_for(question: str) -> str | None:
 def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_dir: Path, questions: list[str], *,
                      get_json=None, fetcher: Fetcher = default_fetcher) -> dict[str, Any]:
     """Preview topics for questions the owner asks for, any subject. Language models write only the words (title, description, script);
-    every picture comes from a coded model in ``workshop_models``. A subject without a coded model is reported, never drawn by a model."""
+    every picture is made by code: a hand-built model when one fits, otherwise a model built on the spot from the script's part names."""
     from factflow.topic_discovery import discover_sources, http_json
     previews_dir = Path(previews_dir)
     report: dict[str, Any] = {"accepted": [], "rejected": [], "provider_usage": {}}
     titles = {_norm(t) for t in preview_titles(previews_dir)}
     for question in questions:
-        model = catalog_model_for(question)
-        if model is None:
-            report["rejected"].append({"question": question, "reason": "no coded model draws this subject yet: add one to workshop_models.py (visuals are made by code, never by a language model)"})
-            continue
+        model = catalog_model_for(question)  # None: code builds a model from the part names in the script
         found = discover_sources(question, registry, get_json=get_json or http_json, fetcher=fetcher)
         if len(found["groups"]) < 2:
             report["rejected"].append({"question": question, "reason": f"fewer than two independent publisher groups found ({', '.join(found['groups']) or 'none'}); " + " | ".join(found["notes"])[:500]})
@@ -166,7 +165,8 @@ def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_di
         folder = _save_preview(previews_dir, title, result)
         titles.add(_norm(title))
         report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
-                                   "attempts": result["attempts"], "model": model})
+                                   "attempts": result["attempts"], "model": model or result["built_model"]["name"],
+                                   "model_source": "procedural" if result.get("built_model") else "catalog"})
     report["provider_usage"] = dict(chain.usage)
     return report
 

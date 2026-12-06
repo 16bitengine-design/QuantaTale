@@ -24,7 +24,7 @@ from factflow.ladder_structure import ANALOGY, check_length, check_structure, es
 from factflow.script_ladder import check_script, compile_script, is_sensitive, narration_text
 from factflow.topic_authoring import _norm, check_entailment, check_grounding
 from factflow.visual_plan import plan_visuals
-from factflow.workshop_models import model_catalog_text, model_names
+from factflow.workshop_models import MODELS, model_catalog_text, model_names
 from factflow.workshop_worlds import world_names
 
 UNSAFE_HOWTO = re.compile(
@@ -66,8 +66,9 @@ LADDER_SYSTEM = (
     "TOPIC MODELS: when the topic matches one of these models, set visuals.model to its name and omit world and objects; every fix's "
     "show.id must then be one of that model's part ids, and the part you show must be the part the sentence is about. Add the parts "
     "in the order the story needs them. Models:\nMODELCATALOG\n"
-    "Without a matching model, define your own objects (shape box|cylinder|sphere|cone|ring|globe, pos, size, color) in a toy-like "
-    "scene in a world from: WORLDS. The title must contain at least three meaningful keywords besides question words (\"How a microwave "
+    "AUTO MODEL: when no model matches, never describe shapes, positions, sizes or colours: code draws the picture. List the parts you "
+    "will show as visuals.parts, each {\"id\":\"lower_snake_case\",\"label\":\"what it is and does, 4 to 12 words\"}, in the order "
+    "the story shows them, 6 to 12 parts, named as the passages name them; later parts may add more in a top-level \"parts\" list. The title must contain at least three meaningful keywords besides question words (\"How a microwave "
     "heats food\" has microwave, heats, food). Topics are how everyday things, machines, infrastructure and the human body work, so "
     "build the story around the mechanism step by step. For weapons, drugs, alcohol and anything dangerous, explain only how it works "
     "and what it does to the body or the world, never how to make, get, aim, use or hide it, and never doses or amounts.")
@@ -76,19 +77,19 @@ PASS_SHAPES = {
     "opening": (
         "PART 1 OF 3, the opening, about 110 to 130 words. Reply with "
         '{"title":"<a curious title>","hook":"<If you [do the simplest possible thing], you\'ve got [the basic thing].>",'
-        '"visuals":{"model":"<a topic model from MODELNAMES, or omit>","world":"<omit with a model>","objects":{}},'
+        '"visuals":{"model":"<a topic model from MODELNAMES, or omit>","parts":[<only when there is no model: {"id","label"} each>]},'
         '"rungs":[<3 or 4 rungs>],' + CLAIM_SHAPE + "}. Rung: " + RUNG_SHAPE + ". The hook is the simplest everyday version of the "
         "thing, and the first rungs add its first parts."),
     "middle": (
         "PART 2 OF 3, the middle, about 110 to 130 words. Continue the story without repeating anything. Reply with "
-        '{"rungs":[<3 or 4 more rungs>],"objects":{<only if you need new objects and have no model>},' + CLAIM_SHAPE + "}. Rung: "
+        '{"rungs":[<3 or 4 more rungs>],"parts":[<only new {"id","label"} parts when there is no model>],' + CLAIM_SHAPE + "}. Rung: "
         + RUNG_SHAPE + ". Each rung adds a part the story now needs; use facts from passages not yet used. Somewhere here you may "
         "include a real number in a fix."),
     "ending": (
         "PART 3 OF 3, the ending, about 90 to 110 words. Reply with "
         '{"rungs":[<1 to 3 final rungs, only as many as the unused passages support>],"payoff":["<one closing principle sentence the passages support>"],'
         '"callback":"<an unanswered question that echoes the hook in different words>","cta":"<Follow us and send this to that friend who ...>",'
-        '"responsibility":"<health or safety topics only: say when to see a doctor or call a professional>","objects":{},' + CLAIM_SHAPE
+        '"responsibility":"<health or safety topics only: say when to see a doctor or call a professional>",' + CLAIM_SHAPE
         + "}. Rung: " + RUNG_SHAPE + ". Finish building the idea, then the payoff says what the finished thing really is. The callback "
         "is a question, never the hook repeated. The call to action reads \"Follow us and send this to that friend who ...\"."),
 }
@@ -238,7 +239,7 @@ def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> st
 def _part_ids(visuals: dict[str, Any]) -> set[str]:
     """The ids a fix may show: the chosen model's parts, or the objects the script defines."""
     from factflow.workshop_models import MODELS
-    ids = set((visuals.get("objects") or {}))
+    ids = set((visuals.get("objects") or {})) | {p["id"] for p in (visuals.get("parts") or []) if isinstance(p, dict) and p.get("id")}
     if visuals.get("model") in MODELS:
         ids |= set(MODELS[visuals["model"]]["parts"])
     return ids
@@ -251,7 +252,8 @@ def check_part(pass_name: str, part: dict[str, Any], visuals: dict[str, Any], so
     problems: list[str] = []
     if not lo <= len(rungs) <= hi:
         problems.append(f"this part needs {lo} to {hi} rungs, got {len(rungs)}.")
-    ids = _part_ids({**visuals, "objects": {**(visuals.get("objects") or {}), **(part.get("objects") or {})}})
+    ids = _part_ids({**visuals, "objects": {**(visuals.get("objects") or {}), **(part.get("objects") or {})},
+                     "parts": list(visuals.get("parts") or []) + list(part.get("parts") or [])})
     for n, rung in enumerate(rungs, start=1):
         problem, fix = _text(rung.get("problem")), rung.get("fix")
         if not problem.lower().startswith(("but", "yet", "until", "however")) or problem.endswith("?"):
@@ -301,6 +303,9 @@ def merge_parts(parts: list[dict[str, Any]]) -> dict[str, Any]:
             visuals = {**visuals, **part["visuals"]}
         if isinstance(part.get("objects"), dict) and part["objects"]:
             visuals["objects"] = {**(visuals.get("objects") or {}), **part["objects"]}
+        if isinstance(part.get("parts"), list) and part["parts"]:
+            have = {p.get("id") for p in visuals.get("parts") or [] if isinstance(p, dict)}
+            visuals["parts"] = list(visuals.get("parts") or []) + [p for p in part["parts"] if isinstance(p, dict) and p.get("id") not in have]
     if visuals:
         merged["visuals"] = {k: v for k, v in visuals.items() if v not in ({}, None, "")}
     return merged
@@ -338,8 +343,17 @@ def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, An
                     "problems": [f"{pass_name} part: {p}" for p in problems], "attempts": calls}
         parts.append(draft)
     merged = merge_parts(parts)
+    built = None
     if model:
         merged["visuals"] = {**(merged.get("visuals") or {}), "model": model}
+    elif (merged.get("visuals") or {}).get("model") not in MODELS:
+        from factflow.procedural_model import auto_name, parts_from_visuals, register
+        try:  # no hand-built model: code builds one from the part names the script uses; the script is never discarded for lack of one
+            model = auto_name(question)
+            built = register(model, parts_from_visuals(merged.get("visuals") or {}))
+        except ValueError as exc:
+            return {"accepted": False, "script": assemble(merged, sources), "spec": {}, "problems": [f"parts: {exc}"], "attempts": calls}
+        merged["visuals"] = {"model": model}
     script = assemble(merged, sources)
     try:
         problems, spec = check_ladder(script, sources, chain, model)
@@ -351,4 +365,5 @@ def write_ladder(chain: ProviderChain, question: str, sources: list[dict[str, An
     spec["estimated_seconds"] = round(estimate_seconds(script), 1)
     spec["source_assessment"] = ("Automated gates passed: script structure, visual plan, length window, each factual sentence tied to a verbatim source "
                                  "quote with matching numbers, and a model entailment check. Not complete fact verification; preview only.")
-    return {"accepted": True, "script": script, "spec": spec, "problems": [], "attempts": calls}
+    return {"accepted": True, "script": script, "spec": spec, "problems": [], "attempts": calls,
+            "built_model": {"name": model, "model": built} if built else None}
