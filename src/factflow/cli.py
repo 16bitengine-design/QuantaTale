@@ -45,7 +45,6 @@ def build_parser() -> argparse.ArgumentParser:
     discover_parser.add_argument("--feeds", default=None, help="Optional discovery feed configuration.")
     discover_parser.add_argument("--registry", default=None, help="Optional publisher registry JSON.")
     discover_parser.add_argument("--limit", type=int, default=30, help="Maximum candidate leads (1-200).")
-    discover_parser.add_argument("--source-url", action="append", default=[], help="A page you trust for this topic (repeatable).")
     discover_parser.add_argument("--output", default="build/discovery-candidates.json", help="JSON output path.")
 
     candidates_parser = subparsers.add_parser(
@@ -175,6 +174,8 @@ def build_parser() -> argparse.ArgumentParser:
     discover_parser = subparsers.add_parser(
         "discover-sources", help="Find registered-publisher pages for a topic question (no language model, no key needed) and report what was found.")
     discover_parser.add_argument("--topic", required=True, help="The topic question, e.g. How does a refrigerator work?")
+    discover_parser.add_argument("--source-url", action="append", default=[], help="A page you trust for this topic (repeatable).")
+    discover_parser.add_argument("--show-text", action="store_true", help="Print every kept page's paragraphs (so a script can quote them exactly).")
     discover_parser.add_argument("--output", default="build/discovered-sources.json", help="JSON report path.")
 
     render_previews_parser = subparsers.add_parser(
@@ -333,6 +334,11 @@ def main() -> int:
     if args.command == "discover-sources":
         from factflow.topic_discovery import discover_sources
         found = discover_sources(args.topic, load_source_registry(), extra_urls=split_urls(args.source_url))
+        if args.show_text:
+            for page in found["sources"]:
+                print(f"=== SOURCE {page['url']} ({page['publisher']}, group {page['group']})")
+                for i, para in enumerate(page["paragraphs"]):
+                    print(f"[{i}] {para}")
         found["sources"] = [{k: v for k, v in s.items() if k != "paragraphs"} | {"paragraph_count": len(s["paragraphs"])} for s in found["sources"]]
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -16,6 +16,10 @@ on:
         description: "Optional: one page you trust for the topic (must be from a registered publisher). Helps when automatic discovery finds too few sources."
         required: false
         default: ""
+      render_only:
+        description: "true: skip authoring and only render the previews committed in production/previews (for hand-authored samples)."
+        required: false
+        default: "false"
 permissions:
   contents: read
 concurrency:
@@ -63,7 +67,10 @@ jobs:
           COUNT: ${{ github.event.inputs.count || '3' }}
           TOPIC: ${{ github.event.inputs.topic }}
           SOURCE_URL: ${{ github.event.inputs.source_url }}
-        run: quantatale ladder-previews --count "$COUNT" ${TOPIC:+--topic "$TOPIC"} ${SOURCE_URL:+--source-url "$SOURCE_URL"} --previews-dir build/previews --output build/ladder-previews.json --seen-file build/seen-titles.json
+          RENDER_ONLY: ${{ github.event.inputs.render_only }}
+        run: |
+          if [ "$RENDER_ONLY" = true ]; then mkdir -p build/previews && cp -r production/previews/. build/previews/ && exit 0; fi
+          quantatale ladder-previews --count "$COUNT" ${TOPIC:+--topic "$TOPIC"} ${SOURCE_URL:+--source-url "$SOURCE_URL"} --previews-dir build/previews --output build/ladder-previews.json --seen-file build/seen-titles.json
       - name: Render preview videos with voice (failures are reported, never hidden)
         run: quantatale render-previews --previews-dir build/previews --output-dir build/preview-videos --output build/render-previews.json
       - name: Upload preview videos

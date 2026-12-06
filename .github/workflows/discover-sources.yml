@@ -7,6 +7,14 @@ on:
         description: "Topic question, e.g. How does a refrigerator work?"
         required: true
         default: "How does a refrigerator work?"
+      source_url:
+        description: "Optional trusted pages (space separated)."
+        required: false
+        default: ""
+      show_text:
+        description: "Print the pages' paragraphs in the log (true/false)."
+        required: false
+        default: "false"
 permissions:
   contents: read
 jobs:
@@ -23,7 +31,9 @@ jobs:
       - name: Discover sources
         env:
           TOPIC: ${{ github.event.inputs.topic }}
-        run: quantatale discover-sources --topic "$TOPIC" --output build/discovered-sources.json
+          SOURCE_URL: ${{ github.event.inputs.source_url }}
+          SHOW: ${{ github.event.inputs.show_text }}
+        run: quantatale discover-sources --topic "$TOPIC" ${SOURCE_URL:+--source-url "$SOURCE_URL"} $([ "$SHOW" = true ] && echo --show-text) --output build/discovered-sources.json
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

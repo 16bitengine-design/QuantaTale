@@ -1,0 +1,1390 @@
+{
+  "title": "Refrigerator heat mover: how a fridge pumps heat out",
+  "narration": "If you put your hand behind a fridge, you've got a warm surprise. But a fridge does not really make things cold. So it pushes heat from the cool inside out into the warmer kitchen. That's the refrigerator. Like bailing water out of a leaky boat. But heat naturally flows from hot to cold, so moving it backwards takes work. So a compressor squeezes the refrigerant gas and its temperature inevitably rises. That's the compressor. Like pumping up a bicycle tyre. But now the refrigerant is a high pressure vapor. So it flows to a heat exchanger fitted outside of the refrigerator. Like hot water running to a radiator. But that vapor has to become a liquid again. So the condenser liberates its heat to the surroundings. That's the condenser. Like the warm grille on the back of a freezer. But the refrigerant is still a liquid at high pressure. So it is forced through a throttling device that is a huge obstruction to the flow. That's the throttling device. Like a thumb over a garden hose. But a huge pressure drop happens when the liquid passes through. So the boiling point of the liquid drops and it turns into vapor. Like a soda fizzing when you open the cap. But only a small portion of the liquid has evaporated. So the refrigerant further evaporates as it absorbs heat from the food. That's the evaporator. Like sweat cooling your skin. But the vapor is now cold and at low pressure. So the compressor takes it in and the cycle repeats again and again. Like a lap around a running track. But warm air rises and cold air sinks. So a freezer on the bottom takes advantage of this to conserve energy. Old Servel gas refrigerators caused 22 carbon monoxide-related deaths. Like cold soup sinking to the bottom of a pot. A refrigerator does not make cold, it moves heat out of the box and into your kitchen. So what else in your kitchen is quietly moving heat? If you still own an old Servel gas refrigerator, stop using it and call a professional, because it can leak carbon monoxide. Follow us and send this to that friend who keeps the fridge door open.",
+  "sources": [
+    {
+      "url": "https://courses.ems.psu.edu/egee102/node/2402",
+      "publisher": "Penn State EGEE 102",
+      "title": "6.4 Refrigerators"
+    },
+    {
+      "url": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "title": "CPSC warns that old Servel gas refrigerators still in use can be deadly"
+    }
+  ],
+  "claims": {
+    "c1": {
+      "text": "But a fridge does not really make things cold.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "it does the opposite",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c2": {
+      "text": "So it pushes heat from the cool inside out into the warmer kitchen.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Its job is to extract thermal energy from the cool interior and push it out into the warmer kitchen",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c3": {
+      "text": "But heat naturally flows from hot to cold, so moving it backwards takes work.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Because heat naturally wants to flow from hot to cold, moving it in the reverse direction requires work",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c4": {
+      "text": "So a compressor squeezes the refrigerant gas and its temperature inevitably rises.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "the compressor is also compressing gas with pressure so the temperature inevitably rises",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c5": {
+      "text": "But now the refrigerant is a high pressure vapor.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Now we've converted the refrigerant into high pressure vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c6": {
+      "text": "So it flows to a heat exchanger fitted outside of the refrigerator.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "we introduce another heat exchanger which is fitted outside of the refrigerator",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c7": {
+      "text": "But that vapor has to become a liquid again.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "To convert the vapor into a liquid state",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c8": {
+      "text": "So the condenser liberates its heat to the surroundings.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "it will liberate heat to the surroundings",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c9": {
+      "text": "But the refrigerant is still a liquid at high pressure.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "the refrigerant should be in a liquid state at high pressure",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c10": {
+      "text": "So it is forced through a throttling device that is a huge obstruction to the flow.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "The throttling device is a huge obstruction to the flow",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c11": {
+      "text": "But a huge pressure drop happens when the liquid passes through.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "a huge pressure drop occurs when liquid passes through the throttling device",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c12": {
+      "text": "So the boiling point of the liquid drops and it turns into vapor.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Due to the drop in pressure, the boiling point of the liquid drops and turns it into vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c13": {
+      "text": "But only a small portion of the liquid has evaporated.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "only a small portion of the liquid is evaporated",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c14": {
+      "text": "So the refrigerant further evaporates as it absorbs heat from the food.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "During the heat absorption proces, the refrigerant further evaporates",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c15": {
+      "text": "But the vapor is now cold and at low pressure.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "cold low pressure vapor",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c16": {
+      "text": "So the compressor takes it in and the cycle repeats again and again.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "Just by repeating this process again and again we will be able to achieve a continuous cooling effect",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c17": {
+      "text": "But warm air rises and cold air sinks.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "warm air rises and cold air sinks",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c18": {
+      "text": "So a freezer on the bottom takes advantage of this to conserve energy.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "A bottom-freezer design takes advantage of this natural behavior to conserve energy",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c19": {
+      "text": "Old Servel gas refrigerators caused 22 carbon monoxide-related deaths.",
+      "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly",
+      "quote": "involving these old Servel gas refrigerators, causing 22 carbon monoxide-related deaths",
+      "publisher": "U.S. Consumer Product Safety Commission"
+    },
+    "c20": {
+      "text": "A refrigerator does not make cold, it moves heat out of the box and into your kitchen.",
+      "source": "https://courses.ems.psu.edu/egee102/node/2402",
+      "quote": "A refrigerator is a heat mover",
+      "publisher": "Penn State EGEE 102"
+    },
+    "c21": {
+      "text": "If you still own an old Servel gas refrigerator, stop using it and call a professional, because it can leak carbon monoxide.",
+      "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly",
+      "quote": "stop using Servel gas refrigerators manufactured between 1933 and 1957 due to the risk of carbon monoxide leakage",
+      "publisher": "U.S. Consumer Product Safety Commission"
+    }
+  },
+  "sensitive": true,
+  "beats": [
+    {
+      "phrase": "If you put",
+      "role": "hook",
+      "sentence": 0,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "your hand behind a fridge,",
+      "role": "setup",
+      "sentence": 0,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "you've got a warm surprise.",
+      "role": "setup",
+      "sentence": 0,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But a fridge does not",
+      "role": "setup",
+      "sentence": 1,
+      "claims": [
+        "c1"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "really make things cold.",
+      "role": "problem",
+      "sentence": 1,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So it pushes heat",
+      "role": "solution",
+      "sentence": 2,
+      "claims": [
+        "c2"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "cabinet",
+        "action": "change"
+      }
+    },
+    {
+      "phrase": "from the cool inside out",
+      "role": "setup",
+      "sentence": 2,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "into the warmer kitchen.",
+      "role": "setup",
+      "sentence": 2,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "That's the refrigerator.",
+      "role": "setup",
+      "sentence": 3,
+      "tag": "REFRIGERATOR",
+      "camera": "push_in",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like bailing water out",
+      "role": "setup",
+      "sentence": 4,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "of a leaky boat.",
+      "role": "setup",
+      "sentence": 4,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But heat naturally flows from",
+      "role": "setup",
+      "sentence": 5,
+      "claims": [
+        "c3"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "hot to cold, so moving",
+      "role": "setup",
+      "sentence": 5,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "it backwards takes work.",
+      "role": "problem",
+      "sentence": 5,
+      "camera": "hold",
+      "object": {
+        "id": "cabinet",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So a compressor squeezes",
+      "role": "solution",
+      "sentence": 6,
+      "claims": [
+        "c4"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "compressor",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "the refrigerant gas",
+      "role": "setup",
+      "sentence": 6,
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "and its temperature inevitably rises.",
+      "role": "setup",
+      "sentence": 6,
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "That's the compressor.",
+      "role": "setup",
+      "sentence": 7,
+      "tag": "COMPRESSOR",
+      "camera": "push_in",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like pumping up",
+      "role": "setup",
+      "sentence": 8,
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "a bicycle tyre.",
+      "role": "setup",
+      "sentence": 8,
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But now the refrigerant",
+      "role": "setup",
+      "sentence": 9,
+      "claims": [
+        "c5"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "is a high pressure vapor.",
+      "role": "problem",
+      "sentence": 9,
+      "camera": "hold",
+      "object": {
+        "id": "compressor",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So it flows",
+      "role": "solution",
+      "sentence": 10,
+      "claims": [
+        "c6"
+      ],
+      "camera": "push_in",
+      "effect": {
+        "id": "flow_hot_pipe",
+        "action": "start"
+      },
+      "object": {
+        "id": "hot_pipe",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "to a heat exchanger fitted",
+      "role": "setup",
+      "sentence": 10,
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "outside of the refrigerator.",
+      "role": "setup",
+      "sentence": 10,
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like hot water running",
+      "role": "setup",
+      "sentence": 11,
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "to a radiator.",
+      "role": "setup",
+      "sentence": 11,
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But that vapor has",
+      "role": "setup",
+      "sentence": 12,
+      "claims": [
+        "c7"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "to become a liquid again.",
+      "role": "problem",
+      "sentence": 12,
+      "camera": "hold",
+      "object": {
+        "id": "hot_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So the condenser liberates",
+      "role": "solution",
+      "sentence": 13,
+      "claims": [
+        "c8"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "condenser",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "its heat to the surroundings.",
+      "role": "setup",
+      "sentence": 13,
+      "camera": "hold",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "That's the condenser.",
+      "role": "setup",
+      "sentence": 14,
+      "tag": "CONDENSER",
+      "camera": "push_in",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like the warm grille on",
+      "role": "setup",
+      "sentence": 15,
+      "camera": "hold",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "the back of a freezer.",
+      "role": "setup",
+      "sentence": 15,
+      "camera": "hold",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But the refrigerant is still",
+      "role": "setup",
+      "sentence": 16,
+      "claims": [
+        "c9"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "a liquid at high pressure.",
+      "role": "problem",
+      "sentence": 16,
+      "camera": "hold",
+      "object": {
+        "id": "condenser",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So it is forced",
+      "role": "solution",
+      "sentence": 17,
+      "claims": [
+        "c10"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "expansion_valve",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "through a throttling device",
+      "role": "setup",
+      "sentence": 17,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "that is a huge",
+      "role": "setup",
+      "sentence": 17,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "obstruction to the flow.",
+      "role": "setup",
+      "sentence": 17,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "That's the throttling device.",
+      "role": "setup",
+      "sentence": 18,
+      "tag": "THROTTLING DEVICE",
+      "camera": "push_in",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like a thumb over",
+      "role": "setup",
+      "sentence": 19,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "a garden hose.",
+      "role": "setup",
+      "sentence": 19,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But a huge pressure",
+      "role": "setup",
+      "sentence": 20,
+      "claims": [
+        "c11"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "drop happens when",
+      "role": "setup",
+      "sentence": 20,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "the liquid passes through.",
+      "role": "problem",
+      "sentence": 20,
+      "camera": "hold",
+      "object": {
+        "id": "expansion_valve",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So the boiling point",
+      "role": "solution",
+      "sentence": 21,
+      "claims": [
+        "c12"
+      ],
+      "camera": "push_in",
+      "effect": {
+        "id": "flow_cold_pipe",
+        "action": "start"
+      },
+      "object": {
+        "id": "cold_pipe",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "of the liquid drops",
+      "role": "setup",
+      "sentence": 21,
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "and it turns into vapor.",
+      "role": "setup",
+      "sentence": 21,
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like a soda fizzing",
+      "role": "setup",
+      "sentence": 22,
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "when you open the cap.",
+      "role": "setup",
+      "sentence": 22,
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But only a small portion",
+      "role": "setup",
+      "sentence": 23,
+      "claims": [
+        "c13"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "of the liquid has evaporated.",
+      "role": "problem",
+      "sentence": 23,
+      "camera": "hold",
+      "object": {
+        "id": "cold_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So the refrigerant further",
+      "role": "solution",
+      "sentence": 24,
+      "claims": [
+        "c14"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "evaporator",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "evaporates as it absorbs",
+      "role": "setup",
+      "sentence": 24,
+      "camera": "hold",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "heat from the food.",
+      "role": "setup",
+      "sentence": 24,
+      "camera": "hold",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "That's the evaporator.",
+      "role": "setup",
+      "sentence": 25,
+      "tag": "EVAPORATOR",
+      "camera": "push_in",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like sweat cooling your skin.",
+      "role": "setup",
+      "sentence": 26,
+      "camera": "hold",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But the vapor is now",
+      "role": "setup",
+      "sentence": 27,
+      "claims": [
+        "c15"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "cold and at low pressure.",
+      "role": "problem",
+      "sentence": 27,
+      "camera": "hold",
+      "object": {
+        "id": "evaporator",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So the compressor takes it",
+      "role": "solution",
+      "sentence": 28,
+      "claims": [
+        "c16"
+      ],
+      "camera": "push_in",
+      "effect": {
+        "id": "flow_return_pipe",
+        "action": "start"
+      },
+      "object": {
+        "id": "return_pipe",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "in and the cycle",
+      "role": "setup",
+      "sentence": 28,
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "repeats again and again.",
+      "role": "setup",
+      "sentence": 28,
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like a lap around",
+      "role": "setup",
+      "sentence": 29,
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "a running track.",
+      "role": "setup",
+      "sentence": 29,
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "But warm air rises",
+      "role": "setup",
+      "sentence": 30,
+      "claims": [
+        "c17"
+      ],
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "and cold air sinks.",
+      "role": "problem",
+      "sentence": 30,
+      "camera": "hold",
+      "object": {
+        "id": "return_pipe",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So a freezer",
+      "role": "solution",
+      "sentence": 31,
+      "claims": [
+        "c18"
+      ],
+      "camera": "push_in",
+      "object": {
+        "id": "food",
+        "action": "add"
+      }
+    },
+    {
+      "phrase": "on the bottom takes advantage",
+      "role": "setup",
+      "sentence": 31,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "of this to conserve energy.",
+      "role": "setup",
+      "sentence": 31,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Old Servel gas refrigerators caused",
+      "role": "setup",
+      "sentence": 32,
+      "claims": [
+        "c19"
+      ],
+      "camera": "hold",
+      "overlay": {
+        "kind": "figure",
+        "number": "22",
+        "unit": "CARBON MONOXIDE RELATED",
+        "text": "22 CARBON MONOXIDE RELATED",
+        "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly"
+      },
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "22 carbon monoxide-related deaths.",
+      "role": "setup",
+      "sentence": 32,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Like cold soup sinking to",
+      "role": "setup",
+      "sentence": 33,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "the bottom of a pot.",
+      "role": "setup",
+      "sentence": 33,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "A refrigerator does not make",
+      "role": "payoff",
+      "sentence": 34,
+      "claims": [
+        "c20"
+      ],
+      "camera": "pull_back",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "cold, it moves heat",
+      "role": "payoff",
+      "sentence": 34,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "out of the box",
+      "role": "payoff",
+      "sentence": 34,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "and into your kitchen.",
+      "role": "payoff",
+      "sentence": 34,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "So what else in your",
+      "role": "payoff",
+      "sentence": 35,
+      "camera": "pull_back",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "kitchen is quietly moving heat?",
+      "role": "payoff",
+      "sentence": 35,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "If you still own",
+      "role": "setup",
+      "sentence": 36,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "an old Servel gas refrigerator,",
+      "role": "setup",
+      "sentence": 36,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "stop using it and call",
+      "role": "setup",
+      "sentence": 36,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "a professional, because it",
+      "role": "setup",
+      "sentence": 36,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "can leak carbon monoxide.",
+      "role": "setup",
+      "sentence": 36,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "Follow us and send this",
+      "role": "cta",
+      "sentence": 37,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "to that friend who keeps",
+      "role": "cta",
+      "sentence": 37,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    },
+    {
+      "phrase": "the fridge door open.",
+      "role": "cta",
+      "sentence": 37,
+      "camera": "hold",
+      "object": {
+        "id": "food",
+        "action": "hold"
+      }
+    }
+  ],
+  "world": "stage",
+  "objects": {
+    "cabinet": {
+      "shape": "box",
+      "pos": [
+        3,
+        6,
+        0
+      ],
+      "size": [
+        5,
+        9,
+        3.4
+      ],
+      "color": "#dfe5ec",
+      "opacity": 0.3
+    },
+    "food": {
+      "shape": "box",
+      "pos": [
+        3,
+        4.2,
+        0
+      ],
+      "size": [
+        3,
+        1.2,
+        2
+      ],
+      "color": "#7bb661"
+    },
+    "evaporator": {
+      "shape": "coil",
+      "pos": [
+        3,
+        8.6,
+        0
+      ],
+      "size": [
+        2.4,
+        2.4,
+        2
+      ],
+      "color": "#5fb7d4",
+      "turns": 5
+    },
+    "compressor": {
+      "shape": "cylinder",
+      "pos": [
+        -5,
+        1.6,
+        0
+      ],
+      "size": [
+        2.4,
+        3,
+        2.4
+      ],
+      "color": "#4f6fa0"
+    },
+    "condenser": {
+      "shape": "coil",
+      "pos": [
+        -5,
+        8.6,
+        0
+      ],
+      "size": [
+        2.4,
+        3.6,
+        2
+      ],
+      "color": "#e07a3f",
+      "turns": 6
+    },
+    "expansion_valve": {
+      "shape": "cone",
+      "pos": [
+        -1,
+        11.6,
+        0
+      ],
+      "size": [
+        1.0,
+        1.4,
+        1.0
+      ],
+      "color": "#e0a020"
+    },
+    "hot_pipe": {
+      "shape": "tube",
+      "pos": [
+        -5.2,
+        4.866666666666666,
+        0.0
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "color": "#d0393f",
+      "radius": 0.2,
+      "path": [
+        [
+          0.2,
+          -2.067,
+          0.0
+        ],
+        [
+          -0.4,
+          0.133,
+          0.0
+        ],
+        [
+          0.2,
+          1.933,
+          0.0
+        ]
+      ]
+    },
+    "cold_pipe": {
+      "shape": "tube",
+      "pos": [
+        1.0,
+        10.533333333333333,
+        0.0
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "color": "#5fb7d4",
+      "radius": 0.2,
+      "path": [
+        [
+          -2.0,
+          0.667,
+          0.0
+        ],
+        [
+          0.0,
+          0.067,
+          0.0
+        ],
+        [
+          2.0,
+          -0.733,
+          0.0
+        ]
+      ]
+    },
+    "return_pipe": {
+      "shape": "tube",
+      "pos": [
+        -0.1333333333333333,
+        4.133333333333334,
+        0.0
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "color": "#9ac7e0",
+      "radius": 0.2,
+      "path": [
+        [
+          3.133,
+          3.267,
+          0.0
+        ],
+        [
+          0.133,
+          -0.933,
+          0.0
+        ],
+        [
+          -3.267,
+          -2.333,
+          0.0
+        ]
+      ]
+    }
+  },
+  "theme": {
+    "accent": "#e07a3f"
+  },
+  "visual_profile": "warm_workshop_low_poly_v1",
+  "voice": "af_heart",
+  "publishing_enabled": false,
+  "editorial_approved": false,
+  "editorial_status": "preview_sample_for_quality_review",
+  "effects": {
+    "flow_hot_pipe": {
+      "kind": "flow",
+      "path": [
+        [
+          -5.0,
+          2.8,
+          0.32
+        ],
+        [
+          -5.6,
+          5.0,
+          0.32
+        ],
+        [
+          -5.0,
+          6.8,
+          0.32
+        ]
+      ],
+      "count": 14,
+      "color": "#e59295",
+      "speed": 0.8
+    },
+    "flow_cold_pipe": {
+      "kind": "flow",
+      "path": [
+        [
+          -1.0,
+          11.2,
+          0.32
+        ],
+        [
+          1.0,
+          10.6,
+          0.32
+        ],
+        [
+          3.0,
+          9.8,
+          0.32
+        ]
+      ],
+      "count": 14,
+      "color": "#a7d7e7",
+      "speed": 0.8
+    },
+    "flow_return_pipe": {
+      "kind": "flow",
+      "path": [
+        [
+          3.0,
+          7.4,
+          0.32
+        ],
+        [
+          -0.0,
+          3.2,
+          0.32
+        ],
+        [
+          -3.4,
+          1.8,
+          0.32
+        ]
+      ],
+      "count": 14,
+      "color": "#c7e0ed",
+      "speed": 0.8
+    }
+  },
+  "framing": {
+    "frame_all": 0.3,
+    "distance_scale": 0.7
+  },
+  "post_title": "Refrigerator heat mover: how a fridge pumps heat out | QuantaTale",
+  "post_description": "About refrigerator, heat and mover. If you put your hand behind a fridge, you've got a warm surprise. Sources: Penn State EGEE 102 https://courses.ems.psu.edu/egee102/node/2402 and U.S. Consumer Product Safety Commission https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly. #Refrigerator #Heat #Mover #QuantaTale #HowItWorks",
+  "title_keywords": [
+    "refrigerator",
+    "heat",
+    "mover"
+  ],
+  "authored_by": "hand_authored_sample_by_claude (quotes verified verbatim by the grounding gate; model entailment check not run)",
+  "estimated_seconds": 160.2,
+  "source_assessment": "Hand-authored sample: every factual sentence is tied to a verbatim quote from the two cited pages (grounding gate passed), structure and 110-180 s length gates passed. The model entailment check was not run and this is not complete fact verification; preview only, human editorial review required."
+}
