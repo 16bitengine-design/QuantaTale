@@ -284,3 +284,12 @@ def test_passages_share_a_fixed_budget_so_requests_stay_small():
     write_ladder(chain, "q", big)
     users = [u for s, u in chain.calls if s.startswith("You write one part")]
     assert users and all(len(u) < 8000 + 6000 for u in users)
+
+
+def test_a_full_part_survives_inside_the_repair_request():
+    import json
+    from factflow.ladder_writer import repair_prompt
+    from ladder_fixture import parts as parts_fixture
+    draft = parts_fixture()[0]
+    text = repair_prompt("PROMPT", draft, ["rung 1: x"])
+    assert json.dumps(draft, ensure_ascii=False, separators=(",", ":")) in text

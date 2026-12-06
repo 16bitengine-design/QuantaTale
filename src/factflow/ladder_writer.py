@@ -38,6 +38,7 @@ RUNG_SHAPE = (
     '"fix":{"say":"<a So... sentence stating the real answer the passages give>","show":{"id":"<a part id or key of visuals.objects>","action":"add"}},'
     '"name":"<That\'s the X. naming a real part or idea from the passages>","more":["<a short everyday comparison starting with Like>"]}')
 CLAIM_SHAPE = '"claims":[{"sentence":"<exact sentence text>","quote":"<verbatim 6+ word excerpt from a passage>","source":0}]'
+REPAIR_DRAFT_CHARS = 9000  # compact JSON; a cut-off draft cannot be repaired, so this stays above a full part's size
 PASSAGE_BUDGET = 8000  # characters of source text per request
 PASSES = ("opening", "middle", "ending")
 PASS_RUNGS = {"opening": (3, 4), "middle": (3, 4), "ending": (1, 3)}  # the whole script still needs 8 rungs; a short ending just means the passages ran out
@@ -225,7 +226,7 @@ def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> st
     import json
     uncited = [p for p in problems if "no cited quote" in p]
     other = [p for p in problems if p not in uncited]
-    parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:4200],
+    parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False, separators=(",", ":"))[:REPAIR_DRAFT_CHARS],
              "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON of this part:"]
     if uncited:
         parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage. If no passage supports "
