@@ -1283,7 +1283,9 @@
         "buffer_status": "scheduled",
         "due_at": "2026-12-06T16:37:45.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "awaiting_confirmation",
+          "buffer_status": "scheduled",
+          "checked_at": "2026-12-06T16:19:40+00:00"
         }
       },
       "tiktok": {
@@ -1291,7 +1293,9 @@
         "buffer_status": "scheduled",
         "due_at": "2026-12-06T16:37:45.000Z",
         "verification": {
-          "status": "awaiting_confirmation"
+          "status": "awaiting_confirmation",
+          "buffer_status": "scheduled",
+          "checked_at": "2026-12-06T16:19:40+00:00"
         }
       }
     },
