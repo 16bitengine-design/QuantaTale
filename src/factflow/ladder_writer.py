@@ -225,7 +225,7 @@ def repair_prompt(prompt: str, draft: dict[str, Any], problems: list[str]) -> st
     import json
     uncited = [p for p in problems if "no cited quote" in p]
     other = [p for p in problems if p not in uncited]
-    parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:6000],
+    parts = [prompt, "\n\nYour previous draft (edit it, do not start over):\n" + json.dumps(draft, ensure_ascii=False)[:4200],
              "\n\nIt failed these checks. Fix every one and reply with the full corrected JSON of this part:"]
     if uncited:
         parts.append("\nSentences with no claim. Give each a claim whose quote is copied exactly from a passage. If no passage supports "

@@ -140,3 +140,27 @@ def test_phrases_satisfy_both_word_counters_even_with_dashes_and_compounds():
         assert " ".join(phrases) == sentence
         for p in phrases:
             assert len(_words(p)) <= 5 and len(p.split()) <= 5 and all(_word_key(w) is not None for w in p.split())
+
+
+def test_a_pipe_starts_carrying_a_flow_when_it_appears():
+    from factflow.visual_plan import flow_effect
+    from factflow.workshop_models import tube
+    t = tube([[0, 0, 0], [2, 0, 0]], 0.2, "#d0393f", "pipe")["obj"]
+    e = flow_effect(t)
+    assert e["kind"] == "flow" and e["path"][0][:2] == [0.0, 0.0] and e["path"][-1][:2] == [2.0, 0.0] and e["path"][0][2] > 0.2 and e["color"] != t["color"]
+
+
+def test_planned_spec_switches_on_a_flow_for_each_pipe_shown():
+    from factflow.ladder_writer import assemble
+    from factflow.workshop import check_workshop_spec
+    from factflow.visual_plan import plan_visuals
+    from ladder_fixture import SOURCES, full_draft
+    draft = full_draft()
+    draft["visuals"] = {"model": "kidney"}
+    ids = ["kidney", "renal_artery", "glomerulus", "ureter", "bladder", "renal_vein", "loop_of_henle", "collecting_duct", "proximal_tubule"]
+    for rung, pid in zip(draft["rungs"], ids):
+        rung["fix"]["show"]["id"] = pid
+    spec, problems = plan_visuals(assemble(draft, SOURCES))
+    assert problems == [] and check_workshop_spec(spec) == []
+    started = [b["effect"]["id"] for b in spec["beats"] if "effect" in b]
+    assert set(started) == {"flow_renal_artery", "flow_ureter", "flow_renal_vein", "flow_loop_of_henle", "flow_collecting_duct"}

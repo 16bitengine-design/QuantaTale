@@ -62,6 +62,7 @@ def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
 
 _FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(%?)(?![\w.]*\d)")
 MAX_FIGURES = 4
+MAX_FLOWS = 8  # keeps software-WebGL render time bounded
 _TRAILING = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "across", "per", "with", "by", "from", "is", "are", "that", "it"}
 
 
@@ -106,6 +107,19 @@ def _expand_poses(sentences: list[dict[str, Any]], model: str | None) -> list[st
     return problems
 
 
+def _lighter(colour: str) -> str:
+    r, g, b = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+    return "#{:02x}{:02x}{:02x}".format(*(min(255, int(v + (255 - v) * 0.45)) for v in (r, g, b)))
+
+
+def flow_effect(obj: dict[str, Any]) -> dict[str, Any]:
+    """The simulation of a pipe, vessel or wire: dots travelling along its path, so what the story says moves is seen moving."""
+    cx, cy, cz = obj["pos"]
+    lift = float(obj.get("radius", 0.25)) + 0.12  # dots ride on the pipe's front surface; inside it they would be hidden
+    path = [[round(cx + p[0], 3), round(cy + p[1], 3), round(cz + p[2] + lift, 3)] for p in obj["path"]]
+    return {"kind": "flow", "path": path, "count": 14, "color": _lighter(obj["color"]), "speed": 0.8}
+
+
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     """``(spec, problems)``. The spec is only usable when ``problems`` is empty."""
     checked = check_script(script)
@@ -133,6 +147,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     live: set[str] = set()
     focus: str | None = None
     overlays = {**figure_overlays(script, sentences), **(visuals.get("overlays") or {})}  # a chip written by hand wins over an automatic one
+    effects: dict[str, Any] = {}
     seen_sentence = -1
     for beat in spec["beats"]:
         si = beat["sentence"]
@@ -157,6 +172,10 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             else:
                 obj = {"id": focus, "action": "hold"}
             beat["camera"] = sentence.get("camera") or DEFAULT_CAMERA.get(sentence["role"], "hold")
+            shown = objects.get(focus) or {}
+            if shown.get("shape") == "tube" and action == "add" and f"flow_{focus}" not in effects and len(effects) < MAX_FLOWS:
+                effects[f"flow_{focus}"] = flow_effect(shown)  # simulation: the pipe starts carrying its flow the moment it appears
+                beat["effect"] = {"id": f"flow_{focus}", "action": "start"}
             if str(si) in overlays:
                 beat["overlay"] = overlays[str(si)]
         else:
@@ -166,6 +185,8 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
                 voice=script.get("voice", "af_heart"), publishing_enabled=False, editorial_approved=False,
                 editorial_status="preview_sample_for_quality_review")
+    if effects:
+        spec["effects"] = effects
     if visuals.get("framing"):
         spec["framing"] = visuals["framing"]
     spec.update(_post_fields(script))

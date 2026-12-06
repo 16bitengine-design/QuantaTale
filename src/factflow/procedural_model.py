@@ -86,6 +86,8 @@ def build_model(name: str, parts: list[dict[str, str]], world: str = "stage") ->
             built[pid] = tube([[a[0], a[1], 0.8], mid, [b[0], b[1], 0.8]], 0.22, colour, label)
         else:
             extra = {"turns": 5} if shape == "coil" else {}
+            if shape == "torus":
+                extra["spin"] = 90  # wheels, fans, gears and rotors turn: the model is a running simulation, not a still life
             built[pid] = part(shape, spots[pid], list(SIZES[shape]), colour, label, **extra)
     return {"label": name, "world": world, "best_for": "", "source": "procedural", "framing": {"frame_all": 0.3, "distance_scale": 0.62}, "parts": built}
 
