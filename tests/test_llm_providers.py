@@ -37,7 +37,7 @@ def test_failover_on_rate_limit_then_success_and_usage_counted():
 
     chain = ProviderChain(default_providers({"GROQ_API_KEY": "k"}), opener=opener, sleeper=lambda s: None)
     assert chain.complete("s", "u") == "hello"
-    assert len(calls) == 4 and chain.usage == {"ovhcloud": 1}  # groq tried 3 times, then ovh
+    assert len(calls) == 5 and chain.usage == {"ovhcloud": 1}  # groq tried 4 times (waiting each time), then ovh
 
 
 def test_provider_without_key_is_skipped_not_called():
@@ -127,3 +127,29 @@ def test_rate_limit_waits_and_retries_the_same_provider():
     chain = ProviderChain([Provider("groq", "http://x", "m", "k")], opener=opener, sleeper=waits.append)
     assert chain.complete("s", "u") == "fine"
     assert waits == [7.0] and chain.usage == {"groq": 1}
+
+
+def test_a_daily_quota_is_not_waited_for_but_a_minute_limit_is():
+    import urllib.error
+    from email.message import Message
+
+    from factflow.llm_providers import Provider, ProviderChain
+
+    def make(retry_after):
+        headers = Message()
+        headers["Retry-After"] = retry_after
+        state = {"n": 0}
+
+        def opener(request, timeout):
+            state["n"] += 1
+            if state["n"] == 1:
+                raise urllib.error.HTTPError("u", 429, "rate", headers, None)
+            return _ok("fine")
+        return opener
+
+    waits = []
+    chain = ProviderChain([Provider("groq", "http://x", "m", "k")], opener=make("50"), sleeper=waits.append)
+    assert chain.complete("s", "u") == "fine" and waits == [50.0]
+    waits.clear()
+    chain = ProviderChain([Provider("groq", "http://x", "m", "k"), Provider("b", "http://x", "m2", "k")], opener=make("7200"), sleeper=waits.append)
+    assert chain.complete("s", "u") == "fine" and waits == [] and chain.usage == {"b": 1}
