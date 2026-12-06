@@ -1231,5 +1231,14 @@
       }
     },
     "scheduled_at": "2026-12-05T16:20:09.537406+00:00"
+  },
+  "qt-what-black-hole-20261206-1200": {
+    "status": "reserved",
+    "spec": "production/specs/what-black-hole.json",
+    "due_at": "2026-12-06T12:00:00+03:00",
+    "reserved_at": "2026-12-06T07:20:05+00:00",
+    "workflow_run_id": "47622320318",
+    "slot_local": "2026-12-06 12:00",
+    "publish_timezone": "Africa/Kampala"
   }
 }
