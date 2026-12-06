@@ -125,8 +125,6 @@ def catalog_model_for(question: str) -> str | None:
     words = set(keywords(question))
     best, score = None, 0
     for name, m in MODELS.items():
-        if m.get("source") == "designed":
-            continue
         terms = set(keywords(name + " " + m.get("best_for", "")))
         hits = len(words & terms)
         if hits > score:
@@ -136,27 +134,22 @@ def catalog_model_for(question: str) -> str | None:
 
 def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_dir: Path, questions: list[str], *,
                      get_json=None, fetcher: Fetcher = default_fetcher) -> dict[str, Any]:
-    """Preview topics for questions the owner asks for, any subject: sources are discovered, a catalog model is used when one fits
-    and a model is designed otherwise, then the same writer gates apply. Every failure is reported with its reason."""
-    from factflow.model_design import design_model
+    """Preview topics for questions the owner asks for, any subject. Language models write only the words (title, description, script);
+    every picture comes from a coded model in ``workshop_models``. A subject without a coded model is reported, never drawn by a model."""
     from factflow.topic_discovery import discover_sources, http_json
     previews_dir = Path(previews_dir)
     report: dict[str, Any] = {"accepted": [], "rejected": [], "provider_usage": {}}
     titles = {_norm(t) for t in preview_titles(previews_dir)}
     for question in questions:
+        model = catalog_model_for(question)
+        if model is None:
+            report["rejected"].append({"question": question, "reason": "no coded model draws this subject yet: add one to workshop_models.py (visuals are made by code, never by a language model)"})
+            continue
         found = discover_sources(question, registry, get_json=get_json or http_json, fetcher=fetcher)
         if len(found["groups"]) < 2:
             report["rejected"].append({"question": question, "reason": f"fewer than two independent publisher groups found ({', '.join(found['groups']) or 'none'}); " + " | ".join(found["notes"])[:500]})
             continue
         try:
-            model = catalog_model_for(question)
-            designed = None
-            if model is None:
-                designed = design_model(chain, question, found["sources"])
-                if designed["problems"]:
-                    report["rejected"].append({"question": question, "reason": "model design failed: " + "; ".join(designed["problems"])[:400]})
-                    continue
-                model = designed["name"]
             result = write_ladder(chain, question, found["sources"], model)
         except AllProvidersFailed as exc:
             report["rejected"].append({"question": question, "reason": f"no model available: {exc}"})
@@ -171,11 +164,9 @@ def author_requested(chain: ProviderChain, registry: dict[str, Any], previews_di
             report["rejected"].append({"question": question, "reason": "; ".join(dup)})
             continue
         folder = _save_preview(previews_dir, title, result)
-        if designed:
-            (folder / "model.json").write_text(json.dumps(designed["design"], indent=2) + "\n", encoding="utf-8")
         titles.add(_norm(title))
         report["accepted"].append({"title": title, "folder": folder.as_posix(), "world": result["spec"].get("world"),
-                                   "attempts": result["attempts"], "model": model, "model_source": "designed" if designed else "catalog"})
+                                   "attempts": result["attempts"], "model": model})
     report["provider_usage"] = dict(chain.usage)
     return report
 
