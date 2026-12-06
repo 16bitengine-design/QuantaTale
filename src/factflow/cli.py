@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import sys
 from pathlib import Path
@@ -16,6 +17,11 @@ from factflow.scholarly_fulltext import retrieve_open_access_passages
 from factflow.topic import TopicValidationError, load_topic
 from factflow.topic_library import add_discovery_report, load_library, save_library, library_summary, register_production_spec
 from factflow.video_render import render_sample_video
+
+
+def split_urls(values: list[str]) -> list[str]:
+    """``--source-url`` values may each hold several addresses separated by spaces or commas (one workflow input, several pages)."""
+    return [u for v in values for u in re.split(r"[\s,]+", v) if u.startswith("https://")]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -326,7 +332,7 @@ def main() -> int:
 
     if args.command == "discover-sources":
         from factflow.topic_discovery import discover_sources
-        found = discover_sources(args.topic, load_source_registry(), extra_urls=args.source_url)
+        found = discover_sources(args.topic, load_source_registry(), extra_urls=split_urls(args.source_url))
         found["sources"] = [{k: v for k, v in s.items() if k != "paragraphs"} | {"paragraph_count": len(s["paragraphs"])} for s in found["sources"]]
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -351,7 +357,7 @@ def main() -> int:
                 queued = json.loads(Path(args.queue).read_text(encoding="utf-8"))
                 requested += [str(q if isinstance(q, str) else q.get("question", "")).strip() for q in queued]
             if requested:
-                report = author_requested(chain, registry, Path(args.previews_dir), requested[:args.count] if args.count else requested, extra_urls=args.source_url)
+                report = author_requested(chain, registry, Path(args.previews_dir), requested[:args.count] if args.count else requested, extra_urls=split_urls(args.source_url))
             else:
                 report = author_previews(chain, registry, Path(args.previews_dir), count=args.count, seeds=load_seeds(args.seeds),
                                          existing_titles=existing | seen)
