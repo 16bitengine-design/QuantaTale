@@ -23,6 +23,7 @@ import math
 import re
 from typing import Any
 
+from factflow.physics import apply_physics
 from factflow.post_metadata import post_fields
 from factflow.video_render import WORKSHOP_PROFILE
 from factflow.script_ladder import check_script, compile_script, narration_text, skeleton_spec
@@ -128,7 +129,7 @@ def flow_effect(obj: dict[str, Any]) -> dict[str, Any]:
     else:
         raw, count = obj["path"], 14
     path = [[round(cx + p[0], 3), round(cy + p[1], 3), round(cz + p[2] + lift, 3)] for p in raw]
-    fx = {"kind": "flow", "path": path, "count": count, "color": _lighter(obj["color"]), "speed": 0.8}
+    fx = {"kind": "flow", "path": path, "count": count, "color": _lighter(obj["color"]), "speed": float(obj.get("flow_speed", 0.8))}
     colours = obj.get("flow")  # {"from": "#rrggbb", "to": "#rrggbb"}: the dots change colour along the path, e.g. hot red to cold blue
     if isinstance(colours, dict) and colours.get("from") and colours.get("to"):
         fx["color"], fx["color_end"] = colours["from"], colours["to"]
@@ -145,6 +146,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         if visuals["model"] not in MODELS:
             return {}, [f"visuals.model must be one of {', '.join(model_names())}, got '{visuals['model']}'."]
         base = model_visuals(visuals["model"])
+        apply_physics(MODELS[visuals["model"]].get("physics", ""), base["objects"])  # real behaviour decides the flow colours and speeds
         visuals = {**base, **{k: v for k, v in visuals.items() if v}, "objects": {**base["objects"], **(visuals.get("objects") or {})}}  # explicit keys win; the model's parts stay
     objects = visuals.get("objects")
     if not isinstance(objects, dict) or not objects:

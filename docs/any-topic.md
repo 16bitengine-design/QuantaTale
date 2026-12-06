@@ -31,3 +31,11 @@ or run the **ladder previews** workflow with the `topic` input. Without a topic 
 * A model built on the spot is plainer than a hand-built one (generic shapes in a zigzag). Hand-built models stay the best quality; the catalog can grow topic by topic.
 * Dangerous subjects (weapons, drugs): mechanism only, no doses, recipes or instructions; the editorial reviewer must check them.
 * Everything remains a preview: publishing stays off and human editorial approval is required.
+
+## Real behaviour (physics)
+
+A model can name a `physics` entry in `factflow/physics.py`. Its numbers, not hand-picked colours, then drive what the
+picture shows. The refrigerator uses an R-134a vapour-compression cycle: flow colour is the fluid temperature at each end of
+a part, dot speed follows gas or liquid, and tests check saturation pressures against published tables and the first law
+(heat out = heat in + work). Each physics entry lists its sources and simplifications; it is never presented as
+engineering-grade. Topics without a physics entry still render, with their flows marked as illustrative.
