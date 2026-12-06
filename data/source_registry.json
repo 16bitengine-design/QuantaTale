@@ -1,5 +1,5 @@
 {
-  "registry_version": 2,
+  "registry_version": 3,
   "description": "Curated starting list of reputable publishers. Inclusion is a research aid, not an automatic endorsement of every page or claim. Pages on institutional suffix domains (.edu, .gov, .ac.uk and similar) that are not listed above are accepted as their own independence group, one per registrable domain.",
   "publishers": [
     {
@@ -557,6 +557,155 @@
         "medicine"
       ],
       "independence_group": "HARVARD_HEALTH"
+    },
+    {
+      "id": "LIBRETEXTS",
+      "name": "LibreTexts open textbooks",
+      "domains": [
+        "libretexts.org"
+      ],
+      "areas": [
+        "science",
+        "engineering",
+        "physics",
+        "chemistry"
+      ],
+      "independence_group": "LIBRETEXTS"
+    },
+    {
+      "id": "ENERGY_EDUCATION",
+      "name": "Energy Education (University of Calgary)",
+      "domains": [
+        "energyeducation.ca"
+      ],
+      "areas": [
+        "energy",
+        "engines",
+        "power"
+      ],
+      "independence_group": "ENERGY_EDUCATION"
+    },
+    {
+      "id": "EXPLAIN_THAT_STUFF",
+      "name": "Explain that Stuff",
+      "domains": [
+        "explainthatstuff.com"
+      ],
+      "areas": [
+        "machines",
+        "technology",
+        "how things work"
+      ],
+      "independence_group": "EXPLAIN_THAT_STUFF"
+    },
+    {
+      "id": "PHYSICS_CLASSROOM",
+      "name": "The Physics Classroom",
+      "domains": [
+        "physicsclassroom.com"
+      ],
+      "areas": [
+        "physics",
+        "mechanics"
+      ],
+      "independence_group": "PHYSICS_CLASSROOM"
+    },
+    {
+      "id": "APS",
+      "name": "American Physical Society",
+      "domains": [
+        "aps.org"
+      ],
+      "areas": [
+        "physics"
+      ],
+      "independence_group": "APS"
+    },
+    {
+      "id": "IMECHE",
+      "name": "Institution of Mechanical Engineers",
+      "domains": [
+        "imeche.org"
+      ],
+      "areas": [
+        "engineering",
+        "machines"
+      ],
+      "independence_group": "IMECHE"
+    },
+    {
+      "id": "ENGINEERING_TOOLBOX",
+      "name": "The Engineering ToolBox",
+      "domains": [
+        "engineeringtoolbox.com"
+      ],
+      "areas": [
+        "engineering",
+        "machines"
+      ],
+      "independence_group": "ENGINEERING_TOOLBOX"
+    },
+    {
+      "id": "INSTITUTION_CIVIL_ENGINEERS",
+      "name": "Institution of Civil Engineers",
+      "domains": [
+        "ice.org.uk"
+      ],
+      "areas": [
+        "bridges",
+        "infrastructure"
+      ],
+      "independence_group": "INSTITUTION_CIVIL_ENGINEERS"
+    },
+    {
+      "id": "ASCE",
+      "name": "American Society of Civil Engineers",
+      "domains": [
+        "asce.org"
+      ],
+      "areas": [
+        "bridges",
+        "infrastructure"
+      ],
+      "independence_group": "ASCE"
+    },
+    {
+      "id": "ACS_ENERGY",
+      "name": "U.S. Department of Transportation",
+      "domains": [
+        "transportation.gov",
+        "dot.gov"
+      ],
+      "areas": [
+        "transport",
+        "infrastructure"
+      ],
+      "independence_group": "ACS_ENERGY"
+    },
+    {
+      "id": "FDA",
+      "name": "U.S. Food and Drug Administration",
+      "domains": [
+        "fda.gov"
+      ],
+      "areas": [
+        "food",
+        "drugs",
+        "medicine"
+      ],
+      "independence_group": "FDA"
+    },
+    {
+      "id": "ENERGY_STAR",
+      "name": "ENERGY STAR",
+      "domains": [
+        "energystar.gov"
+      ],
+      "areas": [
+        "appliances",
+        "efficiency"
+      ],
+      "independence_group": "ENERGY_STAR"
     }
   ],
   "institutional_suffixes": [
