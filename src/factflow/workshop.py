@@ -83,7 +83,9 @@ def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
                                         and isinstance(to["orbit"].get("degrees"), (int, float)) and "pos" not in to):
                 problems.append(f"beat {i}: 'to' orbit needs center [x, y, z] and degrees, and cannot be combined with pos.")
     framing = spec.get("framing")
-    if framing is not None:
+    if isinstance(framing, dict) and framing.get("whole") is True:
+        pass  # whole-machine view: a fixed front camera that holds every part in frame; no other tuning needed
+    elif framing is not None:
         fa, ds = (framing.get("frame_all", 0.5), framing.get("distance_scale", 1.0)) if isinstance(framing, dict) else (None, None)
         if not (isinstance(fa, (int, float)) and 0 <= fa <= 1 and isinstance(ds, (int, float)) and 0.5 <= ds <= 3):
             problems.append("framing must be {frame_all: 0-1, distance_scale: 0.5-3}.")
@@ -204,8 +206,13 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         events.setdefault(ev["id"], []).append((s, e, ev))
 
     objects = []
+    whole = isinstance(spec.get("framing"), dict) and spec["framing"].get("whole") is True
     for oid, defn in spec["objects"].items():
         st = _object_at(defn, events.get(oid, []), t)
+        if st is None and whole:
+            # Whole-machine view: a part the story never adds is simply part of the machine (solid from the start); a part
+            # still waiting for its sentence shows as a faint outline, so the whole process is on screen from the first second.
+            st = _object_at({**defn, "opacity": 1.0 if oid not in events else 0.14}, [(0.0, 0.0, {"action": "add"})], 1e6)
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
                             "cutaway": bool(defn.get("cutaway", False)),
@@ -235,6 +242,15 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
     # everything on stage, and back off by how far the objects spread. Weights follow each object's pop-in
     # scale, so the framing stays continuous when something is added.
     framing = spec.get("framing") or {}  # optional per-topic tuning: {"frame_all": 0..1, "distance_scale": > 0}
+    if whole:
+        lo, hi = _extent(spec["objects"])
+        focus = [(a + b) / 2 for a, b in zip(lo, hi)]
+        half_tan = math.tan(math.radians(38) / 2)
+        dist = max((hi[1] - lo[1]) / 2 / half_tan, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.12 + (hi[2] - lo[2]) / 2
+        return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
+                "objects": objects, "effects": effect_states(spec, times, t), "overlays": overlay_states(spec, times, t),
+                "caption": caption_state(spec, times, t),
+                "camera": {"pos": [focus[0], focus[1], focus[2] + dist], "look": focus, "fov": 38}}
     weights = [min(1.0, o["scale"]) for o in objects]
     total_w = sum(weights)
     if total_w > 0:
@@ -249,6 +265,19 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
             "objects": objects, "effects": effect_states(spec, times, t), "overlays": overlay_states(spec, times, t),
             "caption": caption_state(spec, times, t),
             "camera": {"pos": cam_pos, "look": focus, "fov": 38}}
+
+
+def _extent(objects: dict[str, Any]) -> tuple[list[float], list[float]]:
+    """Corners of the box that holds every part (including ones not yet on stage): what the whole-machine camera frames."""
+    pts: list[list[float]] = []
+    for o in objects.values():
+        if o["shape"] == "tube":
+            r = float(o.get("radius", 0.25))
+            pts += [[o["pos"][i] + p[i] + d * r for i in range(3)] for p in o["path"] for d in (-1, 1)]
+        else:
+            h = [v / 2 for v in o["size"]]
+            pts += [[o["pos"][i] + d * h[i] for i in range(3)] for d in (-1, 1)]
+    return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
 
 
 def beat_spans(spec: dict[str, Any], sentence_spans: list[tuple[float, float]]) -> list[tuple[float, float]]:

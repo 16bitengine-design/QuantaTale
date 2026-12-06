@@ -136,6 +136,11 @@ def flow_effect(obj: dict[str, Any]) -> dict[str, Any]:
     return fx
 
 
+def _flows(obj: dict[str, Any]) -> bool:
+    """Pipes always carry a flow; coils do when the model gives them flow colours."""
+    return obj.get("shape") == "tube" or (obj.get("shape") == "coil" and bool(obj.get("flow")))
+
+
 def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     """``(spec, problems)``. The spec is only usable when ``problems`` is empty."""
     checked = check_script(script)
@@ -190,7 +195,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 obj = {"id": focus, "action": "hold"}
             beat["camera"] = sentence.get("camera") or DEFAULT_CAMERA.get(sentence["role"], "hold")
             shown = objects.get(focus) or {}
-            if (shown.get("shape") == "tube" or (shown.get("shape") == "coil" and shown.get("flow"))) and action == "add" and f"flow_{focus}" not in effects and len(effects) < MAX_FLOWS:
+            if _flows(shown) and action == "add" and f"flow_{focus}" not in effects and len(effects) < MAX_FLOWS:
                 effects[f"flow_{focus}"] = flow_effect(shown)  # simulation: the pipe starts carrying its flow the moment it appears
                 beat["effect"] = {"id": f"flow_{focus}", "action": "start"}
             if str(si) in overlays:
@@ -199,6 +204,13 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             obj = {"id": focus, "action": "hold"}
             beat["camera"] = "hold"
         beat["object"] = obj
+    shown_ids = {b["object"]["id"] for b in spec["beats"]}
+    for pid, o in objects.items():  # a pipe the story never adds is still part of the machine: it carries its flow from the start
+        if (visuals.get("framing") or {}).get("whole") is True and pid not in shown_ids and _flows(o) and f"flow_{pid}" not in effects and len(effects) < MAX_FLOWS and spec["beats"]:
+            effects[f"flow_{pid}"] = flow_effect(o)
+            first = spec["beats"][0]
+            ev = first.get("effect")
+            first["effect"] = [*(ev if isinstance(ev, list) else [ev] if ev else []), {"id": f"flow_{pid}", "action": "start"}]
     spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
                 voice=script.get("voice", "af_heart"), publishing_enabled=False, editorial_approved=False,
                 editorial_status="preview_sample_for_quality_review")

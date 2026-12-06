@@ -99,6 +99,7 @@ def refrigeration_cycle(evaporator_c: float = -10.0, condenser_c: float = 40.0, 
         "parts": {
             "hot_pipe": {"from_c": t_discharge, "to_c": t_discharge - 2, "phase": "gas", "speed": 1.3},
             "condenser": {"from_c": t_discharge - 2, "to_c": condenser_c, "phase": "gas to liquid", "speed": 0.9},
+            "liquid_pipe": {"from_c": condenser_c, "to_c": condenser_c, "phase": "liquid", "speed": 0.6},
             "cold_pipe": {"from_c": evaporator_c, "to_c": evaporator_c, "phase": "mix", "speed": 0.6},
             "evaporator": {"from_c": evaporator_c, "to_c": evaporator_c + superheat_k, "phase": "liquid to gas", "speed": 0.9},
             "return_pipe": {"from_c": evaporator_c + superheat_k, "to_c": evaporator_c + superheat_k + 6, "phase": "gas", "speed": 1.3},
