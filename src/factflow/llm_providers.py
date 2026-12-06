@@ -97,7 +97,7 @@ def default_providers(env: dict[str, str] | None = None) -> list[Provider]:
     providers = [
         Provider("groq", env.get("GROQ_URL", "https://api.groq.com/openai/v1/chat/completions"),
                  env.get("GROQ_MODEL", "openai/gpt-oss-120b"), env.get("GROQ_API_KEY"),
-                 extra_payload={"reasoning_effort": "low"}, min_tokens=4000),
+                 extra_payload={"reasoning_effort": "low", "response_format": {"type": "json_object"}}, min_tokens=4000),
         Provider("ovhcloud", env.get("OVH_URL", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions"),
                  env.get("OVH_MODEL", "Meta-Llama-3_3-70B-Instruct"), env.get("OVH_API_KEY"), requires_key=False),
     ]
@@ -156,6 +156,6 @@ class ProviderChain:
         def parse(text: str) -> Any:
             start, end = text.find("{"), text.rfind("}")
             if start == -1 or end <= start:
-                raise ValueError("no JSON object in reply")
+                raise ValueError(f"no JSON object in reply: {text.strip()[:160]!r}")
             return json.loads(text[start:end + 1])
         return self.complete(system, user, validate=parse, **kwargs)
