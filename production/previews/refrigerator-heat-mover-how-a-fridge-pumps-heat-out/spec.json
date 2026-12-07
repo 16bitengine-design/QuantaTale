@@ -1978,6 +1978,48 @@
       "color": "#ff9d46",
       "speed": 0.6,
       "color_end": "#ff9d46"
+    },
+    "heat_rising": {
+      "kind": "particles",
+      "region": {
+        "center": [
+          -5.6,
+          7.5,
+          0
+        ],
+        "size": [
+          1.6,
+          6.5,
+          1.6
+        ]
+      },
+      "count": 36,
+      "color": "#ff9a5c",
+      "speed": 1.4,
+      "dir": 1,
+      "size": 0.16,
+      "always": true
+    },
+    "cold_air_sinking": {
+      "kind": "particles",
+      "region": {
+        "center": [
+          0,
+          9.5,
+          0
+        ],
+        "size": [
+          5.0,
+          8.0,
+          4.2
+        ]
+      },
+      "count": 44,
+      "color": "#9fe0ff",
+      "speed": 0.7,
+      "dir": -1,
+      "size": 0.14,
+      "always": true
     }
   },
   "framing": {
