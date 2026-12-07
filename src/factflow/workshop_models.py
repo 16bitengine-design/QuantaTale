@@ -168,6 +168,12 @@ MODELS: dict[str, dict[str, Any]] = {
         "label": "A real refrigerator in side cross-section at true proportions: tall insulated cabinet with a door and handle, freezer shelf on top with the cooling coil, shelves with food, the compressor at the bottom back and the hot condenser coil on the back wall, joined by thin pipes into one loop",
         "world": "stage", "best_for": "refrigerators, fridges, cooling, refrigerant, heat pumps, freezers",
         "framing": {"whole": True},
+        "ambient": {  # what the heat actually does: warm air rises off the hot coil; cold air sinks in the cabinet
+            "heat_rising": {"kind": "particles", "region": {"center": [-5.6, 7.5, 0], "size": [1.6, 6.5, 1.6]}, "count": 36,
+                            "color": "#ff9a5c", "speed": 1.4, "dir": 1, "size": 0.16, "always": True},
+            "cold_air_sinking": {"kind": "particles", "region": {"center": [0, 9.5, 0], "size": [5.0, 8.0, 4.2]}, "count": 44,
+                                 "color": "#9fe0ff", "speed": 0.7, "dir": -1, "size": 0.14, "always": True},
+        },
         "physics": "refrigeration_cycle",  # flow colours and speeds come from factflow.physics, not from the hex values below
         # Real proportions (1 unit = 10 cm): about 65 cm deep (x), 170 cm tall (y), 60 cm wide (z); pipes are thin like real copper tube.
         "parts": {

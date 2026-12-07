@@ -112,6 +112,8 @@ def beat_timeline(beats: list[dict[str, Any]], duration: float,
 
 
 CAPTION_RESERVE = 0.26  # top fraction of the frame kept clear for captions
+REVEAL_SECONDS = 2.4   # the opening pull-back from the action to the whole machine
+REVEAL_PUSH = 0.55
 RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
 PUSH_IN = 0.20         # how much closer the push-in gets (fraction of the wide distance)
 DRIFT_SECONDS = 14.0   # slow side-to-side drift around the machine
@@ -260,13 +262,21 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         half_tan = math.tan(math.radians(38) / 2)
         usable = 1.0 - CAPTION_RESERVE - 0.07  # captions take the top of the frame; the machine lives below them
         dist = max((hi[1] - lo[1]) / 2 / half_tan / usable, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.08 + (hi[2] - lo[2]) / 2
-        effects = [{"id": eid, **defn, "intensity": 1.0} for eid, defn in (spec.get("effects") or {}).items()]  # all running, always
+        # Flows (the process itself) and ambient motion (heat rising, air sinking) run all the time; glows and bursts follow their beats.
+        timed = {e["id"]: e for e in effect_states(spec, times, t)}
+        effects = [{"id": eid, **defn, "intensity": 1.0} if (defn.get("kind") == "flow" or defn.get("always")) else timed.get(eid)
+                   for eid, defn in (spec.get("effects") or {}).items()]
+        effects = [e for e in effects if e]
         # The picture never holds still: a slow drift around the machine, and every RHYTHM_SECONDS a push-in on the part being
         # explained that eases back out, so the frame visibly changes at least every couple of seconds.
         swing = 0.5 - 0.5 * math.cos(2 * math.pi * t / RHYTHM_SECONDS)
         target = focus_by_beat[active]
         look = [_lerp(focus[i], target[i], 0.45 * swing) for i in range(3)]
-        d = dist * (1.0 - PUSH_IN * swing)
+        # Reveal: the first seconds start tight on the action and pull back to show the whole machine (a marketing-style opener).
+        reveal = 1.0 - _ease(t / REVEAL_SECONDS)
+        hero = next((o["pos"] for o in objects if o["shape"] == "tube"), focus_by_beat[0])
+        look = [_lerp(look[i], hero[i], 0.85 * reveal) for i in range(3)]
+        d = dist * (1.0 - PUSH_IN * swing) * (1.0 - REVEAL_PUSH * reveal)
         lift = CAPTION_RESERVE / 2 * 2 * dist * half_tan  # raise the aim so the machine sits below the caption area
         az = math.radians(DRIFT_DEGREES * math.sin(2 * math.pi * t / DRIFT_SECONDS))
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),

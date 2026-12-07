@@ -59,6 +59,11 @@ LADDER_SYSTEM = (
     "payoff, needs its own claim whose quote is copied exactly from the passage with that source index, and the claim's sentence must "
     "equal the script sentence exactly. If the passages do not support a sentence, do not write it. Do not state numbers unless the number "
     "is in the quote. Do not invent sources or quotations. "
+    "THINK LIKE A MARKETER: the first sentence must make a stranger stop scrolling, so build the hook from the most surprising, most "
+    "familiar everyday action the passages support, in under 12 words; make every sentence short and concrete (things you can see, "
+    "not abstractions); give each fix a small surprise (something the viewer would not guess); let the payoff land as a twist on the "
+    "hook; and leave the closing question genuinely open so people want to comment and share. Never exaggerate or promise what the "
+    "passages do not support: curiosity comes from true, surprising facts. "
     "REAL PROJECTS: where a passage names a real, existing project that does exactly what you are explaining (for example the Panama Canal "
     "locks, the Three Gorges Dam, a named wind farm), make one rung about it with its own claim and quote, naming it exactly as the passage "
     "does, and show its part. Never name a project that no passage names. EVERYTHING you say must be drawn: every problem is understood from "
@@ -206,6 +211,8 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
         return [f"script: {e}" for e in checked["errors"]], {}
     spec, problems = plan_visuals(script)
     problems = list(problems)
+    from factflow.workshop import check_motion
+    problems += [f"motion: {m}" for m in check_motion(spec, 150.0)]  # no picture may be held for more than 2 seconds
     sentences = compile_script(script)
     factual, entries = factual_entries(script, sources)
     problems += _callback_problems(script)

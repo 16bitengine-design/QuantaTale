@@ -39,3 +39,20 @@ picture shows. The refrigerator uses an R-134a vapour-compression cycle: flow co
 a part, dot speed follows gas or liquid, and tests check saturation pressures against published tables and the first law
 (heat out = heat in + work). Each physics entry lists its sources and simplifications; it is never presented as
 engineering-grade. Topics without a physics entry still render, with their flows marked as illustrative.
+
+## Standing quality rules (every topic, every video)
+
+These were settled while building the refrigerator and now apply to every model, hand-built or generated:
+
+1. **Whole machine in view.** `plan_visuals` sets `framing: {whole: true}` for every topic: a camera fitted to the whole
+   machine, framed below the caption area. Nothing pops in; narration only chooses which part the camera pushes toward.
+2. **Action first.** Every part is present and every pipe is flowing from the first frame. The opening starts tight on the
+   action and pulls back to reveal the machine (`REVEAL_SECONDS`).
+3. **Never a held picture.** The camera drifts and pushes in every few seconds; `check_motion` fails any stretch over 2 s
+   in which nothing visibly changes, and the writer's gates include it.
+4. **Real behaviour.** A model may name a `physics` entry (temperatures, speeds, cooling) and `ambient` effects (heat
+   rising, cold air sinking) so what moves is what really moves.
+5. **Real proportions, no exaggeration.** Thin pipes, true-to-life layout, small dots; never oversized shapes that lose meaning.
+6. **Think like a marketer.** A scroll-stopping first sentence built from a true, surprising everyday action, short concrete
+   sentences, a small surprise in each fix, a payoff that twists the hook and an open closing question. Curiosity comes from
+   true facts, never exaggeration.

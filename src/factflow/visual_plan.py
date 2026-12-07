@@ -206,7 +206,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         beat["object"] = obj
     shown_ids = {b["object"]["id"] for b in spec["beats"]}
     for pid, o in objects.items():  # a pipe the story never adds is still part of the machine: it carries its flow from the start
-        if (visuals.get("framing") or {}).get("whole") is True and pid not in shown_ids and _flows(o) and f"flow_{pid}" not in effects and len(effects) < MAX_FLOWS and spec["beats"]:
+        if pid not in shown_ids and _flows(o) and f"flow_{pid}" not in effects and len(effects) < MAX_FLOWS and spec["beats"]:
             effects[f"flow_{pid}"] = flow_effect(o)
             first = spec["beats"][0]
             ev = first.get("effect")
@@ -216,7 +216,8 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 editorial_status="preview_sample_for_quality_review")
     if effects:
         spec["effects"] = effects
-    if visuals.get("framing"):
-        spec["framing"] = visuals["framing"]
+    spec["framing"] = {"whole": True}  # every topic: the whole machine in view, running from the first frame (docs/any-topic.md)
+    for aid, adef in (MODELS.get(visuals.get("model"), {}).get("ambient") or {}).items():  # real secondary motion, e.g. heat rising
+        effects[aid] = dict(adef)
     spec.update(_post_fields(script))
     return spec, check_workshop_spec(spec)

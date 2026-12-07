@@ -162,8 +162,10 @@ def test_planned_spec_switches_on_a_flow_for_each_pipe_shown():
         rung["fix"]["show"]["id"] = pid
     spec, problems = plan_visuals(assemble(draft, SOURCES))
     assert problems == [] and check_workshop_spec(spec) == []
-    started = [b["effect"]["id"] for b in spec["beats"] if "effect" in b]
-    assert set(started) == {"flow_renal_artery", "flow_ureter", "flow_renal_vein", "flow_loop_of_henle", "flow_collecting_duct"}
+    from factflow.workshop_effects import _beat_events
+    started = {ev["id"] for b in spec["beats"] for ev in _beat_events(b)}
+    assert {"flow_renal_artery", "flow_ureter", "flow_renal_vein", "flow_loop_of_henle", "flow_collecting_duct"} <= started
+    assert started == set(spec["effects"])  # every pipe of the machine flows, shown by a beat or not
 
 
 def test_flow_effect_carries_colour_change_and_follows_a_coil():
