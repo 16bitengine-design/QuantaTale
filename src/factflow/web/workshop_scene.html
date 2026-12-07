@@ -221,7 +221,7 @@ window.renderState=s=>{
  if(!worldBuilt){(WORLDS[s.world]||WORLDS.workshop)();worldBuilt=true}
  const seen=new Set();
  for(const o of s.objects){seen.add(o.id);let e=live.get(o.id)||make(o);
-  e.m.color.set(o.color);e.m.transparent=o.opacity<1;e.m.opacity=o.opacity;
+  e.m.color.set(o.color);{const tr=o.opacity<1;if(e.m.transparent!==tr){e.m.transparent=tr;e.m.depthWrite=!tr;e.m.needsUpdate=true}}e.m.opacity=o.opacity;
   e.outer.visible=true;e.outer.position.set(...o.pos);
   e.outer.rotation.set(...o.rot.map(d=>d*Math.PI/180));
   const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(['cylinder','cone','sphere','globe','capsule','bean'].includes(o.shape)&&o.shape!=='bean'?w:d)*k);

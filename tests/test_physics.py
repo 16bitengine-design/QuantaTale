@@ -54,9 +54,12 @@ def test_whole_view_frames_every_part_and_ghosts_unshown_ones():
     d = "production/previews/refrigerator-heat-mover-how-a-fridge-pumps-heat-out/"
     spec, problems = plan_visuals(json.load(open(d + "script.json")))
     assert problems == [] and spec["framing"] == {"whole": True}
-    early = scene_state(spec, 1.0, 160.0)
+    first = scene_state(spec, 0.5, 160.0)  # the hook: the finished machine is already running, nothing empty or faint
+    assert {o["id"] for o in first["objects"]} == set(spec["objects"]) and min(o["opacity"] for o in first["objects"]) == 1.0
+    assert {e["id"] for e in first["effects"]} == set(spec["effects"]) and min(e["intensity"] for e in first["effects"]) > 0.99
+    early = scene_state(spec, 12.0, 160.0)  # then it rewinds and is explained part by part
     opacity = {o["id"]: o["opacity"] for o in early["objects"]}
-    assert set(opacity) == set(spec["objects"])  # the whole machine is on screen from the start
+    assert set(opacity) == set(spec["objects"])  # still the whole machine on screen
     assert opacity["liquid_pipe"] == 1.0  # never narrated: part of the machine, solid
     assert min(opacity.values()) < 0.2  # parts still waiting for their sentence are faint outlines
     assert early["camera"]["pos"][0] == early["camera"]["look"][0]  # straight-on front view

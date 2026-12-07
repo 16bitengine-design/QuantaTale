@@ -111,6 +111,10 @@ def beat_timeline(beats: list[dict[str, Any]], duration: float,
     return list(zip(starts, ends))
 
 
+OPENING_MIN_SECONDS = 5.0   # whole-machine videos open with everything running for at least this long
+OPENING_FADE_SECONDS = 0.8  # then the machine rewinds to outlines over this long
+
+
 def _ease(x: float) -> float:
     x = max(0.0, min(1.0, x))
     return x * x * (3 - 2 * x)
@@ -247,8 +251,31 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         focus = [(a + b) / 2 for a, b in zip(lo, hi)]
         half_tan = math.tan(math.radians(38) / 2)
         dist = max((hi[1] - lo[1]) / 2 / half_tan, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.12 + (hi[2] - lo[2]) / 2
+        effects = effect_states(spec, times, t)
+        # Open with the action: for the hook the finished machine is already running; then it rewinds to outlines and is
+        # explained part by part ("start with action, work backwards"), so the first frame is never an empty box.
+        hook_end = max(OPENING_MIN_SECONDS, times[1][0]) if len(times) > 1 else OPENING_MIN_SECONDS
+        run = 1.0 - _ease((t - hook_end) / OPENING_FADE_SECONDS)
+        if run > 0.001:
+            by_id = {o["id"]: o for o in objects}
+            for oid, defn in spec["objects"].items():
+                full = _object_at({**defn, "opacity": float(defn.get("opacity", 1.0))}, [(0.0, 0.0, {"action": "add"})], 1e6)
+                cur = by_id.get(oid)
+                if cur is None:
+                    objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
+                                    "cutaway": bool(defn.get("cutaway", False)),
+                                    **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **full})
+                    cur = objects[-1]
+                cur["opacity"] = _lerp(cur["opacity"], full["opacity"], run)
+                cur["scale"] = _lerp(cur["scale"], 1.0, run)
+            live = {e["id"]: e for e in effects}
+            for eid, defn in (spec.get("effects") or {}).items():
+                if eid in live:
+                    live[eid]["intensity"] = max(live[eid]["intensity"], run)
+                else:
+                    effects.append({"id": eid, **defn, "intensity": run})
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
-                "objects": objects, "effects": effect_states(spec, times, t), "overlays": overlay_states(spec, times, t),
+                "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
                 "caption": caption_state(spec, times, t),
                 "camera": {"pos": [focus[0], focus[1], focus[2] + dist], "look": focus, "fov": 38}}
     weights = [min(1.0, o["scale"]) for o in objects]
