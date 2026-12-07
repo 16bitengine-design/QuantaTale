@@ -5,6 +5,10 @@ around a bright moment. Like objects, effects are defined once and then switched
 intensity is a pure function of time. The three.js page animates the motion itself from the same time value
 using deterministic hashes, so renders are reproducible.
 
+Symbols (docs/style-guide.md): ``particles``/``flow`` carry matter along paths, ``glow`` marks an active state, ``rings`` are
+expanding concentric rings (sound, vibration, impact), ``burst`` is a spark burst (friction, clash) and ``arrow`` is a dashed
+arrow that travels along a path (direction of travel). Add ``"always": true`` for motion that runs for the whole video.
+
 Spec additions::
 
     "effects": {
@@ -21,7 +25,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-KINDS = ("particles", "flow", "glow")
+KINDS = ("particles", "flow", "glow", "rings", "burst", "arrow")
 ACTIONS = ("start", "stop")
 FADE_SECONDS = 0.5
 MAX_COUNT = 400  # keeps software-WebGL render time bounded
@@ -49,7 +53,7 @@ def check_effects(spec: dict[str, Any]) -> list[str]:
         if not _HEX.match(str(d.get("color", ""))):
             problems.append(f"effect '{eid}': color must look like #rrggbb.")
         kind = d["kind"]
-        if kind in ("particles", "flow"):
+        if kind in ("particles", "flow") or (kind in ("rings", "burst", "arrow") and "count" in d):
             count = d.get("count")
             if not (isinstance(count, int) and not isinstance(count, bool) and 1 <= count <= MAX_COUNT):
                 problems.append(f"effect '{eid}': count must be a whole number from 1 to {MAX_COUNT}.")
@@ -64,13 +68,13 @@ def check_effects(spec: dict[str, Any]) -> list[str]:
             if not isinstance(region, dict) or not _vec(region.get("center")) or not _vec(region.get("size")) \
                     or not all(v > 0 for v in region["size"]):
                 problems.append(f"effect '{eid}': region needs center [x, y, z] and positive size [w, h, d].")
-        elif kind == "flow":
+        elif kind in ("flow", "arrow"):
             path = d.get("path")
             if not isinstance(path, list) or len(path) < 2 or not all(_vec(p) for p in path):
                 problems.append(f"effect '{eid}': path needs at least two [x, y, z] points.")
         else:
             if not _vec(d.get("pos")) or not _positive(d.get("radius")):
-                problems.append(f"effect '{eid}': glow needs pos [x, y, z] and a positive radius.")
+                problems.append(f"effect '{eid}': {kind} needs pos [x, y, z] and a positive radius.")
             if "pulse" in d and not (isinstance(d["pulse"], (int, float)) and d["pulse"] >= 0):
                 problems.append(f"effect '{eid}': pulse must be zero or a positive number (cycles per second).")
     for i, beat in enumerate(spec.get("beats") or [], start=1):
