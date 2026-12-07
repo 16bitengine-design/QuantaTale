@@ -111,6 +111,10 @@ def beat_timeline(beats: list[dict[str, Any]], duration: float,
     return list(zip(starts, ends))
 
 
+RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
+PUSH_IN = 0.30         # how much closer the push-in gets (fraction of the wide distance)
+DRIFT_SECONDS = 14.0   # slow side-to-side drift around the machine
+DRIFT_DEGREES = 9.0
 OPENING_MIN_SECONDS = 5.0   # whole-machine videos open with everything running for at least this long
 OPENING_FADE_SECONDS = 0.8  # then the machine rewinds to outlines over this long
 
@@ -274,10 +278,19 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
                     live[eid]["intensity"] = max(live[eid]["intensity"], run)
                 else:
                     effects.append({"id": eid, **defn, "intensity": run})
+        # The picture never holds still: a slow drift around the machine, and every RHYTHM_SECONDS a push-in on the part being
+        # explained that eases back out, so the frame visibly changes at least every couple of seconds. During the opening
+        # action the push is gentler, so the whole running machine stays readable.
+        swing = 0.5 - 0.5 * math.cos(2 * math.pi * t / RHYTHM_SECONDS)
+        swing *= 0.55 if run > 0.5 else 1.0
+        target = focus_by_beat[active]
+        look = [_lerp(focus[i], target[i], 0.75 * swing) for i in range(3)]
+        d = dist * (1.0 - PUSH_IN * swing)
+        az = math.radians(DRIFT_DEGREES * math.sin(2 * math.pi * t / DRIFT_SECONDS))
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
                 "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
                 "caption": caption_state(spec, times, t),
-                "camera": {"pos": [focus[0], focus[1], focus[2] + dist], "look": focus, "fov": 38}}
+                "camera": {"pos": [look[0] + d * math.sin(az), look[1], look[2] + d * math.cos(az)], "look": look, "fov": 38}}
     weights = [min(1.0, o["scale"]) for o in objects]
     total_w = sum(weights)
     if total_w > 0:

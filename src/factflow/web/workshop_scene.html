@@ -197,7 +197,7 @@ function makeFx(f){
  if(f.kind==='flow'){const pts=f.path.map(q=>new THREE.Vector3(...q)),lens=[0];
   for(let i=1;i<pts.length;i++)lens.push(lens[i-1]+pts[i].distanceTo(pts[i-1]));
   const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:f.color,transparent:true,opacity:.3}));
-  scene.add(line);const p=dots(f.count,f.color,f.size||.62,true);
+  scene.add(line);const p=dots(f.count,f.color,f.size||.26,true);
   return{kind:f.kind,n:f.count,obj:p,line,pts,lens,c0:new THREE.Color(f.color),c1:new THREE.Color(f.color_end||f.color),hide:()=>{p.visible=false;line.visible=false}}}
  const glow=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:f.color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
  const light=new THREE.PointLight(f.color,0,8);scene.add(glow,light);
@@ -213,7 +213,7 @@ function drawFx(list,t){
    for(let i=0;i<e.n;i++){const u=(((i/e.n+t*sp*.15)%1)+1)%1*total;let j=1;while(j<e.lens.length-1&&e.lens[j]<u)j++;
     const q=(u-e.lens[j-1])/Math.max(1e-6,e.lens[j]-e.lens[j-1]);const A=e.pts[j-1],B=e.pts[j];a.setXYZ(i,A.x+(B.x-A.x)*q,A.y+(B.y-A.y)*q,A.z+(B.z-A.z)*q);
     const c=e.c0.clone().lerp(e.c1,u/total);ca.setXYZ(i,c.r,c.g,c.b)}  // the dots change colour along the path, e.g. hot red to cold blue
-   a.needsUpdate=true;ca.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true;e.line.material.opacity=.5*k;e.line.visible=true}
+   a.needsUpdate=true;ca.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true;e.line.material.opacity=.35*k;e.line.visible=true}
   else{const pulse=f.pulse?1+.12*Math.sin(t*f.pulse*6.283):1;e.glow.position.set(...f.pos);e.glow.scale.setScalar(f.radius*pulse*(.4+.6*k));
    e.glow.material.opacity=.55*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=6*k*pulse}}
  for(const [id,e] of fxLive)if(!on.has(id))e.hide()}
