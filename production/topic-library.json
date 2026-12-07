@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:38:46.709868+00:00",
+  "updated_at": "2026-12-07T09:30:32.985226+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -3924,6 +3924,28 @@
       "published": "Sun, 06 Dec 2026 05:05:00 +0000",
       "description": "APOD Science APOD APOD: 2026 December 6: Parker:… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view this […]",
       "discovered_at": "2026-12-06T08:38:46.706486+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000248",
+      "title": "A Greener Anatahan",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
+      "publisher_id": "NASA",
+      "published": "Mon, 07 Dec 2026 05:00:00 +0000",
+      "description": "More than 20 years after its first recorded eruption, the Northern Mariana Islands’ Anatahan volcano is green again.",
+      "discovered_at": "2026-12-07T09:30:32.980197+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000249",
+      "title": "APOD: 2026 December 7 – Deep Andromeda",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
+      "publisher_id": "NASA",
+      "published": "Mon, 07 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 7… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Deep Andromeda Explanation: What […]",
+      "discovered_at": "2026-12-07T09:30:32.980373+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
