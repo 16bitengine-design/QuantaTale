@@ -56,14 +56,20 @@ def _fridge_spec():
     return spec
 
 
-def test_whole_view_is_complete_and_running_from_the_first_frame_to_the_last():
+def test_video_opens_on_the_finished_machine_then_builds_it_up_part_by_part():
     from factflow.workshop import scene_state
     spec = _fridge_spec()
-    for t in (0.0, 0.5, 12.0, 80.0, 159.0):
-        st = scene_state(spec, t, 160.0)
-        assert {o["id"] for o in st["objects"]} == set(spec["objects"])  # never an empty box, never parts popping in
-        assert min(o["opacity"] for o in st["objects"]) == 1.0 and min(o["scale"] for o in st["objects"]) == 1.0
-        assert {e["id"] for e in st["effects"]} == set(spec["effects"])  # every pipe flowing all the time
+    hook = scene_state(spec, 0.5, 160.0)  # action first: everything present, solid and flowing
+    assert {o["id"] for o in hook["objects"]} == set(spec["objects"]) and min(o["opacity"] for o in hook["objects"]) == 1.0
+    assert {e["id"] for e in hook["effects"] if e["kind"] == "flow"} == {k for k, v in spec["effects"].items() if v["kind"] == "flow"}
+    early = scene_state(spec, 12.0, 160.0)  # then built up: some narrated parts are not there yet, and nothing is faint or ghosted
+    ids = {o["id"] for o in early["objects"]}
+    assert ids < set(spec["objects"]) and "liquid_pipe" in ids  # never-narrated parts of the machine stay
+    assert min(o["opacity"] for o in early["objects"]) == 1.0
+    assert {e["id"] for e in early["effects"] if e["kind"] == "flow"} < {k for k, v in spec["effects"].items() if v["kind"] == "flow"}
+    late = scene_state(spec, 155.0, 160.0)  # by the end the whole loop is built and running
+    assert {o["id"] for o in late["objects"]} == set(spec["objects"])
+    assert {e["id"] for e in late["effects"] if e["kind"] == "flow"} == {k for k, v in spec["effects"].items() if v["kind"] == "flow"}
 
 
 def test_machine_is_framed_below_the_caption_area():
@@ -90,7 +96,7 @@ def test_food_warms_up_then_cools_in_the_time_lapse():
     from factflow.workshop import scene_state
     spec = _fridge_spec()
     food = lambda t: next(o["color"] for o in scene_state(spec, t, 160.0)["objects"] if o["id"] == "food")
-    assert food(0.0) != food(80.0) != food(159.0)  # the colour keeps changing as the food cools
+    assert food(0.0) != food(125.0) != food(159.0)  # warm, then cooling from the moment the food is explained, to cold
 
 
 def _spec_for_model(name):
@@ -116,3 +122,10 @@ def test_every_model_gets_the_whole_view_and_never_holds_a_picture(name):
     first = scene_state(spec, 0.2, 150.0)  # action from the first frame: every part present, every pipe flowing
     assert {o["id"] for o in first["objects"]} == set(spec["objects"])
     assert {e["id"] for e in first["effects"] if e["kind"] == "flow"} == {k for k, v in spec.get("effects", {}).items() if v["kind"] == "flow"}
+
+
+def test_build_pace_gate_flags_a_long_stretch_with_nothing_new():
+    from factflow.workshop import check_build_pace
+    spec = _fridge_spec()
+    assert any("nothing is added" in p for p in check_build_pace(spec, 160.0, max_gap=5.0))
+    assert check_build_pace(spec, 160.0, max_gap=100.0) == []

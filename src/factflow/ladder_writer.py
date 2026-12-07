@@ -211,7 +211,8 @@ def check_ladder(script: dict[str, Any], sources: list[dict[str, Any]], chain: P
         return [f"script: {e}" for e in checked["errors"]], {}
     spec, problems = plan_visuals(script)
     problems = list(problems)
-    from factflow.workshop import check_motion
+    from factflow.workshop import check_build_pace, check_motion
+    problems += [f"pace: {m}" for m in check_build_pace(spec, 150.0)]  # something new on screen at least every 20 s
     problems += [f"motion: {m}" for m in check_motion(spec, 150.0)]  # no picture may be held for more than 2 seconds
     sentences = compile_script(script)
     factual, entries = factual_entries(script, sources)

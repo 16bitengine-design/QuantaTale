@@ -123,13 +123,15 @@ def _mix(a: str, b: str, k: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(ca, cb))
 
 
-def apply_thermal(name: str | None, objects: list[dict[str, Any]], t: float, duration: float) -> None:
-    """Tint thermal parts by their temperature at time ``t`` of the time-lapse: warm at the start, cold and bluish later."""
+def apply_thermal(name: str | None, objects: list[dict[str, Any]], t: float, duration: float,
+                  starts: dict[str, float] | None = None) -> None:
+    """Tint thermal parts by their temperature in the time-lapse: warm when the part is first explained, cold and bluish by the end."""
     for o in objects:
         spec = THERMAL.get(name or "", {}).get(o["id"])
         if spec:
             start, target, tau = spec
-            c = cabinet_temperature(t / max(duration, 1e-6) * TIMELAPSE_MINUTES, start, target, tau)
+            t0 = (starts or {}).get(o["id"], 0.0)
+            c = cabinet_temperature(max(0.0, t - t0) / max(duration - t0, 1e-6) * TIMELAPSE_MINUTES, start, target, tau)
             k = (start - c) / (start - target)  # 0 = still warm, 1 = fully cold
             o["color"] = _mix(_mix(o["color"], "#ffb066", 0.45), _mix(o["color"], "#8fd0ff", 0.45), k)
 

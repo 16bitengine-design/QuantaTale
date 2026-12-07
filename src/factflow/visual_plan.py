@@ -64,6 +64,8 @@ def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
 
 
 _FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(%?)(?![\w.]*\d)")
+from factflow.workshop_labels import MAX_LABEL_CHARS
+
 MAX_FIGURES = 4
 MAX_FLOWS = 8  # keeps software-WebGL render time bounded
 _TRAILING = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "across", "per", "with", "by", "from", "is", "are", "that", "it"}
@@ -85,9 +87,11 @@ def figure_overlays(script: dict[str, Any], sentences: list[dict[str, Any]]) -> 
         number = match.group(1) + match.group(2)
         if re.fullmatch(r"(?:1[5-9]|20)\d\d", match.group(1)):
             continue
-        words = re.findall(r"[A-Za-z]+", sentence["say"][match.end():])[:3]
+        words = re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*", sentence["say"][match.end():])[:3]  # keep hyphenated words whole
         while words and words[-1].lower() in _TRAILING:
             words.pop()
+        while len(words) > 1 and len(" ".join(words)) > MAX_LABEL_CHARS:
+            words.pop(0)  # too long for the chip: drop leading modifiers, keep the noun the number counts
         unit = " ".join(words)
         out[str(si)] = {"kind": "figure", "number": number, "unit": unit.upper(), "text": f"{number} {unit.upper()}".strip(), "source": source}
     return out

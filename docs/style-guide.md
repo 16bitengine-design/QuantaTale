@@ -36,4 +36,5 @@ Brisk, conversational, plain-spoken; everyday comparisons and punchy summaries; 
 ## Status in the code
 Done: vertical framing, cutaway shells, flow particles, glow, spark bursts, rings, dashed arrows, kinetic captions (2-5 words),
 motivated camera, neutral stage with soft light and shadows, calm blending (no neon). Planned: gauges, a closing UI/device frame,
-bevelled low-poly parts, and the build-up opening (see docs/any-topic.md: action first, then build up).
+bevelled low-poly parts. Opening (done): the finished machine runs for the hook, then falls back to its first part and is built up
+part by part, each flow starting when its part is explained; `check_build_pace` flags long stretches with nothing new.

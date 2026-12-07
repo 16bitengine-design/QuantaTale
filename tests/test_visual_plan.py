@@ -185,3 +185,11 @@ def test_refrigerator_cabinet_is_open_and_flows_change_colour():
     assert parts["cabinet"]["obj"]["shape"] == "shell" and "opacity" not in parts["cabinet"]["obj"]
     assert parts["food"]["obj"]["pos"][1] < parts["cabinet"]["obj"]["pos"][1]
     assert parts["hot_pipe"]["obj"]["flow"]["from"] != parts["cold_pipe"]["obj"]["flow"]["from"]
+
+
+def test_figure_chip_keeps_hyphenated_unit_words_whole():
+    from factflow.visual_plan import figure_overlays
+    script = {"claims": {"c1": {"source": "https://example.org/x"}}}
+    sentences = [{"role": "fix", "say": "Old gas refrigerators caused 22 carbon monoxide-related deaths.", "claims": ["c1"]}]
+    chip = next(iter(figure_overlays(script, sentences).values()))
+    assert chip["text"] == "22 MONOXIDE-RELATED DEATHS"  # the noun is kept; a leading modifier is dropped to fit the chip
