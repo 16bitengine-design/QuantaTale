@@ -141,13 +141,12 @@ WORLDS.organ=()=>{
  const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x2c1218,roughness:.8}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-14;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
 };WORLDS.stage=()=>{
- const bg=0x123a5e;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,40,120);
- scene.add(new THREE.HemisphereLight(0xeaf3ff,0x2a4a6e,1.25));
+ const bg=0x3a4859;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,40,120);
+ scene.add(new THREE.HemisphereLight(0xf4f7ff,0x5d6c7e,1.2));
  const key=new THREE.DirectionalLight(0xfff0dc,2.2);key.position.set(8,18,14);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
  Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:60});key.shadow.bias=-0.0006;key.shadow.radius=4;scene.add(key);
- const rim=new THREE.DirectionalLight(0x7aa8ff,1.6);rim.position.set(-14,8,-10);scene.add(rim);
- const warm=new THREE.DirectionalLight(0xff9a5c,1.2);warm.position.set(14,4,8);scene.add(warm); // warm and cool light from opposite sides gives the machine depth
- const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x24476b,roughness:.7}));
+ const rim=new THREE.DirectionalLight(0xcfdcff,0.9);rim.position.set(-14,8,-10);scene.add(rim); // soft cool rim to separate the machine from the background
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x56657a,roughness:.9}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-1.2;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
 };
 let worldBuilt=false;
@@ -191,15 +190,23 @@ const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;
  x.beginPath();x.arc(16,16,14,0,6.2832);x.fillStyle='#fff';x.fill();return new THREE.CanvasTexture(c)})();
 function dots(n,color,size,glow){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
- const m=new THREE.PointsMaterial({color:glow?0xffffff:color,size,map:dotTex,alphaTest:.4,sizeAttenuation:true,transparent:true,depthWrite:false,vertexColors:!!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending});
+ const m=new THREE.PointsMaterial({color:glow?0xffffff:color,size,map:dotTex,alphaTest:.4,sizeAttenuation:true,transparent:true,depthWrite:false,vertexColors:!!glow,blending:THREE.NormalBlending});
  const p=new THREE.Points(g,m);p.frustumCulled=false;scene.add(p);return p}
 function makeFx(f){
  if(f.kind==='particles'){const p=dots(f.count,f.color,f.size||.12,true);return{kind:f.kind,n:f.count,obj:p,hide:()=>p.visible=false}}
  if(f.kind==='flow'){const pts=f.path.map(q=>new THREE.Vector3(...q)),lens=[0];
   for(let i=1;i<pts.length;i++)lens.push(lens[i-1]+pts[i].distanceTo(pts[i-1]));
   const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:f.color,transparent:true,opacity:.3}));
-  scene.add(line);const p=dots(f.count,f.color,f.size||.26,true);
+  scene.add(line);const p=dots(f.count,f.color,f.size||.32,true);
   return{kind:f.kind,n:f.count,obj:p,line,pts,lens,c0:new THREE.Color(f.color),c1:new THREE.Color(f.color_end||f.color),hide:()=>{p.visible=false;line.visible=false}}}
+ if(f.kind==='rings'){const rs=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:f.color,transparent:true,side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=5;scene.add(m);return m});
+  return{kind:f.kind,rs,hide:()=>rs.forEach(m=>m.visible=false)}}
+ if(f.kind==='burst'){const p=dots(f.count||24,f.color,f.size||.14,true);return{kind:f.kind,n:f.count||24,obj:p,hide:()=>p.visible=false}}
+ if(f.kind==='arrow'){const pts=f.path.map(q=>new THREE.Vector3(...q)),lens=[0];for(let i=1;i<pts.length;i++)lens.push(lens[i-1]+pts[i].distanceTo(pts[i-1]));
+  const n=f.count||6,g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color:f.color,transparent:true}),dash=[];
+  for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.34,.07,.07),mat);g.add(m);dash.push(m)}
+  const head=new THREE.Mesh(new THREE.ConeGeometry(.16,.4,12),mat);g.add(head);scene.add(g);
+  return{kind:f.kind,g,dash,head,pts,lens,mat,n,hide:()=>g.visible=false}}
  const glow=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({color:f.color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
  const light=new THREE.PointLight(f.color,0,8);scene.add(glow,light);
  return{kind:f.kind,glow,light,hide:()=>{glow.visible=false;light.intensity=0}}}
@@ -215,6 +222,16 @@ function drawFx(list,t){
     const q=(u-e.lens[j-1])/Math.max(1e-6,e.lens[j]-e.lens[j-1]);const A=e.pts[j-1],B=e.pts[j];a.setXYZ(i,A.x+(B.x-A.x)*q,A.y+(B.y-A.y)*q,A.z+(B.z-A.z)*q);
     const c=e.c0.clone().lerp(e.c1,u/total);ca.setXYZ(i,c.r,c.g,c.b)}  // the dots change colour along the path, e.g. hot red to cold blue
    a.needsUpdate=true;ca.needsUpdate=true;e.obj.material.opacity=k;e.obj.visible=true;e.line.material.opacity=.35*k;e.line.visible=true}
+  else if(f.kind==='rings'){e.rs.forEach((m,i)=>{const ph=(((t*sp*.5+i/3)%1)+1)%1;m.position.set(...f.pos);m.quaternion.copy(cam.quaternion);
+    m.scale.setScalar(f.radius*(.15+.85*ph));m.material.opacity=.7*k*(1-ph);m.visible=true})}
+  else if(f.kind==='burst'){const a=e.obj.geometry.attributes.position,ca=e.obj.geometry.attributes.color,c=new THREE.Color(f.color),ph=((t*sp*.9)%1+1)%1,ease=1-(1-ph)*(1-ph);
+   for(let i=0;i<e.n;i++){const th=hash(i,1)*6.283,ph2=Math.acos(2*hash(i,2)-1),r=f.radius*ease*(.5+.5*hash(i,3));
+    a.setXYZ(i,f.pos[0]+r*Math.sin(ph2)*Math.cos(th),f.pos[1]+r*Math.sin(ph2)*Math.sin(th),f.pos[2]+r*Math.cos(ph2));ca.setXYZ(i,c.r,c.g,c.b)}
+   a.needsUpdate=true;ca.needsUpdate=true;e.obj.material.opacity=k*(1-ph);e.obj.visible=true}
+  else if(f.kind==='arrow'){const total=e.lens[e.lens.length-1],at=u=>{let j=1;while(j<e.lens.length-1&&e.lens[j]<u)j++;const q=(u-e.lens[j-1])/Math.max(1e-6,e.lens[j]-e.lens[j-1]),A=e.pts[j-1],B=e.pts[j];
+     return{p:A.clone().lerp(B,q),d:B.clone().sub(A).normalize()}};
+   e.dash.forEach((m,i)=>{const u=(((i/e.n+t*sp*.12)%1)+1)%1*total*.92,{p,d}=at(u);m.position.copy(p);m.rotation.set(0,0,Math.atan2(d.y,d.x))});
+   const {p,d}=at(total*.999);e.head.position.copy(p);e.head.rotation.set(0,0,Math.atan2(d.y,d.x)-Math.PI/2);e.mat.opacity=.9*k;e.g.visible=true}
   else{const pulse=f.pulse?1+.12*Math.sin(t*f.pulse*6.283):1;e.glow.position.set(...f.pos);e.glow.scale.setScalar(f.radius*pulse*(.4+.6*k));
    e.glow.material.opacity=.55*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=6*k*pulse}}
  for(const [id,e] of fxLive)if(!on.has(id))e.hide()}

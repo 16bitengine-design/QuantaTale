@@ -108,3 +108,26 @@ def test_flow_colour_end_and_size_are_validated():
     assert check_effects({"effects": {"f": {**base, "color_end": "#0000ff", "size": 0.3}}}) == []
     bad = check_effects({"effects": {"f": {**base, "color_end": "blue", "size": -1}}})
     assert any("color_end" in p for p in bad) and any("size" in p for p in bad)
+
+
+def test_new_symbols_validate_and_render():
+    base = {"color": "#ffb347"}
+    ok = {"effects": {"r": {"kind": "rings", "pos": [0, 1, 0], "radius": 1.0, **base},
+                      "b": {"kind": "burst", "pos": [0, 1, 0], "radius": 0.8, "count": 20, **base},
+                      "a": {"kind": "arrow", "path": [[0, 0, 0], [2, 0, 0]], "count": 4, **base}}}
+    assert check_effects(ok) == []
+    bad = check_effects({"effects": {"r": {"kind": "rings", "radius": 1.0, **base}, "a": {"kind": "arrow", "path": [[0, 0, 0]], **base}}})
+    assert len(bad) == 2
+    pytest.importorskip("playwright")
+    try:
+        backdrop = WebGLBackdrop(270, 480, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        s = scene_state(spec(), 4.2, DURATION)
+        plain = backdrop.state_frame({**s, "effects": []})
+        shown = backdrop.state_frame({**s, "effects": [{"id": k, **v, "intensity": 1.0, "pos": v.get("pos", [0, 1, 0])}
+                                                       for k, v in ok["effects"].items()]})
+        assert plain.tobytes() != shown.tobytes()  # the rings, sparks and arrow actually draw something
+    finally:
+        backdrop.__exit__(None, None, None)

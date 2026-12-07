@@ -171,6 +171,8 @@ MODELS: dict[str, dict[str, Any]] = {
         "ambient": {  # what the heat actually does: warm air rises off the hot coil; cold air sinks in the cabinet
             "heat_rising": {"kind": "particles", "region": {"center": [-5.6, 7.5, 0], "size": [1.6, 6.5, 1.6]}, "count": 36,
                             "color": "#ff9a5c", "speed": 1.4, "dir": 1, "size": 0.16, "always": True},
+            "compressor_hum": {"kind": "rings", "pos": [-2.0, 1.4, 0.95], "radius": 1.5, "color": "#d6dde6", "speed": 1.0, "always": True},
+            "heat_out": {"kind": "arrow", "path": [[-4.9, 6.6, 0.5], [-5.9, 6.6, 0.5]], "count": 3, "color": "#ff9a5c", "speed": 1.2, "always": True},
             "cold_air_sinking": {"kind": "particles", "region": {"center": [0, 9.5, 0], "size": [5.0, 8.0, 4.2]}, "count": 44,
                                  "color": "#9fe0ff", "speed": 0.7, "dir": -1, "size": 0.14, "always": True},
         },
