@@ -1340,5 +1340,15 @@
       }
     },
     "scheduled_at": "2026-12-07T07:56:06.628567+00:00"
+  },
+  "qt-tectonic-plates-20261208-0002": {
+    "status": "reserved",
+    "spec": "production/specs/tectonic-plates.json",
+    "due_at": "2026-12-08T00:02:01+03:00",
+    "reserved_at": "2026-12-07T20:42:01+00:00",
+    "workflow_run_id": "47914382801",
+    "slot_local": "2026-12-08 00:02",
+    "publish_timezone": "Africa/Kampala",
+    "recovers_slot": "2026-12-07 18:00"
   }
 }
