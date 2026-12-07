@@ -1342,7 +1342,7 @@
     "scheduled_at": "2026-12-07T07:56:06.628567+00:00"
   },
   "qt-tectonic-plates-20261208-0002": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/tectonic-plates.json",
     "due_at": "2026-12-08T00:02:01+03:00",
     "reserved_at": "2026-12-07T20:42:01+00:00",
@@ -1367,6 +1367,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-07T20:43:29.876659+00:00"
   }
 }
