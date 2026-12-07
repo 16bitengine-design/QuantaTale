@@ -149,7 +149,11 @@
         "say": "But a fridge does not really make things cold.",
         "claims": [
           "c1"
-        ]
+        ],
+        "show": {
+          "id": "food",
+          "action": "add"
+        }
       },
       "fix": {
         "say": "So it pushes heat from the cool inside out into the warmer kitchen.",
@@ -327,7 +331,7 @@
       "fix": {
         "say": "So a freezer on the bottom takes advantage of this to conserve energy.",
         "show": {
-          "id": "food",
+          "id": "freezer_shelf",
           "action": "add"
         },
         "claims": [

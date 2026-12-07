@@ -188,8 +188,8 @@
       ],
       "camera": "hold",
       "object": {
-        "id": "cabinet",
-        "action": "hold"
+        "id": "food",
+        "action": "add"
       }
     },
     {
@@ -198,7 +198,7 @@
       "sentence": 1,
       "camera": "hold",
       "object": {
-        "id": "cabinet",
+        "id": "food",
         "action": "hold"
       }
     },
@@ -904,7 +904,7 @@
       ],
       "camera": "push_in",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "add"
       }
     },
@@ -914,7 +914,7 @@
       "sentence": 31,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -924,7 +924,7 @@
       "sentence": 31,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -944,7 +944,7 @@
         "source": "https://www.cpsc.gov/Recalls/1998/cpsc-warns-that-old-servel-gas-refrigerators-still-in-use-can-be-deadly"
       },
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -954,7 +954,7 @@
       "sentence": 32,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -964,7 +964,7 @@
       "sentence": 33,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -974,7 +974,7 @@
       "sentence": 33,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -987,7 +987,7 @@
       ],
       "camera": "pull_back",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -997,7 +997,7 @@
       "sentence": 34,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1007,7 +1007,7 @@
       "sentence": 34,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1017,7 +1017,7 @@
       "sentence": 34,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1027,7 +1027,7 @@
       "sentence": 35,
       "camera": "pull_back",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1037,7 +1037,7 @@
       "sentence": 35,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1047,7 +1047,7 @@
       "sentence": 36,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1057,7 +1057,7 @@
       "sentence": 36,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1067,7 +1067,7 @@
       "sentence": 36,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1077,7 +1077,7 @@
       "sentence": 36,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1087,7 +1087,7 @@
       "sentence": 36,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1097,7 +1097,7 @@
       "sentence": 37,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1107,7 +1107,7 @@
       "sentence": 37,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     },
@@ -1117,7 +1117,7 @@
       "sentence": 37,
       "camera": "hold",
       "object": {
-        "id": "food",
+        "id": "freezer_shelf",
         "action": "hold"
       }
     }
