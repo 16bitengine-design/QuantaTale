@@ -112,6 +112,8 @@ def beat_timeline(beats: list[dict[str, Any]], duration: float,
 
 
 CAPTION_RESERVE = 0.26  # top fraction of the frame kept clear for captions
+HOOK_SECONDS = 4.0     # the finished machine runs for at least this long at the start, before the build-up
+COLLAPSE_SECONDS = 0.8 # then it falls back to its first part over this long
 REVEAL_SECONDS = 2.4   # the opening pull-back from the action to the whole machine
 REVEAL_PUSH = 0.55
 RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
@@ -216,21 +218,27 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
 
     objects = []
     whole = isinstance(spec.get("framing"), dict) and spec["framing"].get("whole") is True
-    if whole:
-        # Whole-machine view: the machine is complete and running from the first frame (never an empty box, never parts
-        # popping in). A beat's "add" just means "now explaining this part": the camera and label do that, so it changes nothing here.
-        events = {oid: [(-1e6, -1e6 + 1, {"action": "add"})] + [(a, b, {**ev, "action": "change" if ev["action"] == "add" else ev["action"]})
-                                                               for a, b, ev in evs] for oid, evs in events.items()}
+    # Whole-machine view, opening: for the hook (the first seconds) the finished machine is already running, then it falls back to
+    # its first part and is built up part by part as each is explained ("start with action, work backwards"). Parts the story
+    # never names are simply part of the machine and stay. ``run`` is 1 during the hook and eases to 0 as the build-up begins.
+    hook_end = max(HOOK_SECONDS, times[1][0]) if len(times) > 1 else HOOK_SECONDS
+    run = (1.0 - _ease((t - hook_end) / COLLAPSE_SECONDS)) if whole else 0.0
     for oid, defn in spec["objects"].items():
-        evs = events.get(oid, [(-1e6, -1e6 + 1, {"action": "add"})] if whole else [])
-        st = _object_at(defn, evs, t)
+        st = _object_at(defn, events.get(oid, []), t)
+        if whole:
+            full = _object_at(defn, [(-1e6, -1e6 + 1, {"action": "add"})], 1e6)
+            if st is None and oid not in events:
+                st = full  # never narrated: part of the machine from the start
+            if run > 0.001:
+                st = {**full, "scale": 0.0, "opacity": 0.0} if st is None else st
+                st = {**st, "scale": _lerp(st["scale"], full["scale"], run), "opacity": _lerp(st["opacity"], full["opacity"], run)}
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
                             "cutaway": bool(defn.get("cutaway", False)),
                             **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **st})
     if whole:
         from .physics import apply_thermal
-        apply_thermal(spec.get("physics"), objects, t, duration)
+        apply_thermal(spec.get("physics"), objects, t, duration, {oid: evs[0][0] for oid, evs in events.items()})
 
     # Camera: one continuous path. It eases from the previous shot to this beat's shot while keeping its target
     # on the focused object, so cuts are never needed.
@@ -262,11 +270,14 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         half_tan = math.tan(math.radians(38) / 2)
         usable = 1.0 - CAPTION_RESERVE - 0.07  # captions take the top of the frame; the machine lives below them
         dist = max((hi[1] - lo[1]) / 2 / half_tan / usable, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.08 + (hi[2] - lo[2]) / 2
-        # Flows (the process itself) and ambient motion (heat rising, air sinking) run all the time; glows and bursts follow their beats.
+        # Ambient motion (heat rising, air sinking) runs all the time; flows, glows and bursts follow their beats, except that
+        # during the hook everything runs. A part's flow therefore starts when the part is built.
         timed = {e["id"]: e for e in effect_states(spec, times, t)}
-        effects = [{"id": eid, **defn, "intensity": 1.0} if (defn.get("kind") == "flow" or defn.get("always")) else timed.get(eid)
-                   for eid, defn in (spec.get("effects") or {}).items()]
-        effects = [e for e in effects if e]
+        effects = []
+        for eid, defn in (spec.get("effects") or {}).items():
+            level = 1.0 if defn.get("always") else max(timed[eid]["intensity"] if eid in timed else 0.0, run)
+            if level > 0.001:
+                effects.append({"id": eid, **defn, "intensity": level})
         # The picture never holds still: a slow drift around the machine, and every RHYTHM_SECONDS a push-in on the part being
         # explained that eases back out, so the frame visibly changes at least every couple of seconds.
         swing = 0.5 - 0.5 * math.cos(2 * math.pi * t / RHYTHM_SECONDS)
@@ -334,6 +345,17 @@ def check_motion(spec: dict[str, Any], duration: float, max_still: float = 2.0, 
             problems.append(f"the picture is unchanged for more than {max_still:g} s starting at {still_since:.1f} s.")
             still_since = t
         last, t = sig, t + step
+    return problems
+
+
+def check_build_pace(spec: dict[str, Any], duration: float, max_gap: float = 20.0) -> list[str]:
+    """Quality gate: the build-up must add or change a part regularly; a long stretch with nothing new is dull."""
+    times = beat_timeline(spec["beats"], duration)
+    moments = [s for (s, _), b in zip(times, spec["beats"]) if b["object"]["action"] in ("add", "change")]
+    problems = []
+    for a, b in zip(moments, moments[1:]):  # the closing stretch (payoff, callback, call to action) is not a build-up
+        if b - a > max_gap:
+            problems.append(f"nothing is added or changed for {b - a:.0f} s starting at {a:.0f} s; show a new part at least every {max_gap:g} s.")
     return problems
 
 
