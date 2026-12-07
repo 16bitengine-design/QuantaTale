@@ -112,6 +112,28 @@ def cabinet_temperature(minutes: float, start_c: float = 25.0, target_c: float =
     return target_c + (start_c - target_c) * math.exp(-minutes / time_constant_min)
 
 
+# What a model's parts do over time (one entry per physics name): food that cools by Newton's law. The video runs the
+# cooling as a time-lapse so that "hours later" can be seen in a minute: TIMELAPSE_MINUTES of real time over the whole video.
+THERMAL = {"refrigeration_cycle": {"food": (25.0, 4.0, 90.0), "milk": (25.0, 4.0, 90.0), "jar": (25.0, 4.0, 90.0)}}
+TIMELAPSE_MINUTES = 180.0
+
+
+def _mix(a: str, b: str, k: float) -> str:
+    ca, cb = (int(a[i:i + 2], 16) for i in (1, 3, 5)), (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(ca, cb))
+
+
+def apply_thermal(name: str | None, objects: list[dict[str, Any]], t: float, duration: float) -> None:
+    """Tint thermal parts by their temperature at time ``t`` of the time-lapse: warm at the start, cold and bluish later."""
+    for o in objects:
+        spec = THERMAL.get(name or "", {}).get(o["id"])
+        if spec:
+            start, target, tau = spec
+            c = cabinet_temperature(t / max(duration, 1e-6) * TIMELAPSE_MINUTES, start, target, tau)
+            k = (start - c) / (start - target)  # 0 = still warm, 1 = fully cold
+            o["color"] = _mix(_mix(o["color"], "#ffb066", 0.45), _mix(o["color"], "#8fd0ff", 0.45), k)
+
+
 PHYSICS = {"refrigeration_cycle": refrigeration_cycle}
 
 
