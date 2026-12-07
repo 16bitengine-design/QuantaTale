@@ -47,24 +47,47 @@ def test_physics_sets_part_flow_from_temperatures():
     apply_physics("no such physics", objs)  # unknown name: nothing changes
 
 
-def test_whole_view_frames_every_part_and_ghosts_unshown_ones():
+def _fridge_spec():
     import json
-    from factflow.workshop import scene_state
     from factflow.visual_plan import plan_visuals
     d = "production/previews/refrigerator-heat-mover-how-a-fridge-pumps-heat-out/"
     spec, problems = plan_visuals(json.load(open(d + "script.json")))
-    assert problems == [] and spec["framing"] == {"whole": True}
-    first = scene_state(spec, 0.5, 160.0)  # the hook: the finished machine is already running, nothing empty or faint
-    assert {o["id"] for o in first["objects"]} == set(spec["objects"]) and min(o["opacity"] for o in first["objects"]) == 1.0
-    assert {e["id"] for e in first["effects"]} == set(spec["effects"]) and min(e["intensity"] for e in first["effects"]) > 0.99
-    early = scene_state(spec, 12.0, 160.0)  # then it rewinds and is explained part by part
-    opacity = {o["id"]: o["opacity"] for o in early["objects"]}
-    assert set(opacity) == set(spec["objects"])  # still the whole machine on screen
-    assert opacity["liquid_pipe"] == 1.0  # never narrated: part of the machine, solid
-    assert min(opacity.values()) < 0.2  # parts still waiting for their sentence are faint outlines
-    cams = [scene_state(spec, t / 10, 160.0)["camera"]["pos"] for t in range(200, 300, 5)]  # 10 s, every half second
-    assert all(a != b for a, b in zip(cams, cams[1:]))  # the camera is never still
-    assert all(max(abs(x - y) for x, y in zip(cams[i], cams[i + 4])) > 0.05 for i in range(len(cams) - 4))  # and moves visibly every 2 s
-    late = scene_state(spec, 150.0, 160.0)
-    assert min(o["opacity"] for o in late["objects"]) == 1.0
-    assert len(late["effects"]) >= 5  # every pipe and coil running
+    assert problems == []
+    return spec
+
+
+def test_whole_view_is_complete_and_running_from_the_first_frame_to_the_last():
+    from factflow.workshop import scene_state
+    spec = _fridge_spec()
+    for t in (0.0, 0.5, 12.0, 80.0, 159.0):
+        st = scene_state(spec, t, 160.0)
+        assert {o["id"] for o in st["objects"]} == set(spec["objects"])  # never an empty box, never parts popping in
+        assert min(o["opacity"] for o in st["objects"]) == 1.0 and min(o["scale"] for o in st["objects"]) == 1.0
+        assert {e["id"] for e in st["effects"]} == set(spec["effects"])  # every pipe flowing all the time
+
+
+def test_machine_is_framed_below_the_caption_area():
+    from factflow.workshop import CAPTION_RESERVE, scene_state
+    spec = _fridge_spec()
+    cam = scene_state(spec, 0.0, 160.0)["camera"]
+    assert cam["look"][1] > 8.5 and CAPTION_RESERVE >= 0.2  # aim raised above the machine's middle: the machine sits low
+
+
+def test_no_picture_is_held_for_more_than_two_seconds():
+    from factflow.workshop import check_motion
+    assert check_motion(_fridge_spec(), 160.0) == []
+
+
+def test_motion_gate_catches_a_frozen_picture():
+    from factflow.workshop import check_motion
+    spec = _fridge_spec()
+    spec["framing"] = {"frame_all": 0.3, "distance_scale": 1.0}  # the old close-up camera holds still between beats
+    spec["beats"] = spec["beats"][:1]  # one long beat: nothing changes after the first seconds
+    assert check_motion(spec, 160.0)
+
+
+def test_food_warms_up_then_cools_in_the_time_lapse():
+    from factflow.workshop import scene_state
+    spec = _fridge_spec()
+    food = lambda t: next(o["color"] for o in scene_state(spec, t, 160.0)["objects"] if o["id"] == "food")
+    assert food(0.0) != food(80.0) != food(159.0)  # the colour keeps changing as the food cools

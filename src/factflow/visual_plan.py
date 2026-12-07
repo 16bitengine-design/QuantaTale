@@ -211,7 +211,7 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             first = spec["beats"][0]
             ev = first.get("effect")
             first["effect"] = [*(ev if isinstance(ev, list) else [ev] if ev else []), {"id": f"flow_{pid}", "action": "start"}]
-    spec.update(world=world, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
+    spec.update(world=world, physics=MODELS[visuals["model"]].get("physics") if visuals.get("model") in MODELS else None, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
                 voice=script.get("voice", "af_heart"), publishing_enabled=False, editorial_approved=False,
                 editorial_status="preview_sample_for_quality_review")
     if effects:

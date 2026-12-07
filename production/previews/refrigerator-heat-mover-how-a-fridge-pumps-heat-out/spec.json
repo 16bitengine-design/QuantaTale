@@ -1123,6 +1123,7 @@
     }
   ],
   "world": "stage",
+  "physics": "refrigeration_cycle",
   "objects": {
     "cabinet": {
       "shape": "shell",

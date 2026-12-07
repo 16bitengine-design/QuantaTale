@@ -111,12 +111,11 @@ def beat_timeline(beats: list[dict[str, Any]], duration: float,
     return list(zip(starts, ends))
 
 
+CAPTION_RESERVE = 0.26  # top fraction of the frame kept clear for captions
 RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
-PUSH_IN = 0.30         # how much closer the push-in gets (fraction of the wide distance)
+PUSH_IN = 0.20         # how much closer the push-in gets (fraction of the wide distance)
 DRIFT_SECONDS = 14.0   # slow side-to-side drift around the machine
 DRIFT_DEGREES = 9.0
-OPENING_MIN_SECONDS = 5.0   # whole-machine videos open with everything running for at least this long
-OPENING_FADE_SECONDS = 0.8  # then the machine rewinds to outlines over this long
 
 
 def _ease(x: float) -> float:
@@ -215,16 +214,21 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
 
     objects = []
     whole = isinstance(spec.get("framing"), dict) and spec["framing"].get("whole") is True
+    if whole:
+        # Whole-machine view: the machine is complete and running from the first frame (never an empty box, never parts
+        # popping in). A beat's "add" just means "now explaining this part": the camera and label do that, so it changes nothing here.
+        events = {oid: [(-1e6, -1e6 + 1, {"action": "add"})] + [(a, b, {**ev, "action": "change" if ev["action"] == "add" else ev["action"]})
+                                                               for a, b, ev in evs] for oid, evs in events.items()}
     for oid, defn in spec["objects"].items():
-        st = _object_at(defn, events.get(oid, []), t)
-        if st is None and whole:
-            # Whole-machine view: a part the story never adds is simply part of the machine (solid from the start); a part
-            # still waiting for its sentence shows as a faint outline, so the whole process is on screen from the first second.
-            st = _object_at({**defn, "opacity": 1.0 if oid not in events else 0.14}, [(0.0, 0.0, {"action": "add"})], 1e6)
+        evs = events.get(oid, [(-1e6, -1e6 + 1, {"action": "add"})] if whole else [])
+        st = _object_at(defn, evs, t)
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
                             "cutaway": bool(defn.get("cutaway", False)),
                             **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **st})
+    if whole:
+        from .physics import apply_thermal
+        apply_thermal(spec.get("physics"), objects, t, duration)
 
     # Camera: one continuous path. It eases from the previous shot to this beat's shot while keeping its target
     # on the focused object, so cuts are never needed.
@@ -254,43 +258,22 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         lo, hi = _extent(spec["objects"])
         focus = [(a + b) / 2 for a, b in zip(lo, hi)]
         half_tan = math.tan(math.radians(38) / 2)
-        dist = max((hi[1] - lo[1]) / 2 / half_tan, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.12 + (hi[2] - lo[2]) / 2
-        effects = effect_states(spec, times, t)
-        # Open with the action: for the hook the finished machine is already running; then it rewinds to outlines and is
-        # explained part by part ("start with action, work backwards"), so the first frame is never an empty box.
-        hook_end = max(OPENING_MIN_SECONDS, times[1][0]) if len(times) > 1 else OPENING_MIN_SECONDS
-        run = 1.0 - _ease((t - hook_end) / OPENING_FADE_SECONDS)
-        if run > 0.001:
-            by_id = {o["id"]: o for o in objects}
-            for oid, defn in spec["objects"].items():
-                full = _object_at({**defn, "opacity": float(defn.get("opacity", 1.0))}, [(0.0, 0.0, {"action": "add"})], 1e6)
-                cur = by_id.get(oid)
-                if cur is None:
-                    objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
-                                    "cutaway": bool(defn.get("cutaway", False)),
-                                    **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **full})
-                    cur = objects[-1]
-                cur["opacity"] = _lerp(cur["opacity"], full["opacity"], run)
-                cur["scale"] = _lerp(cur["scale"], 1.0, run)
-            live = {e["id"]: e for e in effects}
-            for eid, defn in (spec.get("effects") or {}).items():
-                if eid in live:
-                    live[eid]["intensity"] = max(live[eid]["intensity"], run)
-                else:
-                    effects.append({"id": eid, **defn, "intensity": run})
+        usable = 1.0 - CAPTION_RESERVE - 0.07  # captions take the top of the frame; the machine lives below them
+        dist = max((hi[1] - lo[1]) / 2 / half_tan / usable, (hi[0] - lo[0]) / 2 / (half_tan * 9 / 16)) * 1.08 + (hi[2] - lo[2]) / 2
+        effects = [{"id": eid, **defn, "intensity": 1.0} for eid, defn in (spec.get("effects") or {}).items()]  # all running, always
         # The picture never holds still: a slow drift around the machine, and every RHYTHM_SECONDS a push-in on the part being
-        # explained that eases back out, so the frame visibly changes at least every couple of seconds. During the opening
-        # action the push is gentler, so the whole running machine stays readable.
+        # explained that eases back out, so the frame visibly changes at least every couple of seconds.
         swing = 0.5 - 0.5 * math.cos(2 * math.pi * t / RHYTHM_SECONDS)
-        swing *= 0.55 if run > 0.5 else 1.0
         target = focus_by_beat[active]
-        look = [_lerp(focus[i], target[i], 0.75 * swing) for i in range(3)]
+        look = [_lerp(focus[i], target[i], 0.45 * swing) for i in range(3)]
         d = dist * (1.0 - PUSH_IN * swing)
+        lift = CAPTION_RESERVE / 2 * 2 * dist * half_tan  # raise the aim so the machine sits below the caption area
         az = math.radians(DRIFT_DEGREES * math.sin(2 * math.pi * t / DRIFT_SECONDS))
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
                 "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
                 "caption": caption_state(spec, times, t),
-                "camera": {"pos": [look[0] + d * math.sin(az), look[1], look[2] + d * math.cos(az)], "look": look, "fov": 38}}
+                "camera": {"pos": [look[0] + d * math.sin(az), look[1] + lift, look[2] + d * math.cos(az)],
+                           "look": [look[0], look[1] + lift, look[2]], "fov": 38}}
     weights = [min(1.0, o["scale"]) for o in objects]
     total_w = sum(weights)
     if total_w > 0:
@@ -318,6 +301,30 @@ def _extent(objects: dict[str, Any]) -> tuple[list[float], list[float]]:
             h = [v / 2 for v in o["size"]]
             pts += [[o["pos"][i] + d * h[i] for i in range(3)] for d in (-1, 1)]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+
+
+def check_motion(spec: dict[str, Any], duration: float, max_still: float = 2.0, step: float = 0.5) -> list[str]:
+    """Quality gate: no stretch longer than ``max_still`` seconds where the picture does not visibly change.
+
+    Compares the camera pose, every object's pose and colour, and which effects run, every ``step`` seconds.
+    """
+    def signature(t: float) -> list[float]:
+        st = scene_state(spec, t, duration)
+        sig = [*st["camera"]["pos"], *st["camera"]["look"]]
+        for o in st["objects"]:
+            sig += [*o["pos"], *o["size"], o["opacity"], o["scale"], int(o["color"].lstrip("#"), 16) / 1e6]
+        return sig + [e["intensity"] for e in st["effects"]]
+
+    problems, last, still_since, t = [], None, 0.0, 0.0
+    while t <= duration:
+        sig = signature(t)
+        if last is not None and max(abs(a - b) for a, b in zip(sig, last)) > 0.02:
+            still_since = t
+        elif t - still_since > max_still + 1e-9:
+            problems.append(f"the picture is unchanged for more than {max_still:g} s starting at {still_since:.1f} s.")
+            still_since = t
+        last, t = sig, t + step
+    return problems
 
 
 def beat_spans(spec: dict[str, Any], sentence_spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
