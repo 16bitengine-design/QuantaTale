@@ -62,7 +62,9 @@ def test_whole_view_frames_every_part_and_ghosts_unshown_ones():
     assert set(opacity) == set(spec["objects"])  # still the whole machine on screen
     assert opacity["liquid_pipe"] == 1.0  # never narrated: part of the machine, solid
     assert min(opacity.values()) < 0.2  # parts still waiting for their sentence are faint outlines
-    assert early["camera"]["pos"][0] == early["camera"]["look"][0]  # straight-on front view
+    cams = [scene_state(spec, t / 10, 160.0)["camera"]["pos"] for t in range(200, 300, 5)]  # 10 s, every half second
+    assert all(a != b for a, b in zip(cams, cams[1:]))  # the camera is never still
+    assert all(max(abs(x - y) for x, y in zip(cams[i], cams[i + 4])) > 0.05 for i in range(len(cams) - 4))  # and moves visibly every 2 s
     late = scene_state(spec, 150.0, 160.0)
     assert min(o["opacity"] for o in late["objects"]) == 1.0
     assert len(late["effects"]) >= 5  # every pipe and coil running
