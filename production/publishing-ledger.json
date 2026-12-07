@@ -1306,7 +1306,7 @@
     "scheduled_at": "2026-12-06T16:19:20.027900+00:00"
   },
   "qt-solar-flare-reaches-20261207-1200": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/solar-flare-reaches.json",
     "due_at": "2026-12-07T12:00:00+03:00",
     "reserved_at": "2026-12-07T07:54:03+00:00",
@@ -1330,6 +1330,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-07T07:56:06.628567+00:00"
   }
 }
