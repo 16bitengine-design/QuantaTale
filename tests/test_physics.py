@@ -91,3 +91,28 @@ def test_food_warms_up_then_cools_in_the_time_lapse():
     spec = _fridge_spec()
     food = lambda t: next(o["color"] for o in scene_state(spec, t, 160.0)["objects"] if o["id"] == "food")
     assert food(0.0) != food(80.0) != food(159.0)  # the colour keeps changing as the food cools
+
+
+def _spec_for_model(name):
+    from factflow.ladder_writer import assemble
+    from factflow.visual_plan import plan_visuals
+    from ladder_fixture import SOURCES, full_draft
+    draft = full_draft()
+    draft["visuals"] = {"model": name}
+    ids = list(MODELS[name]["parts"])
+    for i, rung in enumerate(draft["rungs"]):
+        rung["fix"]["show"]["id"] = ids[i % len(ids)]
+    spec, problems = plan_visuals(assemble(draft, SOURCES))
+    assert problems == [], (name, problems)
+    return spec
+
+
+@pytest.mark.parametrize("name", sorted(MODELS))
+def test_every_model_gets_the_whole_view_and_never_holds_a_picture(name):
+    from factflow.workshop import check_motion, check_workshop_spec, scene_state
+    spec = _spec_for_model(name)
+    assert check_workshop_spec(spec) == [] and spec["framing"] == {"whole": True}
+    assert check_motion(spec, 150.0) == []
+    first = scene_state(spec, 0.2, 150.0)  # action from the first frame: every part present, every pipe flowing
+    assert {o["id"] for o in first["objects"]} == set(spec["objects"])
+    assert {e["id"] for e in first["effects"] if e["kind"] == "flow"} == {k for k, v in spec.get("effects", {}).items() if v["kind"] == "flow"}
