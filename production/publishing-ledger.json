@@ -1377,5 +1377,14 @@
       }
     },
     "scheduled_at": "2026-12-07T20:43:29.876659+00:00"
+  },
+  "qt-stars-twinkle-20261208-1200": {
+    "status": "reserved",
+    "spec": "production/specs/stars-twinkle.json",
+    "due_at": "2026-12-08T12:00:00+03:00",
+    "reserved_at": "2026-12-08T07:37:51+00:00",
+    "workflow_run_id": "48012270117",
+    "slot_local": "2026-12-08 12:00",
+    "publish_timezone": "Africa/Kampala"
   }
 }
