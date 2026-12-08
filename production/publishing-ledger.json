@@ -1415,7 +1415,7 @@
     "scheduled_at": "2026-12-08T07:39:34.586028+00:00"
   },
   "qt-sunset-red-20261208-2247": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/sunset-red.json",
     "due_at": "2026-12-08T22:47:48+03:00",
     "reserved_at": "2026-12-08T19:27:48+00:00",
@@ -1440,6 +1440,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-08T19:29:52.948221+00:00"
   }
 }
