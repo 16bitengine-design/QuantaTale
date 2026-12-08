@@ -1413,5 +1413,15 @@
       }
     },
     "scheduled_at": "2026-12-08T07:39:34.586028+00:00"
+  },
+  "qt-sunset-red-20261208-2247": {
+    "status": "reserved",
+    "spec": "production/specs/sunset-red.json",
+    "due_at": "2026-12-08T22:47:48+03:00",
+    "reserved_at": "2026-12-08T19:27:48+00:00",
+    "workflow_run_id": "48142296670",
+    "slot_local": "2026-12-08 22:47",
+    "publish_timezone": "Africa/Kampala",
+    "recovers_slot": "2026-12-08 18:00"
   }
 }
