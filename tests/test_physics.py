@@ -129,3 +129,27 @@ def test_build_pace_gate_flags_a_long_stretch_with_nothing_new():
     spec = _fridge_spec()
     assert any("nothing is added" in p for p in check_build_pace(spec, 160.0, max_gap=5.0))
     assert check_build_pace(spec, 160.0, max_gap=100.0) == []
+
+
+def test_narration_cues_start_the_matching_action_at_the_right_sentence():
+    from factflow.workshop import beat_timeline, check_workshop_spec, scene_state
+    from factflow.workshop_effects import _beat_events
+    spec = _fridge_spec()
+    assert check_workshop_spec(spec) == [] and spec["backdrop"]["left"] != spec["backdrop"]["right"]
+    timeline = beat_timeline(spec["beats"], 160.0)
+    starts = {}
+    for (start, _), beat in zip(timeline, spec["beats"]):
+        for ev in _beat_events(beat):
+            if ev["action"] == "start":
+                starts.setdefault(ev["id"], (start, beat["sentence"]))
+    for cue in ("cue_squeeze", "cue_valve", "cue_boil", "cue_absorb", "cue_push_out"):
+        assert cue in starts, cue
+    t, _ = starts["cue_squeeze"]  # "a compressor squeezes the gas": the squeeze is on screen then, and gone a few sentences later
+    assert "cue_squeeze" in {e["id"] for e in scene_state(spec, t + 1.0, 160.0)["effects"]}
+    assert "cue_squeeze" not in {e["id"] for e in scene_state(spec, t + 30.0, 160.0)["effects"]}
+
+
+def test_the_part_being_talked_about_is_marked_with_a_glow():
+    from factflow.workshop import scene_state
+    glow = [e for e in scene_state(_fridge_spec(), 30.0, 160.0)["effects"] if e["id"] == "focus"]
+    assert glow and glow[0]["kind"] == "glow" and glow[0]["radius"] <= 3.0

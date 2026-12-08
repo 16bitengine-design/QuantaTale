@@ -56,3 +56,13 @@ These were settled while building the refrigerator and now apply to every model,
 6. **Think like a marketer.** A scroll-stopping first sentence built from a true, surprising everyday action, short concrete
    sentences, a small surprise in each fix, a payoff that twists the hook and an open closing question. Curiosity comes from
    true facts, never exaggeration.
+
+## Words and pictures match (cues, highlight, backdrop)
+
+- **Cues.** A model may list `cues`: `{id, match, effect}`. While a sentence matching the regex is spoken, the effect runs
+  (heat leaking in, gas squeezed, a burst at the valve, bubbles forming, heat moving into the coil, the loop repeating).
+  What the narration says happens is what the picture shows. Models without cues still get the highlight below.
+- **Highlight.** A soft glow marks the part currently being explained.
+- **Backdrop.** A model may give a `backdrop` (`top`, `bottom`, and `left`/`right` glow colours) so the background means
+  something (the fridge: warm light behind the hot side, cool behind the cold side) instead of a flat grey.
+- **Parts that work.** A part may carry `anim` (for example the compressor squeezing) so it visibly works while it runs.

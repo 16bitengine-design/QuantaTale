@@ -115,7 +115,7 @@ CAPTION_RESERVE = 0.26  # top fraction of the frame kept clear for captions
 HOOK_SECONDS = 4.0     # the finished machine runs for at least this long at the start, before the build-up
 COLLAPSE_SECONDS = 0.8 # then it falls back to its first part over this long
 REVEAL_SECONDS = 2.4   # the opening pull-back from the action to the whole machine
-REVEAL_PUSH = 0.55
+REVEAL_PUSH = 0.38
 RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
 PUSH_IN = 0.20         # how much closer the push-in gets (fraction of the wide distance)
 DRIFT_SECONDS = 14.0   # slow side-to-side drift around the machine
@@ -235,7 +235,7 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
                             "cutaway": bool(defn.get("cutaway", False)),
-                            **{k: defn[k] for k in ("path", "radius", "turns") if k in defn}, **st})
+                            **{k: defn[k] for k in ("path", "radius", "turns", "anim") if k in defn}, **st})
     if whole:
         from .physics import apply_thermal
         apply_thermal(spec.get("physics"), objects, t, duration, {oid: evs[0][0] for oid, evs in events.items()})
@@ -286,12 +286,22 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         # Reveal: the first seconds start tight on the action and pull back to show the whole machine (a marketing-style opener).
         reveal = 1.0 - _ease(t / REVEAL_SECONDS)
         hero = next((o["pos"] for o in objects if o["shape"] == "tube"), focus_by_beat[0])
-        look = [_lerp(look[i], hero[i], 0.85 * reveal) for i in range(3)]
+        look = [_lerp(look[i], hero[i], 0.6 * reveal) for i in range(3)]
         d = dist * (1.0 - PUSH_IN * swing) * (1.0 - REVEAL_PUSH * reveal)
         lift = CAPTION_RESERVE / 2 * 2 * dist * half_tan  # raise the aim so the machine sits below the caption area
         az = math.radians(DRIFT_DEGREES * math.sin(2 * math.pi * t / DRIFT_SECONDS))
+        focus_id = beats[active]["object"]["id"]  # a soft glow marks the part being talked about
+        fo = next((o for o in objects if o["id"] == focus_id), None)
+        if fo is not None and fo["shape"] != "shell":
+            if fo["shape"] == "tube":
+                pts = [[fo["pos"][i] + q[i] for i in range(3)] for q in fo["path"]]
+                c = [sum(q[i] for q in pts) / len(pts) for i in range(3)]
+                r = max(max(q[i] for q in pts) - min(q[i] for q in pts) for i in range(3)) / 2 + 0.4
+            else:
+                c, r = list(fo["pos"]), max(fo["size"]) * 0.75
+            effects.append({"id": "focus", "kind": "glow", "pos": c, "radius": min(r, 3.0), "color": "#ffd166", "pulse": 1.1, "intensity": 0.9, "soft": True})
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
-                "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
+                "backdrop": spec.get("backdrop"), "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
                 "caption": caption_state(spec, times, t),
                 "camera": {"pos": [look[0] + d * math.sin(az), look[1] + lift, look[2] + d * math.cos(az)],
                            "look": [look[0], look[1] + lift, look[2]], "fov": 38}}
