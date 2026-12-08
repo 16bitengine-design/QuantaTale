@@ -1379,7 +1379,7 @@
     "scheduled_at": "2026-12-07T20:43:29.876659+00:00"
   },
   "qt-stars-twinkle-20261208-1200": {
-    "status": "reserved",
+    "status": "scheduled",
     "spec": "production/specs/stars-twinkle.json",
     "due_at": "2026-12-08T12:00:00+03:00",
     "reserved_at": "2026-12-08T07:37:51+00:00",
@@ -1403,6 +1403,7 @@
           "status": "awaiting_confirmation"
         }
       }
-    }
+    },
+    "scheduled_at": "2026-12-08T07:39:34.586028+00:00"
   }
 }
