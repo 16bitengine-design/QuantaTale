@@ -66,6 +66,7 @@ def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
 _FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(%?)(?![\w.]*\d)")
 from factflow.workshop_labels import MAX_LABEL_CHARS
 
+STAGE_BACKDROP = {"top": "#2c4263", "bottom": "#5a7596", "left": "#ffb066", "right": "#7fb8ff"}  # warm and cool light for models with no backdrop of their own
 MAX_FIGURES = 4
 MAX_FLOWS = 8  # keeps software-WebGL render time bounded
 _TRAILING = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "across", "per", "with", "by", "from", "is", "are", "that", "it"}
@@ -138,6 +139,29 @@ def flow_effect(obj: dict[str, Any]) -> dict[str, Any]:
     if isinstance(colours, dict) and colours.get("from") and colours.get("to"):
         fx["color"], fx["color_end"] = colours["from"], colours["to"]
     return fx
+
+
+def _add_event(beat: dict[str, Any], event: dict[str, Any]) -> None:
+    cur = beat.get("effect")
+    beat["effect"] = [*(cur if isinstance(cur, list) else [cur] if cur else []), event]
+
+
+def _add_cues(spec: dict[str, Any], sentences: list[dict[str, Any]], cues: list[dict[str, Any]], effects: dict[str, Any]) -> None:
+    """Narration-matched actions: a model lists cues ``{id, match, effect}``; while a sentence matching ``match`` is spoken the
+    effect runs (heat leaking in, gas squeezed, valve burst, bubbles forming...), so what is said is what is shown."""
+    first_beat: dict[int, int] = {}
+    for i, b in enumerate(spec["beats"]):
+        first_beat.setdefault(b["sentence"], i)
+    for cue in cues:
+        rx = re.compile(cue["match"], re.I)
+        hits = {si for si, sent in enumerate(sentences) if rx.search(sent.get("say", "")) and si in first_beat}
+        if not hits:
+            continue
+        effects[cue["id"]] = dict(cue["effect"])
+        for si in sorted(hits):
+            _add_event(spec["beats"][first_beat[si]], {"id": cue["id"], "action": "start"})
+            if si + 1 in first_beat and si + 1 not in hits:
+                _add_event(spec["beats"][first_beat[si + 1]], {"id": cue["id"], "action": "stop"})
 
 
 def _flows(obj: dict[str, Any]) -> bool:
@@ -215,13 +239,18 @@ def plan_visuals(script: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             first = spec["beats"][0]
             ev = first.get("effect")
             first["effect"] = [*(ev if isinstance(ev, list) else [ev] if ev else []), {"id": f"flow_{pid}", "action": "start"}]
-    spec.update(world=world, physics=MODELS[visuals["model"]].get("physics") if visuals.get("model") in MODELS else None, objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
+    model_def = MODELS.get(visuals.get("model"), {})
+    for aid, adef in (model_def.get("ambient") or {}).items():  # real secondary motion, e.g. heat rising
+        effects[aid] = dict(adef)
+    _add_cues(spec, sentences, model_def.get("cues") or [], effects)  # what the words say happens is what the picture does
+    spec.update(world=world, physics=model_def.get("physics"), objects=objects, theme=visuals.get("theme") or DEFAULT_THEME, visual_profile=WORKSHOP_PROFILE,
                 voice=script.get("voice", "af_heart"), publishing_enabled=False, editorial_approved=False,
                 editorial_status="preview_sample_for_quality_review")
     if effects:
         spec["effects"] = effects
+    backdrop = model_def.get("backdrop") or STAGE_BACKDROP if world == "stage" else model_def.get("backdrop")
+    if backdrop:
+        spec["backdrop"] = dict(backdrop)
     spec["framing"] = {"whole": True}  # every topic: the whole machine in view, running from the first frame (docs/any-topic.md)
-    for aid, adef in (MODELS.get(visuals.get("model"), {}).get("ambient") or {}).items():  # real secondary motion, e.g. heat rising
-        effects[aid] = dict(adef)
     spec.update(_post_fields(script))
     return spec, check_workshop_spec(spec)

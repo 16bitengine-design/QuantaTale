@@ -179,6 +179,15 @@ function globeGeometry(){ // low-poly planet: ocean faces stay white, land faces
 function globeAxis(){const g=new THREE.Group(),w=mat(0xf4efe6);
  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.5,6),w);g.add(rod);
  const north=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),w);north.position.y=.75;g.add(north);return g}
+let backdropKey='',backdropMesh=null;
+function applyBackdrop(b){if(!b){if(backdropMesh)backdropMesh.visible=false;backdropKey='';return}
+ const key=JSON.stringify(b);if(key===backdropKey&&backdropMesh)return;backdropKey=key;if(backdropMesh)backdropMesh.visible=true;
+ const c=document.createElement('canvas');c.width=256;c.height=512;const g=c.getContext('2d'),B=Object.assign({top:'#2e4460',bottom:'#58708f'},b||{});
+ const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,B.top);gr.addColorStop(1,B.bottom);g.fillStyle=gr;g.fillRect(0,0,256,512);
+ for(const [col,x,y] of [[B.left,.1,.6],[B.right,.9,.5]]){if(!col)continue;const rg=g.createRadialGradient(x*256,y*512,0,x*256,y*512,230);rg.addColorStop(0,col+'cc');rg.addColorStop(1,col+'00');g.fillStyle=rg;g.fillRect(0,0,256,512)}
+ const tex=new THREE.CanvasTexture(c);if('colorSpace' in tex)tex.colorSpace=THREE.SRGBColorSpace;else tex.encoding=THREE.sRGBEncoding; // so the gradient keeps the colours it was drawn with
+ if(backdropMesh){backdropMesh.material.map.dispose();backdropMesh.material.map=tex;backdropMesh.material.needsUpdate=true;return}
+ backdropMesh=new THREE.Mesh(new THREE.PlaneGeometry(120,210),new THREE.MeshBasicMaterial({map:tex,fog:false,depthWrite:false}));backdropMesh.position.set(0,8,-26);backdropMesh.renderOrder=-10;scene.add(backdropMesh)}
 function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,(o.cutaway||o.shape==='shell')?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
  const organic=['capsule','torus','bean','tube','coil'].includes(o.shape);if(organic){m.flatShading=false;m.roughness=.45}
  const body=organic?smooth(geo,m):outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
@@ -233,9 +242,10 @@ function drawFx(list,t){
    e.dash.forEach((m,i)=>{const u=(((i/e.n+t*sp*.12)%1)+1)%1*total*.92,{p,d}=at(u);m.position.copy(p);m.rotation.set(0,0,Math.atan2(d.y,d.x))});
    const {p,d}=at(total*.999);e.head.position.copy(p);e.head.rotation.set(0,0,Math.atan2(d.y,d.x)-Math.PI/2);e.mat.opacity=.9*k;e.g.visible=true}
   else{const pulse=f.pulse?1+.12*Math.sin(t*f.pulse*6.283):1;e.glow.position.set(...f.pos);e.glow.scale.setScalar(f.radius*pulse*(.4+.6*k));
-   e.glow.material.opacity=.55*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=6*k*pulse}}
+   e.glow.material.opacity=(f.soft?.13:.55)*k;e.glow.visible=true;e.light.position.set(...f.pos);e.light.intensity=(f.soft?1.5:6)*k*pulse}}
  for(const [id,e] of fxLive)if(!on.has(id))e.hide()}
 window.renderState=s=>{
+ applyBackdrop(s.backdrop);
  if(!worldBuilt){(WORLDS[s.world]||WORLDS.workshop)();worldBuilt=true}
  const seen=new Set();
  for(const o of s.objects){seen.add(o.id);let e=live.get(o.id)||make(o);
@@ -243,6 +253,7 @@ window.renderState=s=>{
   e.outer.visible=true;e.outer.position.set(...o.pos);
   e.outer.rotation.set(...o.rot.map(d=>d*Math.PI/180));
   const [w,h,d]=o.size,k=o.scale;e.spin.scale.set(w*k,h*k,(['cylinder','cone','sphere','globe','capsule','bean'].includes(o.shape)&&o.shape!=='bean'?w:d)*k);
+  if(o.anim){const q=1+o.anim.amp*Math.sin(s.t*o.anim.hz*6.283);e.spin.scale.y*=q;e.spin.scale.x/=Math.sqrt(q);e.spin.scale.z/=Math.sqrt(q)} // squeeze: a part that visibly works
   e.spin.rotation.y=(o.spin||0)*s.t*Math.PI/180}
  for(const [id,e] of live)if(!seen.has(id))e.outer.visible=false;
  drawFx(s.effects||[],s.t);
