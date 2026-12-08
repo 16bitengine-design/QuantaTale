@@ -1422,6 +1422,24 @@
     "workflow_run_id": "48142296670",
     "slot_local": "2026-12-08 22:47",
     "publish_timezone": "Africa/Kampala",
-    "recovers_slot": "2026-12-08 18:00"
+    "recovers_slot": "2026-12-08 18:00",
+    "buffer_posts": {
+      "youtube": {
+        "post_id": "6b185aae04442fd7780affcd",
+        "buffer_status": "scheduled",
+        "due_at": "2026-12-08T19:47:48.000Z",
+        "verification": {
+          "status": "awaiting_confirmation"
+        }
+      },
+      "tiktok": {
+        "post_id": "6b185aafc7e961814e73c247",
+        "buffer_status": "scheduled",
+        "due_at": "2026-12-08T19:47:48.000Z",
+        "verification": {
+          "status": "awaiting_confirmation"
+        }
+      }
+    }
   }
 }
