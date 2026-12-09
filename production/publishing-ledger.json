@@ -1450,5 +1450,15 @@
       }
     },
     "scheduled_at": "2026-12-08T19:29:52.948221+00:00"
+  },
+  "qt-upwelling-fuels-ocean-20261210-0001": {
+    "status": "reserved",
+    "spec": "production/specs/upwelling-fuels-ocean.json",
+    "due_at": "2026-12-10T00:01:31+03:00",
+    "reserved_at": "2026-12-09T20:41:31+00:00",
+    "workflow_run_id": "48400530369",
+    "slot_local": "2026-12-10 00:01",
+    "publish_timezone": "Africa/Kampala",
+    "recovers_slot": "2026-12-09 18:00"
   }
 }
