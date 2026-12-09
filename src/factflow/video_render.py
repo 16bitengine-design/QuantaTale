@@ -312,6 +312,21 @@ def fps_for(spec: dict[str, Any]) -> int:
     return WORKSHOP_FPS if spec.get("visual_profile") == WORKSHOP_PROFILE else FPS
 
 
+_VIGNETTE: dict[tuple[int, int], Any] = {}
+VIGNETTE_STRENGTH = 0.28  # how much darker the corners are than the centre: draws the eye to the middle, like a lens
+
+
+def _vignette(image: Any) -> Any:
+    """Darken the corners softly (a quadratic falloff, so the middle of the picture is untouched)."""
+    from PIL import Image, ImageChops
+    layer = _VIGNETTE.get(image.size)
+    if layer is None:
+        radial = Image.radial_gradient("L").resize(image.size)  # 0 in the centre, 255 at the edge
+        layer = radial.point(lambda v: 255 - int(VIGNETTE_STRENGTH * 255 * (v / 255) ** 2)).convert("RGB")
+        _VIGNETTE[image.size] = layer
+    return ImageChops.multiply(image.convert("RGB"), layer)
+
+
 def _draw_workshop_frame(spec: dict[str, Any], seconds: float, duration: float,
                          spans: list[tuple[float, float]], backdrop: Any, fonts: dict[str, Any] | None = None) -> Any:
     """One frame of the warm workshop: 3D scene, optional topic overlays, caption. No other text, ever."""
@@ -319,7 +334,7 @@ def _draw_workshop_frame(spec: dict[str, Any], seconds: float, duration: float,
     from .workshop_captions import caption_state, draw_caption
     from .workshop_overlays import draw_overlays, overlay_states
     state = scene_state(spec, seconds, duration, spans)
-    image = backdrop.state_frame(state)
+    image = _vignette(backdrop.state_frame(state))
     image = draw_overlays(image, overlay_states(spec, spans, seconds), fonts)
     return draw_caption(image, caption_state(spec, spans, seconds))
 

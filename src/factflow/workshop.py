@@ -24,7 +24,8 @@ from .workshop_captions import caption_state, check_caption_coverage, check_capt
 from .workshop_effects import check_effects, effect_states
 from .workshop_overlays import check_overlays, overlay_states
 
-SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe", "capsule", "torus", "bean", "tube", "coil", "shell")  # shell: a box without its front face, so the inside shows  # globe: low-poly planet with a visible axis rod
+SHAPES = ("box", "cylinder", "sphere", "cone", "ring", "globe", "capsule", "torus", "bean", "tube", "coil", "shell", "prop")  # prop: a small recognisable thing (see PROP_KINDS); shell: a box without its front face, so the inside shows  # globe: low-poly planet with a visible axis rod
+PROP_KINDS = ("apple", "milk", "bottle", "jar", "cheese", "eggs", "mug", "person", "tree", "toycar")  # built from low-poly pieces in the page
 CHANGEABLE = ("pos", "size", "color", "spin", "opacity", "rot", "orbit")  # orbit: move on a circle about a centre
 POP_SECONDS = 0.45  # an added object scales in with a small overshoot
 CHANGE_FRACTION = 0.6  # a change finishes in the first 60% of its beat
@@ -56,6 +57,9 @@ def check_workshop_spec(spec: dict[str, Any]) -> list[str]:
     for oid, d in objects.items():
         if not isinstance(d, dict) or d.get("shape") not in SHAPES:
             problems.append(f"object '{oid}': shape must be one of {', '.join(SHAPES)}.")
+        elif d["shape"] == "prop" and d.get("kind") not in PROP_KINDS:
+            problems.append(f"object '{oid}': a prop needs 'kind', one of {', '.join(PROP_KINDS)}.")
+            continue
         elif d["shape"] == "tube" and not _is_path(d.get("path")):
             problems.append(f"object '{oid}': a tube needs 'path', a list of at least two [x, y, z] points.")
             continue
@@ -116,10 +120,25 @@ HOOK_SECONDS = 4.0     # the finished machine runs for at least this long at the
 COLLAPSE_SECONDS = 0.8 # then it falls back to its first part over this long
 REVEAL_SECONDS = 2.4   # the opening pull-back from the action to the whole machine
 REVEAL_PUSH = 0.38
-RHYTHM_SECONDS = 3.6   # whole-machine camera: one push-in and release per cycle, so no frame is held much past 2 seconds
-PUSH_IN = 0.20         # how much closer the push-in gets (fraction of the wide distance)
-DRIFT_SECONDS = 14.0   # slow side-to-side drift around the machine
-DRIFT_DEGREES = 9.0
+SHOT_SECONDS = 3.2     # whole-machine camera: a new set-up at least this often, so no frame is held much past 2 seconds
+PUSH_WITHIN_SHOT = 0.07  # each shot also creeps in a little, so the picture is never frozen between cuts
+# (name, distance as a fraction of the whole-machine distance, azimuth deg, elevation deg, how far the aim moves to the part being explained)
+SHOT_CYCLE = (("wide", 1.0, -18.0, 7.0, 0.10), ("close", 0.55, 17.0, 5.0, 1.0), ("wide", 1.0, 22.0, 13.0, 0.12),
+              ("detail", 0.34, -27.0, 2.0, 1.0), ("wide_high", 1.04, -8.0, 24.0, 0.15), ("close", 0.50, -21.0, 8.0, 1.0),
+              ("detail", 0.36, 28.0, 4.0, 1.0), ("wide", 1.0, 13.0, 5.0, 0.10))
+
+
+def _segment(times: list[tuple[float, float]], t: float) -> tuple[int, float, int]:
+    """The shot we are in at ``t``: (running shot number, progress 0-1 through the shot, beat it belongs to)."""
+    count = 0
+    for b, (s, e) in enumerate(times):
+        n = max(1, round((e - s) / SHOT_SECONDS))
+        if t < e or b == len(times) - 1:
+            k = min(n - 1, int(max(0.0, t - s) / max(1e-6, (e - s) / n)))
+            a, z = s + (e - s) * k / n, s + (e - s) * (k + 1) / n
+            return count + k, max(0.0, min(1.0, (t - a) / max(1e-6, z - a))), b
+        count += n
+    return 0, 0.0, 0
 
 
 def _ease(x: float) -> float:
@@ -235,7 +254,7 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         if st is not None:
             objects.append({"id": oid, "shape": defn["shape"], "rot": list(defn.get("rot", [0, 0, 0])),
                             "cutaway": bool(defn.get("cutaway", False)),
-                            **{k: defn[k] for k in ("path", "radius", "turns", "anim") if k in defn}, **st})
+                            **{k: defn[k] for k in ("path", "radius", "turns", "anim", "kind") if k in defn}, **st})
     if whole:
         from .physics import apply_thermal
         apply_thermal(spec.get("physics"), objects, t, duration, {oid: evs[0][0] for oid, evs in events.items()})
@@ -278,18 +297,33 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
             level = 1.0 if defn.get("always") else max(timed[eid]["intensity"] if eid in timed else 0.0, run)
             if level > 0.001:
                 effects.append({"id": eid, **defn, "intensity": level})
-        # The picture never holds still: a slow drift around the machine, and every RHYTHM_SECONDS a push-in on the part being
-        # explained that eases back out, so the frame visibly changes at least every couple of seconds.
-        swing = 0.5 - 0.5 * math.cos(2 * math.pi * t / RHYTHM_SECONDS)
-        target = focus_by_beat[active]
-        look = [_lerp(focus[i], target[i], 0.45 * swing) for i in range(3)]
-        # Reveal: the first seconds start tight on the action and pull back to show the whole machine (a marketing-style opener).
+        # Coverage: the camera CUTS between shots instead of drifting. Every beat is split into pieces of about SHOT_SECONDS and each
+        # piece is a new set-up from SHOT_CYCLE (wide, close on the part being explained, low detail, high angle ...), with a small
+        # push-in inside the piece so the picture never holds still. The first seconds start tight on the action and pull back.
+        timed = {e["id"]: e for e in effect_states(spec, times, t)}
+        effects = []
+        for eid, defn in (spec.get("effects") or {}).items():
+            level = 1.0 if defn.get("always") else max(timed[eid]["intensity"] if eid in timed else 0.0, run)
+            if level > 0.001:
+                effects.append({"id": eid, **defn, "intensity": level})
+        idx, piece, seg_beat = _segment(times, t)
+        _kind, factor, az_deg, el_deg, mix = SHOT_CYCLE[idx % len(SHOT_CYCLE)]
+        focus_id = beats[seg_beat]["object"]["id"]
+        fdef = spec["objects"][focus_id]
+        if t < hook_end or fdef["shape"] == "shell":
+            factor, mix = max(factor, 1.0), min(mix, 0.12)  # the opening and big housings are always shown whole
+        lo_p, hi_p = _extent({focus_id: fdef})
+        part_size = max(hi_p[i] - lo_p[i] for i in range(3))
+        target = focus_by_beat[seg_beat]
+        look = [_lerp(focus[i], target[i], mix) for i in range(3)]
         reveal = 1.0 - _ease(t / REVEAL_SECONDS)
         hero = next((o["pos"] for o in objects if o["shape"] == "tube"), focus_by_beat[0])
         look = [_lerp(look[i], hero[i], 0.6 * reveal) for i in range(3)]
-        d = dist * (1.0 - PUSH_IN * swing) * (1.0 - REVEAL_PUSH * reveal)
-        lift = CAPTION_RESERVE / 2 * 2 * dist * half_tan  # raise the aim so the machine sits below the caption area
-        az = math.radians(DRIFT_DEGREES * math.sin(2 * math.pi * t / DRIFT_SECONDS))
+        d = min(dist, max(dist * factor, 1.15 * part_size / (2 * half_tan * usable)))  # close shots still fit the part
+        d *= (1.0 - REVEAL_PUSH * reveal) * (1.0 - PUSH_WITHIN_SHOT * _ease(piece))
+        az = math.radians(az_deg + (4.0 if idx % 2 else -4.0) * (piece - 0.5))
+        el = math.radians(el_deg)
+        lift = CAPTION_RESERVE * d * half_tan  # raise the aim so the picture sits below the caption area
         focus_id = beats[active]["object"]["id"]  # a soft glow marks the part being talked about
         fo = next((o for o in objects if o["id"] == focus_id), None)
         if fo is not None and fo["shape"] != "shell":
@@ -303,7 +337,7 @@ def scene_state(spec: dict[str, Any], t: float, duration: float,
         return {"t": t, "world": world, "beat": active, "beat_progress": local, "phrase": beats[active].get("phrase", ""),
                 "backdrop": spec.get("backdrop"), "objects": objects, "effects": effects, "overlays": overlay_states(spec, times, t),
                 "caption": caption_state(spec, times, t),
-                "camera": {"pos": [look[0] + d * math.sin(az), look[1] + lift, look[2] + d * math.cos(az)],
+                "camera": {"pos": [look[0] + d * math.sin(az) * math.cos(el), look[1] + lift + d * math.sin(el), look[2] + d * math.cos(az) * math.cos(el)],
                            "look": [look[0], look[1] + lift, look[2]], "fov": 38}}
     weights = [min(1.0, o["scale"]) for o in objects]
     total_w = sum(weights)

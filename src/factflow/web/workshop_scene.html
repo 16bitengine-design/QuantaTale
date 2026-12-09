@@ -11,7 +11,7 @@ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;document.bo
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d2c3);scene.fog=new THREE.Fog(0xd9d2c3,9,26);
 const cam=new THREE.PerspectiveCamera(38,W/H,0.1,400);
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.9,metalness:.02,...o});
-const EDGE=new THREE.LineBasicMaterial({color:0x2a2622,transparent:true,opacity:.55});
+const EDGE=new THREE.LineBasicMaterial({color:0x2a2622,transparent:true,opacity:.22});
 function outlined(geo,m,cast=true){const g=new THREE.Group(),mesh=new THREE.Mesh(geo,m);mesh.castShadow=cast;mesh.receiveShadow=true;g.add(mesh);
  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,35),EDGE));return g}
 function smooth(geo,m){const g=new THREE.Group(),mesh=new THREE.Mesh(geo,m);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return g}
@@ -140,14 +140,62 @@ WORLDS.organ=()=>{
  const rim=new THREE.DirectionalLight(0xff8a6a,1.1);rim.position.set(-14,8,-10);scene.add(rim);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x2c1218,roughness:.8}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-14;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
-};WORLDS.stage=()=>{
- const bg=0x3a4859;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,40,120);
- scene.add(new THREE.HemisphereLight(0xf4f7ff,0x5d6c7e,1.2));
- const key=new THREE.DirectionalLight(0xfff0dc,2.2);key.position.set(8,18,14);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
- Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:60});key.shadow.bias=-0.0006;key.shadow.radius=4;scene.add(key);
- const rim=new THREE.DirectionalLight(0xcfdcff,0.9);rim.position.set(-14,8,-10);scene.add(rim); // soft cool rim to separate the machine from the background
- const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x56657a,roughness:.9}));
- floor.rotation.x=-Math.PI/2;floor.position.y=-1.2;floor.receiveShadow=true;scene.add(floor); // far below the model, so it reads as a dark stage, not a table
+};
+// stage: a bright, friendly open set for any machine or device shown as named parts (the default for generated topics): sky gradient,
+// checker floor, low-poly hills and clouds. The surface is y=-1.2; nothing here is a claim, it is only a place for the machine to stand.
+WORLDS.stage=()=>{
+ const bg=0xcdeaf2;scene.background=new THREE.Color(bg);scene.fog=new THREE.Fog(bg,90,230);
+ scene.add(new THREE.HemisphereLight(0xfff6e4,0x9ccfc6,1.25));
+ const key=new THREE.DirectionalLight(0xffe6b8,2.4);key.position.set(-10,22,16);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+ Object.assign(key.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:80});key.shadow.bias=-0.0006;key.shadow.radius=5;scene.add(key);
+ const rim=new THREE.DirectionalLight(0xcfeaff,0.8);rim.position.set(14,8,-12);scene.add(rim);
+ const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fbf6ea';g.fillRect(0,0,128,128);g.fillStyle='#3fb8a8';g.fillRect(0,0,64,64);g.fillRect(64,64,64,64);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(44,44);if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;else t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(60,64),new THREE.MeshStandardMaterial({map:t,roughness:.6}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-1.2;floor.receiveShadow=true;scene.add(floor);
+ for(let i=0;i<9;i++){const a=Math.PI*(1.12+i*.095),R=58+hash(i,3)*8,h=7+hash(i,4)*8,k=outlined(new THREE.ConeGeometry(8+hash(i,5)*5,h,6),mat([0x7cc69a,0x5fb08a,0x9ad3a6][i%3]),false);
+  k.position.set(Math.cos(a)*R,h/2-1.2,Math.sin(a)*R);scene.add(k)} // low-poly hills on the horizon behind the set
+ for(let i=0;i<5;i++){const cl=new THREE.Group();for(let j=0;j<4;j++){const b=outlined(new THREE.IcosahedronGeometry(2.4+hash(i+j,6),1),new THREE.MeshBasicMaterial({color:0xffffff}),false);b.position.set(j*2.6-4,hash(i,j)*.8,hash(j,i));cl.add(b)}
+  cl.position.set(-30+i*15+hash(i,7)*4,22+hash(i,8)*8,-38-hash(i,9)*10);scene.add(cl)} // clouds
+};
+
+// kitchen: a bright home kitchen for household machines (fridge, oven, kettle, washing machine ...): checker floor, tiled
+// wall, window light, shelf, lamp, plant. Units are 10 cm and the floor is y=0, so a real appliance stands on it at true size.
+WORLDS.kitchen=()=>{
+ const sky=0xf3dfb4;scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,90,230);
+ scene.add(new THREE.HemisphereLight(0xfff3dc,0xb4c8c4,1.1));
+ const sun=new THREE.DirectionalLight(0xffe2ad,2.5);sun.position.set(-22,40,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:140});sun.shadow.bias=-0.0005;sun.shadow.radius=5;scene.add(sun);
+ const tex=(w,h,draw,rx,ry)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;else t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
+ const checker=tex(128,128,(g,w,h)=>{g.fillStyle='#fbf6ea';g.fillRect(0,0,w,h);g.fillStyle='#3fb8a8';g.fillRect(0,0,w/2,h/2);g.fillRect(w/2,h/2,w/2,h/2)},30,22);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,130),new THREE.MeshStandardMaterial({map:checker,roughness:.55,metalness:0}));
+ floor.rotation.x=-Math.PI/2;floor.position.set(0,-.01,-10);floor.receiveShadow=true;scene.add(floor);
+ const tiles=tex(128,128,(g,w,h)=>{g.fillStyle='#3a9f9a';g.fillRect(0,0,w,h);g.strokeStyle='#8fdad0';g.lineWidth=5;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#ffffff22';g.fillRect(8,8,w/2-10,h/2-10)},34,5);
+ const wallZ=-5.2,slab=(w,h,d,mt,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m};
+ slab(200,13,.5,new THREE.MeshStandardMaterial({map:tiles,roughness:.5}),0,6.5,wallZ);          // tiled lower wall
+ slab(200,.8,.7,mat(0xfaf4e6),0,13.4,wallZ+.1);                                                     // white trim
+ slab(200,40,.5,mat(0xf5c96b),0,33.8,wallZ);                                                        // warm painted upper wall
+ // window with a bright sky, mullions and a sill, on the upper wall to the left of the fridge
+ slab(11,12,.3,new THREE.MeshBasicMaterial({color:0xbfe8ff}),-8.5,25,wallZ+.35);
+ const wf=mat(0xfaf4e6);slab(11.8,.6,.5,wf,-8.5,31.2,wallZ+.45);slab(11.8,.8,.9,wf,-8.5,18.8,wallZ+.6);slab(.6,12.4,.5,wf,-14.1,25,wallZ+.45);slab(.6,12.4,.5,wf,-2.9,25,wallZ+.45);slab(.5,12,.5,wf,-8.5,25,wallZ+.5);slab(11,.5,.5,wf,-8.5,25,wallZ+.5);
+ slab(5,4,.1,new THREE.MeshBasicMaterial({color:0xffffff}),-6.5,28,wallZ+.3); // a cloud
+ // shelf on the right with jars and a plant
+ slab(9,.5,2.4,mat(0xb8793f),9.5,23,wallZ+1.4);
+ for(const [x,c,h] of [[6.6,0xd8453a,2.2],[8.2,0xf1b43a,2.8],[9.8,0x5aa05a,2.0],[11.4,0x4f8fd4,2.6]]){const j=outlined(new THREE.CylinderGeometry(.62,.62,h,10),mat(c));j.position.set(x,23.25+h/2,wallZ+1.4);scene.add(j);
+  const l=outlined(new THREE.CylinderGeometry(.66,.66,.3,10),mat(0xfaf4e6));l.position.set(x,23.4+h,wallZ+1.4);scene.add(l)}
+ // counter and cabinets at the left, with a mug and a fruit bowl
+ slab(24,9,5,mat(0xd8453a),-24,4.5,-2.5);slab(24.4,.7,5.4,mat(0xb8793f),-24,9.35,-2.5);
+ for(let i=0;i<4;i++)slab(.12,.9,.12,mat(0xfaf4e6),-33+i*5.6,6.4,.03);
+ // a pendant lamp, a wall clock and a plant
+ const cord=outlined(new THREE.CylinderGeometry(.05,.05,12,5),mat(0x2a2622));cord.position.set(6,40,-1);scene.add(cord);
+ const lamp=outlined(new THREE.ConeGeometry(2.2,1.8,12,1,true),mat(0xe8573f,{side:THREE.DoubleSide}));lamp.position.set(6,33.2,-1);scene.add(lamp);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.7,10,8),new THREE.MeshBasicMaterial({color:0xfff2b0}));bulb.position.set(6,33,-1);scene.add(bulb);
+ const clock=outlined(new THREE.CylinderGeometry(1.8,1.8,.3,20),mat(0xfaf4e6));clock.rotation.x=Math.PI/2;clock.position.set(0,34,wallZ+.4);scene.add(clock);
+ for(const [h,a] of [[1.2,0.5],[1.6,2.4]]){const hand=box(.12,h,.1,0x2a2622,Math.sin(a)*h/2,34+Math.cos(a)*h/2,wallZ+.62);}
+ const pot=outlined(new THREE.CylinderGeometry(1.4,1.1,2.2,10),mat(0xe8573f));pot.position.set(14,1.1,-2.5);scene.add(pot);
+ for(let i=0;i<7;i++){const a=i/7*6.283,leaf=outlined(new THREE.ConeGeometry(.55,4.2+hash(i,2),5),mat(i%2?0x4f9d3a:0x6dbb4f));
+  leaf.position.set(14+Math.cos(a)*1.0,4.6,-2.5+Math.sin(a)*1.0);leaf.rotation.set(Math.sin(a)*.5,0,-Math.cos(a)*.5);scene.add(leaf)}
 };
 let worldBuilt=false;
 
@@ -188,9 +236,39 @@ function applyBackdrop(b){if(!b){if(backdropMesh)backdropMesh.visible=false;back
  const tex=new THREE.CanvasTexture(c);if('colorSpace' in tex)tex.colorSpace=THREE.SRGBColorSpace;else tex.encoding=THREE.sRGBEncoding; // so the gradient keeps the colours it was drawn with
  if(backdropMesh){backdropMesh.material.map.dispose();backdropMesh.material.map=tex;backdropMesh.material.needsUpdate=true;return}
  backdropMesh=new THREE.Mesh(new THREE.PlaneGeometry(120,210),new THREE.MeshBasicMaterial({map:tex,fog:false,depthWrite:false}));backdropMesh.position.set(0,8,-26);backdropMesh.renderOrder=-10;scene.add(backdropMesh)}
-function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,(o.cutaway||o.shape==='shell')?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():geometry(o);
+// ---- props: small recognisable things (food, people, trees, toys) built from a few low-poly pieces. Each fits a unit box centred on the
+// origin and takes the object's own tintable material as its main body, so a colour change (cooling, highlight) still shows on it.
+const PROPS={};
+const acc=(c,o={})=>mat(c,o);
+function piece(g,geo,mt,x=0,y=0,z=0,s=[1,1,1],r=[0,0,0]){const o=outlined(geo,mt);o.position.set(x,y,z);o.scale.set(...s);o.rotation.set(...r);g.add(o);return o}
+PROPS.apple=m=>{const g=new THREE.Group();piece(g,new THREE.IcosahedronGeometry(.5,1),m,0,-.05,0,[.96,.88,.96]);
+ piece(g,new THREE.CylinderGeometry(.025,.035,.2,6),acc(0x6b4a2b),0,.4,0);piece(g,new THREE.IcosahedronGeometry(.1,0),acc(0x4f9d3a),.1,.44,0,[1.4,.35,.8],[0,0,.4]);return g};
+PROPS.milk=m=>{const g=new THREE.Group(),sh=new THREE.Shape();piece(g,new THREE.BoxGeometry(.62,.62,.62),m,0,-.2,0);
+ sh.moveTo(-.31,0);sh.lineTo(.31,0);sh.lineTo(0,.22);sh.closePath();const rg=new THREE.ExtrudeGeometry(sh,{depth:.62,bevelEnabled:false});rg.translate(0,0,-.31);piece(g,rg,m,0,.11,0);
+ piece(g,new THREE.CylinderGeometry(.07,.07,.07,8),acc(0x3d7bd9),0,.36,0);piece(g,new THREE.BoxGeometry(.5,.26,.01),acc(0x3d7bd9),0,-.2,.316);
+ piece(g,new THREE.CylinderGeometry(.08,.08,.011,10),acc(0xffffff),0,-.18,.322,[1,1,1],[Math.PI/2,0,0]);return g};
+PROPS.bottle=m=>{const g=new THREE.Group();piece(g,new THREE.CylinderGeometry(.22,.22,.55,10),m,0,-.22,0);piece(g,new THREE.CylinderGeometry(.09,.2,.14,10),m,0,.12,0);
+ piece(g,new THREE.CylinderGeometry(.085,.085,.26,8),m,0,.32,0);piece(g,new THREE.CylinderGeometry(.1,.1,.08,8),acc(0xf1b43a),0,.49,0);
+ piece(g,new THREE.CylinderGeometry(.226,.226,.22,10),acc(0xfaf4e6),0,-.25,0);return g};
+PROPS.jar=m=>{const g=new THREE.Group();piece(g,new THREE.CylinderGeometry(.45,.45,.7,12),m,0,-.1,0);piece(g,new THREE.CylinderGeometry(.48,.48,.14,12),acc(0xf1b43a),0,.32,0);
+ piece(g,new THREE.CylinderGeometry(.456,.456,.28,12),acc(0xfaf4e6),0,-.1,0);return g};
+PROPS.cheese=m=>{const g=new THREE.Group(),sh=new THREE.Shape();sh.moveTo(-.5,-.25);sh.lineTo(.5,-.25);sh.lineTo(.5,.25);sh.closePath();
+ const eg=new THREE.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:false});eg.translate(0,0,-.35);piece(g,eg,m);
+ for(const [x,y] of [[.25,-.1],[.38,.05],[.05,-.18]])piece(g,new THREE.CylinderGeometry(.045,.045,.02,8),acc(0xc99a1c),x,y,.352,[1,1,1],[Math.PI/2,0,0]);return g};
+PROPS.eggs=m=>{const g=new THREE.Group();for(const [x,z] of [[-.3,.1],[.3,.1],[0,-.22]])piece(g,new THREE.IcosahedronGeometry(.28,1),m,x,-.2,z,[.8,1.05,.8]);return g};
+PROPS.mug=m=>{const g=new THREE.Group();piece(g,new THREE.CylinderGeometry(.35,.32,.8,12),m,0,-.05,0);piece(g,new THREE.TorusGeometry(.2,.05,6,12,Math.PI),m,.38,-.05,0,[1,1,1],[0,0,-Math.PI/2]);
+ piece(g,new THREE.CylinderGeometry(.31,.31,.02,12),acc(0x5a3a22),0,.34,0);return g};
+PROPS.person=m=>{const g=new THREE.Group(),dn=acc(0x2f3f5a),sk=acc(0xe9b58e),yw=acc(0xf3c623);
+ for(const x of[-.07,.07])piece(g,new THREE.BoxGeometry(.11,.38,.12),dn,x,-.31,0);piece(g,new THREE.BoxGeometry(.3,.36,.17),m,0,-.02,0);
+ for(const x of[-.2,.2])piece(g,new THREE.BoxGeometry(.08,.32,.09),m,x,-.02,0);piece(g,new THREE.IcosahedronGeometry(.09,1),sk,0,.25,0);
+ piece(g,new THREE.SphereGeometry(.1,10,6,0,6.283,0,1.57),yw,0,.27,0);piece(g,new THREE.CylinderGeometry(.115,.115,.015,10),yw,0,.27,0);return g};
+PROPS.tree=m=>{const g=new THREE.Group();piece(g,new THREE.CylinderGeometry(.06,.08,.3,6),acc(0x8b5e3c),0,-.35,0);
+ for(const [y,r,h] of [[-.1,.38,.5],[.15,.3,.45],[.38,.2,.4]])piece(g,new THREE.ConeGeometry(r,h,7),m,0,y,0);return g};
+PROPS.toycar=m=>{const g=new THREE.Group(),k=acc(0x2b2b30);piece(g,new THREE.BoxGeometry(1,.3,.5),m,0,-.1,0);piece(g,new THREE.BoxGeometry(.5,.25,.44),acc(0xcfe8f5),-.05,.15,0);
+ for(const [x,z] of [[-.3,.27],[.3,.27],[-.3,-.27],[.3,-.27]])piece(g,new THREE.CylinderGeometry(.13,.13,.08,10),k,x,-.25,z,[1,1,1],[Math.PI/2,0,0]);return g};
+function make(o){const spin=new THREE.Group(),m=o.shape==='globe'?mat(o.color,{vertexColors:true}):mat(o.color,(o.cutaway||o.shape==='shell')?{side:THREE.DoubleSide}:{}),geo=o.shape==='globe'?globeGeometry():o.shape==='prop'?null:geometry(o);
  const organic=['capsule','torus','bean','tube','coil'].includes(o.shape);if(organic){m.flatShading=false;m.roughness=.45}
- const body=organic?smooth(geo,m):outlined(geo,m);if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
+ const body=o.shape==='prop'?(PROPS[o.kind]||PROPS.apple)(m):organic?smooth(geo,m):outlined(geo,m,o.shape!=='shell');if(o.shape==='globe')body.add(globeAxis());spin.add(body);const outer=new THREE.Group();outer.add(spin);scene.add(outer);
  const e={outer,spin,m,key:o.shape+(o.cutaway?'c':'')};live.set(o.id,e);return e}
 // ---- effects: particles, flow lines, glow. Motion comes from the time value plus deterministic hashes, so a frame
 // is a pure function of the state it is given (reproducible renders). -------------------------------------------------
