@@ -66,3 +66,12 @@ These were settled while building the refrigerator and now apply to every model,
 - **Backdrop.** A model may give a `backdrop` (`top`, `bottom`, and `left`/`right` glow colours) so the background means
   something (the fridge: warm light behind the hot side, cool behind the cold side) instead of a flat grey.
 - **Parts that work.** A part may carry `anim` (for example the compressor squeezing) so it visibly works while it runs.
+
+## Look and coverage (applies to every topic)
+
+Reference videos (a car engine, a river bridge, a cargo ship, an eyelid twitch, solar panels in a blackout) share one recipe, and so does every QuantaTale video:
+
+- **A real place, never a void.** Each topic stands in a world chosen for it (`workshop_worlds.py`): kitchen, workshop, valley, harbour, street, rooftop, tissue close-up, or the bright open `stage` (sky, checker floor, hills, clouds) that generated topics use by default. The `kitchen` world is built at real size (1 unit = 10 cm) with a checker floor, tiled wall, window, shelf, lamp and plant.
+- **Recognisable things, not boxes.** Anything people know (food, a person, a tree, a toy car, a mug) is a `prop` with a `kind` from `PROP_KINDS` (`apple`, `milk`, `bottle`, `jar`, `cheese`, `eggs`, `mug`, `person`, `tree`, `toycar`), built from a few low-poly pieces in `workshop_scene.html`. A prop's main body takes the object's colour so warming, cooling and highlights still show on it. Use a prop for every everyday comparison ("like a bicycle tyre") instead of an abstract shape.
+- **The camera cuts.** In whole-machine view every beat is split into shots of about `SHOT_SECONDS` (3.2 s) from `SHOT_CYCLE`: wide, close on the part being explained, low detail, high angle. Each shot also creeps in slightly, so the picture is never frozen. The first seconds start tight on the action and pull back; housings are always shown whole. A close shot is never nearer than the part itself fits in frame (captions keep the top of the frame clear).
+- **Polish.** Every frame gets a soft vignette (`VIGNETTE_STRENGTH`) so the eye goes to the middle; outlines are faint so surfaces read as low-poly, not as line drawings.

@@ -60,12 +60,12 @@ def test_video_opens_on_the_finished_machine_then_builds_it_up_part_by_part():
     from factflow.workshop import scene_state
     spec = _fridge_spec()
     hook = scene_state(spec, 0.5, 160.0)  # action first: everything present, solid and flowing
-    assert {o["id"] for o in hook["objects"]} == set(spec["objects"]) and min(o["opacity"] for o in hook["objects"]) == 1.0
+    assert {o["id"] for o in hook["objects"]} == set(spec["objects"]) and all(o["opacity"] == spec["objects"][o["id"]].get("opacity", 1.0) for o in hook["objects"])
     assert {e["id"] for e in hook["effects"] if e["kind"] == "flow"} == {k for k, v in spec["effects"].items() if v["kind"] == "flow"}
     early = scene_state(spec, 12.0, 160.0)  # then built up: some narrated parts are not there yet, and nothing is faint or ghosted
     ids = {o["id"] for o in early["objects"]}
     assert ids < set(spec["objects"]) and "liquid_pipe" in ids  # never-narrated parts of the machine stay
-    assert min(o["opacity"] for o in early["objects"]) == 1.0
+    assert min(o["opacity"] for o in early["objects"]) >= 0.8  # nothing ghosted (glass shelves are a little see-through on purpose)
     assert {e["id"] for e in early["effects"] if e["kind"] == "flow"} < {k for k, v in spec["effects"].items() if v["kind"] == "flow"}
     late = scene_state(spec, 155.0, 160.0)  # by the end the whole loop is built and running
     assert {o["id"] for o in late["objects"]} == set(spec["objects"])
@@ -135,7 +135,7 @@ def test_narration_cues_start_the_matching_action_at_the_right_sentence():
     from factflow.workshop import beat_timeline, check_workshop_spec, scene_state
     from factflow.workshop_effects import _beat_events
     spec = _fridge_spec()
-    assert check_workshop_spec(spec) == [] and spec["backdrop"]["left"] != spec["backdrop"]["right"]
+    assert check_workshop_spec(spec) == [] and spec["world"] == "kitchen"
     timeline = beat_timeline(spec["beats"], 160.0)
     starts = {}
     for (start, _), beat in zip(timeline, spec["beats"]):
@@ -153,3 +153,64 @@ def test_the_part_being_talked_about_is_marked_with_a_glow():
     from factflow.workshop import scene_state
     glow = [e for e in scene_state(_fridge_spec(), 30.0, 160.0)["effects"] if e["id"] == "focus"]
     assert glow and glow[0]["kind"] == "glow" and glow[0]["radius"] <= 3.0
+
+
+# ---- coverage: the camera cuts between set-ups, and food and people are recognisable props, not boxes ---------------------------
+
+def test_camera_cuts_between_wide_and_close_shots_every_few_seconds():
+    import math
+    from factflow.workshop import SHOT_SECONDS, beat_timeline, scene_state
+    spec = _fridge_spec()
+    duration = 160.0
+    times = beat_timeline(spec["beats"], duration)
+    dists, poses = [], set()
+    for t in [x * 0.5 for x in range(int(duration * 2))]:
+        cam = scene_state(spec, t, duration)["camera"]
+        dists.append(math.dist(cam["pos"], cam["look"]))
+        poses.add((round(cam["pos"][0], 1), round(cam["pos"][2], 1)))
+    assert max(dists) > 1.6 * min(dists)  # wide shots and close-ups both occur
+    assert len(poses) > 40  # many different set-ups, not one drifting view
+    # No shot lasts much longer than SHOT_SECONDS: inside every beat the shot number changes at least that often.
+    from factflow.workshop import _segment
+    for s, e in times:
+        shots = {_segment(times, s + (e - s) * i / 20)[0] for i in range(20)}
+        assert len(shots) >= max(1, int((e - s) / (SHOT_SECONDS * 1.6)))
+
+
+def test_fridge_is_in_a_kitchen_with_recognisable_food():
+    spec = _fridge_spec()
+    assert spec["world"] == "kitchen"
+    props = {o["kind"] for o in spec["objects"].values() if o["shape"] == "prop"}
+    assert {"apple", "milk", "jar", "cheese", "eggs", "bottle"} <= props
+
+
+def test_a_prop_needs_a_known_kind():
+    from factflow.workshop import PROP_KINDS, check_workshop_spec
+    spec = _fridge_spec()
+    spec["objects"]["food"]["kind"] = "spaceship"
+    assert any("prop needs 'kind'" in p for p in check_workshop_spec(spec))
+    assert {"person", "tree", "toycar", "mug"} <= set(PROP_KINDS)
+
+
+def test_kitchen_world_and_props_render_in_real_chromium():
+    import os
+    pytest.importorskip("PIL")
+    pytest.importorskip("playwright")
+    from factflow.webgl_render import WebGLBackdrop, WebGLUnavailable
+    from factflow.workshop import PROP_KINDS, scene_state
+    spec = _fridge_spec()
+    spec["objects"]["demo_person"] = {"shape": "prop", "kind": "person", "pos": [9, 8, 0], "size": [1, 17, 1], "color": "#f08a24"}
+    for i, kind in enumerate(k for k in PROP_KINDS if k != "person"):
+        spec["objects"][f"demo_{kind}"] = {"shape": "prop", "kind": kind, "pos": [-12 + i, 2, 0], "size": [1.5, 1.5, 1.5], "color": "#3d7bd9"}
+    try:
+        backdrop = WebGLBackdrop(180, 320, page="workshop_scene.html").__enter__()
+    except WebGLUnavailable as exc:
+        if os.environ.get("QUANTATALE_REQUIRE_WEBGL"):
+            raise
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        frame = backdrop.state_frame(scene_state(spec, 155.0, 160.0))
+    finally:
+        backdrop.__exit__(None, None, None)
+    colours = {frame.getpixel((x, y)) for x in range(0, 180, 6) for y in range(0, 320, 6)}
+    assert len(colours) > 120  # a lit, textured kitchen with objects, not a flat colour or a blank page

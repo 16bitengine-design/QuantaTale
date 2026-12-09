@@ -133,7 +133,7 @@ def apply_thermal(name: str | None, objects: list[dict[str, Any]], t: float, dur
             t0 = (starts or {}).get(o["id"], 0.0)
             c = cabinet_temperature(max(0.0, t - t0) / max(duration - t0, 1e-6) * TIMELAPSE_MINUTES, start, target, tau)
             k = (start - c) / (start - target)  # 0 = still warm, 1 = fully cold
-            o["color"] = _mix(_mix(o["color"], "#ffb066", 0.45), _mix(o["color"], "#8fd0ff", 0.45), k)
+            o["color"] = _mix(_mix(o["color"], "#ffb066", 0.18), _mix(o["color"], "#8fd0ff", 0.18), k)
 
 
 PHYSICS = {"refrigeration_cycle": refrigeration_cycle}

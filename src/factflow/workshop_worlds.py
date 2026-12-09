@@ -57,6 +57,12 @@ WORLDS: dict[str, dict[str, Any]] = {
         "default_shot": (4.0, 22.0, 6.0),
         "limits": {"az": (-45.0, 45.0), "dist": (6.0, 70.0), "height": (1.0, 20.0)},
     },
+    "kitchen": {
+        "label": "Bright home kitchen: checker floor, tiled wall, window, shelf, lamp, plant, counter",
+        "best_for": "household machines and appliances at real size: fridge, freezer, oven, microwave, kettle, washing machine, dishwasher, food and cooking",
+        "default_shot": (10.0, 38.0, 8.0),
+        "limits": {"az": (-30.0, 30.0), "dist": (6.0, 70.0), "height": (1.0, 30.0)},
+    },
     "macro": {
         "label": "Realistic illustrated tissue close-up, cut away through skin, fat and muscle",
         "best_for": "the body, skin, muscle, nerves, senses, pain, blood, cells, health and anything too small or too deep to see",
@@ -72,6 +78,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     "street": ("road", "street", "traffic", "city", "town", "pavement", "sidewalk", "lamp", "streetlight", "pothole", "asphalt", "junction", "crossing", "building"),
     "rooftop": ("roof", "rooftop", "skyscraper", "antenna", "chimney", "skyline", "tower", "satellite dish", "gutter", "drain", "solar panel", "rainwater"),
     "organ": ("kidney", "nephron", "heart", "lung", "liver", "stomach", "bladder", "artery", "vein", "organ", "ureter", "glomerulus"),
+    "kitchen": ("kitchen", "fridge", "refrigerator", "freezer", "oven", "microwave", "toaster", "kettle", "dishwasher", "washing machine", "blender", "stove", "cooking"),
     "stage": (),
     "macro": ("skin", "muscle", "nerve", "blood", "cell", "eyelid", "tissue", "body", "bone", "brain", "pain", "touch", "immune"),
     "harbour": ("ship", "boat", "sail", "ocean", "sea", "port", "harbour", "harbor", "float", "sink", "cargo", "buoyan", "tide", "submarine"),

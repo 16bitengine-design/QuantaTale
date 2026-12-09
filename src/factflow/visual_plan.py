@@ -66,7 +66,7 @@ def _post_fields(script: dict[str, Any]) -> dict[str, Any]:
 _FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(%?)(?![\w.]*\d)")
 from factflow.workshop_labels import MAX_LABEL_CHARS
 
-STAGE_BACKDROP = {"top": "#2c4263", "bottom": "#5a7596", "left": "#ffb066", "right": "#7fb8ff"}  # warm and cool light for models with no backdrop of their own
+STAGE_BACKDROP = {"top": "#4fb3e0", "bottom": "#fde3b0", "left": "#ffc58a", "right": "#9fe0ff"}  # warm and cool light for models with no backdrop of their own
 MAX_FIGURES = 4
 MAX_FLOWS = 8  # keeps software-WebGL render time bounded
 _TRAILING = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "across", "per", "with", "by", "from", "is", "are", "that", "it"}
