@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:08:46.822600+00:00",
+  "updated_at": "2026-12-11T16:12:54.604724+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -4430,6 +4430,160 @@
       "published": "Wed, 9 Dec 2026 12:05:58 EST",
       "description": "A new global assessment of coral atoll islands indicates that climate-driven sea-level rise may threaten these low-lying islands much sooner than previously understood. Flooding caused by waves riding atop higher seas increases far more rapidly than the permanent inundation caused by rising ocean levels alone, putting at least one-third of atoll land at risk of damaging flooding by 2100.",
       "discovered_at": "2026-12-10T15:08:46.818919+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000294",
+      "title": "Conservation of Energy",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/conservation-of-energy/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:33:22 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Conservation of Energy The conservation of energy is a fundamental concept of physics along with the conservation of mass and the conservation of momentum. Within some problem domain, the amount of energy remains constant, and energy is neither created nor destroyed. Energy can be converted from one form to another (potential […]",
+      "discovered_at": "2026-12-11T16:12:54.599044+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000295",
+      "title": "Conservation of Mass",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/conservation-of-mass/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:33:55 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Solid Mechanics The conservation of mass is a fundamental concept of physics along with the conservation of energy and the conservation of momentum. Within some problem domain, the amount of mass remains constant–mass is neither created nor destroyed. This seems quite obvious, as long as we are not talking about black […]",
+      "discovered_at": "2026-12-11T16:12:54.599110+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000296",
+      "title": "Conservation of Momentum",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/conservation-of-momentum/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:33:39 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Conservation of Momentum The conservation of momentum is a fundamental concept of physics along with the conservation of energy and the conservation of mass. Momentum is defined to be the mass of an object multiplied by its velocity. The conservation of momentum states that, within some problem domain, the amount of […]",
+      "discovered_at": "2026-12-11T16:12:54.599159+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000297",
+      "title": "Doppler Effect",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/doppler-effect/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:29:54 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Speed of Sound As any object moves through the air, the air near the object is disturbed. The disturbances are transmitted through the air at a distinct speed called the speed of sound. Sound is a sensation created in the human brain in response to small pressure fluctuations in the air. Sound […]",
+      "discovered_at": "2026-12-11T16:12:54.599205+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000298",
+      "title": "Inlets",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/inlets/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:29:38 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Inlets Most modern passenger and military aircraft are powered by gas turbine engines, which are also called jet engines. There are several different types of gas turbine engines, but all turbine engines have some parts in common. All turbine engines have an inlet to bring free stream air into the engine. […]",
+      "discovered_at": "2026-12-11T16:12:54.599249+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000299",
+      "title": "Navier-Stokes Equations",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/navier-stokes-equations/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:30:54 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Navier-Stokes Equation 3D Form of Navier-Stokes Equation On this slide, we show the three-dimensional unsteady form of the Navier-Stokes Equations. These equations describe how the velocity, pressure, temperature, and density of a moving fluid are related. In the early 1800’s, the equations were derived independently by G.G. Stokes in England and M. Navier in France. The […]",
+      "discovered_at": "2026-12-11T16:12:54.599302+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000300",
+      "title": "Real Gas Effects",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/real-gas-effects/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:36:16 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Real Gas Effects As an object moves through a gas, the gas molecules near the object are disturbed and move around the object. Aerodynamic forces are generated between the gas and the object and the magnitude of these forces depend on many factors associated with the object and the gas. The speed of the object […]",
+      "discovered_at": "2026-12-11T16:12:54.599348+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000301",
+      "title": "Specific Heat Capacity – Calorically Imperfect Gas",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/calorically-imperf/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:36:02 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Specific Heat Capacity – Calorically Imperfect Gas Thermodynamics is a branch of physics which deals with the energy and work of a system. It deals only with the large scale response of a system which we can observe and measure in experiments. In aerodynamics, we are most interested in thermodynamics for the role […]",
+      "discovered_at": "2026-12-11T16:12:54.599398+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000302",
+      "title": "Stagnation Temperature",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/stagnation-temperature/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:35:46 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Stagnation Temperature As an object moves through a gas, the gas molecules near the object are disturbed and move around the object. Aerodynamic forces are generated between the gas and the object and the magnitude of these forces depend on many factors associated with the object and the gas. The speed of the object relative […]",
+      "discovered_at": "2026-12-11T16:12:54.599445+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000303",
+      "title": "Supersonic Nozzle",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/supersonic-nozzle/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 15:29:22 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Supersonic Nozzle Nozzle Most modern passenger and military aircraft are powered by gas turbine engines, which are also called jet engines. There are several different types of gas turbine engines, but all turbine engines have some parts in common. All gas turbine engines have a nozzle to 1) produce thrust, 2) […]",
+      "discovered_at": "2026-12-11T16:12:54.599492+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000304",
+      "title": "USGS Opens New Office in Waterbury, Vermont",
+      "url": "https://www.usgs.gov/centers/new-england-water-science-center/news/usgs-opens-new-office-waterbury-vermont?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 10 Dec 2026 08:14:37 EST",
+      "description": "This year, the U.S. Geological Survey (USGS) New England Water Science Center moved into a new office space in Waterbury, Vermont.",
+      "discovered_at": "2026-12-11T16:12:54.600160+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000305",
+      "title": "USGS Releases Data From Airborne Survey of Central and Western Nevada",
+      "url": "https://www.usgs.gov/news/state-news-release/usgs-releases-data-airborne-survey-central-and-western-nevada?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 10 Dec 2026 17:00:00 EST",
+      "description": "RESTON, Va. – The U.S. Geological Survey released data from airborne geophysical surveys of western and central Nevada, which used cutting-edge electromagnetic sensors to shed light on the area’s geology.",
+      "discovered_at": "2026-12-11T16:12:54.600201+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000306",
+      "title": "Volcano Minute — Shield-building at Kīlauea summit",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-minute-shield-building-kilauea-summit?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 10 Dec 2026 16:21:58 EST",
+      "description": "Kīlauea’s summit eruption in Halemaʻumaʻu has been reshaping the landscape. Episodic lava fountaining since late 2024 is building a broad, shield‑shaped structure inside the crater—something that might sound new, but actually echoes Kīlauea’s deep geologic past.",
+      "discovered_at": "2026-12-11T16:12:54.600274+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000307",
+      "title": "Volcano Watch — Kīlauea is building a shield at its summit: has that happened before?",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-kilauea-building-a-shield-its-summit-has-happened?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 10 Dec 2026 13:40:49 EST",
+      "description": "The episodic lava fountaining eruption in Halemaʻumaʻu at the summit of Kīlauea has been slowly building up a shield-shaped structure within the crater, the slopes of which are beginning to blend into the tephra cone on the crater rim. Have there been eruptions at Kīlauea’s summit that have built similar features, and if so, when did they occur?",
+      "discovered_at": "2026-12-11T16:12:54.600399+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
