@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T16:12:54.604724+00:00",
+  "updated_at": "2026-12-12T15:26:11.069541+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -4584,6 +4584,116 @@
       "published": "Thu, 10 Dec 2026 13:40:49 EST",
       "description": "The episodic lava fountaining eruption in Halemaʻumaʻu at the summit of Kīlauea has been slowly building up a shield-shaped structure within the crater, the slopes of which are beginning to blend into the tephra cone on the crater rim. Have there been eruptions at Kīlauea’s summit that have built similar features, and if so, when did they occur?",
       "discovered_at": "2026-12-11T16:12:54.600399+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000308",
+      "title": "Aircraft Motion – Newton’s first law",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:03:30 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in uniform motion in a straight line unless compelled to change its state by the […]",
+      "discovered_at": "2026-12-12T15:26:11.064765+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000309",
+      "title": "Aircraft Translations",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:03:11 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location, from one point to another. And an object can rotate, or change its attitude. In general, the motion of an object […]",
+      "discovered_at": "2026-12-12T15:26:11.064826+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000310",
+      "title": "Airplane Parts and Function",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:02:03 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Airplane Parts and Function This page shows the parts of an airplane and their functions. Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a […]",
+      "discovered_at": "2026-12-12T15:26:11.064873+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000311",
+      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
+      "publisher_id": "NASA",
+      "published": "Sat, 12 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 12 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Phaethon’s Brood Explanation: […]",
+      "discovered_at": "2026-12-12T15:26:11.064923+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000312",
+      "title": "Basic Object Motion",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:05:34 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any object involves […]",
+      "discovered_at": "2026-12-12T15:26:11.064967+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000313",
+      "title": "Falling Object with Air Resistance",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:04:24 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Falling Object with Air Resistance Force An object that is falling through the atmosphere is subjected to two external forces. The first force is the gravitational force, expressed as the weight of the object, and the second force is the aerodynamic drag of the object. The weight equation defines the weight W to be equal to the mass m of the object times the gravitational […]",
+      "discovered_at": "2026-12-12T15:26:11.065015+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000314",
+      "title": "Free Fall without Air Resistance",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/free-fall-without-air-resistance/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:04:40 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Free Fall without Air Resistance Weight Equation An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. The weight equation defines the weight W to be equal to the mass of the object m times the gravitational acceleration g: \\[\\LARGE W=m\\cdot g\\ \\] Free Falling the value of g is 9.8 […]",
+      "discovered_at": "2026-12-12T15:26:11.065063+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000315",
+      "title": "Fuselage",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/fuselage/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:01:46 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Fuselage Airplane Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a turbine-powered airliner which has been chosen as a representative aircraft. Fuselage The fuselage, or body […]",
+      "discovered_at": "2026-12-12T15:26:11.065105+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000316",
+      "title": "Historical Wind Tunnel Gallery",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 19:22:28 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA. Historical Wind Tunnel Gallery Wind Tunnels Build by Students Wright Memorial Tunnel Gallery Kirkwood High School Wind Tunnel Under the direction of […]",
+      "discovered_at": "2026-12-12T15:26:11.065146+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000317",
+      "title": "Motion of Free Falling Object",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
+      "publisher_id": "NASA",
+      "published": "Fri, 11 Dec 2026 17:04:57 +0000",
+      "description": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by Newton’s second law of […]",
+      "discovered_at": "2026-12-12T15:26:11.065190+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
