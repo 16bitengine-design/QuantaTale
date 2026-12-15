@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:24:32.879302+00:00",
+  "updated_at": "2026-12-15T20:05:35.686220+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -4749,6 +4749,171 @@
       "published": "Mon, 14 Dec 2026 00:30:00 EST",
       "description": "When most people think of hydrothermal systems, they tend to imagine fluids circulating within the Earth’s crust, perhaps heated by magma bodies. However, there is a third type of hydrothermal system that is often overlooked—shallowly circulating systems warmed by natural heat produced through radioactive decay.",
       "discovered_at": "2026-12-14T15:24:32.875788+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000323",
+      "title": "APOD: 2026 December 15 – Filaments on the Rotating Sun",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 15 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Filaments on the […]",
+      "discovered_at": "2026-12-15T20:05:35.682253+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000324",
+      "title": "Cyclones Spinning in Opposite Directions",
+      "url": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+      "publisher_id": "NASA",
+      "published": "Mon, 14 Dec 2026 19:08:48 +0000",
+      "description": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn more. Text credit: NASA/Kathryn […]",
+      "discovered_at": "2026-12-15T20:05:35.682306+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000325",
+      "title": "Great Egret at NASA Kennedy",
+      "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 16:32:13 +0000",
+      "description": "A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space Center in Florida. Commonly seen wading birds like the great egret, snowy egret, and herons are some of the more than 330 native and migratory bird species, 25 […]",
+      "discovered_at": "2026-12-15T20:05:35.682342+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000326",
+      "title": "Hubble Reveals the Darker Side of Star Formation",
+      "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 13:25:33 +0000",
+      "description": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
+      "discovered_at": "2026-12-15T20:05:35.682361+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000327",
+      "title": "Many Shades of Lake Magadi",
+      "url": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 05:01:00 +0000",
+      "description": "The hypersaline lake in southern Kenya displays various pinks, greens, and reds.",
+      "discovered_at": "2026-12-15T20:05:35.682375+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000328",
+      "title": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
+      "url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 14:49:30 +0000",
+      "description": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous DNA-damaging radiation and particles that fills the cosmos. The data unveiled structures like […]",
+      "discovered_at": "2026-12-15T20:05:35.682413+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000329",
+      "title": "NASA Data to Discovery Challenge",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+      "publisher_id": "NASA",
+      "published": "Mon, 14 Dec 2026 14:44:48 +0000",
+      "description": "The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.",
+      "discovered_at": "2026-12-15T20:05:35.682453+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000330",
+      "title": "NASA Invites Media to Boeing’s Starliner Launch",
+      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+      "publisher_id": "NASA",
+      "published": "Mon, 14 Dec 2026 21:57:22 +0000",
+      "description": "Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an uncrewed CST-100 Starliner spacecraft as early as January 2027 on an engineering mission called Starliner-1. The mission will evaluate the system’s technical performance and inform planned spacecraft redesigns needed […]",
+      "discovered_at": "2026-12-15T20:05:35.682492+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000331",
+      "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+      "publisher_id": "NASA",
+      "published": "Tue, 15 Dec 2026 18:21:41 +0000",
+      "description": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a.m. EST through a variety of platforms. Learn where to watch online: https://www.nasa.gov/live NASA […]",
+      "discovered_at": "2026-12-15T20:05:35.682531+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000332",
+      "title": "Celebrating 60 Years of the North American Breeding Bird Survey (BBS): Scientific Legacy and Future Directions",
+      "url": "https://www.usgs.gov/mission-areas/ecosystems/news/celebrating-60-years-north-american-breeding-bird-survey-bbs?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 14 Dec 2026 10:39:27 EST",
+      "description": "Join us for the final Friday's Findings for 2026 and learn about one of the largest and most influential long-term wildlife monitoring programs in North America, the Breeding Bird Survey.",
+      "discovered_at": "2026-12-15T20:05:35.682584+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000333",
+      "title": "Fall Migration Station 2026 Wrap-up",
+      "url": "https://www.usgs.gov/labs/bird-banding-laboratory/news/fall-migration-station-2026-wrap?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Wed, 16 Dec 2026 14:09:47 EST",
+      "description": "Highlights from the USGS Bird Banding Laboratory (BBL) 2026 fall migration station.",
+      "discovered_at": "2026-12-15T20:05:35.682662+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000334",
+      "title": "Hawaiian Volcano Observatory outage update",
+      "url": "https://www.usgs.gov/observatories/hvo/news/hawaiian-volcano-observatory-outage-update?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 14 Dec 2026 17:00:26 EST",
+      "description": "Episode 58 occurred last night. Unfortunately, a local internet outage prevented HVO from putting out the usual updates, and also prevented plots and webcams from updating (although the live streams continued without issue).",
+      "discovered_at": "2026-12-15T20:05:35.682713+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000335",
+      "title": "New Principal Aquifer Viewer Connects Users to Groundwater Information Across the Nation",
+      "url": "https://www.usgs.gov/mission-areas/water-resources/news/new-principal-aquifer-viewer-connects-users-groundwater?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 14 Dec 2026 13:16:24 EST",
+      "description": "More than 130 million Americans rely on groundwater for drinking water, much of it supplied by principal aquifers. A new U.S. Geological Survey interactive map application, the Principal Aquifer Viewer, provides an intuitive way to explore the Nation's principal aquifers.",
+      "discovered_at": "2026-12-15T20:05:35.682861+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000336",
+      "title": "Photo & Video Chronology — Kīlauea summit eruption episode 58",
+      "url": "https://www.usgs.gov/observatories/hvo/news/photo-video-chronology-kilauea-summit-eruption-episode-58?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 14 Dec 2026 21:24:27 EST",
+      "description": "Episode 58 of the ongoing Halemaʻumaʻu eruption occurred between 10:25 p.m. HST on December 13 and 4:23 a.m. HST on December 14, 2026.",
+      "discovered_at": "2026-12-15T20:05:35.682957+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000337",
+      "title": "USGS Aims to Advance Satellite Flight Operations with Industry Partners",
+      "url": "https://www.usgs.gov/landsat-missions/news/usgs-aims-advance-satellite-flight-operations-industry-partners?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 14 Dec 2026 11:59:00 EST",
+      "description": "The United States Geological Survey (USGS) recently concluded a Cooperative Research and Development Agreement (CRADA) Initiative, conducted in partnership with three leading industry collaborators to explore the potential of using super intelligence (SI) and machine learning (ML) to enhance Landsat 8 and 9 flight operations.",
+      "discovered_at": "2026-12-15T20:05:35.683061+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
