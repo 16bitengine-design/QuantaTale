@@ -1,0 +1,611 @@
+{
+ "slate_version": 1,
+ "description": "Uganda documentary slate. Entries are research plans, not scripts: they assert no facts. A plan becomes a script only after sourced passages are attached and the evidence gates pass.",
+ "episodes": [
+  {
+   "id": "nile-source",
+   "title": "The River That Starts Here",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "Follow the Nile back to Jinja: how outsiders came to claim they had found a source, and who already knew the place.",
+   "research_questions": [
+    "What did people living near the Nile's outflow from Lake Victoria know and call it before European explorers arrived?",
+    "Who first reported the lake as the Nile's source for a European audience, and when?",
+    "What do hydrologists say today about the Nile's sources and the Jinja outflow?"
+   ],
+   "candidate_source_ids": [
+    "BRITANNICA",
+    "LOC",
+    "UK_NATIONAL_ARCHIVES",
+    "NILE_BASIN"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Source of the Nile Jinja",
+    "Lake Victoria Jinja Nile outflow"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "four-kingdoms",
+   "title": "Four Kingdoms, One Land",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "Buganda, Bunyoro, Ankole and Toro each ran their own government long before a single Uganda existed. How did they organise power and trade?",
+   "research_questions": [
+    "How were the kingdoms of Buganda, Bunyoro, Ankole and Toro governed before the 1890s?",
+    "What were their main trade links and rivalries?",
+    "Which of these kingdoms exist as cultural institutions today and what are their roles?"
+   ],
+   "candidate_source_ids": [
+    "BRITANNICA",
+    "UNESCO",
+    "MAKERERE",
+    "BRITISH_LIBRARY"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Kasubi Tombs",
+    "Buganda kingdom history",
+    "Kabaka palace Mengo"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "railway-to-the-lake",
+   "title": "The Railway That Redrew East Africa",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "A rail line from the Indian Ocean to Lake Victoria changed trade, towns and borders. What did it cost, who built it and what did it change in Uganda?",
+   "research_questions": [
+    "When did the Uganda Railway reach Lake Victoria and when did rail reach Uganda itself?",
+    "Who built it, with what labour and at what recorded cost?",
+    "How did the railway change cotton, coffee and trade in Uganda?"
+   ],
+   "candidate_source_ids": [
+    "BRITANNICA",
+    "UK_NATIONAL_ARCHIVES",
+    "LOC",
+    "BRITISH_LIBRARY"
+   ],
+   "sensitivity": [
+    "conflict"
+   ],
+   "image_queries": [
+    "Uganda Railway construction",
+    "Kampala railway station history"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": true
+  },
+  {
+   "id": "a-protectorate-is-drawn",
+   "title": "A Protectorate Is Drawn",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "Lines on a map in the 1890s gathered separate kingdoms into the Uganda Protectorate. What was agreed, by whom, and what did people at the time make of it?",
+   "research_questions": [
+    "When and how was the Uganda Protectorate established, and what agreements shaped it?",
+    "How did the 1900 Buganda Agreement differ from arrangements with other kingdoms?",
+    "What do archival documents show about how the borders were set?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "BRITANNICA",
+    "BRITISH_LIBRARY",
+    "LOC"
+   ],
+   "sensitivity": [
+    "politics",
+    "contested"
+   ],
+   "image_queries": [
+    "Uganda Protectorate map",
+    "Buganda Agreement 1900"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": true
+  },
+  {
+   "id": "nine-october-1962",
+   "title": "9 October 1962: The Night the Flag Changed",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "The ceremony, the people on stage and the arguments in the background on the day Uganda became independent.",
+   "research_questions": [
+    "What happened at the independence ceremony in Kampala on 9 October 1962?",
+    "Who led the government at independence and what was the political arrangement between Buganda and the central government?",
+    "What do contemporary records show about public mood and about the disputes underway?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "BRITANNICA",
+    "LOC",
+    "PARLIAMENT_UG"
+   ],
+   "sensitivity": [
+    "politics"
+   ],
+   "image_queries": [
+    "Uganda independence 1962",
+    "Kololo independence ground"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": true
+  },
+  {
+   "id": "the-seventies-in-evidence",
+   "title": "The Seventies, Told from the Records",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "The 1970s reshaped Uganda's economy and society. A careful account built only from documented sources, with the numbers that survive.",
+   "research_questions": [
+    "What do reliable sources document about the 1971 change of government and the years that followed?",
+    "What happened to the economy and to Uganda's Asian community in 1972, according to archival and academic sources?",
+    "How do historians estimate human cost and what are the limits of those estimates?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "BRITANNICA",
+    "LOC",
+    "CROSSREF_JOURNALS"
+   ],
+   "sensitivity": [
+    "politics",
+    "conflict",
+    "violence",
+    "contested"
+   ],
+   "image_queries": [
+    "Kampala 1970s"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": true
+  },
+  {
+   "id": "rebuilding-after-1986",
+   "title": "Rebuilding: Uganda After 1986",
+   "kind": "history",
+   "series": "Roots of the Pearl",
+   "status": "planned",
+   "logline": "From conflict to growth: what changed in security, institutions and the economy after 1986, and what remained unresolved.",
+   "research_questions": [
+    "What were the main economic reforms after 1986 and what do World Bank and IMF records say about their results?",
+    "How did the security situation differ between regions, and how is that recorded?",
+    "What did the 1995 constitution establish?"
+   ],
+   "candidate_source_ids": [
+    "WORLD_BANK",
+    "IMF",
+    "PARLIAMENT_UG",
+    "BRITANNICA"
+   ],
+   "sensitivity": [
+    "politics",
+    "conflict"
+   ],
+   "image_queries": [
+    "Kampala skyline",
+    "Uganda 1995 constitution"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": true
+  },
+  {
+   "id": "a-nation-grows-up",
+   "title": "How Uganda Grew Up",
+   "kind": "progress",
+   "series": "Uganda by the Numbers",
+   "status": "planned",
+   "logline": "Uganda's population has grown several times over since independence. What the census numbers say about where people live and how that changed.",
+   "research_questions": [
+    "What were the census populations of Uganda in 1969, 1991, 2002, 2014 and 2024?",
+    "How fast has urbanisation proceeded and which towns grew fastest?",
+    "What is the current median age and what does it imply?"
+   ],
+   "candidate_source_ids": [
+    "UBOS",
+    "WORLD_BANK",
+    "OWID",
+    "UNICEF"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Kampala",
+    "Uganda census"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "the-hiv-turnaround",
+   "title": "How Uganda Bent the HIV Curve",
+   "kind": "progress",
+   "series": "Uganda by the Numbers",
+   "status": "planned",
+   "logline": "In the early 1990s Uganda was among the first countries to see HIV infection fall. What was done, what worked, and what the data shows.",
+   "research_questions": [
+    "How did HIV prevalence in Uganda change from the early 1990s onward according to UNAIDS and WHO?",
+    "What public-health measures were introduced and when?",
+    "What do researchers say about which measures mattered most, and where do they disagree?"
+   ],
+   "candidate_source_ids": [
+    "UNAIDS",
+    "WHO",
+    "OWID",
+    "CROSSREF_JOURNALS"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda HIV clinic",
+    "Mulago Hospital"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "every-child-in-school",
+   "title": "Every Child in School",
+   "kind": "progress",
+   "series": "Uganda by the Numbers",
+   "status": "planned",
+   "logline": "Universal Primary Education arrived in 1997. How enrolment changed, and what it cost classrooms and teachers.",
+   "research_questions": [
+    "When was Universal Primary Education introduced and what did enrolment look like before and after?",
+    "What do UNESCO and the World Bank report about completion and learning outcomes?",
+    "What problems did rapid enrolment create?"
+   ],
+   "candidate_source_ids": [
+    "UNESCO",
+    "WORLD_BANK",
+    "UBOS",
+    "UNICEF"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda primary school classroom"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "power-from-the-nile",
+   "title": "Power From the Nile",
+   "kind": "progress",
+   "series": "Uganda by the Numbers",
+   "status": "planned",
+   "logline": "From the Owen Falls Dam in the 1950s to newer dams: how Uganda's electricity changed and who still lacks it.",
+   "research_questions": [
+    "When did the Owen Falls (Nalubaale) dam open and what did it supply?",
+    "How has installed capacity and access to electricity changed to date?",
+    "What are the trade-offs recorded for the Nile dams?"
+   ],
+   "candidate_source_ids": [
+    "NILE_BASIN",
+    "WORLD_BANK",
+    "AFDB",
+    "OWID"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Owen Falls Dam",
+    "Nalubaale Power Station",
+    "Bujagali Falls dam"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "coffee-country",
+   "title": "Coffee Country",
+   "kind": "progress",
+   "series": "Uganda by the Numbers",
+   "status": "planned",
+   "logline": "Uganda is one of Africa's biggest coffee exporters. How coffee became the backbone of export earnings and what it earns the farmer.",
+   "research_questions": [
+    "How much coffee does Uganda export and how has that changed over decades?",
+    "What share of export earnings has coffee represented?",
+    "What does the farmer receive per kilogram compared with the final price?"
+   ],
+   "candidate_source_ids": [
+    "FAO",
+    "BOU",
+    "UBOS",
+    "WORLD_BANK"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda coffee farmers",
+    "Robusta coffee Uganda"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "the-gorillas-came-back",
+   "title": "The Gorillas Came Back",
+   "kind": "achievement",
+   "series": "Made in Uganda",
+   "status": "planned",
+   "logline": "Bwindi's mountain gorillas were once among the most endangered animals on Earth. The conservation work behind their recovery.",
+   "research_questions": [
+    "What do census counts show for mountain gorillas in Bwindi and the Virunga region over time?",
+    "What conservation measures were used and by whom?",
+    "What threats remain, according to IUCN and the Uganda Wildlife Authority?"
+   ],
+   "candidate_source_ids": [
+    "IUCN",
+    "UWA",
+    "UNESCO",
+    "NATURE"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Bwindi mountain gorilla",
+    "Bwindi Impenetrable Forest"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "fast-on-ugandan-ground",
+   "title": "Fast on Ugandan Ground",
+   "kind": "achievement",
+   "series": "Made in Uganda",
+   "status": "planned",
+   "logline": "Uganda's distance runners and their world and Olympic results, and what produced them.",
+   "research_questions": [
+    "Which Ugandan athletes have set world records or won Olympic medals, with dates and verified results?",
+    "How is elite running developed in Uganda's training towns?",
+    "What do sports-science sources say about altitude and training?"
+   ],
+   "candidate_source_ids": [
+    "BRITANNICA",
+    "CROSSREF_JOURNALS",
+    "NATURE",
+    "UNESCO"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda athletics Olympic",
+    "Kapchorwa Teryet"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "makerere-at-100",
+   "title": "The Hill That Taught a Continent",
+   "kind": "achievement",
+   "series": "Made in Uganda",
+   "status": "planned",
+   "logline": "Makerere began as a technical school in 1922 and became one of Africa's best-known universities. The people who studied and taught there.",
+   "research_questions": [
+    "How was Makerere founded in 1922 and how did it grow into a university?",
+    "Which notable African leaders, writers and scientists studied or taught there?",
+    "How has the university fared since independence, according to recorded sources?"
+   ],
+   "candidate_source_ids": [
+    "MAKERERE",
+    "BRITANNICA",
+    "UK_NATIONAL_ARCHIVES",
+    "UNESCO"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Makerere University Main Building",
+    "Makerere University history"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "outbreak-experts",
+   "title": "Outbreak Experts",
+   "kind": "achievement",
+   "series": "Made in Uganda",
+   "status": "planned",
+   "logline": "Uganda has fought repeated Ebola outbreaks. How its response systems matured, with the dates, case counts and outcomes.",
+   "research_questions": [
+    "What Ebola outbreaks has Uganda faced and what were their recorded sizes and durations?",
+    "What response methods did Uganda develop?",
+    "What do WHO assessments say about the response?"
+   ],
+   "candidate_source_ids": [
+    "WHO",
+    "CROSSREF_JOURNALS",
+    "NATURE",
+    "UNICEF"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda Ebola response"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "sites-the-world-protects",
+   "title": "Places the World Protects",
+   "kind": "achievement",
+   "series": "Made in Uganda",
+   "status": "planned",
+   "logline": "UNESCO World Heritage sites in Uganda: why each was chosen, and what protecting them involves.",
+   "research_questions": [
+    "Which Ugandan places are on the World Heritage List and when was each inscribed?",
+    "What outstanding value did UNESCO record for each?",
+    "What has threatened them, including the 2010 fire at the Kasubi Tombs?"
+   ],
+   "candidate_source_ids": [
+    "UNESCO",
+    "UWA",
+    "BRITANNICA",
+    "IUCN"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Rwenzori Mountains",
+    "Kasubi Tombs",
+    "Bwindi"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "approval_required": false
+  },
+  {
+   "id": "what-if-the-railway-went-elsewhere",
+   "title": "What If the Railway Had Gone Another Way?",
+   "kind": "counterfactual",
+   "series": "What If Uganda",
+   "status": "planned",
+   "logline": "Speculation grounded in record: where Kampala, cotton and trade might have grown if the railway's route and timing had differed.",
+   "research_questions": [
+    "What route options were considered for the Uganda Railway and why was the chosen one picked?",
+    "What do trade and population records show about the towns the railway reached?",
+    "Which comparable regions without early rail give a basis for comparison?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "BRITISH_LIBRARY",
+    "BRITANNICA",
+    "CROSSREF_JOURNALS"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Uganda Railway route map"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "divergence_point": "The decision on the Uganda Railway's route and terminus in the 1890s.",
+   "real_outcome_questions": [
+    "What route was built and when did it open?",
+    "What changed in trade and settlement because of it?"
+   ],
+   "approval_required": true
+  },
+  {
+   "id": "what-if-federal",
+   "title": "What If Uganda Had Stayed Federal?",
+   "kind": "counterfactual",
+   "series": "What If Uganda",
+   "status": "planned",
+   "logline": "At independence Uganda had a federal arrangement with Buganda. How might politics have gone had it held? Speculation labelled as such, anchored in the record.",
+   "research_questions": [
+    "What exactly did the 1962 constitution provide for federal and semi-federal kingdoms?",
+    "What events led to the 1966 constitutional crisis and the 1967 constitution?",
+    "What have scholars argued about whether a different settlement could have lasted?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "BRITANNICA",
+    "PARLIAMENT_UG",
+    "CROSSREF_JOURNALS"
+   ],
+   "sensitivity": [
+    "politics",
+    "contested"
+   ],
+   "image_queries": [
+    "Uganda independence constitution 1962"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "divergence_point": "The 1962 independence constitution and the arrangement between the central government and the kingdoms.",
+   "real_outcome_questions": [
+    "What happened to the federal arrangement and the kingdoms?",
+    "What were the economic and security outcomes that followed?"
+   ],
+   "approval_required": true
+  },
+  {
+   "id": "what-if-1972",
+   "title": "What If the 1972 Expulsion Never Happened?",
+   "kind": "counterfactual",
+   "series": "What If Uganda",
+   "status": "planned",
+   "logline": "In 1972 Uganda's Asian community was ordered out. What might have happened to the economy if they had stayed? Documented outcomes first, speculation clearly marked.",
+   "research_questions": [
+    "What was the order of 1972, how many people were affected, and what happened to their businesses and property?",
+    "What do economic records show for the following decade?",
+    "What have economists written about the long-term effects, including on those who returned after 1986?"
+   ],
+   "candidate_source_ids": [
+    "UK_NATIONAL_ARCHIVES",
+    "WORLD_BANK",
+    "BRITANNICA",
+    "CROSSREF_JOURNALS"
+   ],
+   "sensitivity": [
+    "politics",
+    "conflict",
+    "contested"
+   ],
+   "image_queries": [
+    "Kampala 1972"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "divergence_point": "The August 1972 decision to expel Uganda's Asian community.",
+   "real_outcome_questions": [
+    "What did the decision and its enforcement involve?",
+    "How did the economy perform before and after?"
+   ],
+   "approval_required": true
+  },
+  {
+   "id": "what-if-no-dam",
+   "title": "What If the Nile Had Not Been Dammed at Jinja?",
+   "kind": "counterfactual",
+   "series": "What If Uganda",
+   "status": "planned",
+   "logline": "Without the Owen Falls Dam, how might Uganda's industry and cities have developed? A grounded 'what if' about energy and growth.",
+   "research_questions": [
+    "When and why was the Owen Falls Dam built and what did it supply initially?",
+    "What did Uganda's industrial growth look like in the decade after?",
+    "What energy sources were available as alternatives, according to contemporary reports?"
+   ],
+   "candidate_source_ids": [
+    "NILE_BASIN",
+    "UK_NATIONAL_ARCHIVES",
+    "WORLD_BANK",
+    "BRITANNICA"
+   ],
+   "sensitivity": [],
+   "image_queries": [
+    "Owen Falls Dam construction"
+   ],
+   "target_seconds": 300,
+   "publishing_enabled": false,
+   "divergence_point": "The 1940s-50s decision to dam the Nile at Owen Falls.",
+   "real_outcome_questions": [
+    "What was built, when did it open and at what cost?",
+    "What industries and towns used the power?"
+   ],
+   "approval_required": true
+  }
+ ]
+}

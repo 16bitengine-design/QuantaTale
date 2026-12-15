@@ -1,8 +1,6 @@
 name: QuantaTale topic library replenishment
 on:
-  schedule:
-    # Refresh the researched candidate bank daily, before the first publishing slot.
-    - cron: "0 1 * * *"
+  # PAUSED 2026-12-15: the science topic bank is no longer refreshed daily.
   workflow_dispatch:
 permissions:
   contents: write

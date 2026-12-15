@@ -2,6 +2,8 @@
 
 **KNOW MORE. SEE DIFFERENTLY.**
 
+> **Direction (December 2026):** QuantaTale now makes ~5-minute narrated documentaries about Uganda: history, progress, achievements and clearly labelled "what if" episodes. See [docs/uganda-documentaries.md](docs/uganda-documentaries.md). Scheduled science publishing is paused; everything below still describes the engine, which the documentaries reuse.
+
 QuantaTale is a free, open-source, cloud-first production engine for turning reliable research into engaging narrated explainers, quick facts and educational videos across science, history, nature, technology, geography, health, engineering, mathematics and virtually any other subject.
 
 Its signature presentation is **cinematic, code-generated holographic storytelling**: animated scientific diagrams, procedural 2D/3D scenes, simulations, luminous interfaces, motion graphics and visual effects. QuantaTale is designed to create its visuals with code and open-source tools—not stock footage or paid AI-video services.

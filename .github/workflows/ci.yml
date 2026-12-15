@@ -46,6 +46,9 @@ jobs:
       - name: Report sentences that are hard for a general audience
         run: python -m factflow.cli language-report
 
+      - name: Validate the Uganda documentary slate
+        run: quantatale documentary-slate
+
       - name: Validate sample topic
         run: quantatale validate examples/topics/why-the-sky-is-blue.json
 

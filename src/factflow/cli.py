@@ -215,7 +215,54 @@ def build_parser() -> argparse.ArgumentParser:
     render_parser.add_argument("spec_file", help="Sample video specification JSON.")
     render_parser.add_argument("--output-dir", default="build/sample-video", help="Directory for MP4 and sidecar files.")
 
+    slate_parser = subparsers.add_parser("documentary-slate", help="Validate the Uganda documentary slate and list episodes.")
+    slate_parser.add_argument("--slate", default="documentaries/slate.json")
+
+    script_check = subparsers.add_parser("documentary-check", help="Check a researched documentary script and report publication readiness.")
+    script_check.add_argument("script_file", help="Documentary script JSON.")
+
+    images_parser = subparsers.add_parser("documentary-images", help="Find openly licensed archive images for slate episodes (leads for human review).")
+    images_parser.add_argument("--episode", action="append", default=[], help="Episode id; repeat for several. Default: all.")
+    images_parser.add_argument("--slate", default="documentaries/slate.json")
+    images_parser.add_argument("--output", default="build/documentary-images.json")
+
     return parser
+
+
+def _documentary_command(args) -> int:
+    from factflow import documentary, documentary_images
+
+    if args.command == "documentary-slate":
+        slate = documentary.load_slate(args.slate)
+        errors = documentary.validate_slate(slate)
+        for plan in slate.get("episodes", []):
+            gate = "owner approval" if plan.get("approval_required") else "automatic gates"
+            print(f"{plan['id']:40} {plan['kind']:14} {plan['status']:10} {gate}")
+        for error in errors:
+            print(f"SLATE ERROR: {error}", file=sys.stderr)
+        return 1 if errors else 0
+
+    if args.command == "documentary-check":
+        try:
+            script = json.loads(Path(args.script_file).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"DOCUMENTARY ERROR: {exc}", file=sys.stderr)
+            return 1
+        result = documentary.readiness(script)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0 if result["ready"] else 1
+
+    slate = documentary.load_slate(args.slate)
+    wanted = set(args.episode)
+    plans = [p for p in slate.get("episodes", []) if not wanted or p["id"] in wanted]
+    if wanted and len(plans) != len(wanted):
+        print("DOCUMENTARY ERROR: unknown episode id", file=sys.stderr)
+        return 1
+    report = {p["id"]: documentary_images.find_images(p.get("image_queries", [])) for p in plans}
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Image leads for {len(plans)} episodes written to {args.output}")
+    return 0
 
 
 def _load_seen(path: str | None) -> set[str]:
@@ -238,6 +285,9 @@ def _save_seen(path: str | None, seen: set[str], accepted: list[dict]) -> None:
 
 def main() -> int:
     args = build_parser().parse_args()
+
+    if args.command.startswith("documentary-"):
+        return _documentary_command(args)
 
     if args.command == "library-register-spec":
         try:

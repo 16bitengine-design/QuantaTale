@@ -3,7 +3,7 @@ name: QuantaTale daily project monitor
 on:
   schedule:
     - cron: "0 6 * * *" # 09:00 Africa/Kampala daily health report.
-    - cron: "30 8,14 * * *" # Independent publishing recovery at 11:30 and 17:30 Kampala.
+    # PAUSED 2026-12-15: the 11:30/17:30 publishing-recovery cron is removed with science publishing.
   workflow_dispatch:
   pull_request:
     paths:
@@ -134,7 +134,7 @@ jobs:
 
   recover-missed-publishing:
     name: Fallback recovery for missed production cron
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' && github.event.schedule == '30 8,14 * * *' # never true while the recovery cron is paused
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

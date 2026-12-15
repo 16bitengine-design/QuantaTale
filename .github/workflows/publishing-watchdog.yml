@@ -1,16 +1,6 @@
 name: QuantaTale publishing watchdog
 on:
-  schedule:
-    # Staggered checks around the noon/evening slots.
-    # Push-triggered checks also recover a slot if setup latency crosses its due time.
-    - cron: "*/10 8-9,14-15 * * *"
-  push:
-    # A watchdog code change also provides an event-driven recovery check when
-    # the repository scheduler has delayed or dropped its scheduled event.
-    branches: [main]
-    paths:
-      - ".github/workflows/publishing-watchdog.yml"
-      - "src/factflow/publishing_watchdog.py"
+  # PAUSED 2026-12-15: nothing is scheduled to publish, so there is no slot to watch.
   workflow_dispatch:
     inputs:
       publish_now:
