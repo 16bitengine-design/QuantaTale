@@ -86,6 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
     images_parser.add_argument("--slate", default="documentaries/slate.json")
     images_parser.add_argument("--output", default="build/documentary-images.json")
 
+    preview_parser = subparsers.add_parser("documentary-render", help="Render a script or scene list in the 2D cartoon style (MP4, silent).")
+    preview_parser.add_argument("input", help="Documentary script JSON, or a JSON file with a top-level 'scenes' list.")
+    preview_parser.add_argument("--output", default="build/documentary.mp4")
+    preview_parser.add_argument("--format", choices=["vertical", "horizontal"], default="vertical")
+    preview_parser.add_argument("--max-seconds", type=float, default=0, help="Stop after this many seconds (0 = whole video).")
+
     return parser
 
 
@@ -101,6 +107,24 @@ def _documentary_command(args) -> int:
         for error in errors:
             print(f"SLATE ERROR: {error}", file=sys.stderr)
         return 1 if errors else 0
+
+    if args.command == "documentary-render":
+        from factflow import cartoon
+
+        data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        scenes = data["scenes"] if "scenes" in data else cartoon.scenes_from_script(data)
+        if args.max_seconds:
+            kept, used = [], 0.0
+            for scene in scenes:
+                if used >= args.max_seconds:
+                    break
+                kept.append(scene)
+                used += scene["seconds"]
+            scenes = kept
+        size = tuple(cartoon.STYLE["formats"][args.format])
+        out = cartoon.render_video(scenes, args.output, size=size, fps=cartoon.STYLE["fps"])
+        print(f"Rendered {len(scenes)} scenes to {out}")
+        return 0
 
     if args.command == "documentary-check":
         try:

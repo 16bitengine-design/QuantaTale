@@ -1,0 +1,33 @@
+name: QuantaTale cartoon style demo
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "vertical (9:16) or horizontal (16:9)"
+        required: false
+        default: vertical
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install QuantaTale
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,render]"
+      - name: Render the style demo
+        env:
+          FORMAT: ${{ github.event.inputs.format }}
+        run: quantatale documentary-render documentaries/style-demo.json --format "${FORMAT:-vertical}" --output build/style-demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-style-demo
+          path: build/style-demo.mp4
+          retention-days: 7

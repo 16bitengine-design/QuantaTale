@@ -21,8 +21,7 @@ Anything tagged `politics`, `conflict`, `ethnicity`, `religion`, `violence` or `
 
 ## Where the visuals come from
 
-- **Code-made:** animated maps, timelines, data charts and diagrams, drawn with the existing procedural renderer.
-- **Archive images:** public-domain or open-licence photographs and maps, found with `quantatale documentary-images` (Wikimedia Commons metadata) or taken from the registry's archives. Each needs an accepted licence (public domain, CC0, CC BY, CC BY-SA, OGL), a credit shown on screen, and a human check that the picture shows what the narration says. Non-commercial and no-derivatives licences are refused.
+Drawn by code in the fast 2D cartoon explainer style: a hoodie-and-headphones host, icons, UI mockups, whip-pan transitions and kinetic text. See [cartoon-style.md](cartoon-style.md). Public-domain or open-licence archive images (found with `quantatale documentary-images`) may appear as credited cards: accepted licences only (public domain, CC0, CC BY, CC BY-SA, OGL), credit shown on screen, and a human check that the picture shows what the narration says.
 
 ## Script rules (enforced by `documentary-check`)
 
@@ -48,4 +47,4 @@ The earlier science-explainer project (topic library, scripts, example videos, t
 
 ## Not built yet
 
-Researched scripts for each episode, the documentary renderer (16:9 chapters, map/timeline/chart scenes, credits), and the publishing schedule for finished documentaries. The rules, sources and plan above are what they build on.
+Researched scripts for each episode, Kokoro narration with exact word timing, dedicated map and timeline art, and the publishing schedule for finished documentaries. The rules, sources and plan above are what they build on.

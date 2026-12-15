@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 KINDS = ("history", "progress", "achievement", "counterfactual")
 PLAN_STATUSES = ("planned", "researching", "scripted", "approved", "rendered")
 BEAT_TYPES = ("fact", "transition", "speculation")
-VISUAL_TYPES = ("map", "timeline", "chart", "archival_image", "diagram", "title")
+VISUAL_TYPES = ("map", "timeline", "chart", "archival_image", "diagram", "title", "scene")
 
 #: Sensitivity tags that require the owner's approval before an episode can publish.
 SENSITIVE_TAGS = frozenset({"politics", "conflict", "ethnicity", "religion", "violence", "contested"})

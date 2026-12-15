@@ -1,0 +1,10 @@
+{
+ "description": "Style demo only: no factual content. Shows the 2D cartoon look, pacing and effects.",
+ "scenes": [
+  {"seconds": 2.5, "background": "room", "pose": "point", "words": ["Follow", "the", "evidence"], "icons": [{"kind": "calendar", "label": "DATES", "x": 0.22}, {"kind": "speech", "x": 0.78}], "effect": "burst"},
+  {"seconds": 2.5, "background": "stripes", "pose": "shrug", "words": ["Who", "said", "so?"], "icons": [{"kind": "browser", "x": 0.5, "y": 0.72, "size": 380}, {"kind": "question", "x": 0.8, "y": 0.86}], "effect": "glitch"},
+  {"seconds": 2.5, "background": "room", "pose": "think", "words": ["Check", "twice"], "icons": [{"kind": "book", "x": 0.25, "y": 0.8}, {"kind": "check", "x": 0.75, "y": 0.8}], "effect": "crack"},
+  {"seconds": 2.5, "background": "stripes", "pose": "wave", "words": ["What", "if?"], "label": "WHAT IF", "icons": [{"kind": "clock", "x": 0.3, "y": 0.8}, {"kind": "badge", "x": 0.72, "y": 0.8}], "effect": "pixelate"},
+  {"seconds": 2.0, "background": "stripes", "pose": "idle", "words": ["Calm", "scene"], "tone": "sober", "icons": [{"kind": "map", "x": 0.5, "y": 0.8, "size": 300}]}
+ ]
+}
