@@ -45,7 +45,7 @@ ALLOWED_IMAGE_LICENSES = frozenset({
 #: A speculation beat must sound like speculation.
 HEDGES = ("might", "could", "may ", "perhaps", "possibly", "imagine", "would have", "would not have", "would likely", "if ")
 
-REGISTRY_PATH = Path(__file__).resolve().parents[2] / "data" / "uganda_sources.json"
+REGISTRY_PATH = Path(__file__).resolve().parents[2] / "data" / "source_registry.json"
 SLATE_PATH = Path(__file__).resolve().parents[2] / "documentaries" / "slate.json"
 
 

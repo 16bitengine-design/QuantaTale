@@ -24,7 +24,7 @@ def test_create_youtube_scheduled_post_uses_public_privacy_and_custom_time(monke
     monkeypatch.setattr(buffer_schedule, "_buffer_graphql", fake)
     result = buffer_schedule.create_buffer_scheduled_video(
         target="youtube", channel_id="yt-channel", video_url="https://res.cloudinary.com/demo/video/upload/a.mp4",
-        title="Why Is the Sky Blue?", description="Explained. #Science", due_at="2026-11-15T12:30:00Z")
+        title="Sample title", description="Explained. #Uganda", due_at="2026-11-15T12:30:00Z")
     assert result["post_id"] == "post-123"
     assert captured["mode"] == "customScheduled"
     assert captured["dueAt"] == "2026-11-15T12:30:00Z"
@@ -40,7 +40,7 @@ def test_create_tiktok_scheduled_post_uses_video_asset(monkeypatch):
     monkeypatch.setattr(buffer_schedule, "_buffer_graphql", fake)
     result = buffer_schedule.create_buffer_scheduled_video(
         target="tiktok", channel_id="tt-channel", video_url="https://res.cloudinary.com/demo/video/upload/a.mp4",
-        title="Title", description="Explained. #Science", due_at="2026-11-15T12:30:00Z")
+        title="Title", description="Explained. #Uganda", due_at="2026-11-15T12:30:00Z")
     assert result["post_id"] == "tt-123"
     assert "metadata" not in captured
     assert captured["assets"] == [{"video": {"url": "https://res.cloudinary.com/demo/video/upload/a.mp4"}}]
@@ -63,7 +63,7 @@ def test_run_publish_requires_all_secrets_before_upload(monkeypatch, tmp_path):
     monkeypatch.setattr(buffer_schedule, "upload_video_to_cloudinary", lambda *a: uploaded.append(a))
     with pytest.raises(buffer_schedule.PublishingIntegrationError, match="BUFFER_API_KEY"):
         buffer_schedule.run_scheduled_publish(
-            video_path=str(video), target="both", content_id="sky-blue-20261115",
+            video_path=str(video), target="both", content_id="sample-20261115",
             due_at="2026-11-16T15:00:00+03:00", title="Title", description="Caption",
             now=datetime(2026, 11, 16, 8, 0, tzinfo=timezone.utc))
     assert uploaded == []

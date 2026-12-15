@@ -1,719 +1,504 @@
 {
-  "registry_version": 3,
-  "description": "Curated starting list of reputable publishers. Inclusion is a research aid, not an automatic endorsement of every page or claim. Pages on institutional suffix domains (.edu, .gov, .ac.uk and similar) that are not listed above are accepted as their own independence group, one per registrable domain.",
-  "publishers": [
-    {
-      "id": "NASA",
-      "name": "National Aeronautics and Space Administration",
-      "domains": [
-        "nasa.gov"
-      ],
-      "areas": [
-        "space",
-        "astronomy",
-        "earth science",
-        "physics",
-        "technology"
-      ],
-      "independence_group": "NASA"
-    },
-    {
-      "id": "NOAA",
-      "name": "National Oceanic and Atmospheric Administration",
-      "domains": [
-        "noaa.gov",
-        "weather.gov"
-      ],
-      "areas": [
-        "weather",
-        "climate",
-        "oceans",
-        "atmosphere"
-      ],
-      "independence_group": "NOAA"
-    },
-    {
-      "id": "USGS",
-      "name": "United States Geological Survey",
-      "domains": [
-        "usgs.gov"
-      ],
-      "areas": [
-        "earth science",
-        "geology",
-        "natural hazards",
-        "water"
-      ],
-      "independence_group": "USGS"
-    },
-    {
-      "id": "NIST",
-      "name": "National Institute of Standards and Technology",
-      "domains": [
-        "nist.gov"
-      ],
-      "areas": [
-        "measurement",
-        "physics",
-        "technology",
-        "engineering"
-      ],
-      "independence_group": "NIST"
-    },
-    {
-      "id": "WHO",
-      "name": "World Health Organization",
-      "domains": [
-        "who.int"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "public health"
-      ],
-      "independence_group": "WHO"
-    },
-    {
-      "id": "CDC",
-      "name": "Centers for Disease Control and Prevention",
-      "domains": [
-        "cdc.gov"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "public health"
-      ],
-      "independence_group": "CDC"
-    },
-    {
-      "id": "NIH",
-      "name": "National Institutes of Health",
-      "domains": [
-        "nih.gov"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "biology"
-      ],
-      "independence_group": "NIH"
-    },
-    {
-      "id": "NCBI",
-      "name": "National Center for Biotechnology Information",
-      "domains": [
-        "nih.gov"
-      ],
-      "areas": [
-        "biology",
-        "medicine",
-        "genetics"
-      ],
-      "independence_group": "NIH"
-    },
-    {
-      "id": "BRITANNICA",
-      "name": "Encyclopaedia Britannica",
-      "domains": [
-        "britannica.com"
-      ],
-      "areas": [
-        "history",
-        "geography",
-        "science",
-        "general reference"
-      ],
-      "independence_group": "BRITANNICA"
-    },
-    {
-      "id": "LOC",
-      "name": "Library of Congress",
-      "domains": [
-        "loc.gov"
-      ],
-      "areas": [
-        "history",
-        "culture",
-        "archives"
-      ],
-      "independence_group": "LOC"
-    },
-    {
-      "id": "UK_NATIONAL_ARCHIVES",
-      "name": "The National Archives (United Kingdom)",
-      "domains": [
-        "nationalarchives.gov.uk"
-      ],
-      "areas": [
-        "history",
-        "government",
-        "archives"
-      ],
-      "independence_group": "UK_NATIONAL_ARCHIVES"
-    },
-    {
-      "id": "UNESCO",
-      "name": "UNESCO",
-      "domains": [
-        "unesco.org"
-      ],
-      "areas": [
-        "education",
-        "culture",
-        "science",
-        "heritage"
-      ],
-      "independence_group": "UNESCO"
-    },
-    {
-      "id": "WORLD_BANK",
-      "name": "World Bank",
-      "domains": [
-        "worldbank.org"
-      ],
-      "areas": [
-        "economics",
-        "development",
-        "statistics"
-      ],
-      "independence_group": "WORLD_BANK"
-    },
-    {
-      "id": "OUR_WORLD_IN_DATA",
-      "name": "Our World in Data",
-      "domains": [
-        "ourworldindata.org"
-      ],
-      "areas": [
-        "statistics",
-        "health",
-        "economics",
-        "environment",
-        "history"
-      ],
-      "independence_group": "OUR_WORLD_IN_DATA"
-    },
-    {
-      "id": "ESA",
-      "name": "European Space Agency",
-      "domains": [
-        "esa.int"
-      ],
-      "areas": [
-        "space",
-        "earth observation",
-        "astronomy"
-      ],
-      "independence_group": "ESA"
-    },
-    {
-      "id": "NPS",
-      "name": "United States National Park Service",
-      "domains": [
-        "nps.gov"
-      ],
-      "areas": [
-        "geology",
-        "wildlife",
-        "history",
-        "nature"
-      ],
-      "independence_group": "NPS"
-    },
-    {
-      "id": "EPA",
-      "name": "United States Environmental Protection Agency",
-      "domains": [
-        "epa.gov"
-      ],
-      "areas": [
-        "environment",
-        "pollution",
-        "climate"
-      ],
-      "independence_group": "EPA"
-    },
-    {
-      "id": "SMITHSONIAN",
-      "name": "Smithsonian Institution",
-      "domains": [
-        "si.edu"
-      ],
-      "areas": [
-        "natural history",
-        "history",
-        "science"
-      ],
-      "independence_group": "SMITHSONIAN"
-    },
-    {
-      "id": "NHS",
-      "name": "National Health Service (UK)",
-      "domains": [
-        "nhs.uk"
-      ],
-      "areas": [
-        "health",
-        "medicine"
-      ],
-      "independence_group": "NHS"
-    },
-    {
-      "id": "CERN",
-      "name": "CERN",
-      "domains": [
-        "home.cern",
-        "cern.ch"
-      ],
-      "areas": [
-        "physics",
-        "particles"
-      ],
-      "independence_group": "CERN"
-    },
-    {
-      "id": "MET_OFFICE",
-      "name": "Met Office (UK)",
-      "domains": [
-        "metoffice.gov.uk"
-      ],
-      "areas": [
-        "weather",
-        "climate"
-      ],
-      "independence_group": "MET_OFFICE"
-    },
-    {
-      "id": "NSF",
-      "name": "United States National Science Foundation",
-      "domains": [
-        "nsf.gov"
-      ],
-      "areas": [
-        "science",
-        "research"
-      ],
-      "independence_group": "NSF"
-    },
-    {
-      "id": "DOE",
-      "name": "United States Department of Energy",
-      "domains": [
-        "energy.gov"
-      ],
-      "areas": [
-        "energy",
-        "physics"
-      ],
-      "independence_group": "DOE"
-    },
-    {
-      "id": "USFWS",
-      "name": "United States Fish and Wildlife Service",
-      "domains": [
-        "fws.gov"
-      ],
-      "areas": [
-        "wildlife",
-        "nature"
-      ],
-      "independence_group": "USFWS"
-    },
-    {
-      "id": "MAYO_CLINIC",
-      "name": "Mayo Clinic",
-      "domains": [
-        "mayoclinic.org"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "body"
-      ],
-      "independence_group": "MAYO_CLINIC"
-    },
-    {
-      "id": "CLEVELAND_CLINIC",
-      "name": "Cleveland Clinic",
-      "domains": [
-        "clevelandclinic.org"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "body"
-      ],
-      "independence_group": "CLEVELAND_CLINIC"
-    },
-    {
-      "id": "JOHNS_HOPKINS_MEDICINE",
-      "name": "Johns Hopkins Medicine",
-      "domains": [
-        "hopkinsmedicine.org"
-      ],
-      "areas": [
-        "health",
-        "medicine",
-        "body"
-      ],
-      "independence_group": "JOHNS_HOPKINS_MEDICINE"
-    },
-    {
-      "id": "AMERICAN_HEART_ASSOCIATION",
-      "name": "American Heart Association",
-      "domains": [
-        "heart.org"
-      ],
-      "areas": [
-        "heart",
-        "health"
-      ],
-      "independence_group": "AMERICAN_HEART_ASSOCIATION"
-    },
-    {
-      "id": "KHAN_ACADEMY",
-      "name": "Khan Academy",
-      "domains": [
-        "khanacademy.org"
-      ],
-      "areas": [
-        "education",
-        "science",
-        "mathematics"
-      ],
-      "independence_group": "KHAN_ACADEMY"
-    },
-    {
-      "id": "IEA",
-      "name": "International Energy Agency",
-      "domains": [
-        "iea.org"
-      ],
-      "areas": [
-        "energy",
-        "power"
-      ],
-      "independence_group": "IEA"
-    },
-    {
-      "id": "EIA",
-      "name": "U.S. Energy Information Administration",
-      "domains": [
-        "eia.gov"
-      ],
-      "areas": [
-        "energy",
-        "power"
-      ],
-      "independence_group": "EIA"
-    },
-    {
-      "id": "NREL",
-      "name": "National Renewable Energy Laboratory",
-      "domains": [
-        "nrel.gov"
-      ],
-      "areas": [
-        "energy",
-        "solar",
-        "wind"
-      ],
-      "independence_group": "NREL"
-    },
-    {
-      "id": "USBR",
-      "name": "U.S. Bureau of Reclamation",
-      "domains": [
-        "usbr.gov"
-      ],
-      "areas": [
-        "dams",
-        "water",
-        "infrastructure"
-      ],
-      "independence_group": "USBR"
-    },
-    {
-      "id": "USACE",
-      "name": "U.S. Army Corps of Engineers",
-      "domains": [
-        "usace.army.mil"
-      ],
-      "areas": [
-        "canals",
-        "locks",
-        "dams",
-        "infrastructure"
-      ],
-      "independence_group": "USACE"
-    },
-    {
-      "id": "PANAMA_CANAL",
-      "name": "Panama Canal Authority",
-      "domains": [
-        "pancanal.com"
-      ],
-      "areas": [
-        "canals",
-        "locks",
-        "shipping"
-      ],
-      "independence_group": "PANAMA_CANAL"
-    },
-    {
-      "id": "FAA",
-      "name": "Federal Aviation Administration",
-      "domains": [
-        "faa.gov"
-      ],
-      "areas": [
-        "aviation",
-        "engineering"
-      ],
-      "independence_group": "FAA"
-    },
-    {
-      "id": "ASME",
-      "name": "American Society of Mechanical Engineers",
-      "domains": [
-        "asme.org"
-      ],
-      "areas": [
-        "engineering",
-        "machines"
-      ],
-      "independence_group": "ASME"
-    },
-    {
-      "id": "IEEE",
-      "name": "Institute of Electrical and Electronics Engineers",
-      "domains": [
-        "ieee.org"
-      ],
-      "areas": [
-        "electronics",
-        "engineering"
-      ],
-      "independence_group": "IEEE"
-    },
-    {
-      "id": "AMERICAN_CHEMICAL_SOCIETY",
-      "name": "American Chemical Society",
-      "domains": [
-        "acs.org"
-      ],
-      "areas": [
-        "chemistry"
-      ],
-      "independence_group": "AMERICAN_CHEMICAL_SOCIETY"
-    },
-    {
-      "id": "ROYAL_SOCIETY_OF_CHEMISTRY",
-      "name": "Royal Society of Chemistry",
-      "domains": [
-        "rsc.org"
-      ],
-      "areas": [
-        "chemistry"
-      ],
-      "independence_group": "ROYAL_SOCIETY_OF_CHEMISTRY"
-    },
-    {
-      "id": "SCIENCE_MUSEUM",
-      "name": "Science Museum Group",
-      "domains": [
-        "sciencemuseum.org.uk",
-        "sciencemuseumgroup.org.uk"
-      ],
-      "areas": [
-        "technology",
-        "history of science",
-        "machines"
-      ],
-      "independence_group": "SCIENCE_MUSEUM"
-    },
-    {
-      "id": "NATIONAL_GEOGRAPHIC",
-      "name": "National Geographic",
-      "domains": [
-        "nationalgeographic.com"
-      ],
-      "areas": [
-        "science",
-        "nature",
-        "exploration"
-      ],
-      "independence_group": "NATIONAL_GEOGRAPHIC"
-    },
-    {
-      "id": "HARVARD_HEALTH",
-      "name": "Harvard Health Publishing",
-      "domains": [
-        "health.harvard.edu"
-      ],
-      "areas": [
-        "health",
-        "medicine"
-      ],
-      "independence_group": "HARVARD_HEALTH"
-    },
-    {
-      "id": "LIBRETEXTS",
-      "name": "LibreTexts open textbooks",
-      "domains": [
-        "libretexts.org"
-      ],
-      "areas": [
-        "science",
-        "engineering",
-        "physics",
-        "chemistry"
-      ],
-      "independence_group": "LIBRETEXTS"
-    },
-    {
-      "id": "ENERGY_EDUCATION",
-      "name": "Energy Education (University of Calgary)",
-      "domains": [
-        "energyeducation.ca"
-      ],
-      "areas": [
-        "energy",
-        "engines",
-        "power"
-      ],
-      "independence_group": "ENERGY_EDUCATION"
-    },
-    {
-      "id": "EXPLAIN_THAT_STUFF",
-      "name": "Explain that Stuff",
-      "domains": [
-        "explainthatstuff.com"
-      ],
-      "areas": [
-        "machines",
-        "technology",
-        "how things work"
-      ],
-      "independence_group": "EXPLAIN_THAT_STUFF"
-    },
-    {
-      "id": "PHYSICS_CLASSROOM",
-      "name": "The Physics Classroom",
-      "domains": [
-        "physicsclassroom.com"
-      ],
-      "areas": [
-        "physics",
-        "mechanics"
-      ],
-      "independence_group": "PHYSICS_CLASSROOM"
-    },
-    {
-      "id": "APS",
-      "name": "American Physical Society",
-      "domains": [
-        "aps.org"
-      ],
-      "areas": [
-        "physics"
-      ],
-      "independence_group": "APS"
-    },
-    {
-      "id": "IMECHE",
-      "name": "Institution of Mechanical Engineers",
-      "domains": [
-        "imeche.org"
-      ],
-      "areas": [
-        "engineering",
-        "machines"
-      ],
-      "independence_group": "IMECHE"
-    },
-    {
-      "id": "ENGINEERING_TOOLBOX",
-      "name": "The Engineering ToolBox",
-      "domains": [
-        "engineeringtoolbox.com"
-      ],
-      "areas": [
-        "engineering",
-        "machines"
-      ],
-      "independence_group": "ENGINEERING_TOOLBOX"
-    },
-    {
-      "id": "INSTITUTION_CIVIL_ENGINEERS",
-      "name": "Institution of Civil Engineers",
-      "domains": [
-        "ice.org.uk"
-      ],
-      "areas": [
-        "bridges",
-        "infrastructure"
-      ],
-      "independence_group": "INSTITUTION_CIVIL_ENGINEERS"
-    },
-    {
-      "id": "ASCE",
-      "name": "American Society of Civil Engineers",
-      "domains": [
-        "asce.org"
-      ],
-      "areas": [
-        "bridges",
-        "infrastructure"
-      ],
-      "independence_group": "ASCE"
-    },
-    {
-      "id": "ACS_ENERGY",
-      "name": "U.S. Department of Transportation",
-      "domains": [
-        "transportation.gov",
-        "dot.gov"
-      ],
-      "areas": [
-        "transport",
-        "infrastructure"
-      ],
-      "independence_group": "ACS_ENERGY"
-    },
-    {
-      "id": "FDA",
-      "name": "U.S. Food and Drug Administration",
-      "domains": [
-        "fda.gov"
-      ],
-      "areas": [
-        "food",
-        "drugs",
-        "medicine"
-      ],
-      "independence_group": "FDA"
-    },
-    {
-      "id": "ENERGY_STAR",
-      "name": "ENERGY STAR",
-      "domains": [
-        "energystar.gov"
-      ],
-      "areas": [
-        "appliances",
-        "efficiency"
-      ],
-      "independence_group": "ENERGY_STAR"
-    }
-  ],
-  "institutional_suffixes": [
-    ".edu",
-    ".gov",
-    ".ac.uk",
-    ".gov.uk",
-    ".edu.au",
-    ".gov.au"
-  ]
+ "registry_version": 1,
+ "description": "Publishers QuantaTale may cite for Uganda documentary claims, and archives whose images may be used. A source here is trusted as a lead for a passage a human or the evidence gates still verify; it is never proof by itself. Wikipedia is deliberately absent: it is a lead generator only.",
+ "publishers": [
+  {
+   "id": "UBOS",
+   "name": "Uganda Bureau of Statistics",
+   "domains": [
+    "ubos.org"
+   ],
+   "kind": "government_statistics",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "population",
+    "economy",
+    "census",
+    "poverty",
+    "education"
+   ],
+   "independence_group": "UBOS"
+  },
+  {
+   "id": "BOU",
+   "name": "Bank of Uganda",
+   "domains": [
+    "bou.or.ug"
+   ],
+   "kind": "government_central_bank",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "economy",
+    "inflation",
+    "currency",
+    "finance"
+   ],
+   "independence_group": "BOU"
+  },
+  {
+   "id": "MOFPED",
+   "name": "Ministry of Finance, Planning and Economic Development",
+   "domains": [
+    "finance.go.ug",
+    "mofped.go.ug"
+   ],
+   "kind": "government",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "economy",
+    "budget",
+    "development"
+   ],
+   "independence_group": "MOFPED"
+  },
+  {
+   "id": "PARLIAMENT_UG",
+   "name": "Parliament of Uganda",
+   "domains": [
+    "parliament.go.ug"
+   ],
+   "kind": "government",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "politics",
+    "law",
+    "history"
+   ],
+   "independence_group": "PARLIAMENT_UG"
+  },
+  {
+   "id": "STATEHOUSE_UG",
+   "name": "State House of Uganda",
+   "domains": [
+    "statehouse.go.ug"
+   ],
+   "kind": "government",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "politics",
+    "history"
+   ],
+   "independence_group": "STATEHOUSE_UG"
+  },
+  {
+   "id": "UWA",
+   "name": "Uganda Wildlife Authority",
+   "domains": [
+    "ugandawildlife.org",
+    "uwa.go.ug"
+   ],
+   "kind": "government_agency",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "wildlife",
+    "conservation",
+    "national parks"
+   ],
+   "independence_group": "UWA"
+  },
+  {
+   "id": "MAKERERE",
+   "name": "Makerere University",
+   "domains": [
+    "mak.ac.ug"
+   ],
+   "kind": "university",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "education",
+    "history",
+    "research"
+   ],
+   "independence_group": "MAKERERE"
+  },
+  {
+   "id": "WORLD_BANK",
+   "name": "World Bank",
+   "domains": [
+    "worldbank.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "economy",
+    "poverty",
+    "development",
+    "education",
+    "health"
+   ],
+   "independence_group": "WORLD_BANK"
+  },
+  {
+   "id": "IMF",
+   "name": "International Monetary Fund",
+   "domains": [
+    "imf.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "economy",
+    "finance"
+   ],
+   "independence_group": "IMF"
+  },
+  {
+   "id": "AFDB",
+   "name": "African Development Bank",
+   "domains": [
+    "afdb.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "economy",
+    "infrastructure"
+   ],
+   "independence_group": "AFDB"
+  },
+  {
+   "id": "WHO",
+   "name": "World Health Organization",
+   "domains": [
+    "who.int"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "health",
+    "disease",
+    "hiv",
+    "ebola"
+   ],
+   "independence_group": "WHO"
+  },
+  {
+   "id": "UNAIDS",
+   "name": "UNAIDS",
+   "domains": [
+    "unaids.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "hiv",
+    "health"
+   ],
+   "independence_group": "UNAIDS"
+  },
+  {
+   "id": "UNESCO",
+   "name": "UNESCO",
+   "domains": [
+    "unesco.org",
+    "whc.unesco.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims",
+    "images"
+   ],
+   "areas": [
+    "heritage",
+    "culture",
+    "education",
+    "world heritage"
+   ],
+   "independence_group": "UNESCO"
+  },
+  {
+   "id": "UNICEF",
+   "name": "UNICEF",
+   "domains": [
+    "unicef.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "children",
+    "education",
+    "health"
+   ],
+   "independence_group": "UNICEF"
+  },
+  {
+   "id": "FAO",
+   "name": "Food and Agriculture Organization",
+   "domains": [
+    "fao.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "agriculture",
+    "coffee",
+    "food"
+   ],
+   "independence_group": "FAO"
+  },
+  {
+   "id": "OWID",
+   "name": "Our World in Data",
+   "domains": [
+    "ourworldindata.org"
+   ],
+   "kind": "data_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "long-run data",
+    "health",
+    "poverty",
+    "education",
+    "energy"
+   ],
+   "independence_group": "OWID"
+  },
+  {
+   "id": "LOC",
+   "name": "Library of Congress",
+   "domains": [
+    "loc.gov"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "claims",
+    "images"
+   ],
+   "areas": [
+    "history",
+    "maps",
+    "photographs"
+   ],
+   "independence_group": "LOC"
+  },
+  {
+   "id": "UK_NATIONAL_ARCHIVES",
+   "name": "The National Archives (UK)",
+   "domains": [
+    "nationalarchives.gov.uk"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "claims",
+    "images"
+   ],
+   "areas": [
+    "colonial history",
+    "independence",
+    "documents"
+   ],
+   "independence_group": "UK_NATIONAL_ARCHIVES"
+  },
+  {
+   "id": "BRITISH_LIBRARY",
+   "name": "British Library",
+   "domains": [
+    "bl.uk"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "claims",
+    "images"
+   ],
+   "areas": [
+    "history",
+    "maps",
+    "manuscripts"
+   ],
+   "independence_group": "BRITISH_LIBRARY"
+  },
+  {
+   "id": "BRITANNICA",
+   "name": "Encyclopaedia Britannica",
+   "domains": [
+    "britannica.com"
+   ],
+   "kind": "reference_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "history",
+    "geography",
+    "biography"
+   ],
+   "independence_group": "BRITANNICA"
+  },
+  {
+   "id": "SMITHSONIAN",
+   "name": "Smithsonian Open Access",
+   "domains": [
+    "si.edu",
+    "collections.si.edu"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "claims",
+    "images"
+   ],
+   "areas": [
+    "photographs",
+    "museum collections"
+   ],
+   "independence_group": "SMITHSONIAN"
+  },
+  {
+   "id": "EUROPEANA",
+   "name": "Europeana",
+   "domains": [
+    "europeana.eu"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "images"
+   ],
+   "areas": [
+    "photographs",
+    "maps"
+   ],
+   "independence_group": "EUROPEANA"
+  },
+  {
+   "id": "INTERNET_ARCHIVE",
+   "name": "Internet Archive",
+   "domains": [
+    "archive.org"
+   ],
+   "kind": "archive",
+   "usable_for": [
+    "images"
+   ],
+   "areas": [
+    "books",
+    "photographs",
+    "maps"
+   ],
+   "independence_group": "INTERNET_ARCHIVE"
+  },
+  {
+   "id": "WIKIMEDIA_COMMONS",
+   "name": "Wikimedia Commons",
+   "domains": [
+    "commons.wikimedia.org",
+    "upload.wikimedia.org"
+   ],
+   "kind": "open_image_repository",
+   "usable_for": [
+    "images"
+   ],
+   "areas": [
+    "photographs",
+    "maps",
+    "diagrams"
+   ],
+   "independence_group": "WIKIMEDIA_COMMONS"
+  },
+  {
+   "id": "NILE_BASIN",
+   "name": "Nile Basin Initiative",
+   "domains": [
+    "nilebasin.org"
+   ],
+   "kind": "intergovernmental",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "nile",
+    "water",
+    "energy"
+   ],
+   "independence_group": "NILE_BASIN"
+  },
+  {
+   "id": "IUCN",
+   "name": "IUCN",
+   "domains": [
+    "iucn.org",
+    "iucnredlist.org"
+   ],
+   "kind": "international_organisation",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "conservation",
+    "species",
+    "gorillas"
+   ],
+   "independence_group": "IUCN"
+  },
+  {
+   "id": "NATURE",
+   "name": "Nature",
+   "domains": [
+    "nature.com"
+   ],
+   "kind": "scientific_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "science",
+    "health",
+    "history"
+   ],
+   "independence_group": "NATURE"
+  },
+  {
+   "id": "CROSSREF_JOURNALS",
+   "name": "Peer-reviewed journals (DOI)",
+   "domains": [
+    "doi.org"
+   ],
+   "kind": "scientific_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "research",
+    "history",
+    "health",
+    "economics"
+   ],
+   "independence_group": "CROSSREF_JOURNALS"
+  }
+ ],
+ "institutional_suffixes": [
+  ".go.ug",
+  ".ac.ug",
+  ".gov",
+  ".edu",
+  ".ac.uk"
+ ]
 }

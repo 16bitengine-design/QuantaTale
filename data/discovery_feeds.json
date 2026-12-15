@@ -1,24 +1,5 @@
 {
-  "feed_config_version": 1,
-  "description": "Curated official publisher feeds used only to discover candidate story leads. Disabled feeds are documented separately until a stable official RSS/Atom endpoint is verified.",
-  "feeds": [
-    {
-      "publisher_id": "NASA",
-      "url": "https://www.nasa.gov/news-release/feed/"
-    },
-    {
-      "publisher_id": "USGS",
-      "url": "https://www.usgs.gov/news/all/feed"
-    },
-    {
-      "publisher_id": "WHO",
-      "url": "https://www.who.int/rss-feeds/news-english.xml"
-    }
-  ],
-  "disabled_feeds": [
-    {
-      "publisher_id": "WORLD_BANK",
-      "reason": "Temporarily disabled: the previous news RSS endpoint returned malformed XML, and the alternate blog feed endpoint returned HTTP 404 in GitHub Actions. Re-enable only after a stable official RSS/Atom URL is verified."
-    }
-  ]
+ "feed_config_version": 1,
+ "description": "Official publisher RSS/Atom feeds used only to discover story leads about Uganda. None is configured yet: add a feed only after its endpoint is verified (no Uganda feed has been verified).",
+ "feeds": []
 }

@@ -11,9 +11,9 @@ RSS = """<?xml version="1.0"?>
 
 ATOM = """<?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><entry>
-<title>Earth science update</title>
+<title>Uganda update</title>
 <link href="https://www.usgs.gov/news/example" />
-<summary>Fresh earth science information.</summary>
+<summary>Fresh Uganda information.</summary>
 <updated>2026-11-14T10:00:00Z</updated>
 </entry></feed>"""
 

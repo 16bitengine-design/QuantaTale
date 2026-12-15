@@ -16,7 +16,7 @@ Anything tagged `politics`, `conflict`, `ethnicity`, `religion`, `violence` or `
 ## Where the stories come from
 
 1. **The slate** (`documentaries/slate.json`) lists 21 episodes as *research plans*: a logline, research questions, candidate sources. A plan asserts no facts.
-2. **The source registry** (`data/uganda_sources.json`) lists who may be cited: Uganda Bureau of Statistics, Bank of Uganda, Parliament, Uganda Wildlife Authority, Makerere, World Bank, IMF, WHO, UNAIDS, UNESCO, FAO, Our World in Data, Library of Congress, UK National Archives, British Library, Britannica, Smithsonian, IUCN and peer-reviewed journals (DOI). Wikipedia is not citable; it may only suggest leads.
+2. **The source registry** (`data/source_registry.json`) lists who may be cited: Uganda Bureau of Statistics, Bank of Uganda, Parliament, Uganda Wildlife Authority, Makerere, World Bank, IMF, WHO, UNAIDS, UNESCO, FAO, Our World in Data, Library of Congress, UK National Archives, British Library, Britannica, Smithsonian, IUCN and peer-reviewed journals (DOI). Wikipedia is not citable; it may only suggest leads.
 3. **Research** reuses the existing discovery, evidence-dossier and scholarly stages. A claim needs the exact supporting passage, its URL and retrieval date; an `important` claim needs two independent publishers.
 
 ## Where the visuals come from
@@ -42,10 +42,10 @@ quantatale documentary-check build/script.json   # readiness report for a resear
 
 The manual workflow **QuantaTale documentary research** runs the image search for chosen episodes and attaches the result as a downloadable artifact.
 
-## Science publishing is paused
+## What was removed
 
-On 2026-12-15 the schedules for science publishing were removed: hands-off publishing, the watchdog, the daily topic replenishment and authoring, the weekly Shorts ideas, and the 11:30/17:30 recovery cron in the daily monitor. Every science workflow can still be run by hand. Nothing was deleted.
+The earlier science-explainer project (topic library, scripts, example videos, the sky/sunset/workshop renderers, the topic-authoring and publishing schedulers, and their workflows and docs) was deleted on 2026-12-15. It remains in the git history. Kept: the generic research and evidence tools, the Buffer posting code, and `production/publishing-ledger.json`, the record of what was already posted to Buffer.
 
 ## Not built yet
 
-Researched scripts for each episode, the documentary renderer (16:9 chapters, map/timeline/chart scenes, credits), and publishing of finished documentaries. This change lays the rules, sources and plan they build on.
+Researched scripts for each episode, the documentary renderer (16:9 chapters, map/timeline/chart scenes, credits), and the publishing schedule for finished documentaries. The rules, sources and plan above are what they build on.

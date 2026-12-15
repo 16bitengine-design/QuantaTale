@@ -23,14 +23,14 @@ def test_youtube_draft_sets_private_privacy_and_save_to_draft():
             target="youtube",
             channel_id="youtube-channel",
             video_url="https://res.cloudinary.com/demo/video/upload/sample.mp4",
-            title="Science sample",
+            title="Sample video",
             description="A sample description",
         )
 
     assert result == {"target": "youtube", "post_id": "post-123", "status": "draft"}
     assert captured["saveToDraft"] is True
     assert captured["metadata"]["youtube"] == {
-        "title": "Science sample", "categoryId": "27", "privacy": "private"
+        "title": "Sample video", "categoryId": "27", "privacy": "private"
     }
     assert captured["assets"][0]["video"]["url"].startswith("https://")
 
@@ -46,7 +46,7 @@ def test_tiktok_draft_uses_video_asset_and_draft_flag():
         result = create_buffer_video_draft(
             target="tiktok", channel_id="tiktok-channel",
             video_url="https://res.cloudinary.com/demo/video/upload/sample.mp4",
-            title="Science sample", description="A sample description",
+            title="Sample video", description="A sample description",
         )
 
     assert result["status"] == "draft"

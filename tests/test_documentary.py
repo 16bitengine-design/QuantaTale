@@ -230,22 +230,25 @@ def test_find_images_queries_commons_file_namespace():
     assert "gsrnamespace=6" in seen[0] and "Source+of+the+Nile" in seen[0]
 
 
-# --- science publishing is paused ---------------------------------------------------
+# --- the science project is gone ---------------------------------------------------
 
-PAUSED = ["buffer-production-publish", "publishing-watchdog", "topic-library-replenish", "weekly-shorts-ideas", "topic-authoring"]
-
-
-@pytest.mark.parametrize("name", PAUSED)
-def test_paused_science_workflows_have_no_schedule_or_push_trigger(name):
-    text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
-    head = text.split("\njobs:")[0]
-    assert "\n  schedule:" not in head
-    assert "cron:" not in head
-    if name != "topic-authoring":  # its push trigger only reacts to human-submitted drafts
-        assert "\n  push:" not in head
-    assert "workflow_dispatch" in head
+REMOVED_WORKFLOWS = ["buffer-production-publish", "publishing-watchdog", "topic-library-replenish", "weekly-shorts-ideas",
+                     "topic-authoring", "ladder-previews", "daily-project-monitor"]
 
 
-def test_monitor_recovery_cron_removed_so_it_cannot_dispatch_publishing():
-    text = (ROOT / ".github" / "workflows" / "daily-project-monitor.yml").read_text(encoding="utf-8")
-    assert '30 8,14' not in text.split("\njobs:")[0]
+@pytest.mark.parametrize("name", REMOVED_WORKFLOWS)
+def test_science_workflows_stay_removed(name):
+    assert not (ROOT / ".github" / "workflows" / f"{name}.yml").exists()
+
+
+def test_no_workflow_runs_on_a_schedule_except_publication_verification_and_health():
+    scheduled = {f.stem for f in (ROOT / ".github" / "workflows").glob("*.yml")
+                 if "\n  schedule:" in f.read_text(encoding="utf-8").split("\njobs:")[0]}
+    assert scheduled <= {"buffer-publication-verification", "weekly-project-health"}
+
+
+def test_narration_policy_requires_kokoro_and_defaults_to_af_heart():
+    from factflow.production_standards import validate_production_voice
+    assert validate_production_voice({}) == "af_heart"
+    with pytest.raises(ValueError, match="Kokoro"):
+        validate_production_voice({"voice": "espeak"})
