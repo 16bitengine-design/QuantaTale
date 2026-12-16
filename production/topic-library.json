@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T20:05:35.686220+00:00",
+  "updated_at": "2026-12-16T12:07:34.408241+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -4914,6 +4914,39 @@
       "published": "Mon, 14 Dec 2026 11:59:00 EST",
       "description": "The United States Geological Survey (USGS) recently concluded a Cooperative Research and Development Agreement (CRADA) Initiative, conducted in partnership with three leading industry collaborators to explore the potential of using super intelligence (SI) and machine learning (ML) to enhance Landsat 8 and 9 flight operations.",
       "discovered_at": "2026-12-15T20:05:35.683061+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000338",
+      "title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+      "publisher_id": "NASA",
+      "published": "Wed, 16 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. LBN 777: […]",
+      "discovered_at": "2026-12-16T12:07:34.403385+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000339",
+      "title": "Aqua Satellite Eyes Punjab Fires",
+      "url": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
+      "publisher_id": "NASA",
+      "published": "Wed, 16 Dec 2026 05:01:00 +0000",
+      "description": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
+      "discovered_at": "2026-12-16T12:07:34.403439+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000340",
+      "title": "Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors",
+      "url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+      "publisher_id": "NASA",
+      "published": "Wed, 16 Dec 2026 00:30:35 +0000",
+      "description": "Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on experience needed to pursue careers in space exploration. The JSC Intern Impact Award and Inspiring Mentor Award recognizes interns who demonstrate initiative, creativity, and technical expertise, as well as the mentors who […]",
+      "discovered_at": "2026-12-16T12:07:34.403549+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
