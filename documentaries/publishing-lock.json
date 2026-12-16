@@ -1,0 +1,5 @@
+{
+ "locked": true,
+ "reason": "Nothing is posted until the owner confirms the documentary project runs as required.",
+ "unlock": "The owner confirms in chat; then set locked to false in a reviewed change."
+}

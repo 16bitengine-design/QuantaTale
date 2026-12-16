@@ -24,6 +24,9 @@ def normalize_due_at(value: str, *, now: datetime | None = None) -> str:
 def create_buffer_scheduled_video(*, target: str, channel_id: str, video_url: str, title: str,
                                   description: str, due_at: str, category_id: str = "27") -> dict[str, str]:
     """Create one automatically-published Buffer post at an exact UTC time."""
+    from factflow.publishing_lock import assert_unlocked
+
+    assert_unlocked("create_buffer_scheduled_video")
     if target not in {"youtube", "tiktok"}:
         raise ValueError("target must be 'youtube' or 'tiktok'")
     if not channel_id.strip():

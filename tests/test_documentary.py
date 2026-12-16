@@ -252,3 +252,41 @@ def test_narration_policy_requires_kokoro_and_defaults_to_af_heart():
     assert validate_production_voice({}) == "af_heart"
     with pytest.raises(ValueError, match="Kokoro"):
         validate_production_voice({"voice": "espeak"})
+
+
+# --- publishing lock ------------------------------------------------------------------
+
+def test_repo_publishing_lock_is_on():
+    from factflow.publishing_lock import is_locked
+    assert is_locked()
+
+
+def test_lock_fails_closed(tmp_path):
+    from factflow.publishing_lock import is_locked
+    assert is_locked(tmp_path / "missing.json")
+    bad = tmp_path / "bad.json"
+    bad.write_text("not json")
+    assert is_locked(bad)
+    ok = tmp_path / "ok.json"
+    ok.write_text('{"locked": false}')
+    assert not is_locked(ok)
+
+
+def test_every_posting_function_refuses_while_locked(monkeypatch):
+    from factflow import buffer_publish, buffer_schedule
+    from factflow.publishing_lock import PublishingLockedError
+    calls = []
+    monkeypatch.setattr(buffer_publish, "urlopen", lambda *a, **k: calls.append(a))
+    with pytest.raises(PublishingLockedError):
+        buffer_publish.upload_video_to_cloudinary("x.mp4", "id")
+    with pytest.raises(PublishingLockedError):
+        buffer_schedule.create_buffer_scheduled_video(target="youtube", channel_id="c", video_url="https://x", title="t", description="d", due_at="2027-01-01T00:00:00Z")
+    with pytest.raises(PublishingLockedError):
+        buffer_publish.create_buffer_video_draft(target="youtube", channel_id="c", video_url="https://x", title="t", description="d")
+    assert calls == []
+
+
+def test_no_workflow_triggers_publication_automatically():
+    for f in (ROOT / ".github" / "workflows").glob("*.yml"):
+        head = f.read_text(encoding="utf-8").split("\njobs:")[0]
+        assert "cron:" not in head and "workflow_run" not in head, f.name

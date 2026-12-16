@@ -30,6 +30,9 @@ def _required_env(name: str) -> str:
 
 def upload_video_to_cloudinary(video_path: str, public_id: str) -> str:
     """Upload a video using server-side Cloudinary credentials and return its public URL."""
+    from factflow.publishing_lock import assert_unlocked
+
+    assert_unlocked("upload_video_to_cloudinary")
     try:
         import cloudinary
         import cloudinary.uploader
@@ -120,6 +123,9 @@ def create_buffer_video_draft(
     category_id: str = "27",
 ) -> dict[str, str]:
     """Create a Buffer draft with a video asset; it cannot publish automatically."""
+    from factflow.publishing_lock import assert_unlocked
+
+    assert_unlocked("create_buffer_video_draft")
     if target not in {"youtube", "tiktok"}:
         raise ValueError("target must be 'youtube' or 'tiktok'")
     if not channel_id.strip():
