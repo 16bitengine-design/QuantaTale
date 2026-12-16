@@ -1,0 +1,14 @@
+{
+ "description": "Narration demo only: no factual content, not a real episode.",
+ "kind": "history",
+ "sensitivity": [],
+ "chapters": [
+  {"id": "hook", "beats": [
+   {"narration": "Every story starts with a question.", "visual": {"type": "scene", "scene": {"pose": "point", "icons": [{"kind": "question"}]}}},
+   {"narration": "Today we follow the evidence, one source at a time.", "visual": {"type": "scene", "scene": {"icons": [{"kind": "book"}, {"kind": "browser", "size": 300}]}}}
+  ]},
+  {"id": "turn", "beats": [
+   {"narration": "And then we ask what might have happened instead.", "visual": {"type": "scene", "scene": {"label": "WHAT IF", "icons": [{"kind": "clock"}]}}}
+  ]}
+ ]
+}

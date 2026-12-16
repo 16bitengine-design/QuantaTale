@@ -90,6 +90,7 @@ def build_parser() -> argparse.ArgumentParser:
     preview_parser.add_argument("input", help="Documentary script JSON, or a JSON file with a top-level 'scenes' list.")
     preview_parser.add_argument("--output", default="build/documentary.mp4")
     preview_parser.add_argument("--format", choices=["vertical", "horizontal"], default="vertical")
+    preview_parser.add_argument("--narrate", action="store_true", help="Speak each beat with Kokoro and time scenes to the audio (needs the tts extra and espeak-ng).")
     preview_parser.add_argument("--max-seconds", type=float, default=0, help="Stop after this many seconds (0 = whole video).")
 
     return parser
@@ -122,7 +123,19 @@ def _documentary_command(args) -> int:
                 used += scene["seconds"]
             scenes = kept
         size = tuple(cartoon.STYLE["formats"][args.format])
-        out = cartoon.render_video(scenes, args.output, size=size, fps=cartoon.STYLE["fps"])
+        audio = None
+        if args.narrate:
+            from factflow import narration
+
+            if "scenes" in data:
+                print("DOCUMENTARY ERROR: --narrate needs a script, not a bare scene list", file=sys.stderr)
+                return 1
+            audio_dir = Path(args.output).parent / "narration"
+            timeline = narration.synthesize(data, audio_dir)
+            scenes = narration.apply_timeline(scenes, timeline)
+            (audio_dir / "timeline.json").write_text(json.dumps(timeline, indent=1) + "\n", encoding="utf-8")
+            audio = narration.concat_audio(timeline, audio_dir, audio_dir / "narration.wav")
+        out = cartoon.render_video(scenes, args.output, size=size, fps=cartoon.STYLE["fps"], audio=audio)
         print(f"Rendered {len(scenes)} scenes to {out}")
         return 0
 
