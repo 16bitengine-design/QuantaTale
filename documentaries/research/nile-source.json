@@ -276,14 +276,215 @@
      "work": "Mbalangu, Yiga and Kiyingi, International Journal of Advanced Educational Research 9(1)"
     }
    ]
+  },
+  "c20": {
+   "voice": "Busoga belief (scholar)",
+   "text": "In Busoga belief the waterfalls are the testament of the spirits' powers.",
+   "sources": [
+    {
+     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+     "passage": "the waterfalls are the true testament of the spirits' powers",
+     "published": "2018-07-25",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+    }
+   ]
+  },
+  "c21": {
+   "voice": "Busoga belief (scholar)",
+   "text": "The traditional water cosmology of Busoga was structured around the actual source.",
+   "sources": [
+    {
+     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+     "passage": "the traditional water cosmology in the Busoga kingdom was structured around the actual source",
+     "published": "2018-07-25",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+    }
+   ]
+  },
+  "c22": {
+   "voice": "Busoga belief (scholar's argument)",
+   "text": "Oestigaard argues that Busoga cosmology predated Speke and that Speke did not see the actual source; the spirit Kiyira is tied to the outlet of Lake Victoria and Budhagaali to Bujagali Falls.",
+   "sources": [
+    {
+     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+     "passage": "(paraphrase of the article's argument)",
+     "published": "2018-07-25",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": false,
+     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+    }
+   ],
+   "note": "Interpretation by one scholar; replace the paraphrase with an exact quote before use."
+  },
+  "c23": {
+   "voice": "Busoga participant",
+   "text": "Mauta Lukoye Naigaga said Bujagali Falls is the dwelling place of the Budhagali spirits.",
+   "sources": [
+    {
+     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+     "passage": "The Bujagali Falls means a lot to us because it is the dwelling place of Budhagali spirits.",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "The price of relocating Budhagali's spirits, New Vision, Ibrahim Kasita"
+    }
+   ]
+  },
+  "c24": {
+   "voice": "Busoga leader",
+   "text": "James Christopher Mutyaba, chairman of Busoga's 11 chiefdoms, said Busoga supports the hydropower project for the electricity it will bring.",
+   "sources": [
+    {
+     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+     "passage": "We support the hydropower project because it will provide the badly-needed electricity that will boost our economy,",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "The price of relocating Budhagali's spirits, New Vision"
+    }
+   ]
+  },
+  "c25": {
+   "voice": "Busoga leader",
+   "text": "John Kadoko, minister of culture in the Kyabazinga's office, appealed to the Government to help develop the site as historical, cultural and religious.",
+   "sources": [
+    {
+     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+     "passage": "We appeal to the Government to help us to develop this historical, cultural and religious site",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "The price of relocating Budhagali's spirits, New Vision"
+    }
+   ]
+  },
+  "c26": {
+   "voice": "Busoga region, dissenting voice",
+   "text": "Pastor Simeon Kayiwa said the Budhagali spirits will not relocate but remain problematic.",
+   "sources": [
+    {
+     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+     "passage": "the Budhagali spirits will not relocate but remain problematic,",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "The price of relocating Budhagali's spirits, New Vision"
+    }
+   ],
+   "note": "Shows the community did not speak with one voice."
+  },
+  "c27": {
+   "voice": "news report",
+   "text": "In 2011 the Budhagali spirits were relocated to three new modern shrines in Basoga kingdom.",
+   "sources": [
+    {
+     "url": "https://www.theeastafrican.co.ke/tea/magazine/-budhagali-water-spirits-find-a-new-resting-place--1304240",
+     "passage": "The legendary spirits were recently relocated to three new modern shrines in Basoga kingdom",
+     "published": "2011-07-24",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "The EastAfrican, Bamuturaki Musinguzi; page updated 2026-06-06",
+     "note_on_text": "Standfirst only; the article body did not load."
+    }
+   ]
+  },
+  "c28": {
+   "voice": "tourism: Jinja District",
+   "text": "Jinja District's tourism page presents the source of the Nile as 'a pretty focal point to the flow of water from Lake Victoria's only outlet'.",
+   "sources": [
+    {
+     "url": "https://jinja.go.ug/opportunites/nile",
+     "passage": "the source of the Nile provides a pretty focal point to the flow of water from Lake Victoria's only outlet.",
+     "published": "2017-06-14",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "page": "Source of the Nile | Jinja District Local Government"
+    }
+   ]
+  },
+  "c29": {
+   "voice": "tourism: Jinja District",
+   "text": "Jinja District promotes Bujagali Falls as the adventurer's capital with grade-five white water rafting.",
+   "sources": [
+    {
+     "url": "https://jinja.go.ug/opportunites/nile",
+     "passage": "Bujagali Falls, the adventurer's capital with grade-five white water rafting, kayaking, river boarding and mountain-biking.",
+     "published": "2017-06-14",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c30": {
+   "voice": "tourism: Uganda Tourism Board",
+   "text": "In 2016 the Uganda Tourism Board partnered with Twegaite International to promote Jinja as a tourism and adventure destination; its CEO Stephen Asiimwe called the Source of the Nile Run a way to promote domestic tourism.",
+   "sources": [
+    {
+     "url": "https://utb.go.ug/utbs-source-of-the-nile-run-to-feature-mini-zoo-expo/",
+     "passage": "UTB has partnered with Twegaite International to promote Jinja as a tourism and adventure destination in East Africa. ... Twegaite Source of the Nile Run is one such event that promotes domestic tourism.",
+     "published": "2016-07-19",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c31": {
+   "voice": "tourism: international guide",
+   "text": "Lonely Planet tells visitors the site has a pillar where Speke first laid claim to the source in 1858, and that the source has been traced anywhere from Rwanda to Burundi.",
+   "sources": [
+    {
+     "url": "https://www.lonelyplanet.com/points-of-interest/source-of-the-nile-river/1462279",
+     "passage": "a pillar commemorating where the British explorer first laid claim to the historic source of the Nile in 1858. ... In recent times the source has been traced anywhere from Rwanda to Burundi.",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ],
+   "note": "Lonely Planet gives 1858 for the claim at the falls; Speke and Lubogo give 1862. Reconcile."
+  },
+  "c32": {
+   "voice": "tourism: news feature",
+   "text": "A New Vision tourism feature says the flooding of the old falls was 'a sacrifice such that the country can have more hydro electric power'.",
+   "sources": [
+    {
+     "url": "https://www.newvision.co.ug/news/1216953/explore-nile-source",
+     "passage": "a sacrifice such that the country can have more hydro electric power",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "article": "Explore the Nile right from the source, New Vision",
+     "note_on_text": "Only this fragment is quoted; the surrounding claim that the falls are submerged is the page reader's paraphrase."
+    }
+   ],
+   "note": "Need a stronger second source for the falls being submerged."
+  },
+  "c33": {
+   "voice": "Baganda belief (encyclopedia)",
+   "text": "Nalubaale, Lake Victoria in Luganda, translates as 'Mother of Gods'.",
+   "sources": [
+    {
+     "url": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/lakes",
+     "passage": "Nalubaale (Victoria), the second largest freshwater lake in the world, translates as ... Mother of Gods.",
+     "published": "2009",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Encyclopedia of African Religion, entry 'Lakes', SAGE",
+     "note_on_text": "Preview text only; the full entry is behind a sign-in wall."
+    }
+   ]
   }
  },
  "still_needed": [
-  "The local names for the river, the lake and the falls before 1858 (Soga and Ganda), from a Soga or Ganda source. The Uganda Traditional Forum, Lubogo and Makerere are the likely places.",
-  "A second source for Ripon Falls being submerged by the Owen Falls Dam (not yet found).",
-  "Voices of leaders: statements by the Kyabazinga or the Kabaka, or Ugandan leaders, about the Nile and its source. None found yet.",
-  "Ham Mukasa's and Apolo Kagwa's own accounts (on archive.org, not yet read).",
+  "Baganda statements about the Nile's source itself (the Buganda Kingdom's own words). None found; the Baganda voices so far are about Mukasa, Nalubaale and Mutesa I.",
+  "Soga and Ganda names for the river and falls before 1858, with an exact quote (Oestigaard's paraphrase must become a quote).",
+  "A second, stronger source for Ripon Falls being submerged by the Owen Falls Dam.",
+  "The full text of the New Vision and EastAfrican articles on the spirits (the EastAfrican body did not load; New Vision is undated).",
   "A second dated source for the length of the Nile and for the Kagera/Gasumo debate.",
-  "Enough verified material for about 40 beats. Nineteen claims now support perhaps three minutes, and the wording of each must still be checked on the live page."
+  "Every passage must be checked against the live page by a person before a script uses it.",
+  "Enough material for about 40 beats: the 33 claims now support roughly four minutes."
  ]
 }

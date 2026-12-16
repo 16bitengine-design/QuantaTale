@@ -578,6 +578,111 @@
     "culture"
    ],
    "independence_group": "UNCST"
+  },
+  {
+   "id": "UTB",
+   "name": "Uganda Tourism Board",
+   "domains": [
+    "utb.go.ug"
+   ],
+   "kind": "tourism_board",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "tourism",
+    "jinja"
+   ],
+   "independence_group": "UTB",
+   "note": "Cite only as what the Board says about tourism, never as historical fact."
+  },
+  {
+   "id": "LONELY_PLANET",
+   "name": "Lonely Planet",
+   "domains": [
+    "lonelyplanet.com"
+   ],
+   "kind": "tourism_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "tourism",
+    "travel"
+   ],
+   "independence_group": "LONELY_PLANET",
+   "note": "Cite only as what the guide tells visitors, never as historical fact."
+  },
+  {
+   "id": "NEW_VISION",
+   "name": "New Vision",
+   "domains": [
+    "newvision.co.ug"
+   ],
+   "kind": "news_media",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "news",
+    "culture",
+    "tourism"
+   ],
+   "independence_group": "NEW_VISION",
+   "note": "Attributed reports: name the speaker and role; corroborate before relying on a fact."
+  },
+  {
+   "id": "EAST_AFRICAN",
+   "name": "The EastAfrican",
+   "domains": [
+    "theeastafrican.co.ke"
+   ],
+   "kind": "news_media",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "news",
+    "culture"
+   ],
+   "independence_group": "EAST_AFRICAN",
+   "note": "Attributed reports: name the speaker and role; corroborate before relying on a fact."
+  },
+  {
+   "id": "UMN_OPEN_RIVERS",
+   "name": "Open Rivers (University of Minnesota Libraries Publishing)",
+   "domains": [
+    "openrivers.lib.umn.edu",
+    "libpubsdss.lib.umn.edu"
+   ],
+   "kind": "scholarly_journal",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "water",
+    "culture",
+    "history"
+   ],
+   "independence_group": "UMN_OPEN_RIVERS",
+   "note": "Peer-reviewed; the author's argument is an interpretation, say so."
+  },
+  {
+   "id": "SAGE",
+   "name": "SAGE Publications",
+   "domains": [
+    "sk.sagepub.com"
+   ],
+   "kind": "academic_publisher",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "religion",
+    "culture"
+   ],
+   "independence_group": "SAGE",
+   "note": "Encyclopedia entries; paywalled, so check wording against the full text."
   }
  ],
  "institutional_suffixes": [
