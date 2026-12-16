@@ -333,7 +333,7 @@ def render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Imag
         k = ease_out_back(local, bounce)
         x = c.w * icon.get("x", [.25, .75, .5][n % 3])
         y = c.h * icon.get("y", [.74, .74, .86][n % 3] if vertical else .72)
-        draw_icon(c, icon["kind"], x, y, icon.get("size", 250) * k, icon.get("label", ""))
+        draw_icon(c, icon["kind"], x, y, icon.get("size", 320) * k, icon.get("label", ""))
         effect = icon.get("effect", scene.get("effect", "none"))
         if effect in tone_cfg["effects_allowed"] and 0 < local < 1.6:
             if effect == "burst":
@@ -421,16 +421,22 @@ def render_video(scenes: list[dict[str, Any]], output: str | Path, size: tuple[i
 
 # --- from a documentary script ---------------------------------------------------------------
 
-EMPHASIS_SKIP = {"the", "and", "that", "with", "from", "this", "were", "was", "had", "for", "its", "their", "than"}
+EMPHASIS_SKIP = {"the", "and", "that", "with", "from", "this", "were", "was", "had", "for", "its", "their", "than", "where", "which", "when", "they", "them", "then", "there", "here", "also", "into", "have", "been", "will", "said", "says", "quote"}
 
 
 def key_words(narration: str, limit: int = 3) -> list[str]:
-    """Pick the words to punch up: numbers first, then the longest content words, in spoken order."""
+    """Pick the words to punch up, in spoken order: numbers, then names, then the longest content words. No repeats."""
     words = [w.strip(".,;:!?\"'()") for w in narration.split()]
-    scored = [(0 if any(ch.isdigit() for ch in w) else 1, -len(w), i, w) for i, w in enumerate(words)
-              if w and w.lower() not in EMPHASIS_SKIP and len(w) > 3]
-    chosen = sorted(scored)[:limit]
-    return [w for _, _, _, w in sorted(chosen, key=lambda x: x[2])]
+    seen: set[str] = set()
+    scored = []
+    for i, w in enumerate(words):
+        low = w.lower()
+        if not w or low in EMPHASIS_SKIP or len(w) <= 3 or low in seen:
+            continue
+        seen.add(low)
+        rank = 0 if any(ch.isdigit() for ch in w) else (1 if w[0].isupper() and i > 0 else 2)
+        scored.append((rank, -len(w), i, w))
+    return [w for _, _, _, w in sorted(sorted(scored)[:limit], key=lambda x: x[2])]
 
 
 def scenes_from_script(script: dict[str, Any]) -> list[dict[str, Any]]:

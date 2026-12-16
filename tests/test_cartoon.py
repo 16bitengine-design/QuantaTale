@@ -56,8 +56,11 @@ def test_frame_count_matches_scene_seconds():
     assert sum(1 for _ in k.frames_for_scenes(scenes, (108, 192), fps=10)) == 15
 
 
-def test_key_words_prefer_numbers_then_long_words_in_spoken_order():
+def test_key_words_prefer_numbers_then_names_without_repeats_in_spoken_order():
     assert k.key_words("The railway reached the lake in 1901 after years") == ["railway", "reached", "1901"] or "1901" in k.key_words("The railway reached the lake in 1901 after years")
+    words = k.key_words("In his journal, John Hanning Speke wrote Victoria and Victoria again")
+    assert len(words) == len({w.lower() for w in words}) and "Speke" in words
+    assert k.key_words("In 1856 Burton and Speke set out") [0] in {"1856", "Burton"}
     assert len(k.key_words("a b c d e f")) == 0
 
 

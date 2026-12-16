@@ -346,3 +346,14 @@ def test_nile_dossier_lets_basoga_baganda_and_tourism_speak():
     types = {c["voice_type"] for c in dossier["claims"].values()}
     assert d.LOCAL_VOICES & types and {"tourism", "scholar", "historical_account"} <= types
     assert types <= set(d.VOICE_TYPES)
+
+
+def test_nile_source_draft_script_is_valid_but_blocked_until_the_owner_approves():
+    script = json.loads((ROOT / "documentaries" / "scripts" / "nile-source.json").read_text(encoding="utf-8"))
+    result = d.validate_script(script)
+    assert result["errors"] == [] and result["warnings"] == []
+    seconds = sum(d.estimate_seconds(b["narration"]) for c in script["chapters"] for b in c["beats"])
+    assert d.MIN_SECONDS <= seconds <= d.MAX_SECONDS
+    blocked = d.readiness(script)
+    assert not blocked["ready"] and blocked["approval_required"]
+    assert script["publishing_enabled"] is False and script["approval"]["approved_by"] is None
