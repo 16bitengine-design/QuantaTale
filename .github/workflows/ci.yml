@@ -2,7 +2,7 @@ name: QuantaTale CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, uganda-documentary-pivot]
   pull_request:
   workflow_dispatch:
 

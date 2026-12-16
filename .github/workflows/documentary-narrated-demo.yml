@@ -1,12 +1,28 @@
-name: QuantaTale narrated demo
+name: QuantaTale narrated episode
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Script JSON to narrate and render"
+        required: false
+        default: documentaries/scripts/nile-source.json
+  # Runs by itself on the review branch so the narrated draft appears as a downloadable artifact.
+  push:
+    branches: [uganda-documentary-pivot]
+    paths:
+      - ".github/workflows/documentary-narrated-demo.yml"
+      - "documentaries/scripts/**"
+      - "src/factflow/narration.py"
+      - "src/factflow/cartoon.py"
 permissions:
   contents: read
+concurrency:
+  group: quantatale-narrated-episode
+  cancel-in-progress: true
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,12 +35,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,render,tts]"
-      - name: Render the narrated demo
-        run: quantatale documentary-render documentaries/narration-demo.json --narrate --output build/narrated-demo.mp4
+      - name: Render the narrated episode (draft, nothing is published)
+        env:
+          SCRIPT: ${{ github.event.inputs.script }}
+        run: quantatale documentary-render "${SCRIPT:-documentaries/scripts/nile-source.json}" --narrate --output build/narrated-episode.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: narrated-demo
+          name: narrated-episode
           path: |
-            build/narrated-demo.mp4
+            build/narrated-episode.mp4
             build/narration/timeline.json
           retention-days: 7
