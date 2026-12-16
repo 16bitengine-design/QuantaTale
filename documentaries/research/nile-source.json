@@ -1,0 +1,125 @@
+{
+ "episode": "nile-source",
+ "status": "research_incomplete",
+ "retrieved": "2026-12-16",
+ "verification_note": "Passages were read through an automated page reader. Before any claim is used in a script, a person must confirm the wording on the live page. Items marked passage_is_verbatim=false are paraphrases and must be replaced by an exact quote.",
+ "blocked_sources": [
+  "britannica.com (page reader refused access)",
+  "ikp.nilebasin.org and nilesec.nilebasin.org (robots.txt unreadable)"
+ ],
+ "claims": {
+  "c1": {
+   "text": "In 1856 Richard Burton and John Hanning Speke set out to find the source of the Nile.",
+   "sources": [
+    {
+     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+     "passage": "In 1856, two British explorers, Richard Francis Burton and John Hanning Speke, set off to find the source of the Nile River.",
+     "published": "2018-11-02",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c2": {
+   "text": "Speke announced that Lake Victoria was the source without waiting for Burton, starting a feud that lasted until Speke's death in 1864.",
+   "sources": [
+    {
+     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+     "passage": "Speke announced that the source of the Nile, Lake Victoria, had been discovered without waiting for Burton ... This sparked a feud between the two men that would continue until Speke's death in 1864.",
+     "published": "2018-11-02",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c3": {
+   "text": "Speke passed through Buganda in 1862 and claimed to have found the source of the Nile.",
+   "sources": [
+    {
+     "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ug/ugandacountrystu00byrn_0/ugandacountrystu00byrn_0_djvu.txt",
+     "passage": "The explorer J. H. Speke passed through Buganda in 1862 and claimed he had discovered the source of the Nile.",
+     "published": "1992",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c4": {
+   "text": "In 1874 Henry Stanley circumnavigated both lakes and confirmed that Speke was correct.",
+   "sources": [
+    {
+     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+     "passage": "In 1874, Henry Stanley conducted an expedition that circumnavigated both lakes and confirmed that Speke was correct",
+     "published": "2018-11-02",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ],
+   "note": "The date is the source's; check it against a second source before use (other accounts give 1875 for Lake Victoria)."
+  },
+  "c5": {
+   "text": "Water leaves Lake Victoria at Jinja and forms the White Nile.",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/tentativelists/5144/",
+     "passage": "Les eaux du lac Victoria sortent par Jinja et constituent le Nil blanc.",
+     "published": "2007-05-09",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c6": {
+   "text": "Today the Kagera's headwaters are considered the Nile's most distant source; Burundi has nominated Gasumo as the southernmost source.",
+   "sources": [
+    {
+     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+     "passage": "(paraphrase) The Kagera River's headwaters are now considered the most distant source.",
+     "published": "2018-11-02",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": false
+    },
+    {
+     "url": "https://whc.unesco.org/en/tentativelists/5144/",
+     "passage": "Gasumo, la source la plus méridionale du Nil",
+     "published": "2007-05-09",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c7": {
+   "text": "The Nile is the longest river in the world, 6,695 km.",
+   "sources": [
+    {
+     "url": "https://atlas.nilebasin.org/chapter/chapter-one/",
+     "passage": "The Nile is the longest river in the world with a length of 6,695 km.",
+     "published": "undated",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ],
+   "note": "Publisher and date not shown on the page; find a second source with a date."
+  },
+  "c8": {
+   "text": "The 180 MW Owen Falls hydropower station was commissioned in 1954.",
+   "sources": [
+    {
+     "url": "https://documents1.worldbank.org/curated/en/874011468341934924/pdf/multi0page.pdf",
+     "passage": "Until recently, Uganda's primary source of electricity has been the 180 MW hydropower station located at Owen Falls, commissioned in 1954.",
+     "published": "2001-03",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  }
+ },
+ "still_needed": [
+  "What people near Jinja and the Buganda court already called and knew about the river and lake before 1858 (no usable source found yet).",
+  "Speke's 1858 arrival at the lake and his naming of it, from a primary account or an archive.",
+  "Ripon Falls: what it was, and that Owen Falls Dam submerged it, from a second source.",
+  "The Speke-Mutesa meeting in 1862 from a primary or archival source.",
+  "A second, dated source for the length of the Nile and for the Kagera/Gasumo source debate.",
+  "Enough verified material for about 40 beats; the eight claims above support roughly one minute."
+ ]
+}

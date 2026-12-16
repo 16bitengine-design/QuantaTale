@@ -290,3 +290,18 @@ def test_no_workflow_triggers_publication_automatically():
     for f in (ROOT / ".github" / "workflows").glob("*.yml"):
         head = f.read_text(encoding="utf-8").split("\njobs:")[0]
         assert "cron:" not in head and "workflow_run" not in head, f.name
+
+
+# --- research dossiers ----------------------------------------------------------------
+
+def test_research_dossier_claims_use_registered_claim_sources_and_are_never_marked_scripted():
+    for path in (ROOT / "documentaries" / "research").glob("*.json"):
+        dossier = json.loads(path.read_text(encoding="utf-8"))
+        assert dossier["status"] in {"research_incomplete", "research_complete"}
+        assert dossier.get("verification_note")
+        for claim_id, claim in dossier["claims"].items():
+            assert claim["sources"], claim_id
+            for source in claim["sources"]:
+                publisher = d.publisher_for_url(source["url"], REGISTRY)
+                assert publisher and "claims" in publisher["usable_for"], (path.name, claim_id, source["url"])
+                assert source["passage"].strip() and source["retrieved"]
