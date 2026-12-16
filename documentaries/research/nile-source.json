@@ -20,7 +20,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c2": {
    "text": "Speke announced that Lake Victoria was the source without waiting for Burton, starting a feud that lasted until Speke's death in 1864.",
@@ -32,7 +33,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c3": {
    "text": "Speke passed through Buganda in 1862 and claimed to have found the source of the Nile.",
@@ -44,7 +46,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c4": {
    "text": "In 1874 Henry Stanley circumnavigated both lakes and confirmed that Speke was correct.",
@@ -57,7 +60,8 @@
      "passage_is_verbatim": true
     }
    ],
-   "note": "The date is the source's; check it against a second source before use (other accounts give 1875 for Lake Victoria)."
+   "note": "The date is the source's; check it against a second source before use (other accounts give 1875 for Lake Victoria).",
+   "voice_type": "institution"
   },
   "c5": {
    "text": "Water leaves Lake Victoria at Jinja and forms the White Nile.",
@@ -69,7 +73,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c6": {
    "text": "Today the Kagera's headwaters are considered the Nile's most distant source; Burundi has nominated Gasumo as the southernmost source.",
@@ -88,7 +93,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c7": {
    "text": "The Nile is the longest river in the world, 6,695 km.",
@@ -101,7 +107,8 @@
      "passage_is_verbatim": true
     }
    ],
-   "note": "Publisher and date not shown on the page; find a second source with a date."
+   "note": "Publisher and date not shown on the page; find a second source with a date.",
+   "voice_type": "institution"
   },
   "c8": {
    "text": "The 180 MW Owen Falls hydropower station was commissioned in 1954.",
@@ -113,7 +120,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c9": {
    "voice": "explorer (primary account)",
@@ -128,7 +136,8 @@
      "work": "Speke, The Discovery of the Source of the Nile (1863)",
      "location": "Chapter 1"
     }
-   ]
+   ],
+   "voice_type": "historical_account"
   },
   "c10": {
    "voice": "explorer (primary account)",
@@ -143,7 +152,8 @@
      "work": "Speke, The Discovery of the Source of the Nile (1863)",
      "location": "Chapter XV"
     }
-   ]
+   ],
+   "voice_type": "historical_account"
   },
   "c11": {
    "voice": "explorer (primary account)",
@@ -158,7 +168,8 @@
      "work": "Speke, The Discovery of the Source of the Nile (1863)",
      "location": "Chapter XV"
     }
-   ]
+   ],
+   "voice_type": "historical_account"
   },
   "c12": {
    "voice": "explorer (primary account)",
@@ -174,7 +185,8 @@
      "location": "end of Chapter XV"
     }
    ],
-   "note": "A naming imposed on a place that already had people and names; find the local name from a Soga or Ganda source."
+   "note": "A naming imposed on a place that already had people and names; find the local name from a Soga or Ganda source.",
+   "voice_type": "historical_account"
   },
   "c13": {
    "voice": "explorer (primary account)",
@@ -190,7 +202,8 @@
      "location": "Chapter XII"
     }
    ],
-   "note": "Speke's view of Mutesa, written for a British readership; present it as his view, not as fact."
+   "note": "Speke's view of Mutesa, written for a British readership; present it as his view, not as fact.",
+   "voice_type": "historical_account"
   },
   "c14": {
    "voice": "Buganda heritage (UNESCO/ICOMOS)",
@@ -204,7 +217,8 @@
      "passage_is_verbatim": true,
      "ICOMOS_evaluation": "Kasubi (Uganda) No 1022"
     }
-   ]
+   ],
+   "voice_type": "institution"
   },
   "c15": {
    "voice": "Soga historian (local account)",
@@ -220,7 +234,8 @@
      "note_on_text": "The source prints 'seethe' (sic)."
     }
    ],
-   "note": "Speke himself dates his arrival at the lake to 1858 and at the falls to 1862; compare."
+   "note": "Speke himself dates his arrival at the lake to 1858 and at the falls to 1862; compare.",
+   "voice_type": "local_voice"
   },
   "c16": {
    "voice": "Soga historian (local account)",
@@ -234,7 +249,8 @@
      "passage_is_verbatim": true,
      "work": "Y.K. Lubogo, History of Busoga"
     }
-   ]
+   ],
+   "voice_type": "local_voice"
   },
   "c17": {
    "voice": "local government today",
@@ -247,7 +263,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "local_organisation"
   },
   "c18": {
    "voice": "Busoga cultural institution today",
@@ -261,7 +278,8 @@
      "passage_is_verbatim": true,
      "publisher_note": "Uganda Traditional Forum"
     }
-   ]
+   ],
+   "voice_type": "local_organisation"
   },
   "c19": {
    "voice": "Buganda belief (research paper)",
@@ -275,7 +293,8 @@
      "passage_is_verbatim": true,
      "work": "Mbalangu, Yiga and Kiyingi, International Journal of Advanced Educational Research 9(1)"
     }
-   ]
+   ],
+   "voice_type": "scholar"
   },
   "c20": {
    "voice": "Busoga belief (scholar)",
@@ -289,7 +308,8 @@
      "passage_is_verbatim": true,
      "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
     }
-   ]
+   ],
+   "voice_type": "scholar"
   },
   "c21": {
    "voice": "Busoga belief (scholar)",
@@ -303,7 +323,8 @@
      "passage_is_verbatim": true,
      "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
     }
-   ]
+   ],
+   "voice_type": "scholar"
   },
   "c22": {
    "voice": "Busoga belief (scholar's argument)",
@@ -318,7 +339,8 @@
      "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
     }
    ],
-   "note": "Interpretation by one scholar; replace the paraphrase with an exact quote before use."
+   "note": "Interpretation by one scholar; replace the paraphrase with an exact quote before use.",
+   "voice_type": "scholar"
   },
   "c23": {
    "voice": "Busoga participant",
@@ -332,7 +354,8 @@
      "passage_is_verbatim": true,
      "article": "The price of relocating Budhagali's spirits, New Vision, Ibrahim Kasita"
     }
-   ]
+   ],
+   "voice_type": "local_community"
   },
   "c24": {
    "voice": "Busoga leader",
@@ -346,7 +369,8 @@
      "passage_is_verbatim": true,
      "article": "The price of relocating Budhagali's spirits, New Vision"
     }
-   ]
+   ],
+   "voice_type": "local_leader"
   },
   "c25": {
    "voice": "Busoga leader",
@@ -360,7 +384,8 @@
      "passage_is_verbatim": true,
      "article": "The price of relocating Budhagali's spirits, New Vision"
     }
-   ]
+   ],
+   "voice_type": "local_leader"
   },
   "c26": {
    "voice": "Busoga region, dissenting voice",
@@ -375,7 +400,8 @@
      "article": "The price of relocating Budhagali's spirits, New Vision"
     }
    ],
-   "note": "Shows the community did not speak with one voice."
+   "note": "Shows the community did not speak with one voice.",
+   "voice_type": "local_community"
   },
   "c27": {
    "voice": "news report",
@@ -390,7 +416,8 @@
      "article": "The EastAfrican, Bamuturaki Musinguzi; page updated 2026-06-06",
      "note_on_text": "Standfirst only; the article body did not load."
     }
-   ]
+   ],
+   "voice_type": "news"
   },
   "c28": {
    "voice": "tourism: Jinja District",
@@ -404,7 +431,8 @@
      "passage_is_verbatim": true,
      "page": "Source of the Nile | Jinja District Local Government"
     }
-   ]
+   ],
+   "voice_type": "tourism"
   },
   "c29": {
    "voice": "tourism: Jinja District",
@@ -417,7 +445,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "tourism"
   },
   "c30": {
    "voice": "tourism: Uganda Tourism Board",
@@ -430,7 +459,8 @@
      "retrieved": "2026-12-16",
      "passage_is_verbatim": true
     }
-   ]
+   ],
+   "voice_type": "tourism"
   },
   "c31": {
    "voice": "tourism: international guide",
@@ -444,7 +474,8 @@
      "passage_is_verbatim": true
     }
    ],
-   "note": "Lonely Planet gives 1858 for the claim at the falls; Speke and Lubogo give 1862. Reconcile."
+   "note": "Lonely Planet gives 1858 for the claim at the falls; Speke and Lubogo give 1862. Reconcile.",
+   "voice_type": "tourism"
   },
   "c32": {
    "voice": "tourism: news feature",
@@ -460,7 +491,8 @@
      "note_on_text": "Only this fragment is quoted; the surrounding claim that the falls are submerged is the page reader's paraphrase."
     }
    ],
-   "note": "Need a stronger second source for the falls being submerged."
+   "note": "Need a stronger second source for the falls being submerged.",
+   "voice_type": "news"
   },
   "c33": {
    "voice": "Baganda belief (encyclopedia)",
@@ -475,7 +507,8 @@
      "work": "Encyclopedia of African Religion, entry 'Lakes', SAGE",
      "note_on_text": "Preview text only; the full entry is behind a sign-in wall."
     }
-   ]
+   ],
+   "voice_type": "scholar"
   }
  },
  "still_needed": [

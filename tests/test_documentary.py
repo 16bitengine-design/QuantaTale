@@ -22,8 +22,8 @@ def beat(text, claim="c1", visual=None, **extra):
 
 
 def filler(n):
-    # n factual beats of 7 words (2.8 s each) about the independence claim
-    return [beat("Uganda became independent in the year 1962.") for _ in range(n)]
+    # n factual beats of 7 words (2.8 s each); claims rotate so three kinds of voice are heard
+    return [beat("Uganda became independent in the year 1962.", claim=f"c{1 + i % 3}") for i in range(n)]
 
 
 def make_script(kind="history", words_per_chapter_beats=9):
@@ -31,7 +31,11 @@ def make_script(kind="history", words_per_chapter_beats=9):
     return {
         "title": "Test", "kind": kind, "publishing_enabled": True,
         "sensitivity": [],
-        "claims": {"c1": {"text": "Uganda became independent in 1962.", "important": True, "sources": [SRC_A, SRC_B]}},
+        "claims": {
+            "c1": {"text": "Uganda became independent in 1962.", "important": True, "voice_type": "institution", "sources": [SRC_A, SRC_B]},
+            "c2": {"text": "Elders recall the flag raised in 1962.", "voice_type": "local_community", "sources": [SRC_A]},
+            "c3": {"text": "Scholars date independence to 1962.", "voice_type": "scholar", "sources": [SRC_A]},
+        },
         "chapters": chapters,
     }
 
@@ -305,3 +309,40 @@ def test_research_dossier_claims_use_registered_claim_sources_and_are_never_mark
                 publisher = d.publisher_for_url(source["url"], REGISTRY)
                 assert publisher and "claims" in publisher["usable_for"], (path.name, claim_id, source["url"])
                 assert source["passage"].strip() and source["retrieved"]
+
+
+# --- many voices ----------------------------------------------------------------------
+
+def test_every_slate_episode_names_the_voices_it_will_include():
+    for plan in d.load_slate()["episodes"]:
+        assert len(plan["stakeholders"]) >= 3
+        broken = {**plan, "stakeholders": plan["stakeholders"][:2]}
+        assert any("stakeholders" in e for e in d.validate_plan(broken))
+
+
+def test_script_with_one_kind_of_voice_is_rejected():
+    script = full_script()
+    for chapter in script["chapters"]:
+        for b in chapter["beats"]:
+            b["claim_ids"] = ["c1"]
+    errors = d.validate_script(script)["errors"]
+    assert any("kinds of voice" in e for e in errors) and any("no local voice" in e for e in errors)
+
+
+def test_three_voices_without_a_local_one_is_still_rejected():
+    script = full_script()
+    script["claims"]["c2"]["voice_type"] = "tourism"
+    assert d.validate_script(script)["errors"] == ["no local voice is heard: include local people, leaders, organisations or local historians"]
+
+
+def test_claim_voice_type_must_be_known():
+    script = full_script()
+    del script["claims"]["c3"]["voice_type"]
+    assert any("voice_type must be one of" in e for e in d.validate_script(script)["errors"])
+
+
+def test_nile_dossier_lets_basoga_baganda_and_tourism_speak():
+    dossier = json.loads((ROOT / "documentaries" / "research" / "nile-source.json").read_text(encoding="utf-8"))
+    types = {c["voice_type"] for c in dossier["claims"].values()}
+    assert d.LOCAL_VOICES & types and {"tourism", "scholar", "historical_account"} <= types
+    assert types <= set(d.VOICE_TYPES)

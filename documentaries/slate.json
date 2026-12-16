@@ -27,7 +27,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Basoga: Busoga Kingdom, Jinja District, people of Bujagali",
+     "why": "the river and falls are their place and spirits"
+    },
+    {
+     "who": "Baganda: Buganda Kingdom, Lake Victoria fishing communities",
+     "why": "Nalubaale and Mukasa tradition"
+    },
+    {
+     "who": "Uganda Tourism Board and Jinja tourism operators",
+     "why": "how the source is presented to visitors today"
+    },
+    {
+     "who": "Nile Basin Initiative and hydrologists",
+     "why": "what is known about the source"
+    }
+   ]
   },
   {
    "id": "four-kingdoms",
@@ -55,7 +73,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "The four kingdoms' cultural institutions",
+     "why": "how they tell their own history"
+    },
+    {
+     "who": "Kasubi Tombs custodians and UNESCO",
+     "why": "heritage and meaning"
+    },
+    {
+     "who": "Makerere historians",
+     "why": "scholarly accounts"
+    },
+    {
+     "who": "Clan elders and heritage groups",
+     "why": "oral tradition"
+    }
+   ]
   },
   {
    "id": "railway-to-the-lake",
@@ -84,7 +120,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Descendants of railway labourers and Indian-origin communities",
+     "why": "the people who built it"
+    },
+    {
+     "who": "Towns along the line and local councils",
+     "why": "what changed for them"
+    },
+    {
+     "who": "Uganda Railways and transport historians",
+     "why": "the record"
+    },
+    {
+     "who": "Farmers and traders of cotton and coffee areas",
+     "why": "how trade changed"
+    }
+   ]
   },
   {
    "id": "a-protectorate-is-drawn",
@@ -114,7 +168,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Buganda, Bunyoro, Ankole and Toro institutions",
+     "why": "their view of the agreements"
+    },
+    {
+     "who": "Historians at Makerere",
+     "why": "scholarly interpretation"
+    },
+    {
+     "who": "Parliament of Uganda archives",
+     "why": "how the state remembers it"
+    },
+    {
+     "who": "Descendants of chiefs who signed",
+     "why": "local memory"
+    }
+   ]
   },
   {
    "id": "nine-october-1962",
@@ -143,7 +215,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "People who attended or remember independence day",
+     "why": "eyewitness memory"
+    },
+    {
+     "who": "The kingdoms' institutions",
+     "why": "their stake in the settlement"
+    },
+    {
+     "who": "Parliament and national archives",
+     "why": "the record"
+    },
+    {
+     "who": "Historians",
+     "why": "interpretation"
+    }
+   ]
   },
   {
    "id": "the-seventies-in-evidence",
@@ -174,7 +264,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Survivors, families and community groups",
+     "why": "those who lived it"
+    },
+    {
+     "who": "The Ugandan Asian community and returnees",
+     "why": "the 1972 expulsion"
+    },
+    {
+     "who": "Human-rights and church bodies",
+     "why": "documentation"
+    },
+    {
+     "who": "Historians and economists",
+     "why": "evidence and its limits"
+    }
+   ]
   },
   {
    "id": "rebuilding-after-1986",
@@ -204,7 +312,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Local councils and district leaders",
+     "why": "reconstruction on the ground"
+    },
+    {
+     "who": "Business owners and farmers' cooperatives",
+     "why": "economic recovery"
+    },
+    {
+     "who": "Northern communities and civil society",
+     "why": "regions that recovered later"
+    },
+    {
+     "who": "World Bank, IMF and Ugandan economists",
+     "why": "the figures"
+    }
+   ]
   },
   {
    "id": "a-nation-grows-up",
@@ -231,7 +357,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Uganda Bureau of Statistics census staff",
+     "why": "how the numbers are made"
+    },
+    {
+     "who": "City and town authorities (KCCA, municipalities)",
+     "why": "urban growth"
+    },
+    {
+     "who": "Young people and families",
+     "why": "life in a young nation"
+    },
+    {
+     "who": "Demographers",
+     "why": "what it implies"
+    }
+   ]
   },
   {
    "id": "the-hiv-turnaround",
@@ -258,7 +402,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "People living with HIV and community groups (TASO)",
+     "why": "lived experience"
+    },
+    {
+     "who": "Faith leaders and local councils",
+     "why": "community response"
+    },
+    {
+     "who": "Ministry of Health and Uganda AIDS Commission",
+     "why": "the programme"
+    },
+    {
+     "who": "Researchers and UNAIDS",
+     "why": "what worked and what is debated"
+    }
+   ]
   },
   {
    "id": "every-child-in-school",
@@ -284,7 +446,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Teachers and head teachers",
+     "why": "the classroom reality"
+    },
+    {
+     "who": "Parents and school management committees",
+     "why": "access and cost"
+    },
+    {
+     "who": "Ministry of Education and district education offices",
+     "why": "the policy"
+    },
+    {
+     "who": "Researchers, UNESCO and UNICEF",
+     "why": "outcomes"
+    }
+   ]
   },
   {
    "id": "power-from-the-nile",
@@ -312,7 +492,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Communities at Jinja and Bujagali",
+     "why": "who lives beside the dams"
+    },
+    {
+     "who": "Basoga cultural leaders",
+     "why": "the spirits and the falls"
+    },
+    {
+     "who": "Uganda Electricity Generation Company and engineers",
+     "why": "the plants"
+    },
+    {
+     "who": "Households and businesses with or without power",
+     "why": "who benefits"
+    }
+   ]
   },
   {
    "id": "coffee-country",
@@ -339,7 +537,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Smallholder coffee farmers and cooperatives",
+     "why": "who grows it"
+    },
+    {
+     "who": "Uganda Coffee Development Authority",
+     "why": "the sector"
+    },
+    {
+     "who": "Exporters and traders",
+     "why": "the market"
+    },
+    {
+     "who": "Economists and FAO",
+     "why": "the figures"
+    }
+   ]
   },
   {
    "id": "the-gorillas-came-back",
@@ -366,7 +582,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Communities around Bwindi and the Batwa people",
+     "why": "living beside the forest"
+    },
+    {
+     "who": "Uganda Wildlife Authority rangers and trackers",
+     "why": "the work"
+    },
+    {
+     "who": "Tourism operators and lodges",
+     "why": "revenue and benefit sharing"
+    },
+    {
+     "who": "Conservation scientists and IUCN",
+     "why": "the counts"
+    }
+   ]
   },
   {
    "id": "fast-on-ugandan-ground",
@@ -393,7 +627,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "The athletes themselves and their coaches",
+     "why": "their account"
+    },
+    {
+     "who": "Training-town communities (Kapchorwa, Bukwo)",
+     "why": "the place"
+    },
+    {
+     "who": "Uganda Athletics Federation",
+     "why": "the system"
+    },
+    {
+     "who": "Sports scientists",
+     "why": "altitude and training"
+    }
+   ]
   },
   {
    "id": "makerere-at-100",
@@ -420,7 +672,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Alumni and lecturers",
+     "why": "lived history"
+    },
+    {
+     "who": "Students today",
+     "why": "the present"
+    },
+    {
+     "who": "Makerere University archives and historians",
+     "why": "the record"
+    },
+    {
+     "who": "East African literary and scientific community",
+     "why": "legacy"
+    }
+   ]
   },
   {
    "id": "outbreak-experts",
@@ -446,7 +716,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Health workers and surveillance teams",
+     "why": "the frontline"
+    },
+    {
+     "who": "Affected communities and survivors",
+     "why": "lived experience"
+    },
+    {
+     "who": "Ministry of Health and Uganda Virus Research Institute",
+     "why": "the response"
+    },
+    {
+     "who": "WHO and researchers",
+     "why": "assessments"
+    }
+   ]
   },
   {
    "id": "sites-the-world-protects",
@@ -474,7 +762,25 @@
    ],
    "target_seconds": 300,
    "publishing_enabled": false,
-   "approval_required": false
+   "approval_required": false,
+   "stakeholders": [
+    {
+     "who": "Custodians of Kasubi Tombs and the Kabaka's office",
+     "why": "guardians"
+    },
+    {
+     "who": "Communities around Bwindi and Rwenzori",
+     "why": "neighbours of the sites"
+    },
+    {
+     "who": "Uganda Wildlife Authority and Uganda Tourism Board",
+     "why": "management"
+    },
+    {
+     "who": "UNESCO and conservation scientists",
+     "why": "assessment"
+    }
+   ]
   },
   {
    "id": "what-if-the-railway-went-elsewhere",
@@ -505,7 +811,25 @@
     "What route was built and when did it open?",
     "What changed in trade and settlement because of it?"
    ],
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Towns on the real and alternative routes",
+     "why": "who would have gained or lost"
+    },
+    {
+     "who": "Transport and economic historians",
+     "why": "the grounding"
+    },
+    {
+     "who": "Local councils and traders",
+     "why": "present-day memory"
+    },
+    {
+     "who": "Comparative scholars",
+     "why": "regions without early rail"
+    }
+   ]
   },
   {
    "id": "what-if-federal",
@@ -539,7 +863,25 @@
     "What happened to the federal arrangement and the kingdoms?",
     "What were the economic and security outcomes that followed?"
    ],
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Kingdom institutions (Buganda, Bunyoro, Ankole, Toro)",
+     "why": "their stake"
+    },
+    {
+     "who": "Constitutional scholars and historians",
+     "why": "the arguments"
+    },
+    {
+     "who": "Political leaders' own recorded statements",
+     "why": "the positions"
+    },
+    {
+     "who": "Ordinary citizens and community voices",
+     "why": "lived consequences"
+    }
+   ]
   },
   {
    "id": "what-if-1972",
@@ -574,7 +916,25 @@
     "What did the decision and its enforcement involve?",
     "How did the economy perform before and after?"
    ],
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Ugandan Asian families and returnees",
+     "why": "those affected"
+    },
+    {
+     "who": "Ugandan business owners and workers",
+     "why": "the economy then and since"
+    },
+    {
+     "who": "Economists and historians",
+     "why": "the evidence"
+    },
+    {
+     "who": "Community and faith organisations",
+     "why": "memory"
+    }
+   ]
   },
   {
    "id": "what-if-no-dam",
@@ -605,7 +965,25 @@
     "What was built, when did it open and at what cost?",
     "What industries and towns used the power?"
    ],
-   "approval_required": true
+   "approval_required": true,
+   "stakeholders": [
+    {
+     "who": "Jinja residents and industry workers",
+     "why": "who depended on the power"
+    },
+    {
+     "who": "Basoga cultural leaders",
+     "why": "what the falls meant"
+    },
+    {
+     "who": "Engineers and Nile Basin Initiative",
+     "why": "alternatives"
+    },
+    {
+     "who": "Economists",
+     "why": "growth then and now"
+    }
+   ]
   }
  ]
 }

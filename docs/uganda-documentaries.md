@@ -23,6 +23,10 @@ Anything tagged `politics`, `conflict`, `ethnicity`, `religion`, `violence` or `
 
 Drawn by code in the fast 2D cartoon explainer style: a hoodie-and-headphones host, icons, UI mockups, whip-pan transitions and kinetic text. See [cartoon-style.md](cartoon-style.md). Public-domain or open-licence archive images (found with `quantatale documentary-images`) may appear as credited cards: accepted licences only (public domain, CC0, CC BY, CC BY-SA, OGL), credit shown on screen, and a human check that the picture shows what the narration says.
 
+## Many voices (standing rule)
+
+Every episode must let the people concerned speak, not just the record. Each plan lists its `stakeholders` (at least three: who, and why they matter), for example the kingdoms' cultural institutions, local communities and leaders, local councils, tourism bodies, researchers. Each claim in a script carries a `voice_type` (`local_community`, `local_leader`, `local_organisation`, `local_voice`, `government`, `institution`, `scholar`, `tourism`, `historical_account`, `news`). A script must let at least three kinds of voice speak, at least one of them local, and the narration says whose voice it is. Where a stakeholder has no citable statement yet, that gap is listed in the dossier's `still_needed` rather than filled in. Voices from tourism bodies and news are quoted only as what they say; a primary account (an explorer's journal) is that author's view.
+
 ## Script rules (enforced by `documentary-check`)
 
 - Chapters made of beats of at most 32 words, each with its own visual (pacing).

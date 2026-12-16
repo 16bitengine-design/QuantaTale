@@ -28,6 +28,13 @@ VISUAL_TYPES = ("map", "timeline", "chart", "archival_image", "diagram", "title"
 #: Sensitivity tags that require the owner's approval before an episode can publish.
 SENSITIVE_TAGS = frozenset({"politics", "conflict", "ethnicity", "religion", "violence", "contested"})
 
+#: Who is speaking. Every script must let several of them speak, and at least one must be local.
+VOICE_TYPES = ("local_community", "local_leader", "local_organisation", "local_voice", "government", "institution",
+               "scholar", "tourism", "historical_account", "news")
+LOCAL_VOICES = frozenset({"local_community", "local_leader", "local_organisation", "local_voice"})
+MIN_VOICE_TYPES = 3
+MIN_STAKEHOLDERS = 3
+
 TARGET_SECONDS = 300
 MIN_SECONDS = 270
 MAX_SECONDS = 330
@@ -116,6 +123,10 @@ def validate_plan(plan: dict[str, Any], registry: dict[str, Any] | None = None) 
         for source_id in sources:
             if source_id not in known:
                 err(f"candidate_source_ids contains unknown source {source_id!r}")
+    stakeholders = plan.get("stakeholders")
+    if not isinstance(stakeholders, list) or len(stakeholders) < MIN_STAKEHOLDERS or not all(
+            isinstance(x, dict) and str(x.get("who", "")).strip() and str(x.get("why", "")).strip() for x in stakeholders):
+        err(f"at least {MIN_STAKEHOLDERS} stakeholders (who, why) are required: whose voices will the episode include?")
     if "claims" in plan:
         err("a plan must not assert claims; claims belong in the script after research")
     if plan.get("publishing_enabled") is not False:
@@ -195,6 +206,8 @@ def validate_script(script: dict[str, Any], registry: dict[str, Any] | None = No
             groups.add(publisher.get("independence_group", publisher["id"]))
         if claim.get("important") and len(groups) < 2:
             errors.append(f"{label}: an important claim needs two independent publishers")
+        if claim.get("voice_type") not in VOICE_TYPES:
+            errors.append(f"{label}: voice_type must be one of {', '.join(VOICE_TYPES)}")
         if claim.get("status") == "disputed" and not claim.get("dispute_note"):
             errors.append(f"{label}: a disputed claim needs a dispute_note")
 
@@ -258,6 +271,13 @@ def validate_script(script: dict[str, Any], registry: dict[str, Any] | None = No
                 errors.append(f"{label}: visual.type must be one of {', '.join(VISUAL_TYPES)}")
             elif visual["type"] == "archival_image":
                 errors.extend(f"{label}: {e}" for e in _image_errors(visual.get("image"), registry))
+
+    cited = {c for chapter in chapters for b in chapter.get("beats", []) for c in (b.get("claim_ids", []) + b.get("basis_claim_ids", []))}
+    voices = {claims[c].get("voice_type") for c in cited if c in claims} - {None}
+    if len(voices) < MIN_VOICE_TYPES:
+        errors.append(f"only {len(voices)} kinds of voice are heard; at least {MIN_VOICE_TYPES} are required")
+    if not voices & LOCAL_VOICES:
+        errors.append("no local voice is heard: include local people, leaders, organisations or local historians")
 
     if script.get("kind") == "counterfactual" and not has_speculation:
         errors.append("a counterfactual episode needs at least one speculation beat")
