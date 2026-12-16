@@ -394,8 +394,9 @@
    "domains": [
     "archive.org"
    ],
-   "kind": "archive",
+   "kind": "archive_scans",
    "usable_for": [
+    "claims",
     "images"
    ],
    "areas": [
@@ -403,7 +404,8 @@
     "photographs",
     "maps"
    ],
-   "independence_group": "INTERNET_ARCHIVE"
+   "independence_group": "INTERNET_ARCHIVE",
+   "note": "For scanned historical books. Cite the book, author and year, never the uploader."
   },
   {
    "id": "WIKIMEDIA_COMMONS",
@@ -492,6 +494,90 @@
     "economics"
    ],
    "independence_group": "CROSSREF_JOURNALS"
+  },
+  {
+   "id": "GUTENBERG",
+   "name": "Project Gutenberg (public-domain primary texts)",
+   "domains": [
+    "gutenberg.org"
+   ],
+   "kind": "primary_text_archive",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "history",
+    "exploration",
+    "primary accounts"
+   ],
+   "independence_group": "GUTENBERG",
+   "note": "Cite the work, author and first publication year; the account is the author's own view, not an independent confirmation of it."
+  },
+  {
+   "id": "JINJA_DLG",
+   "name": "Jinja District Local Government",
+   "domains": [
+    "jinja.go.ug"
+   ],
+   "kind": "local_government",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "jinja",
+    "busoga",
+    "local history"
+   ],
+   "independence_group": "JINJA_DLG"
+  },
+  {
+   "id": "NKUMBA_UNIVERSITY",
+   "name": "Nkumba University repository",
+   "domains": [
+    "nkumbauniversity.ac.ug"
+   ],
+   "kind": "university",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "busoga",
+    "local history"
+   ],
+   "independence_group": "NKUMBA_UNIVERSITY"
+  },
+  {
+   "id": "UGANDA_TRADITIONAL_FORUM",
+   "name": "Uganda Traditional Forum",
+   "domains": [
+    "traditions.go.ug"
+   ],
+   "kind": "cultural_institutions",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "culture",
+    "kingdoms",
+    "traditions"
+   ],
+   "independence_group": "UGANDA_TRADITIONAL_FORUM"
+  },
+  {
+   "id": "UNCST",
+   "name": "Uganda National Council for Science and Technology repository",
+   "domains": [
+    "nru.uncst.go.ug"
+   ],
+   "kind": "government_research_repository",
+   "usable_for": [
+    "claims"
+   ],
+   "areas": [
+    "research",
+    "culture"
+   ],
+   "independence_group": "UNCST"
   }
  ],
  "institutional_suffixes": [

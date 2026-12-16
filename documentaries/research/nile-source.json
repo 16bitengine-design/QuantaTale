@@ -5,7 +5,9 @@
  "verification_note": "Passages were read through an automated page reader. Before any claim is used in a script, a person must confirm the wording on the live page. Items marked passage_is_verbatim=false are paraphrases and must be replaced by an exact quote.",
  "blocked_sources": [
   "britannica.com (page reader refused access)",
-  "ikp.nilebasin.org and nilesec.nilebasin.org (robots.txt unreadable)"
+  "ikp.nilebasin.org and nilesec.nilebasin.org (robots.txt unreadable)",
+  "www.gutenberg.org (shell download refused; read through the page reader in 100,000-character windows)",
+  "loc.gov item pages for Ham Mukasa (not fetched)"
  ],
  "claims": {
   "c1": {
@@ -112,14 +114,176 @@
      "passage_is_verbatim": true
     }
    ]
+  },
+  "c9": {
+   "voice": "explorer (primary account)",
+   "text": "Speke wrote that Lake Victoria, which he said he discovered on 30 July 1858, would prove to be the source of the Nile.",
+   "sources": [
+    {
+     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+     "passage": "Victoria N'yanza, which I discovered on the 30th July 1858, would eventually prove to be the source of the Nile",
+     "published": "1863",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Speke, The Discovery of the Source of the Nile (1863)",
+     "location": "Chapter 1"
+    }
+   ]
+  },
+  "c10": {
+   "voice": "explorer (primary account)",
+   "text": "Speke described the falls as about 12 feet deep and 400 to 500 feet broad, broken by rocks.",
+   "sources": [
+    {
+     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+     "passage": "the falls, about 12 feet deep, and 400 to 500 feet broad, were broken by rocks.",
+     "published": "1863",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Speke, The Discovery of the Source of the Nile (1863)",
+     "location": "Chapter XV"
+    }
+   ]
+  },
+  "c11": {
+   "voice": "explorer (primary account)",
+   "text": "Speke wrote that he saw that the Nile rose in Lake Victoria.",
+   "sources": [
+    {
+     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+     "passage": "I saw that old father Nile without any doubt rises in the Victoria N'yanza",
+     "published": "1863",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Speke, The Discovery of the Source of the Nile (1863)",
+     "location": "Chapter XV"
+    }
+   ]
+  },
+  "c12": {
+   "voice": "explorer (primary account)",
+   "text": "Speke named the falls Ripon Falls after the president of the Royal Geographical Society; he called what he found 'stones'.",
+   "sources": [
+    {
+     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+     "passage": "I now christened the \"stones\" Ripon Falls, after the nobleman who presided over the Royal Geographical Society",
+     "published": "1863",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Speke, The Discovery of the Source of the Nile (1863)",
+     "location": "end of Chapter XV"
+    }
+   ],
+   "note": "A naming imposed on a place that already had people and names; find the local name from a Soga or Ganda source."
+  },
+  "c13": {
+   "voice": "explorer (primary account)",
+   "text": "Speke described King Mtesa dressed 'in what Europeans would call clothes'.",
+   "sources": [
+    {
+     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+     "passage": "the king, like a very child, stood before us, dressed for the first time, in public, in what Europeans would call clothes.",
+     "published": "1863",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Speke, The Discovery of the Source of the Nile (1863)",
+     "location": "Chapter XII"
+    }
+   ],
+   "note": "Speke's view of Mutesa, written for a British readership; present it as his view, not as fact."
+  },
+  "c14": {
+   "voice": "Buganda heritage (UNESCO/ICOMOS)",
+   "text": "Mutesa I hosted Speke in 1862, the first European visitor, and in 1875 asked Stanley for teachers of European learning and religion.",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/archive/advisory_body_evaluation/1022.pdf",
+     "passage": "after acting as host in 1862 to John Hanning Speke, the first European visitor. ... In 1875 he asked Henry Morton Stanley, the explorer, for teachers of European learning and religion.",
+     "published": "2001-09",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "ICOMOS_evaluation": "Kasubi (Uganda) No 1022"
+    }
+   ]
+  },
+  "c15": {
+   "voice": "Soga historian (local account)",
+   "text": "Lubogo's History of Busoga, written in Luganda between 1921 and 1938, speaks of Speke as the first white man to see the source of the Nile in 1862.",
+   "sources": [
+    {
+     "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
+     "passage": "until the coming of Europeans such as Speke, the first White man to seethe source of the Nile in 1862",
+     "published": "2020 (English edition; original 1921-1938)",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Y.K. Lubogo, History of Busoga",
+     "note_on_text": "The source prints 'seethe' (sic)."
+    }
+   ],
+   "note": "Speke himself dates his arrival at the lake to 1858 and at the falls to 1862; compare."
+  },
+  "c16": {
+   "voice": "Soga historian (local account)",
+   "text": "Lubogo wrote that the discovery drew more Europeans, whose coming ended the old order.",
+   "sources": [
+    {
+     "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
+     "passage": "This discovery attracted more and more Europeans, whose coming effected the disappearance of the old order.",
+     "published": "2020 (English edition; original 1921-1938)",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Y.K. Lubogo, History of Busoga"
+    }
+   ]
+  },
+  "c17": {
+   "voice": "local government today",
+   "text": "Jinja District Local Government says Speke arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
+   "sources": [
+    {
+     "url": "https://jinja.go.ug/node/10",
+     "passage": "arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
+     "published": "undated (page copyright 2026)",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true
+    }
+   ]
+  },
+  "c18": {
+   "voice": "Busoga cultural institution today",
+   "text": "Busoga's coat of arms includes the River Nile: 'Water is source of life'; the Nile represents Busoga's natural resource endowment.",
+   "sources": [
+    {
+     "url": "https://traditions.go.ug/busoga/",
+     "passage": "River Nile – Water is source of life. the Nile represents the natural resource endowment of the Busoga.",
+     "published": "undated (site archive 2023-2026)",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "publisher_note": "Uganda Traditional Forum"
+    }
+   ]
+  },
+  "c19": {
+   "voice": "Buganda belief (research paper)",
+   "text": "In Buganda tradition, fishermen sought blessings from Mukasa before fishing on the lake.",
+   "sources": [
+    {
+     "url": "https://nru.uncst.go.ug/server/api/core/bitstreams/ba1b999d-6f65-4087-9f63-f14d99b219fa/content",
+     "passage": "Fishermen sought blessings from Mukasa before they went fishing; luck was accorded to those who caught mature fish",
+     "published": "2024",
+     "retrieved": "2026-12-16",
+     "passage_is_verbatim": true,
+     "work": "Mbalangu, Yiga and Kiyingi, International Journal of Advanced Educational Research 9(1)"
+    }
+   ]
   }
  },
  "still_needed": [
-  "What people near Jinja and the Buganda court already called and knew about the river and lake before 1858 (no usable source found yet).",
-  "Speke's 1858 arrival at the lake and his naming of it, from a primary account or an archive.",
-  "Ripon Falls: what it was, and that Owen Falls Dam submerged it, from a second source.",
-  "The Speke-Mutesa meeting in 1862 from a primary or archival source.",
-  "A second, dated source for the length of the Nile and for the Kagera/Gasumo source debate.",
-  "Enough verified material for about 40 beats; the eight claims above support roughly one minute."
+  "The local names for the river, the lake and the falls before 1858 (Soga and Ganda), from a Soga or Ganda source. The Uganda Traditional Forum, Lubogo and Makerere are the likely places.",
+  "A second source for Ripon Falls being submerged by the Owen Falls Dam (not yet found).",
+  "Voices of leaders: statements by the Kyabazinga or the Kabaka, or Ugandan leaders, about the Nile and its source. None found yet.",
+  "Ham Mukasa's and Apolo Kagwa's own accounts (on archive.org, not yet read).",
+  "A second dated source for the length of the Nile and for the Kagera/Gasumo debate.",
+  "Enough verified material for about 40 beats. Nineteen claims now support perhaps three minutes, and the wording of each must still be checked on the live page."
  ]
 }
