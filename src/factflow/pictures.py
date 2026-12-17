@@ -20,6 +20,34 @@ Generator = Callable[[str], bytes]
 STYLE_SUFFIX = ", flat 2D cartoon illustration, bold black outlines, simple cel shading, no text, no people"
 
 
+LOCAL_MODEL = "nota-ai/bk-sdm-small"  # small Stable Diffusion; CreativeML OpenRAIL-M licence
+_pipeline: Any = None
+
+
+def local_generator(prompt: str, model: str = LOCAL_MODEL, steps: int = 25) -> bytes:
+    """Open-source model on the runner's CPU: no outside service. Needs the ``images`` extra; first use downloads the weights."""
+    global _pipeline
+    import io
+
+    if _pipeline is None:
+        from diffusers import StableDiffusionPipeline  # lazy: heavy optional dependency
+
+        _pipeline = StableDiffusionPipeline.from_pretrained(model, safety_checker=None)
+        _pipeline.set_progress_bar_config(disable=True)
+    image = _pipeline(prompt + STYLE_SUFFIX, num_inference_steps=steps, width=512, height=384).images[0]
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def get_generator(engine: str) -> "Generator":
+    if engine == "local":
+        return local_generator
+    if engine == "hosted":
+        return default_generator
+    raise ValueError(f"unknown image engine {engine!r}; use 'local' or 'hosted'")
+
+
 def default_generator(prompt: str) -> bytes:
     """Free, key-less image service (Pollinations). A hosted service with no guarantees: swap it via ``generator``."""
     import urllib.parse

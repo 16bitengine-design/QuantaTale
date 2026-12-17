@@ -70,3 +70,12 @@ def test_validator_rejects_ai_illustration_of_a_person():
     beat = {"visual": {"type": "scene", "picture": {"query": "Speke", "depicts": "person", "ai_prompt": "Speke"}}}
     pic = beat["visual"]["picture"]
     assert pic["depicts"] not in documentary.AI_ILLUSTRATION_SUBJECTS
+
+
+def test_engine_selection():
+    assert pictures.get_generator("local") is pictures.local_generator
+    assert pictures.get_generator("hosted") is pictures.default_generator
+    import pytest
+
+    with pytest.raises(ValueError):
+        pictures.get_generator("magic")

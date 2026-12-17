@@ -92,6 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     preview_parser.add_argument("--format", choices=["vertical", "horizontal"], default="vertical")
     preview_parser.add_argument("--narrate", action="store_true", help="Speak each beat with Kokoro and time scenes to the audio (needs the tts extra and espeak-ng).")
     preview_parser.add_argument("--fetch-pictures", action="store_true", help="Download an openly licensed Commons picture for each beat that asks for one (needs internet).")
+    preview_parser.add_argument("--image-engine", choices=["local", "hosted"], default="local", help="AI illustration fallback: 'local' open model on this machine (default) or 'hosted' free web service.")
     preview_parser.add_argument("--pictures-dir", default="", help="Folder with a pictures manifest (default: next to the output).")
     preview_parser.add_argument("--max-seconds", type=float, default=0, help="Stop after this many seconds (0 = whole video).")
 
@@ -121,7 +122,7 @@ def _documentary_command(args) -> int:
 
             pdir = Path(args.pictures_dir or Path(args.output).parent / "pictures")
             if args.fetch_pictures:
-                report = pics.fetch_pictures(data, pdir)
+                report = pics.fetch_pictures(data, pdir, generator=pics.get_generator(args.image_engine))
                 print(f"Pictures: {len(report['pictures'])} fetched, {len(report['missing'])} without a usable picture")
                 for line in report["missing"]:
                     print(f"PICTURE WARNING: {line}", file=sys.stderr)

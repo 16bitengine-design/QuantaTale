@@ -23,7 +23,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,11 +35,11 @@ jobs:
       - name: Install QuantaTale with TTS
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,render,tts]"
+          python -m pip install -e ".[dev,render,tts,images]"
       - name: Render the narrated episode (draft, nothing is published)
         env:
           SCRIPT: ${{ github.event.inputs.script }}
-        run: quantatale documentary-render "${SCRIPT:-documentaries/scripts/nile-source.json}" --narrate --fetch-pictures --output build/narrated-episode.mp4
+        run: quantatale documentary-render "${SCRIPT:-documentaries/scripts/nile-source.json}" --narrate --fetch-pictures --image-engine local --output build/narrated-episode.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: narrated-episode
