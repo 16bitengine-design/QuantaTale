@@ -35,7 +35,7 @@ def local_generator(prompt: str, model: str = LOCAL_MODEL, steps: int = 25, suff
     if _pipeline is None:
         from diffusers import StableDiffusionPipeline  # lazy: heavy optional dependency
 
-        _pipeline = StableDiffusionPipeline.from_pretrained(model, safety_checker=None)
+        _pipeline = StableDiffusionPipeline.from_pretrained(model)  # keep the safety checker on
         _pipeline.set_progress_bar_config(disable=True)
     image = _pipeline(prompt + suffix, num_inference_steps=steps, width=512, height=384).images[0]
     buffer = io.BytesIO()
