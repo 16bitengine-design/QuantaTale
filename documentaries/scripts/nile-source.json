@@ -1,1395 +1,1506 @@
 {
- "id": "nile-source",
- "title": "The River That Starts Here",
- "kind": "history",
- "series": "Roots of the Pearl",
- "status": "draft_for_review",
- "sensitivity": [
-  "religion",
-  "contested"
- ],
- "approval": {
-  "required": true,
-  "approved_by": null,
-  "approved_at": null
- },
- "publishing_enabled": false,
- "review_notes": [
-  "Written only from the claims in documentaries/research/nile-source.json; each passage must be checked against its live page before approval.",
-  "Gaps: no Buganda voice on the source itself; stronger second source needed for the dam submerging Ripon Falls; Stanley's date (1874 per the source, 1875 elsewhere); the Oestigaard beat is a paraphrase."
- ],
- "claims": {
-  "c1": {
-   "text": "In 1856 Richard Burton and John Hanning Speke set out to find the source of the Nile.",
-   "sources": [
-    {
-     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
-     "passage": "In 1856, two British explorers, Richard Francis Burton and John Hanning Speke, set off to find the source of the Nile River.",
-     "published": "2018-11-02",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "institution"
+  "id": "nile-source",
+  "title": "The River That Starts Here",
+  "kind": "history",
+  "series": "Roots of the Pearl",
+  "status": "draft_for_review",
+  "sensitivity": [
+    "religion",
+    "contested"
+  ],
+  "approval": {
+    "required": true,
+    "approved_by": null,
+    "approved_at": null
   },
-  "c2": {
-   "text": "Speke announced that Lake Victoria was the source without waiting for Burton, starting a feud that lasted until Speke's death in 1864.",
-   "sources": [
-    {
-     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
-     "passage": "Speke announced that the source of the Nile, Lake Victoria, had been discovered without waiting for Burton ... This sparked a feud between the two men that would continue until Speke's death in 1864.",
-     "published": "2018-11-02",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
+  "publishing_enabled": false,
+  "review_notes": [
+    "Written only from the claims in documentaries/research/nile-source.json; each passage must be checked against its live page before approval.",
+    "Gaps: no Buganda voice on the source itself; stronger second source needed for the dam submerging Ripon Falls; Stanley's date (1874 per the source, 1875 elsewhere); the Oestigaard beat is a paraphrase."
+  ],
+  "claims": {
+    "c1": {
+      "text": "In 1856 Richard Burton and John Hanning Speke set out to find the source of the Nile.",
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+          "passage": "In 1856, two British explorers, Richard Francis Burton and John Hanning Speke, set off to find the source of the Nile River.",
+          "published": "2018-11-02",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c2": {
+      "text": "Speke announced that Lake Victoria was the source without waiting for Burton, starting a feud that lasted until Speke's death in 1864.",
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+          "passage": "Speke announced that the source of the Nile, Lake Victoria, had been discovered without waiting for Burton ... This sparked a feud between the two men that would continue until Speke's death in 1864.",
+          "published": "2018-11-02",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c3": {
+      "text": "Speke passed through Buganda in 1862 and claimed to have found the source of the Nile.",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ug/ugandacountrystu00byrn_0/ugandacountrystu00byrn_0_djvu.txt",
+          "passage": "The explorer J. H. Speke passed through Buganda in 1862 and claimed he had discovered the source of the Nile.",
+          "published": "1992",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c4": {
+      "text": "In 1874 Henry Stanley circumnavigated both lakes and confirmed that Speke was correct.",
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+          "passage": "In 1874, Henry Stanley conducted an expedition that circumnavigated both lakes and confirmed that Speke was correct",
+          "published": "2018-11-02",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "note": "The date is the source's; check it against a second source before use (other accounts give 1875 for Lake Victoria).",
+      "voice_type": "institution"
+    },
+    "c5": {
+      "text": "Water leaves Lake Victoria at Jinja and forms the White Nile.",
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/tentativelists/5144/",
+          "passage": "Les eaux du lac Victoria sortent par Jinja et constituent le Nil blanc.",
+          "published": "2007-05-09",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c6": {
+      "text": "Today the Kagera's headwaters are considered the Nile's most distant source; Burundi has nominated Gasumo as the southernmost source.",
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
+          "passage": "(paraphrase) The Kagera River's headwaters are now considered the most distant source.",
+          "published": "2018-11-02",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": false
+        },
+        {
+          "url": "https://whc.unesco.org/en/tentativelists/5144/",
+          "passage": "Gasumo, la source la plus méridionale du Nil",
+          "published": "2007-05-09",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c7": {
+      "text": "The Nile is the longest river in the world, 6,695 km.",
+      "sources": [
+        {
+          "url": "https://atlas.nilebasin.org/chapter/chapter-one/",
+          "passage": "The Nile is the longest river in the world with a length of 6,695 km.",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "note": "Publisher and date not shown on the page; find a second source with a date.",
+      "voice_type": "institution"
+    },
+    "c8": {
+      "text": "The 180 MW Owen Falls hydropower station was commissioned in 1954.",
+      "sources": [
+        {
+          "url": "https://documents1.worldbank.org/curated/en/874011468341934924/pdf/multi0page.pdf",
+          "passage": "Until recently, Uganda's primary source of electricity has been the 180 MW hydropower station located at Owen Falls, commissioned in 1954.",
+          "published": "2001-03",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c9": {
+      "voice": "explorer (primary account)",
+      "text": "Speke wrote that Lake Victoria, which he said he discovered on 30 July 1858, would prove to be the source of the Nile.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+          "passage": "Victoria N'yanza, which I discovered on the 30th July 1858, would eventually prove to be the source of the Nile",
+          "published": "1863",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Speke, The Discovery of the Source of the Nile (1863)",
+          "location": "Chapter 1"
+        }
+      ],
+      "voice_type": "historical_account"
+    },
+    "c10": {
+      "voice": "explorer (primary account)",
+      "text": "Speke described the falls as about 12 feet deep and 400 to 500 feet broad, broken by rocks.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+          "passage": "the falls, about 12 feet deep, and 400 to 500 feet broad, were broken by rocks.",
+          "published": "1863",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Speke, The Discovery of the Source of the Nile (1863)",
+          "location": "Chapter XV"
+        }
+      ],
+      "voice_type": "historical_account"
+    },
+    "c11": {
+      "voice": "explorer (primary account)",
+      "text": "Speke wrote that he saw that the Nile rose in Lake Victoria.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+          "passage": "I saw that old father Nile without any doubt rises in the Victoria N'yanza",
+          "published": "1863",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Speke, The Discovery of the Source of the Nile (1863)",
+          "location": "Chapter XV"
+        }
+      ],
+      "voice_type": "historical_account"
+    },
+    "c12": {
+      "voice": "explorer (primary account)",
+      "text": "Speke named the falls Ripon Falls after the president of the Royal Geographical Society; he called what he found 'stones'.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+          "passage": "I now christened the \"stones\" Ripon Falls, after the nobleman who presided over the Royal Geographical Society",
+          "published": "1863",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Speke, The Discovery of the Source of the Nile (1863)",
+          "location": "end of Chapter XV"
+        }
+      ],
+      "note": "A naming imposed on a place that already had people and names; find the local name from a Soga or Ganda source.",
+      "voice_type": "historical_account"
+    },
+    "c13": {
+      "voice": "explorer (primary account)",
+      "text": "Speke described King Mtesa dressed 'in what Europeans would call clothes'.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
+          "passage": "the king, like a very child, stood before us, dressed for the first time, in public, in what Europeans would call clothes.",
+          "published": "1863",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Speke, The Discovery of the Source of the Nile (1863)",
+          "location": "Chapter XII"
+        }
+      ],
+      "note": "Speke's view of Mutesa, written for a British readership; present it as his view, not as fact.",
+      "voice_type": "historical_account"
+    },
+    "c14": {
+      "voice": "Buganda heritage (UNESCO/ICOMOS)",
+      "text": "Mutesa I hosted Speke in 1862, the first European visitor, and in 1875 asked Stanley for teachers of European learning and religion.",
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/archive/advisory_body_evaluation/1022.pdf",
+          "passage": "after acting as host in 1862 to John Hanning Speke, the first European visitor. ... In 1875 he asked Henry Morton Stanley, the explorer, for teachers of European learning and religion.",
+          "published": "2001-09",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "ICOMOS_evaluation": "Kasubi (Uganda) No 1022"
+        }
+      ],
+      "voice_type": "institution"
+    },
+    "c15": {
+      "voice": "Soga historian (local account)",
+      "text": "Lubogo's History of Busoga, written in Luganda between 1921 and 1938, speaks of Speke as the first white man to see the source of the Nile in 1862.",
+      "sources": [
+        {
+          "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
+          "passage": "until the coming of Europeans such as Speke, the first White man to seethe source of the Nile in 1862",
+          "published": "2020 (English edition; original 1921-1938)",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Y.K. Lubogo, History of Busoga",
+          "note_on_text": "The source prints 'seethe' (sic)."
+        }
+      ],
+      "note": "Speke himself dates his arrival at the lake to 1858 and at the falls to 1862; compare.",
+      "voice_type": "local_voice"
+    },
+    "c16": {
+      "voice": "Soga historian (local account)",
+      "text": "Lubogo wrote that the discovery drew more Europeans, whose coming ended the old order.",
+      "sources": [
+        {
+          "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
+          "passage": "This discovery attracted more and more Europeans, whose coming effected the disappearance of the old order.",
+          "published": "2020 (English edition; original 1921-1938)",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Y.K. Lubogo, History of Busoga"
+        }
+      ],
+      "voice_type": "local_voice"
+    },
+    "c17": {
+      "voice": "local government today",
+      "text": "Jinja District Local Government says Speke arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
+      "sources": [
+        {
+          "url": "https://jinja.go.ug/node/10",
+          "passage": "arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
+          "published": "undated (page copyright 2026)",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "local_organisation"
+    },
+    "c18": {
+      "voice": "Busoga cultural institution today",
+      "text": "Busoga's coat of arms includes the River Nile: 'Water is source of life'; the Nile represents Busoga's natural resource endowment.",
+      "sources": [
+        {
+          "url": "https://traditions.go.ug/busoga/",
+          "passage": "River Nile – Water is source of life. the Nile represents the natural resource endowment of the Busoga.",
+          "published": "undated (site archive 2023-2026)",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "publisher_note": "Uganda Traditional Forum"
+        }
+      ],
+      "voice_type": "local_organisation"
+    },
+    "c19": {
+      "voice": "Buganda belief (research paper)",
+      "text": "In Buganda tradition, fishermen sought blessings from Mukasa before fishing on the lake.",
+      "sources": [
+        {
+          "url": "https://nru.uncst.go.ug/server/api/core/bitstreams/ba1b999d-6f65-4087-9f63-f14d99b219fa/content",
+          "passage": "Fishermen sought blessings from Mukasa before they went fishing; luck was accorded to those who caught mature fish",
+          "published": "2024",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Mbalangu, Yiga and Kiyingi, International Journal of Advanced Educational Research 9(1)"
+        }
+      ],
+      "voice_type": "scholar"
+    },
+    "c20": {
+      "voice": "Busoga belief (scholar)",
+      "text": "In Busoga belief the waterfalls are the testament of the spirits' powers.",
+      "sources": [
+        {
+          "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+          "passage": "the waterfalls are the true testament of the spirits' powers",
+          "published": "2018-07-25",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+        }
+      ],
+      "voice_type": "scholar"
+    },
+    "c21": {
+      "voice": "Busoga belief (scholar)",
+      "text": "The traditional water cosmology of Busoga was structured around the actual source.",
+      "sources": [
+        {
+          "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+          "passage": "the traditional water cosmology in the Busoga kingdom was structured around the actual source",
+          "published": "2018-07-25",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+        }
+      ],
+      "voice_type": "scholar"
+    },
+    "c22": {
+      "voice": "Busoga belief (scholar's argument)",
+      "text": "Oestigaard argues that Busoga cosmology predated Speke and that Speke did not see the actual source; the spirit Kiyira is tied to the outlet of Lake Victoria and Budhagaali to Bujagali Falls.",
+      "sources": [
+        {
+          "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
+          "passage": "(paraphrase of the article's argument)",
+          "published": "2018-07-25",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": false,
+          "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
+        }
+      ],
+      "note": "Interpretation by one scholar; replace the paraphrase with an exact quote before use.",
+      "voice_type": "scholar"
+    },
+    "c23": {
+      "voice": "Busoga participant",
+      "text": "Mauta Lukoye Naigaga said Bujagali Falls is the dwelling place of the Budhagali spirits.",
+      "sources": [
+        {
+          "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+          "passage": "The Bujagali Falls means a lot to us because it is the dwelling place of Budhagali spirits.",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "The price of relocating Budhagali's spirits, New Vision, Ibrahim Kasita"
+        }
+      ],
+      "voice_type": "local_community"
+    },
+    "c24": {
+      "voice": "Busoga leader",
+      "text": "James Christopher Mutyaba, chairman of Busoga's 11 chiefdoms, said Busoga supports the hydropower project for the electricity it will bring.",
+      "sources": [
+        {
+          "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+          "passage": "We support the hydropower project because it will provide the badly-needed electricity that will boost our economy,",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "The price of relocating Budhagali's spirits, New Vision"
+        }
+      ],
+      "voice_type": "local_leader"
+    },
+    "c25": {
+      "voice": "Busoga leader",
+      "text": "John Kadoko, minister of culture in the Kyabazinga's office, appealed to the Government to help develop the site as historical, cultural and religious.",
+      "sources": [
+        {
+          "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+          "passage": "We appeal to the Government to help us to develop this historical, cultural and religious site",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "The price of relocating Budhagali's spirits, New Vision"
+        }
+      ],
+      "voice_type": "local_leader"
+    },
+    "c26": {
+      "voice": "Busoga region, dissenting voice",
+      "text": "Pastor Simeon Kayiwa said the Budhagali spirits will not relocate but remain problematic.",
+      "sources": [
+        {
+          "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
+          "passage": "the Budhagali spirits will not relocate but remain problematic,",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "The price of relocating Budhagali's spirits, New Vision"
+        }
+      ],
+      "note": "Shows the community did not speak with one voice.",
+      "voice_type": "local_community"
+    },
+    "c27": {
+      "voice": "news report",
+      "text": "In 2011 the Budhagali spirits were relocated to three new modern shrines in Basoga kingdom.",
+      "sources": [
+        {
+          "url": "https://www.theeastafrican.co.ke/tea/magazine/-budhagali-water-spirits-find-a-new-resting-place--1304240",
+          "passage": "The legendary spirits were recently relocated to three new modern shrines in Basoga kingdom",
+          "published": "2011-07-24",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "The EastAfrican, Bamuturaki Musinguzi; page updated 2026-06-06",
+          "note_on_text": "Standfirst only; the article body did not load."
+        }
+      ],
+      "voice_type": "news"
+    },
+    "c28": {
+      "voice": "tourism: Jinja District",
+      "text": "Jinja District's tourism page presents the source of the Nile as 'a pretty focal point to the flow of water from Lake Victoria's only outlet'.",
+      "sources": [
+        {
+          "url": "https://jinja.go.ug/opportunites/nile",
+          "passage": "the source of the Nile provides a pretty focal point to the flow of water from Lake Victoria's only outlet.",
+          "published": "2017-06-14",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "page": "Source of the Nile | Jinja District Local Government"
+        }
+      ],
+      "voice_type": "tourism"
+    },
+    "c29": {
+      "voice": "tourism: Jinja District",
+      "text": "Jinja District promotes Bujagali Falls as the adventurer's capital with grade-five white water rafting.",
+      "sources": [
+        {
+          "url": "https://jinja.go.ug/opportunites/nile",
+          "passage": "Bujagali Falls, the adventurer's capital with grade-five white water rafting, kayaking, river boarding and mountain-biking.",
+          "published": "2017-06-14",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "tourism"
+    },
+    "c30": {
+      "voice": "tourism: Uganda Tourism Board",
+      "text": "In 2016 the Uganda Tourism Board partnered with Twegaite International to promote Jinja as a tourism and adventure destination; its CEO Stephen Asiimwe called the Source of the Nile Run a way to promote domestic tourism.",
+      "sources": [
+        {
+          "url": "https://utb.go.ug/utbs-source-of-the-nile-run-to-feature-mini-zoo-expo/",
+          "passage": "UTB has partnered with Twegaite International to promote Jinja as a tourism and adventure destination in East Africa. ... Twegaite Source of the Nile Run is one such event that promotes domestic tourism.",
+          "published": "2016-07-19",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "voice_type": "tourism"
+    },
+    "c31": {
+      "voice": "tourism: international guide",
+      "text": "Lonely Planet tells visitors the site has a pillar where Speke first laid claim to the source in 1858, and that the source has been traced anywhere from Rwanda to Burundi.",
+      "sources": [
+        {
+          "url": "https://www.lonelyplanet.com/points-of-interest/source-of-the-nile-river/1462279",
+          "passage": "a pillar commemorating where the British explorer first laid claim to the historic source of the Nile in 1858. ... In recent times the source has been traced anywhere from Rwanda to Burundi.",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true
+        }
+      ],
+      "note": "Lonely Planet gives 1858 for the claim at the falls; Speke and Lubogo give 1862. Reconcile.",
+      "voice_type": "tourism"
+    },
+    "c32": {
+      "voice": "tourism: news feature",
+      "text": "A New Vision tourism feature says the flooding of the old falls was 'a sacrifice such that the country can have more hydro electric power'.",
+      "sources": [
+        {
+          "url": "https://www.newvision.co.ug/news/1216953/explore-nile-source",
+          "passage": "a sacrifice such that the country can have more hydro electric power",
+          "published": "undated",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "article": "Explore the Nile right from the source, New Vision",
+          "note_on_text": "Only this fragment is quoted; the surrounding claim that the falls are submerged is the page reader's paraphrase."
+        }
+      ],
+      "note": "Need a stronger second source for the falls being submerged.",
+      "voice_type": "news"
+    },
+    "c33": {
+      "voice": "Baganda belief (encyclopedia)",
+      "text": "Nalubaale, Lake Victoria in Luganda, translates as 'Mother of Gods'.",
+      "sources": [
+        {
+          "url": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/lakes",
+          "passage": "Nalubaale (Victoria), the second largest freshwater lake in the world, translates as ... Mother of Gods.",
+          "published": "2009",
+          "retrieved": "2026-12-16",
+          "passage_is_verbatim": true,
+          "work": "Encyclopedia of African Religion, entry 'Lakes', SAGE",
+          "note_on_text": "Preview text only; the full entry is behind a sign-in wall."
+        }
+      ],
+      "voice_type": "scholar"
     }
-   ],
-   "voice_type": "institution"
   },
-  "c3": {
-   "text": "Speke passed through Buganda in 1862 and claimed to have found the source of the Nile.",
-   "sources": [
+  "chapters": [
     {
-     "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ug/ugandacountrystu00byrn_0/ugandacountrystu00byrn_0_djvu.txt",
-     "passage": "The explorer J. H. Speke passed through Buganda in 1862 and claimed he had discovered the source of the Nile.",
-     "published": "1992",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
+      "id": "hook",
+      "beats": [
+        {
+          "type": "transition",
+          "narration": "Stand at the edge of the water at Jinja. Listen.",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "This is where the Victoria Nile spills out of Lake Victoria.",
+          "claim_ids": [
+            "c17"
+          ],
+          "visual": {
+            "type": "map",
+            "scene": {
+              "pose": "point"
+            },
+            "picture": {
+              "query": "Source of the Nile Jinja"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In his journal, John Hanning Speke wrote that he saw old father Nile rise in the Victoria N'yanza.",
+          "claim_ids": [
+            "c11"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "John Hanning Speke"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "But whose discovery was it?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In Busoga belief, the waterfalls are the testament of the spirits' powers.",
+          "claim_ids": [
+            "c20"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Bujagali Falls"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "Two ways of knowing one place. This is their story.",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "wave",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-search",
+      "beats": [
+        {
+          "type": "fact",
+          "narration": "In 1856, two British explorers, Richard Burton and John Hanning Speke, set out to find the source of the Nile.",
+          "claim_ids": [
+            "c1"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "1856"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Richard Francis Burton"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "The Nile is the longest river in the world, six thousand six hundred and ninety-five kilometres, according to the Nile Basin Initiative's atlas.",
+          "claim_ids": [
+            "c7"
+          ],
+          "visual": {
+            "type": "chart",
+            "scene": {},
+            "picture": {
+              "query": "River Nile"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Speke wrote that Lake Victoria, which he said he discovered on 30 July 1858, would prove to be the source.",
+          "claim_ids": [
+            "c9"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "1858"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Lake Victoria"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "He announced it without waiting for Burton. A feud began that lasted until Speke's death in 1864.",
+          "claim_ids": [
+            "c2"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            },
+            "picture": {
+              "query": "John Hanning Speke"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In 1862, Speke passed through Buganda and claimed he had found the source of the Nile.",
+          "claim_ids": [
+            "c3"
+          ],
+          "visual": {
+            "type": "timeline",
+            "scene": {
+              "pose": "point"
+            },
+            "picture": {
+              "query": "Journal of the Discovery of the Source of the Nile Speke"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-kings-court",
+      "beats": [
+        {
+          "type": "transition",
+          "narration": "But he did not arrive in an empty land.",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In Buganda, King Mutesa the First hosted Speke in 1862. Speke was the first European visitor.",
+          "claim_ids": [
+            "c14"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Mutesa I of Buganda"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Speke described the king as dressed, quote, in what Europeans would call clothes. That is Speke's view, written for readers far away.",
+          "claim_ids": [
+            "c13"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Speke Mutesa Buganda court 1862"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In 1875, Mutesa asked Henry Morton Stanley for teachers of European learning and religion.",
+          "claim_ids": [
+            "c14"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "1875"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Henry Morton Stanley"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In Luganda, Lake Victoria is Nalubaale, which translates as Mother of Gods.",
+          "claim_ids": [
+            "c33"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "speech",
+                  "label": "NALUBAALE"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Lake Victoria Uganda shore"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Fishermen in Buganda sought Mukasa's blessing before they fished the lake.",
+          "claim_ids": [
+            "c19"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "fishermen Lake Victoria Uganda"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "What did this water mean to the people who lived beside it?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "naming-the-falls",
+      "beats": [
+        {
+          "type": "fact",
+          "narration": "Speke described the falls as about 12 feet deep and 400 to 500 feet broad, broken by rocks.",
+          "claim_ids": [
+            "c10"
+          ],
+          "visual": {
+            "type": "diagram",
+            "scene": {
+              "pose": "point"
+            },
+            "picture": {
+              "query": "Ripon Falls"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "He wrote that he christened the stones Ripon Falls, after the president of the Royal Geographical Society.",
+          "claim_ids": [
+            "c12"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Ripon Falls Jinja"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "A place that already had people. Did it already have its own name?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Scholar Terje Oestigaard argues that Busoga's cosmology predated Speke, and that Speke did not see the actual source.",
+          "claim_ids": [
+            "c22"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Busoga Uganda"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In Busoga, the traditional water cosmology was structured around the actual source.",
+          "claim_ids": [
+            "c21"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Source of the Nile Uganda"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "The spirit Kiyira is tied to the outlet of Lake Victoria, and Budhagaali to Bujagali Falls.",
+          "claim_ids": [
+            "c22"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Bujagali Falls"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "The Soga historian Y. K. Lubogo, writing in Luganda between 1921 and 1938, called Speke the first white man to see the source, in 1862.",
+          "claim_ids": [
+            "c15"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Kyabazinga Busoga"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Lubogo wrote that the discovery attracted more Europeans, whose coming ended the old order.",
+          "claim_ids": [
+            "c16"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Speke Grant expedition"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Speke dates his discovery to 1858. Lubogo says 1862. Lonely Planet's guide gives 1858 for the claim at the falls.",
+          "claim_ids": [
+            "c9",
+            "c15",
+            "c31"
+          ],
+          "visual": {
+            "type": "timeline",
+            "scene": {
+              "pose": "shrug"
+            },
+            "picture": {
+              "query": "Speke Journal Discovery Source Nile"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-source-today",
+      "beats": [
+        {
+          "type": "fact",
+          "narration": "According to the Library of Congress, in 1874 Henry Stanley sailed round both lakes and confirmed that Speke was correct.",
+          "claim_ids": [
+            "c4"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "1874"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Henry Morton Stanley"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Today, the Kagera's headwaters are considered the Nile's most distant source, and Burundi has nominated Gasumo as the southernmost source.",
+          "claim_ids": [
+            "c6"
+          ],
+          "visual": {
+            "type": "map",
+            "scene": {
+              "pose": "think"
+            },
+            "picture": {
+              "query": "Kagera River"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Lonely Planet tells visitors that the source has been traced anywhere from Rwanda to Burundi.",
+          "claim_ids": [
+            "c31"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Source of the Nile Burundi"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Yet water leaves Lake Victoria at Jinja, and forms the White Nile.",
+          "claim_ids": [
+            "c5"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            },
+            "picture": {
+              "query": "White Nile Jinja"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "So where is the source? It depends who you ask.",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "power-and-place",
+      "beats": [
+        {
+          "type": "fact",
+          "narration": "In 1954, the 180 megawatt Owen Falls hydropower station was commissioned.",
+          "claim_ids": [
+            "c8"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "1954"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Owen Falls Dam"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "A New Vision tourism feature calls the flooding of the old falls, quote, a sacrifice such that the country can have more hydro electric power.",
+          "claim_ids": [
+            "c32"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Owen Falls Dam Jinja"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In 2011, the Budhagali spirits were relocated to three new modern shrines in Basoga kingdom, as the dam project went ahead at Bujagali.",
+          "claim_ids": [
+            "c27"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Bujagali Falls"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Mauta Lukoye Naigaga said Bujagali Falls means a lot to the people because it is the dwelling place of the Budhagali spirits.",
+          "claim_ids": [
+            "c23"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Bujagali Falls"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "James Christopher Mutyaba, chairman of Busoga's 11 chiefdoms, said Busoga supports the hydropower project for the electricity it will bring.",
+          "claim_ids": [
+            "c24"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "chart"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Busoga Kingdom"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "John Kadoko, minister of culture in the Kyabazinga's office, appealed to the Government to help develop the site as historical, cultural and religious.",
+          "claim_ids": [
+            "c25"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "book"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Kyabazinga of Busoga"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Pastor Simeon Kayiwa said the spirits will not relocate but remain problematic.",
+          "claim_ids": [
+            "c26"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "tone": "sober",
+              "effect": "none",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "Power, and place. Two claims on the same water.",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "clock"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-river-of-visitors",
+      "beats": [
+        {
+          "type": "fact",
+          "narration": "Jinja District's tourism page calls the source of the Nile, quote, a pretty focal point to the flow of water from Lake Victoria's only outlet.",
+          "claim_ids": [
+            "c28"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "wave",
+              "icons": [
+                {
+                  "kind": "pin"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Jinja Uganda"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "It promotes Bujagali Falls as the adventurer's capital, with grade-five white water rafting.",
+          "claim_ids": [
+            "c29"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "wave",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "white water rafting Nile Jinja"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "In 2016, the Uganda Tourism Board partnered to promote Jinja as a tourism and adventure destination.",
+          "claim_ids": [
+            "c30"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "calendar",
+                  "label": "2016"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Uganda Tourism Board"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "Its chief executive, Stephen Asiimwe, called the Source of the Nile Run a way to promote domestic tourism.",
+          "claim_ids": [
+            "c30"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "wave",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Source of the Nile Run Jinja"
+            }
+          }
+        },
+        {
+          "type": "fact",
+          "narration": "On Busoga's coat of arms, the River Nile stands for water as the source of life.",
+          "claim_ids": [
+            "c18"
+          ],
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "idle",
+              "icons": [
+                {
+                  "kind": "badge"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Busoga coat of arms"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "closing-question",
+      "beats": [
+        {
+          "type": "transition",
+          "narration": "Who found the source of the Nile?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "think",
+              "icons": [
+                {
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "The explorer who wrote its name down? The people who lived beside it?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "shrug",
+              "icons": [
+                {
+                  "kind": "speech"
+                }
+              ]
+            },
+            "picture": {
+              "query": "Source of the Nile Jinja"
+            }
+          }
+        },
+        {
+          "type": "transition",
+          "narration": "Or is the real discovery learning whose voice we were missing?",
+          "visual": {
+            "type": "scene",
+            "scene": {
+              "pose": "point",
+              "icons": [
+                {
+                  "kind": "check"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
-   ],
-   "voice_type": "institution"
-  },
-  "c4": {
-   "text": "In 1874 Henry Stanley circumnavigated both lakes and confirmed that Speke was correct.",
-   "sources": [
-    {
-     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
-     "passage": "In 1874, Henry Stanley conducted an expedition that circumnavigated both lakes and confirmed that Speke was correct",
-     "published": "2018-11-02",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "note": "The date is the source's; check it against a second source before use (other accounts give 1875 for Lake Victoria).",
-   "voice_type": "institution"
-  },
-  "c5": {
-   "text": "Water leaves Lake Victoria at Jinja and forms the White Nile.",
-   "sources": [
-    {
-     "url": "https://whc.unesco.org/en/tentativelists/5144/",
-     "passage": "Les eaux du lac Victoria sortent par Jinja et constituent le Nil blanc.",
-     "published": "2007-05-09",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "institution"
-  },
-  "c6": {
-   "text": "Today the Kagera's headwaters are considered the Nile's most distant source; Burundi has nominated Gasumo as the southernmost source.",
-   "sources": [
-    {
-     "url": "https://blogs.loc.gov/maps/2018/11/extremities-of-the-earth-the-longest-river-part-2/",
-     "passage": "(paraphrase) The Kagera River's headwaters are now considered the most distant source.",
-     "published": "2018-11-02",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": false
-    },
-    {
-     "url": "https://whc.unesco.org/en/tentativelists/5144/",
-     "passage": "Gasumo, la source la plus méridionale du Nil",
-     "published": "2007-05-09",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "institution"
-  },
-  "c7": {
-   "text": "The Nile is the longest river in the world, 6,695 km.",
-   "sources": [
-    {
-     "url": "https://atlas.nilebasin.org/chapter/chapter-one/",
-     "passage": "The Nile is the longest river in the world with a length of 6,695 km.",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "note": "Publisher and date not shown on the page; find a second source with a date.",
-   "voice_type": "institution"
-  },
-  "c8": {
-   "text": "The 180 MW Owen Falls hydropower station was commissioned in 1954.",
-   "sources": [
-    {
-     "url": "https://documents1.worldbank.org/curated/en/874011468341934924/pdf/multi0page.pdf",
-     "passage": "Until recently, Uganda's primary source of electricity has been the 180 MW hydropower station located at Owen Falls, commissioned in 1954.",
-     "published": "2001-03",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "institution"
-  },
-  "c9": {
-   "voice": "explorer (primary account)",
-   "text": "Speke wrote that Lake Victoria, which he said he discovered on 30 July 1858, would prove to be the source of the Nile.",
-   "sources": [
-    {
-     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
-     "passage": "Victoria N'yanza, which I discovered on the 30th July 1858, would eventually prove to be the source of the Nile",
-     "published": "1863",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Speke, The Discovery of the Source of the Nile (1863)",
-     "location": "Chapter 1"
-    }
-   ],
-   "voice_type": "historical_account"
-  },
-  "c10": {
-   "voice": "explorer (primary account)",
-   "text": "Speke described the falls as about 12 feet deep and 400 to 500 feet broad, broken by rocks.",
-   "sources": [
-    {
-     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
-     "passage": "the falls, about 12 feet deep, and 400 to 500 feet broad, were broken by rocks.",
-     "published": "1863",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Speke, The Discovery of the Source of the Nile (1863)",
-     "location": "Chapter XV"
-    }
-   ],
-   "voice_type": "historical_account"
-  },
-  "c11": {
-   "voice": "explorer (primary account)",
-   "text": "Speke wrote that he saw that the Nile rose in Lake Victoria.",
-   "sources": [
-    {
-     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
-     "passage": "I saw that old father Nile without any doubt rises in the Victoria N'yanza",
-     "published": "1863",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Speke, The Discovery of the Source of the Nile (1863)",
-     "location": "Chapter XV"
-    }
-   ],
-   "voice_type": "historical_account"
-  },
-  "c12": {
-   "voice": "explorer (primary account)",
-   "text": "Speke named the falls Ripon Falls after the president of the Royal Geographical Society; he called what he found 'stones'.",
-   "sources": [
-    {
-     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
-     "passage": "I now christened the \"stones\" Ripon Falls, after the nobleman who presided over the Royal Geographical Society",
-     "published": "1863",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Speke, The Discovery of the Source of the Nile (1863)",
-     "location": "end of Chapter XV"
-    }
-   ],
-   "note": "A naming imposed on a place that already had people and names; find the local name from a Soga or Ganda source.",
-   "voice_type": "historical_account"
-  },
-  "c13": {
-   "voice": "explorer (primary account)",
-   "text": "Speke described King Mtesa dressed 'in what Europeans would call clothes'.",
-   "sources": [
-    {
-     "url": "https://www.gutenberg.org/cache/epub/3284/pg3284.txt",
-     "passage": "the king, like a very child, stood before us, dressed for the first time, in public, in what Europeans would call clothes.",
-     "published": "1863",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Speke, The Discovery of the Source of the Nile (1863)",
-     "location": "Chapter XII"
-    }
-   ],
-   "note": "Speke's view of Mutesa, written for a British readership; present it as his view, not as fact.",
-   "voice_type": "historical_account"
-  },
-  "c14": {
-   "voice": "Buganda heritage (UNESCO/ICOMOS)",
-   "text": "Mutesa I hosted Speke in 1862, the first European visitor, and in 1875 asked Stanley for teachers of European learning and religion.",
-   "sources": [
-    {
-     "url": "https://whc.unesco.org/archive/advisory_body_evaluation/1022.pdf",
-     "passage": "after acting as host in 1862 to John Hanning Speke, the first European visitor. ... In 1875 he asked Henry Morton Stanley, the explorer, for teachers of European learning and religion.",
-     "published": "2001-09",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "ICOMOS_evaluation": "Kasubi (Uganda) No 1022"
-    }
-   ],
-   "voice_type": "institution"
-  },
-  "c15": {
-   "voice": "Soga historian (local account)",
-   "text": "Lubogo's History of Busoga, written in Luganda between 1921 and 1938, speaks of Speke as the first white man to see the source of the Nile in 1862.",
-   "sources": [
-    {
-     "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
-     "passage": "until the coming of Europeans such as Speke, the first White man to seethe source of the Nile in 1862",
-     "published": "2020 (English edition; original 1921-1938)",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Y.K. Lubogo, History of Busoga",
-     "note_on_text": "The source prints 'seethe' (sic)."
-    }
-   ],
-   "note": "Speke himself dates his arrival at the lake to 1858 and at the falls to 1862; compare.",
-   "voice_type": "local_voice"
-  },
-  "c16": {
-   "voice": "Soga historian (local account)",
-   "text": "Lubogo wrote that the discovery drew more Europeans, whose coming ended the old order.",
-   "sources": [
-    {
-     "url": "https://pub.nkumbauniversity.ac.ug/jspui/bitstream/123456789/734/1/HISTORY_of_Busoga_%26_cover%5b1%5d.pdf",
-     "passage": "This discovery attracted more and more Europeans, whose coming effected the disappearance of the old order.",
-     "published": "2020 (English edition; original 1921-1938)",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Y.K. Lubogo, History of Busoga"
-    }
-   ],
-   "voice_type": "local_voice"
-  },
-  "c17": {
-   "voice": "local government today",
-   "text": "Jinja District Local Government says Speke arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
-   "sources": [
-    {
-     "url": "https://jinja.go.ug/node/10",
-     "passage": "arrived at Ripon Falls, near the site of the modern town of Jinja, where the Victoria Nile spills out of Lake Victoria.",
-     "published": "undated (page copyright 2026)",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "local_organisation"
-  },
-  "c18": {
-   "voice": "Busoga cultural institution today",
-   "text": "Busoga's coat of arms includes the River Nile: 'Water is source of life'; the Nile represents Busoga's natural resource endowment.",
-   "sources": [
-    {
-     "url": "https://traditions.go.ug/busoga/",
-     "passage": "River Nile – Water is source of life. the Nile represents the natural resource endowment of the Busoga.",
-     "published": "undated (site archive 2023-2026)",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "publisher_note": "Uganda Traditional Forum"
-    }
-   ],
-   "voice_type": "local_organisation"
-  },
-  "c19": {
-   "voice": "Buganda belief (research paper)",
-   "text": "In Buganda tradition, fishermen sought blessings from Mukasa before fishing on the lake.",
-   "sources": [
-    {
-     "url": "https://nru.uncst.go.ug/server/api/core/bitstreams/ba1b999d-6f65-4087-9f63-f14d99b219fa/content",
-     "passage": "Fishermen sought blessings from Mukasa before they went fishing; luck was accorded to those who caught mature fish",
-     "published": "2024",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Mbalangu, Yiga and Kiyingi, International Journal of Advanced Educational Research 9(1)"
-    }
-   ],
-   "voice_type": "scholar"
-  },
-  "c20": {
-   "voice": "Busoga belief (scholar)",
-   "text": "In Busoga belief the waterfalls are the testament of the spirits' powers.",
-   "sources": [
-    {
-     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
-     "passage": "the waterfalls are the true testament of the spirits' powers",
-     "published": "2018-07-25",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
-    }
-   ],
-   "voice_type": "scholar"
-  },
-  "c21": {
-   "voice": "Busoga belief (scholar)",
-   "text": "The traditional water cosmology of Busoga was structured around the actual source.",
-   "sources": [
-    {
-     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
-     "passage": "the traditional water cosmology in the Busoga kingdom was structured around the actual source",
-     "published": "2018-07-25",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
-    }
-   ],
-   "voice_type": "scholar"
-  },
-  "c22": {
-   "voice": "Busoga belief (scholar's argument)",
-   "text": "Oestigaard argues that Busoga cosmology predated Speke and that Speke did not see the actual source; the spirit Kiyira is tied to the outlet of Lake Victoria and Budhagaali to Bujagali Falls.",
-   "sources": [
-    {
-     "url": "https://openrivers.lib.umn.edu/article/the-sources-of-the-nile-and-paradoxes-of-religious-waters/",
-     "passage": "(paraphrase of the article's argument)",
-     "published": "2018-07-25",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": false,
-     "work": "Terje Oestigaard, The Sources of the Nile and Paradoxes of Religious Waters, Open Rivers 11"
-    }
-   ],
-   "note": "Interpretation by one scholar; replace the paraphrase with an exact quote before use.",
-   "voice_type": "scholar"
-  },
-  "c23": {
-   "voice": "Busoga participant",
-   "text": "Mauta Lukoye Naigaga said Bujagali Falls is the dwelling place of the Budhagali spirits.",
-   "sources": [
-    {
-     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
-     "passage": "The Bujagali Falls means a lot to us because it is the dwelling place of Budhagali spirits.",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "The price of relocating Budhagali's spirits, New Vision, Ibrahim Kasita"
-    }
-   ],
-   "voice_type": "local_community"
-  },
-  "c24": {
-   "voice": "Busoga leader",
-   "text": "James Christopher Mutyaba, chairman of Busoga's 11 chiefdoms, said Busoga supports the hydropower project for the electricity it will bring.",
-   "sources": [
-    {
-     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
-     "passage": "We support the hydropower project because it will provide the badly-needed electricity that will boost our economy,",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "The price of relocating Budhagali's spirits, New Vision"
-    }
-   ],
-   "voice_type": "local_leader"
-  },
-  "c25": {
-   "voice": "Busoga leader",
-   "text": "John Kadoko, minister of culture in the Kyabazinga's office, appealed to the Government to help develop the site as historical, cultural and religious.",
-   "sources": [
-    {
-     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
-     "passage": "We appeal to the Government to help us to develop this historical, cultural and religious site",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "The price of relocating Budhagali's spirits, New Vision"
-    }
-   ],
-   "voice_type": "local_leader"
-  },
-  "c26": {
-   "voice": "Busoga region, dissenting voice",
-   "text": "Pastor Simeon Kayiwa said the Budhagali spirits will not relocate but remain problematic.",
-   "sources": [
-    {
-     "url": "https://www.newvision.co.ug/news/1220622/price-relocating-budhagali-eur-spirits",
-     "passage": "the Budhagali spirits will not relocate but remain problematic,",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "The price of relocating Budhagali's spirits, New Vision"
-    }
-   ],
-   "note": "Shows the community did not speak with one voice.",
-   "voice_type": "local_community"
-  },
-  "c27": {
-   "voice": "news report",
-   "text": "In 2011 the Budhagali spirits were relocated to three new modern shrines in Basoga kingdom.",
-   "sources": [
-    {
-     "url": "https://www.theeastafrican.co.ke/tea/magazine/-budhagali-water-spirits-find-a-new-resting-place--1304240",
-     "passage": "The legendary spirits were recently relocated to three new modern shrines in Basoga kingdom",
-     "published": "2011-07-24",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "The EastAfrican, Bamuturaki Musinguzi; page updated 2026-06-06",
-     "note_on_text": "Standfirst only; the article body did not load."
-    }
-   ],
-   "voice_type": "news"
-  },
-  "c28": {
-   "voice": "tourism: Jinja District",
-   "text": "Jinja District's tourism page presents the source of the Nile as 'a pretty focal point to the flow of water from Lake Victoria's only outlet'.",
-   "sources": [
-    {
-     "url": "https://jinja.go.ug/opportunites/nile",
-     "passage": "the source of the Nile provides a pretty focal point to the flow of water from Lake Victoria's only outlet.",
-     "published": "2017-06-14",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "page": "Source of the Nile | Jinja District Local Government"
-    }
-   ],
-   "voice_type": "tourism"
-  },
-  "c29": {
-   "voice": "tourism: Jinja District",
-   "text": "Jinja District promotes Bujagali Falls as the adventurer's capital with grade-five white water rafting.",
-   "sources": [
-    {
-     "url": "https://jinja.go.ug/opportunites/nile",
-     "passage": "Bujagali Falls, the adventurer's capital with grade-five white water rafting, kayaking, river boarding and mountain-biking.",
-     "published": "2017-06-14",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "tourism"
-  },
-  "c30": {
-   "voice": "tourism: Uganda Tourism Board",
-   "text": "In 2016 the Uganda Tourism Board partnered with Twegaite International to promote Jinja as a tourism and adventure destination; its CEO Stephen Asiimwe called the Source of the Nile Run a way to promote domestic tourism.",
-   "sources": [
-    {
-     "url": "https://utb.go.ug/utbs-source-of-the-nile-run-to-feature-mini-zoo-expo/",
-     "passage": "UTB has partnered with Twegaite International to promote Jinja as a tourism and adventure destination in East Africa. ... Twegaite Source of the Nile Run is one such event that promotes domestic tourism.",
-     "published": "2016-07-19",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "voice_type": "tourism"
-  },
-  "c31": {
-   "voice": "tourism: international guide",
-   "text": "Lonely Planet tells visitors the site has a pillar where Speke first laid claim to the source in 1858, and that the source has been traced anywhere from Rwanda to Burundi.",
-   "sources": [
-    {
-     "url": "https://www.lonelyplanet.com/points-of-interest/source-of-the-nile-river/1462279",
-     "passage": "a pillar commemorating where the British explorer first laid claim to the historic source of the Nile in 1858. ... In recent times the source has been traced anywhere from Rwanda to Burundi.",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true
-    }
-   ],
-   "note": "Lonely Planet gives 1858 for the claim at the falls; Speke and Lubogo give 1862. Reconcile.",
-   "voice_type": "tourism"
-  },
-  "c32": {
-   "voice": "tourism: news feature",
-   "text": "A New Vision tourism feature says the flooding of the old falls was 'a sacrifice such that the country can have more hydro electric power'.",
-   "sources": [
-    {
-     "url": "https://www.newvision.co.ug/news/1216953/explore-nile-source",
-     "passage": "a sacrifice such that the country can have more hydro electric power",
-     "published": "undated",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "article": "Explore the Nile right from the source, New Vision",
-     "note_on_text": "Only this fragment is quoted; the surrounding claim that the falls are submerged is the page reader's paraphrase."
-    }
-   ],
-   "note": "Need a stronger second source for the falls being submerged.",
-   "voice_type": "news"
-  },
-  "c33": {
-   "voice": "Baganda belief (encyclopedia)",
-   "text": "Nalubaale, Lake Victoria in Luganda, translates as 'Mother of Gods'.",
-   "sources": [
-    {
-     "url": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/lakes",
-     "passage": "Nalubaale (Victoria), the second largest freshwater lake in the world, translates as ... Mother of Gods.",
-     "published": "2009",
-     "retrieved": "2026-12-16",
-     "passage_is_verbatim": true,
-     "work": "Encyclopedia of African Religion, entry 'Lakes', SAGE",
-     "note_on_text": "Preview text only; the full entry is behind a sign-in wall."
-    }
-   ],
-   "voice_type": "scholar"
-  }
- },
- "chapters": [
-  {
-   "id": "hook",
-   "beats": [
-    {
-     "type": "transition",
-     "narration": "Stand at the edge of the water at Jinja. Listen.",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "This is where the Victoria Nile spills out of Lake Victoria.",
-     "claim_ids": [
-      "c17"
-     ],
-     "visual": {
-      "type": "map",
-      "scene": {
-       "pose": "point"
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In his journal, John Hanning Speke wrote that he saw old father Nile rise in the Victoria N'yanza.",
-     "claim_ids": [
-      "c11"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "But whose discovery was it?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "question"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In Busoga belief, the waterfalls are the testament of the spirits' powers.",
-     "claim_ids": [
-      "c20"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "Two ways of knowing one place. This is their story.",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "wave",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "the-search",
-   "beats": [
-    {
-     "type": "fact",
-     "narration": "In 1856, two British explorers, Richard Burton and John Hanning Speke, set out to find the source of the Nile.",
-     "claim_ids": [
-      "c1"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "1856"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "The Nile is the longest river in the world, six thousand six hundred and ninety-five kilometres, according to the Nile Basin Initiative's atlas.",
-     "claim_ids": [
-      "c7"
-     ],
-     "visual": {
-      "type": "chart",
-      "scene": {}
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Speke wrote that Lake Victoria, which he said he discovered on 30 July 1858, would prove to be the source.",
-     "claim_ids": [
-      "c9"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "1858"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "He announced it without waiting for Burton. A feud began that lasted until Speke's death in 1864.",
-     "claim_ids": [
-      "c2"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In 1862, Speke passed through Buganda and claimed he had found the source of the Nile.",
-     "claim_ids": [
-      "c3"
-     ],
-     "visual": {
-      "type": "timeline",
-      "scene": {
-       "pose": "point"
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "the-kings-court",
-   "beats": [
-    {
-     "type": "transition",
-     "narration": "But he did not arrive in an empty land.",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In Buganda, King Mutesa the First hosted Speke in 1862. Speke was the first European visitor.",
-     "claim_ids": [
-      "c14"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Speke described the king as dressed, quote, in what Europeans would call clothes. That is Speke's view, written for readers far away.",
-     "claim_ids": [
-      "c13"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In 1875, Mutesa asked Henry Morton Stanley for teachers of European learning and religion.",
-     "claim_ids": [
-      "c14"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "1875"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In Luganda, Lake Victoria is Nalubaale, which translates as Mother of Gods.",
-     "claim_ids": [
-      "c33"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "speech",
-         "label": "NALUBAALE"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Fishermen in Buganda sought Mukasa's blessing before they fished the lake.",
-     "claim_ids": [
-      "c19"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "What did this water mean to the people who lived beside it?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "question"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "naming-the-falls",
-   "beats": [
-    {
-     "type": "fact",
-     "narration": "Speke described the falls as about 12 feet deep and 400 to 500 feet broad, broken by rocks.",
-     "claim_ids": [
-      "c10"
-     ],
-     "visual": {
-      "type": "diagram",
-      "scene": {
-       "pose": "point"
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "He wrote that he christened the stones Ripon Falls, after the president of the Royal Geographical Society.",
-     "claim_ids": [
-      "c12"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "A place that already had people. Did it already have its own name?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "question"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Scholar Terje Oestigaard argues that Busoga's cosmology predated Speke, and that Speke did not see the actual source.",
-     "claim_ids": [
-      "c22"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In Busoga, the traditional water cosmology was structured around the actual source.",
-     "claim_ids": [
-      "c21"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "The spirit Kiyira is tied to the outlet of Lake Victoria, and Budhagaali to Bujagali Falls.",
-     "claim_ids": [
-      "c22"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "The Soga historian Y. K. Lubogo, writing in Luganda between 1921 and 1938, called Speke the first white man to see the source, in 1862.",
-     "claim_ids": [
-      "c15"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Lubogo wrote that the discovery attracted more Europeans, whose coming ended the old order.",
-     "claim_ids": [
-      "c16"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Speke dates his discovery to 1858. Lubogo says 1862. Lonely Planet's guide gives 1858 for the claim at the falls.",
-     "claim_ids": [
-      "c9",
-      "c15",
-      "c31"
-     ],
-     "visual": {
-      "type": "timeline",
-      "scene": {
-       "pose": "shrug"
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "the-source-today",
-   "beats": [
-    {
-     "type": "fact",
-     "narration": "According to the Library of Congress, in 1874 Henry Stanley sailed round both lakes and confirmed that Speke was correct.",
-     "claim_ids": [
-      "c4"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "1874"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Today, the Kagera's headwaters are considered the Nile's most distant source, and Burundi has nominated Gasumo as the southernmost source.",
-     "claim_ids": [
-      "c6"
-     ],
-     "visual": {
-      "type": "map",
-      "scene": {
-       "pose": "think"
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Lonely Planet tells visitors that the source has been traced anywhere from Rwanda to Burundi.",
-     "claim_ids": [
-      "c31"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Yet water leaves Lake Victoria at Jinja, and forms the White Nile.",
-     "claim_ids": [
-      "c5"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "So where is the source? It depends who you ask.",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "question"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "power-and-place",
-   "beats": [
-    {
-     "type": "fact",
-     "narration": "In 1954, the 180 megawatt Owen Falls hydropower station was commissioned.",
-     "claim_ids": [
-      "c8"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "1954"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "A New Vision tourism feature calls the flooding of the old falls, quote, a sacrifice such that the country can have more hydro electric power.",
-     "claim_ids": [
-      "c32"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In 2011, the Budhagali spirits were relocated to three new modern shrines in Basoga kingdom, as the dam project went ahead at Bujagali.",
-     "claim_ids": [
-      "c27"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Mauta Lukoye Naigaga said Bujagali Falls means a lot to the people because it is the dwelling place of the Budhagali spirits.",
-     "claim_ids": [
-      "c23"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "James Christopher Mutyaba, chairman of Busoga's 11 chiefdoms, said Busoga supports the hydropower project for the electricity it will bring.",
-     "claim_ids": [
-      "c24"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "chart"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "John Kadoko, minister of culture in the Kyabazinga's office, appealed to the Government to help develop the site as historical, cultural and religious.",
-     "claim_ids": [
-      "c25"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "book"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Pastor Simeon Kayiwa said the spirits will not relocate but remain problematic.",
-     "claim_ids": [
-      "c26"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "tone": "sober",
-       "effect": "none",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "Power, and place. Two claims on the same water.",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "clock"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "a-river-of-visitors",
-   "beats": [
-    {
-     "type": "fact",
-     "narration": "Jinja District's tourism page calls the source of the Nile, quote, a pretty focal point to the flow of water from Lake Victoria's only outlet.",
-     "claim_ids": [
-      "c28"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "wave",
-       "icons": [
-        {
-         "kind": "pin"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "It promotes Bujagali Falls as the adventurer's capital, with grade-five white water rafting.",
-     "claim_ids": [
-      "c29"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "wave",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "In 2016, the Uganda Tourism Board partnered to promote Jinja as a tourism and adventure destination.",
-     "claim_ids": [
-      "c30"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "calendar",
-         "label": "2016"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "Its chief executive, Stephen Asiimwe, called the Source of the Nile Run a way to promote domestic tourism.",
-     "claim_ids": [
-      "c30"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "wave",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "fact",
-     "narration": "On Busoga's coat of arms, the River Nile stands for water as the source of life.",
-     "claim_ids": [
-      "c18"
-     ],
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "idle",
-       "icons": [
-        {
-         "kind": "badge"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "closing-question",
-   "beats": [
-    {
-     "type": "transition",
-     "narration": "Who found the source of the Nile?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "think",
-       "icons": [
-        {
-         "kind": "question"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "The explorer who wrote its name down? The people who lived beside it?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "shrug",
-       "icons": [
-        {
-         "kind": "speech"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "type": "transition",
-     "narration": "Or is the real discovery learning whose voice we were missing?",
-     "visual": {
-      "type": "scene",
-      "scene": {
-       "pose": "point",
-       "icons": [
-        {
-         "kind": "check"
-        }
-       ]
-      }
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

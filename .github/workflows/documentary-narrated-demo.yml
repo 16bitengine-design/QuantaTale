@@ -14,6 +14,7 @@ on:
       - "documentaries/scripts/**"
       - "src/factflow/narration.py"
       - "src/factflow/cartoon.py"
+      - "src/factflow/pictures.py"
 permissions:
   contents: read
 concurrency:
@@ -38,11 +39,12 @@ jobs:
       - name: Render the narrated episode (draft, nothing is published)
         env:
           SCRIPT: ${{ github.event.inputs.script }}
-        run: quantatale documentary-render "${SCRIPT:-documentaries/scripts/nile-source.json}" --narrate --output build/narrated-episode.mp4
+        run: quantatale documentary-render "${SCRIPT:-documentaries/scripts/nile-source.json}" --narrate --fetch-pictures --output build/narrated-episode.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: narrated-episode
           path: |
             build/narrated-episode.mp4
             build/narration/timeline.json
+            build/pictures/manifest.json
           retention-days: 7

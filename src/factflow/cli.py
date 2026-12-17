@@ -91,6 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     preview_parser.add_argument("--output", default="build/documentary.mp4")
     preview_parser.add_argument("--format", choices=["vertical", "horizontal"], default="vertical")
     preview_parser.add_argument("--narrate", action="store_true", help="Speak each beat with Kokoro and time scenes to the audio (needs the tts extra and espeak-ng).")
+    preview_parser.add_argument("--fetch-pictures", action="store_true", help="Download an openly licensed Commons picture for each beat that asks for one (needs internet).")
+    preview_parser.add_argument("--pictures-dir", default="", help="Folder with a pictures manifest (default: next to the output).")
     preview_parser.add_argument("--max-seconds", type=float, default=0, help="Stop after this many seconds (0 = whole video).")
 
     return parser
@@ -113,7 +115,18 @@ def _documentary_command(args) -> int:
         from factflow import cartoon
 
         data = json.loads(Path(args.input).read_text(encoding="utf-8"))
-        scenes = data["scenes"] if "scenes" in data else cartoon.scenes_from_script(data)
+        pictures = {}
+        if "scenes" not in data:
+            from factflow import pictures as pics
+
+            pdir = Path(args.pictures_dir or Path(args.output).parent / "pictures")
+            if args.fetch_pictures:
+                report = pics.fetch_pictures(data, pdir)
+                print(f"Pictures: {len(report['pictures'])} fetched, {len(report['missing'])} without a usable picture")
+                for line in report["missing"]:
+                    print(f"PICTURE WARNING: {line}", file=sys.stderr)
+            pictures = pics.load_manifest(pdir)
+        scenes = data["scenes"] if "scenes" in data else cartoon.scenes_from_script(data, pictures)
         if args.max_seconds:
             kept, used = [], 0.0
             for scene in scenes:

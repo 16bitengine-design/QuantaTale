@@ -314,6 +314,31 @@ def draw_kinetic_text(c: Canvas, words: list[str], t: float, angle: float = -4.0
 
 # --- scene and transition --------------------------------------------------------------------
 
+def draw_picture(c: Canvas, picture: dict[str, Any], t: float, bounce: float) -> None:
+    """A thick-outlined photo card that pops in, slightly tilted, in the upper-middle of the frame."""
+    try:
+        photo = Image.open(picture["path"]).convert("RGB")
+    except (OSError, KeyError, ValueError):
+        return
+    vertical = c.h >= c.w
+    box_w = int(c.w * (.86 if vertical else .5))
+    box_h = int(c.h * (.34 if vertical else .6))
+    scale = max(box_w / photo.width, box_h / photo.height)  # cover-crop
+    photo = photo.resize((max(1, int(photo.width * scale)), max(1, int(photo.height * scale))))
+    left, top = (photo.width - box_w) // 2, (photo.height - box_h) // 2
+    photo = photo.crop((left, top, left + box_w, top + box_h))
+    border = int(c.ow * 1.6)
+    card = Image.new("RGB", (box_w + 2 * border, box_h + 2 * border), P["ink"])
+    card.paste(photo, (border, border))
+    k = ease_out_back(t / 0.4, bounce)
+    if k <= 0.02:
+        return
+    card = card.convert("RGBA").rotate(2.5, expand=True, resample=Image.BICUBIC)
+    card = card.resize((max(1, int(card.width * k)), max(1, int(card.height * k))))
+    cx, cy = c.w * (.5 if vertical else .68), c.h * (.54 if vertical else .5)
+    c.img.paste(card, (int(cx - card.width / 2), int(cy - card.height / 2)), card)
+
+
 def render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Image.Image:
     """One frame of a scene at *t* seconds. Scene keys are all optional; see docs/cartoon-style.md."""
     tone = scene.get("tone", "lively")
@@ -324,9 +349,14 @@ def render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Imag
     draw_background(c, scene.get("background", "room"), t)
     if scene.get("avatar", True) and scene.get("background", "room") != "solid" and not scene.get("icons_only"):
         k = ease_out_back(t / 0.35, bounce)
-        draw_avatar(c, c.w * (.5 if vertical else .3), c.h * (.5 if vertical else .44), (1.3 if vertical else .95) * max(k, 0.01),
+        has_pic = bool(scene.get("picture"))
+        ax, ay = (c.w * .78, c.h * .82) if has_pic and vertical else ((c.w * .16, c.h * .62) if has_pic else (c.w * (.5 if vertical else .3), c.h * (.5 if vertical else .44)))
+        ascale = (.62 if vertical else .6) if has_pic else (1.3 if vertical else .95)
+        draw_avatar(c, ax, ay, ascale * max(k, 0.01),
                     scene.get("pose", "idle"), t, talking=True, tone=tone)
-    for n, icon in enumerate(scene.get("icons", [])):
+    if scene.get("picture"):
+        draw_picture(c, scene["picture"], t, bounce)
+    for n, icon in enumerate(scene.get("icons", []) if not scene.get("picture") else []):
         local = (t - icon.get("appear", 0.15 + 0.2 * n)) / STYLE["motion"]["pop_in_seconds"]
         if local <= 0:
             continue
@@ -439,7 +469,7 @@ def key_words(narration: str, limit: int = 3) -> list[str]:
     return [w for _, _, _, w in sorted(sorted(scored)[:limit], key=lambda x: x[2])]
 
 
-def scenes_from_script(script: dict[str, Any]) -> list[dict[str, Any]]:
+def scenes_from_script(script: dict[str, Any], pictures: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """One scene per beat. Beat visuals may carry a ``scene`` dict that overrides the defaults."""
     from factflow.documentary import estimate_seconds
 
@@ -461,6 +491,11 @@ def scenes_from_script(script: dict[str, Any]) -> list[dict[str, Any]]:
                 base["label"] = visual["label"]
             if visual.get("type") == "archival_image" and visual.get("image"):
                 base["credit"] = visual["image"].get("credit", "")
+            pic = (pictures or {}).get(f"{ci}:{bi}")
+            if pic:
+                base["picture"] = {"path": pic["path"]}
+                base["credit"] = pic["credit"]
+                base["background"] = "stripes"
             base.update(spec)
             scenes.append(base)
     return scenes
