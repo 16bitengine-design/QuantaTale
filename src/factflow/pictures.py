@@ -15,6 +15,17 @@ from typing import Any, Callable
 from factflow.documentary_images import USER_AGENT, default_fetcher, parse_candidates, search_url
 
 Downloader = Callable[[str], bytes]
+Generator = Callable[[str], bytes]
+
+STYLE_SUFFIX = ", flat 2D cartoon illustration, bold black outlines, simple cel shading, no text, no people"
+
+
+def default_generator(prompt: str) -> bytes:
+    """Free, key-less image service (Pollinations). A hosted service with no guarantees: swap it via ``generator``."""
+    import urllib.parse
+
+    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt + STYLE_SUFFIX) + "?width=1024&height=768&nologo=true"
+    return default_downloader(url)
 
 
 def default_downloader(url: str) -> bytes:
@@ -28,25 +39,27 @@ def beat_key(chapter_index: int, beat_index: int) -> str:
 
 
 def fetch_pictures(script: dict[str, Any], dest: str | Path, fetcher=default_fetcher,
-                   downloader: Downloader = default_downloader) -> dict[str, Any]:
+                   downloader: Downloader = default_downloader, generator: Generator = default_generator) -> dict[str, Any]:
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, Any] = {}
     missing: list[str] = []
     for ci, chapter in enumerate(script.get("chapters", [])):
         for bi, beat in enumerate(chapter.get("beats", [])):
-            query = ((beat.get("visual") or {}).get("picture") or {}).get("query")
+            spec = (beat.get("visual") or {}).get("picture") or {}
+            query = spec.get("query")
             if not query:
                 continue
             key = beat_key(ci, bi)
+            path = dest / f"beat-{ci}-{bi}.img"
             try:
                 candidates = [c for c in parse_candidates(fetcher(search_url(query, 12)))
                               if str(c.get("image_url", "")).lower().split("?")[0].endswith((".jpg", ".jpeg", ".png"))]
                 if not candidates:
                     missing.append(f"{key} {query!r}: no openly licensed result")
+                    _illustrate(spec, key, path, generator, manifest, missing)
                     continue
                 chosen = candidates[0]
-                path = dest / f"beat-{ci}-{bi}.img"
                 path.write_bytes(downloader(chosen["image_url"]))
                 manifest[key] = {"path": str(path), "query": query, "title": chosen["title"],
                                  "credit": chosen["image"]["credit"], "license": chosen["image"]["license"],
@@ -54,8 +67,27 @@ def fetch_pictures(script: dict[str, Any], dest: str | Path, fetcher=default_fet
                                  "review_status": "candidate_requires_human_check"}
             except (OSError, ValueError) as exc:
                 missing.append(f"{key} {query!r}: {exc}")
+                _illustrate(spec, key, path, generator, manifest, missing)
     (dest / "manifest.json").write_text(json.dumps({"pictures": manifest, "missing": missing}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"pictures": manifest, "missing": missing}
+
+
+def _illustrate(spec: dict[str, Any], key: str, path: Path, generator: Generator,
+                manifest: dict[str, Any], missing: list[str]) -> None:
+    """Fallback: a labelled AI illustration, only when the script allowed one for a generic subject."""
+    from factflow.documentary import AI_ILLUSTRATION_SUBJECTS
+
+    prompt = spec.get("ai_prompt")
+    if not prompt or spec.get("depicts") not in AI_ILLUSTRATION_SUBJECTS:
+        return
+    try:
+        path.write_bytes(generator(prompt))
+    except (OSError, ValueError) as exc:
+        missing.append(f"{key} AI illustration failed: {exc}")
+        return
+    manifest[key] = {"path": str(path), "query": spec.get("query"), "title": "AI illustration", "ai_generated": True,
+                     "credit": "AI-generated illustration, not a photograph", "license": "generated",
+                     "source_page": None, "prompt": prompt, "review_status": "candidate_requires_human_check"}
 
 
 def load_manifest(dest: str | Path) -> dict[str, Any]:

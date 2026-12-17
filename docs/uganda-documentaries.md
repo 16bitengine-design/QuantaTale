@@ -52,3 +52,7 @@ The earlier science-explainer project (topic library, scripts, example videos, t
 ## Not built yet
 
 Researched scripts for each episode, Kokoro narration with exact word timing, dedicated map and timeline art, and the publishing schedule for finished documentaries. The rules, sources and plan above are what they build on.
+
+## Pictures
+
+Each beat can ask for a picture with `visual.picture.query`. The render step fetches the best openly licensed Wikimedia Commons result and shows it as a credited card. If none exists, a beat may also carry `ai_prompt` and `depicts` (`landscape`, `water`, `generic_object` or `generic_scene`). The renderer then shows a cartoon-style AI illustration labelled **AI ILLUSTRATION**. AI images are never allowed for real people, real events or anything offered as evidence, and the validator rejects them. The default generator is a free hosted service (Pollinations) with no guarantees, so it can be replaced. Every picture lands in `manifest.json` for human review.

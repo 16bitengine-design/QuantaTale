@@ -833,7 +833,9 @@
               ]
             },
             "picture": {
-              "query": "Lake Victoria Uganda shore"
+              "query": "Lake Victoria Uganda shore",
+              "depicts": "landscape",
+              "ai_prompt": "a wide calm lake at sunrise with papyrus reeds and a small wooden boat"
             }
           }
         },
@@ -856,7 +858,9 @@
               ]
             },
             "picture": {
-              "query": "fishermen Lake Victoria Uganda"
+              "query": "fishermen Lake Victoria Uganda",
+              "depicts": "generic_scene",
+              "ai_prompt": "small wooden fishing boats on a calm African lake at dawn, no people"
             }
           }
         },
@@ -1100,7 +1104,9 @@
               "pose": "think"
             },
             "picture": {
-              "query": "Kagera River"
+              "query": "Kagera River",
+              "depicts": "landscape",
+              "ai_prompt": "a green river winding through rolling hills in East Africa"
             }
           }
         },
@@ -1142,7 +1148,9 @@
               ]
             },
             "picture": {
-              "query": "White Nile Jinja"
+              "query": "White Nile Jinja",
+              "depicts": "water",
+              "ai_prompt": "a wide river flowing out of a lake past rocks and green banks"
             }
           }
         },
@@ -1379,7 +1387,9 @@
               ]
             },
             "picture": {
-              "query": "white water rafting Nile Jinja"
+              "query": "white water rafting Nile Jinja",
+              "depicts": "water",
+              "ai_prompt": "white water rapids on a river with an empty inflatable raft"
             }
           }
         },

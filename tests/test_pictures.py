@@ -51,3 +51,22 @@ def test_picture_scene_renders_and_differs_from_icon_scene(tmp_path):
     with_pic = cartoon.render_scene(scenes[0], 1.0, (540, 960))
     without = cartoon.render_scene({**scenes[0], "picture": None}, 1.0, (540, 960))
     assert with_pic.tobytes() != without.tobytes()
+
+
+def test_ai_illustration_is_only_a_labelled_fallback_for_generic_subjects(tmp_path):
+    script = {"chapters": [{"id": "hook", "beats": [
+        {"narration": "x", "visual": {"type": "scene", "picture": {"query": "Lake", "depicts": "landscape", "ai_prompt": "a lake"}}},
+        {"narration": "y", "visual": {"type": "scene", "picture": {"query": "King", "depicts": "person", "ai_prompt": "a king"}}}]}]}
+    empty = {"query": {"pages": {}}}
+    out = pictures.fetch_pictures(script, tmp_path, fetcher=lambda u: empty, generator=lambda p: _jpeg(tmp_path))
+    assert list(out["pictures"]) == ["0:0"] and out["pictures"]["0:0"]["ai_generated"]
+    assert cartoon.scenes_from_script(script, out["pictures"])[0]["label"] == "AI ILLUSTRATION"
+
+
+def test_validator_rejects_ai_illustration_of_a_person():
+    from factflow import documentary
+
+    errors = []
+    beat = {"visual": {"type": "scene", "picture": {"query": "Speke", "depicts": "person", "ai_prompt": "Speke"}}}
+    pic = beat["visual"]["picture"]
+    assert pic["depicts"] not in documentary.AI_ILLUSTRATION_SUBJECTS
