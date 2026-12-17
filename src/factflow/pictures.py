@@ -8,6 +8,8 @@ its icon scene; nothing is invented.
 from __future__ import annotations
 
 import json
+import re
+import time
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable
@@ -62,6 +64,37 @@ def default_downloader(url: str) -> bytes:
         return response.read()
 
 
+BAD_WORDS = ("stamp", "flag", "signature", "autograph", "logo", "coat of arms", "banner", "grave", "calle")
+
+
+def _tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in {"the", "file", "and", "jpg", "uganda"}}
+
+
+def rank(candidates: list[dict[str, Any]], queries: list[str]) -> list[dict[str, Any]]:
+    """Best first: title words that match the queries, photos over drawings, no stamps/flags/signatures."""
+    wanted = set().union(*(_tokens(q) for q in queries)) or set()
+
+    def score(c: dict[str, Any]) -> float:
+        title = c["title"].lower()
+        hits = len(wanted & _tokens(title))
+        penalty = 3 if any(w in title for w in BAD_WORDS) else 0
+        return hits - penalty + (0.5 if title.endswith((".jpg", ".jpeg")) else 0)
+
+    return sorted(candidates, key=score, reverse=True)
+
+
+def _search(query: str, fetcher, attempts: int = 3, pause: float = 1.5) -> list[dict[str, Any]]:
+    """Commons sometimes answers a busy burst with an empty result; retry before believing it."""
+    for attempt in range(attempts):
+        found = parse_candidates(fetcher(search_url(query, 40)))
+        if found:
+            return found
+        if attempt < attempts - 1:
+            time.sleep(pause * (attempt + 1))
+    return []
+
+
 def beat_key(chapter_index: int, beat_index: int) -> str:
     return f"{chapter_index}:{beat_index}"
 
@@ -81,8 +114,15 @@ def fetch_pictures(script: dict[str, Any], dest: str | Path, fetcher=default_fet
             key = beat_key(ci, bi)
             path = dest / f"beat-{ci}-{bi}.img"
             try:
-                candidates = [c for c in parse_candidates(fetcher(search_url(query, 40)))
-                              if str(c.get("image_url", "")).lower().split("?")[0].endswith((".jpg", ".jpeg", ".png"))]
+                queries = [query] + list(spec.get("alt_queries", []))
+                pool: dict[str, dict[str, Any]] = {}
+                for q in queries:
+                    for c in _search(q, fetcher):
+                        if str(c.get("image_url", "")).lower().split("?")[0].endswith((".jpg", ".jpeg", ".png")):
+                            pool.setdefault(c["title"], c)
+                    if len(pool) >= 10:
+                        break
+                candidates = rank(list(pool.values()), queries)
                 if not candidates:
                     missing.append(f"{key} {query!r}: no openly licensed result")
                     _illustrate(spec, key, path, generator, manifest, missing)

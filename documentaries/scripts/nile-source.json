@@ -551,7 +551,12 @@
               "pose": "point"
             },
             "picture": {
-              "query": "Source of the Nile Jinja"
+              "query": "Source of the Nile Jinja",
+              "alt_queries": [
+                "Jinja source of Nile",
+                "Source of the Nile Uganda",
+                "Birds of the Source of the Nile"
+              ]
             }
           }
         },
@@ -572,7 +577,11 @@
               ]
             },
             "picture": {
-              "query": "John Hanning Speke"
+              "query": "John Hanning Speke",
+              "alt_queries": [
+                "JH Speke portrait",
+                "Speke explorer"
+              ]
             }
           }
         },
@@ -610,7 +619,11 @@
               ]
             },
             "picture": {
-              "query": "Bujagali Falls"
+              "query": "Bujagali Falls",
+              "alt_queries": [
+                "Bujagali Falls Jinja",
+                "Bujagali rafting Nile"
+              ]
             }
           }
         },
@@ -652,7 +665,11 @@
               ]
             },
             "picture": {
-              "query": "Richard Francis Burton"
+              "query": "Richard Francis Burton",
+              "alt_queries": [
+                "Richard Burton explorer portrait",
+                "Burton and Speke"
+              ]
             }
           }
         },
@@ -666,7 +683,11 @@
             "type": "chart",
             "scene": {},
             "picture": {
-              "query": "River Nile"
+              "query": "River Nile",
+              "alt_queries": [
+                "White Nile Uganda",
+                "Nile River Jinja"
+              ]
             }
           }
         },
@@ -688,7 +709,12 @@
               ]
             },
             "picture": {
-              "query": "Lake Victoria"
+              "query": "Lake Victoria",
+              "alt_queries": [
+                "Lake Victoria Uganda",
+                "Lake Victoria Kisumu",
+                "Lake Victoria fishing boats"
+              ]
             }
           }
         },
@@ -709,7 +735,11 @@
               ]
             },
             "picture": {
-              "query": "John Hanning Speke"
+              "query": "John Hanning Speke",
+              "alt_queries": [
+                "JH Speke portrait",
+                "Speke explorer"
+              ]
             }
           }
         },
@@ -725,7 +755,11 @@
               "pose": "point"
             },
             "picture": {
-              "query": "Journal of the Discovery of the Source of the Nile Speke"
+              "query": "Journal of the Discovery of the Source of the Nile Speke",
+              "alt_queries": [
+                "Speke Journal Nile plate",
+                "Speke journal illustration"
+              ]
             }
           }
         }
@@ -766,7 +800,12 @@
               ]
             },
             "picture": {
-              "query": "Mutesa I of Buganda"
+              "query": "Mutesa I of Buganda",
+              "alt_queries": [
+                "Kabaka Mutesa I",
+                "Mutesa I Buganda king",
+                "Mutesa Speke"
+              ]
             }
           }
         },
@@ -787,7 +826,12 @@
               ]
             },
             "picture": {
-              "query": "Speke Mutesa Buganda court 1862"
+              "query": "Speke Mutesa Buganda court 1862",
+              "alt_queries": [
+                "Mutesa Speke court",
+                "Buganda court Speke Grant 1862",
+                "Mutesa I of Buganda"
+              ]
             }
           }
         },
@@ -809,7 +853,11 @@
               ]
             },
             "picture": {
-              "query": "Henry Morton Stanley"
+              "query": "Henry Morton Stanley",
+              "alt_queries": [
+                "Stanley explorer portrait",
+                "Stanley Africa expedition"
+              ]
             }
           }
         },
@@ -835,7 +883,11 @@
             "picture": {
               "query": "Lake Victoria Uganda shore",
               "depicts": "landscape",
-              "ai_prompt": "a wide calm lake at sunrise with papyrus reeds and a small wooden boat"
+              "ai_prompt": "a wide calm lake at sunrise with papyrus reeds and a small wooden boat",
+              "alt_queries": [
+                "Lake Victoria Entebbe",
+                "Lake Victoria shore"
+              ]
             }
           }
         },
@@ -860,7 +912,11 @@
             "picture": {
               "query": "fishermen Lake Victoria Uganda",
               "depicts": "generic_scene",
-              "ai_prompt": "small wooden fishing boats on a calm African lake at dawn, no people"
+              "ai_prompt": "small wooden fishing boats on a calm African lake at dawn, no people",
+              "alt_queries": [
+                "fishermen Lake Victoria",
+                "fishing boats Lake Victoria"
+              ]
             }
           }
         },
@@ -896,7 +952,13 @@
               "pose": "point"
             },
             "picture": {
-              "query": "Ripon Falls"
+              "query": "Ripon Falls",
+              "alt_queries": [
+                "Ripon Falls Jinja",
+                "Nalubaale Power Station",
+                "Jinja source of Nile",
+                "Ripon Falls Speke"
+              ]
             }
           }
         },
@@ -917,7 +979,11 @@
               ]
             },
             "picture": {
-              "query": "Ripon Falls Jinja"
+              "query": "Ripon Falls Jinja",
+              "alt_queries": [
+                "Ripon Falls",
+                "Nalubaale Power Station"
+              ]
             }
           }
         },
@@ -953,7 +1019,11 @@
               ]
             },
             "picture": {
-              "query": "Busoga Uganda"
+              "query": "Busoga Uganda",
+              "alt_queries": [
+                "Busoga Hill",
+                "Busoga people"
+              ]
             }
           }
         },
@@ -976,7 +1046,10 @@
               ]
             },
             "picture": {
-              "query": "Source of the Nile Uganda"
+              "query": "Source of the Nile Uganda",
+              "alt_queries": [
+                "Jinja source of Nile"
+              ]
             }
           }
         },
@@ -999,7 +1072,11 @@
               ]
             },
             "picture": {
-              "query": "Bujagali Falls"
+              "query": "Bujagali Falls",
+              "alt_queries": [
+                "Bujagali Falls Jinja",
+                "Bujagali rafting Nile"
+              ]
             }
           }
         },
@@ -1020,7 +1097,11 @@
               ]
             },
             "picture": {
-              "query": "Kyabazinga Busoga"
+              "query": "Kyabazinga Busoga",
+              "alt_queries": [
+                "Kyabazinga",
+                "Busoga Kingdom Kyabazinga"
+              ]
             }
           }
         },
@@ -1043,7 +1124,11 @@
               ]
             },
             "picture": {
-              "query": "Speke Grant expedition"
+              "query": "Speke Grant expedition",
+              "alt_queries": [
+                "James Augustus Grant",
+                "Speke and Grant"
+              ]
             }
           }
         },
@@ -1088,7 +1173,11 @@
               ]
             },
             "picture": {
-              "query": "Henry Morton Stanley"
+              "query": "Henry Morton Stanley",
+              "alt_queries": [
+                "Stanley explorer portrait",
+                "Stanley Africa expedition"
+              ]
             }
           }
         },
@@ -1106,7 +1195,12 @@
             "picture": {
               "query": "Kagera River",
               "depicts": "landscape",
-              "ai_prompt": "a green river winding through rolling hills in East Africa"
+              "ai_prompt": "a green river winding through rolling hills in East Africa",
+              "alt_queries": [
+                "Kagera River Rwanda",
+                "Kagera River Tanzania",
+                "Akagera River"
+              ]
             }
           }
         },
@@ -1127,7 +1221,10 @@
               ]
             },
             "picture": {
-              "query": "Source of the Nile Burundi"
+              "query": "Source of the Nile Burundi",
+              "alt_queries": [
+                "At the source of Nile in Burundi"
+              ]
             }
           }
         },
@@ -1150,7 +1247,11 @@
             "picture": {
               "query": "White Nile Jinja",
               "depicts": "water",
-              "ai_prompt": "a wide river flowing out of a lake past rocks and green banks"
+              "ai_prompt": "a wide river flowing out of a lake past rocks and green banks",
+              "alt_queries": [
+                "White Nile Uganda",
+                "Nile Jinja"
+              ]
             }
           }
         },
@@ -1192,7 +1293,12 @@
               ]
             },
             "picture": {
-              "query": "Owen Falls Dam"
+              "query": "Owen Falls Dam",
+              "alt_queries": [
+                "Nalubaale Power Station",
+                "Owen Falls Dam Jinja",
+                "Nalubaale dam Nile"
+              ]
             }
           }
         },
@@ -1215,7 +1321,10 @@
               ]
             },
             "picture": {
-              "query": "Owen Falls Dam Jinja"
+              "query": "Owen Falls Dam Jinja",
+              "alt_queries": [
+                "Nalubaale Power Station"
+              ]
             }
           }
         },
@@ -1238,7 +1347,11 @@
               ]
             },
             "picture": {
-              "query": "Bujagali Falls"
+              "query": "Bujagali Falls",
+              "alt_queries": [
+                "Bujagali Falls Jinja",
+                "Bujagali rafting Nile"
+              ]
             }
           }
         },
@@ -1261,7 +1374,11 @@
               ]
             },
             "picture": {
-              "query": "Bujagali Falls"
+              "query": "Bujagali Falls",
+              "alt_queries": [
+                "Bujagali Falls Jinja",
+                "Bujagali rafting Nile"
+              ]
             }
           }
         },
@@ -1305,7 +1422,11 @@
               ]
             },
             "picture": {
-              "query": "Kyabazinga of Busoga"
+              "query": "Kyabazinga of Busoga",
+              "alt_queries": [
+                "Kyabazinga",
+                "Busoga Kyabazinga Gabula"
+              ]
             }
           }
         },
@@ -1389,7 +1510,11 @@
             "picture": {
               "query": "white water rafting Nile Jinja",
               "depicts": "water",
-              "ai_prompt": "white water rapids on a river with an empty inflatable raft"
+              "ai_prompt": "white water rapids on a river with an empty inflatable raft",
+              "alt_queries": [
+                "rafting Nile Uganda",
+                "Bujagali rafting"
+              ]
             }
           }
         },
@@ -1411,7 +1536,10 @@
               ]
             },
             "picture": {
-              "query": "Uganda Tourism Board"
+              "query": "Uganda Tourism Board",
+              "alt_queries": [
+                "Uganda tourism"
+              ]
             }
           }
         },
@@ -1432,7 +1560,11 @@
               ]
             },
             "picture": {
-              "query": "Source of the Nile Run Jinja"
+              "query": "Source of the Nile Run Jinja",
+              "alt_queries": [
+                "Source of the Nile Jinja",
+                "Jinja Uganda"
+              ]
             }
           }
         },
@@ -1453,7 +1585,11 @@
               ]
             },
             "picture": {
-              "query": "Busoga coat of arms"
+              "query": "Busoga coat of arms",
+              "alt_queries": [
+                "Busoga Kingdom",
+                "Busoga flag"
+              ]
             }
           }
         }
@@ -1491,7 +1627,12 @@
               ]
             },
             "picture": {
-              "query": "Source of the Nile Jinja"
+              "query": "Source of the Nile Jinja",
+              "alt_queries": [
+                "Jinja source of Nile",
+                "Source of the Nile Uganda",
+                "Birds of the Source of the Nile"
+              ]
             }
           }
         },

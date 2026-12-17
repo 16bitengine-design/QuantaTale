@@ -40,6 +40,8 @@ def search_url(query: str, limit: int = 20) -> str:
 def normalise_license(short_name: str) -> str | None:
     """Map a Commons licence label to an allowed licence id, or ``None`` if not allowed."""
     text = short_name.strip().lower().replace("_", " ")
+    if text == "no restrictions":  # Flickr Commons / library scans released without known restrictions
+        return "public-domain"
     if "public domain" in text or text in {"pd", "pdm"} or text.startswith("pd-"):
         return "public-domain"
     if text in {"cc0", "cc0 1.0"} or text.startswith("cc0"):

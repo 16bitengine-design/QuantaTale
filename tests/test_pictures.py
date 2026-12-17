@@ -79,3 +79,20 @@ def test_engine_selection():
 
     with pytest.raises(ValueError):
         pictures.get_generator("magic")
+
+
+def test_rank_prefers_matching_photos_over_stamps(tmp_path):
+    cands = [{"title": "File:1970 Stamp Burundi.png"}, {"title": "File:Ripon Falls Jinja.jpg"}, {"title": "File:Unrelated.jpg"}]
+    assert pictures.rank(cands, ["Ripon Falls"])[0]["title"] == "File:Ripon Falls Jinja.jpg"
+
+
+def test_empty_search_is_retried_then_alt_query_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(pictures.time, "sleep", lambda s: None)
+    calls = []
+
+    def fetcher(url):
+        calls.append(url)
+        return {"query": {"pages": {}}} if "Primary" in url else _payload("File:Good.jpg")
+    script = {"chapters": [{"id": "h", "beats": [{"narration": "x", "visual": {"type": "scene", "picture": {"query": "Primary", "alt_queries": ["Other"]}}}]}]}
+    out = pictures.fetch_pictures(script, tmp_path, fetcher=fetcher, downloader=lambda u: _jpeg(tmp_path))
+    assert "0:0" in out["pictures"] and len(calls) == 4  # 3 tries on Primary, then Other
