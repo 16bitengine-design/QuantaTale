@@ -669,7 +669,10 @@
               "alt_queries": [
                 "Richard Burton explorer portrait",
                 "Burton and Speke"
-              ]
+              ],
+              "depicts": "historical_scene",
+              "ai_prompt": "two Victorian explorers with packs and porters walking a dusty caravan trail in East African grassland",
+              "ai_first": true
             }
           }
         },
@@ -805,7 +808,10 @@
                 "Kabaka Mutesa I",
                 "Mutesa I Buganda king",
                 "Mutesa Speke"
-              ]
+              ],
+              "depicts": "historical_scene",
+              "ai_prompt": "a king seated on a mat in a reed-walled royal court receiving a visiting traveller, courtiers standing around",
+              "ai_first": true
             }
           }
         },
@@ -831,7 +837,10 @@
                 "Mutesa Speke court",
                 "Buganda court Speke Grant 1862",
                 "Mutesa I of Buganda"
-              ]
+              ],
+              "depicts": "historical_scene",
+              "ai_prompt": "a visiting traveller sketching in a notebook while a king in a bark-cloth robe watches, inside a large thatched court",
+              "ai_first": true
             }
           }
         },

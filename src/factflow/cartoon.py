@@ -504,7 +504,7 @@ def scenes_from_script(script: dict[str, Any], pictures: dict[str, Any] | None =
                 base["credit"] = pic["credit"]
                 base["background"] = "stripes"
                 if pic.get("ai_generated") and "label" not in base:
-                    base["label"] = "AI ILLUSTRATION"
+                    base["label"] = pic.get("label", "AI ILLUSTRATION")
             base.update(spec)
             scenes.append(base)
     return scenes

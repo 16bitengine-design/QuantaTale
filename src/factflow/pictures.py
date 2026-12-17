@@ -17,16 +17,17 @@ from typing import Any, Callable
 from factflow.documentary_images import USER_AGENT, default_fetcher, parse_candidates, search_url
 
 Downloader = Callable[[str], bytes]
-Generator = Callable[[str], bytes]
+Generator = Callable[..., bytes]
 
 STYLE_SUFFIX = ", flat 2D cartoon illustration, bold black outlines, simple cel shading, no text, no people"
+SCENE_SUFFIX = ", flat 2D cartoon illustration, bold black outlines, simple cel shading, no text, simplified stylised figures with plain faces, not realistic likenesses"
 
 
 LOCAL_MODEL = "nota-ai/bk-sdm-small"  # small Stable Diffusion; CreativeML OpenRAIL-M licence
 _pipeline: Any = None
 
 
-def local_generator(prompt: str, model: str = LOCAL_MODEL, steps: int = 25) -> bytes:
+def local_generator(prompt: str, model: str = LOCAL_MODEL, steps: int = 25, suffix: str = STYLE_SUFFIX) -> bytes:
     """Open-source model on the runner's CPU: no outside service. Needs the ``images`` extra; first use downloads the weights."""
     global _pipeline
     import io
@@ -36,7 +37,7 @@ def local_generator(prompt: str, model: str = LOCAL_MODEL, steps: int = 25) -> b
 
         _pipeline = StableDiffusionPipeline.from_pretrained(model, safety_checker=None)
         _pipeline.set_progress_bar_config(disable=True)
-    image = _pipeline(prompt + STYLE_SUFFIX, num_inference_steps=steps, width=512, height=384).images[0]
+    image = _pipeline(prompt + suffix, num_inference_steps=steps, width=512, height=384).images[0]
     buffer = io.BytesIO()
     image.save(buffer, "PNG")
     return buffer.getvalue()
@@ -50,11 +51,11 @@ def get_generator(engine: str) -> "Generator":
     raise ValueError(f"unknown image engine {engine!r}; use 'local' or 'hosted'")
 
 
-def default_generator(prompt: str) -> bytes:
+def default_generator(prompt: str, suffix: str = STYLE_SUFFIX) -> bytes:
     """Free, key-less image service (Pollinations). A hosted service with no guarantees: swap it via ``generator``."""
     import urllib.parse
 
-    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt + STYLE_SUFFIX) + "?width=1024&height=768&nologo=true"
+    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt + suffix) + "?width=1024&height=768&nologo=true"
     return default_downloader(url)
 
 
@@ -113,6 +114,9 @@ def fetch_pictures(script: dict[str, Any], dest: str | Path, fetcher=default_fet
                 continue
             key = beat_key(ci, bi)
             path = dest / f"beat-{ci}-{bi}.img"
+            if spec.get("ai_first"):
+                _illustrate(spec, key, path, generator, manifest, missing)
+                continue
             try:
                 queries = [query] + list(spec.get("alt_queries", []))
                 pool: dict[str, dict[str, Any]] = {}
@@ -149,11 +153,13 @@ def _illustrate(spec: dict[str, Any], key: str, path: Path, generator: Generator
     if not prompt or spec.get("depicts") not in AI_ILLUSTRATION_SUBJECTS:
         return
     try:
-        path.write_bytes(generator(prompt))
+        scene = spec.get("depicts") == "historical_scene"
+        path.write_bytes(generator(prompt, suffix=SCENE_SUFFIX) if scene else generator(prompt))
     except (OSError, ValueError) as exc:
         missing.append(f"{key} AI illustration failed: {exc}")
         return
-    manifest[key] = {"path": str(path), "query": spec.get("query"), "title": "AI illustration", "ai_generated": True,
+    manifest[key] = {"path": str(path), "query": spec.get("query"), "title": "AI reconstruction" if scene else "AI illustration", "ai_generated": True,
+                     "label": "AI RECONSTRUCTION" if scene else "AI ILLUSTRATION",
                      "credit": "AI-generated illustration, not a photograph", "license": "generated",
                      "source_page": None, "prompt": prompt, "review_status": "candidate_requires_human_check"}
 

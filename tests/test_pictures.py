@@ -96,3 +96,16 @@ def test_empty_search_is_retried_then_alt_query_used(tmp_path, monkeypatch):
     script = {"chapters": [{"id": "h", "beats": [{"narration": "x", "visual": {"type": "scene", "picture": {"query": "Primary", "alt_queries": ["Other"]}}}]}]}
     out = pictures.fetch_pictures(script, tmp_path, fetcher=fetcher, downloader=lambda u: _jpeg(tmp_path))
     assert "0:0" in out["pictures"] and len(calls) == 4  # 3 tries on Primary, then Other
+
+
+def test_ai_first_historical_scene_skips_commons_and_is_labelled_reconstruction(tmp_path):
+    script = {"chapters": [{"id": "h", "beats": [{"narration": "x", "visual": {"type": "scene", "picture": {
+        "query": "Court", "depicts": "historical_scene", "ai_prompt": "a court", "ai_first": True}}}]}]}
+    seen = []
+
+    def fetcher(url):
+        seen.append(url)
+        return {"query": {"pages": {}}}
+    out = pictures.fetch_pictures(script, tmp_path, fetcher=fetcher, generator=lambda p, suffix="": _jpeg(tmp_path))
+    assert not seen and out["pictures"]["0:0"]["label"] == "AI RECONSTRUCTION"
+    assert cartoon.scenes_from_script(script, out["pictures"])[0]["label"] == "AI RECONSTRUCTION"

@@ -46,7 +46,9 @@ MIN_CHAPTERS = 5
 #: Image licences QuantaTale accepts. Non-commercial and no-derivatives licences are excluded.
 # AI illustrations may stand in only for generic places and things, never for real people,
 # real events or anything offered as evidence. They are always labelled on screen.
-AI_ILLUSTRATION_SUBJECTS = frozenset({"landscape", "water", "generic_object", "generic_scene"})
+# "historical_scene" = a stylised cartoon reconstruction (simplified figures, no likenesses, nobody living),
+# labelled AI RECONSTRUCTION on screen. It illustrates the narration; it is never evidence.
+AI_ILLUSTRATION_SUBJECTS = frozenset({"landscape", "water", "generic_object", "generic_scene", "historical_scene"})
 ALLOWED_IMAGE_LICENSES = frozenset({
     "public-domain", "CC0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0",
     "CC-BY-SA-4.0", "CC-BY-SA-3.0", "CC-BY-SA-2.0", "OGL-UK", "US-gov-public-domain",
