@@ -90,3 +90,15 @@ def find_images(queries: list[str], fetcher: Fetcher = default_fetcher, per_quer
         except (OSError, ValueError) as exc:
             report["errors"][query] = str(exc)
     return report
+
+
+def diagnose(payload: dict[str, Any]) -> list[dict[str, str]]:
+    """Why each raw search hit was or was not usable (for the probe workflow)."""
+    rows = []
+    for page in (payload.get("query", {}).get("pages") or {}).values():
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        label = _plain((meta.get("LicenseShortName") or {}).get("value", ""))
+        rows.append({"title": page.get("title", ""), "mime": str(info.get("mime", "")), "licence_label": label,
+                     "usable": str(normalise_license(label) is not None and str(info.get("mime", "")).startswith("image/"))})
+    return rows

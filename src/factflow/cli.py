@@ -86,6 +86,9 @@ def build_parser() -> argparse.ArgumentParser:
     images_parser.add_argument("--slate", default="documentaries/slate.json")
     images_parser.add_argument("--output", default="build/documentary-images.json")
 
+    probe_parser = subparsers.add_parser("documentary-pictures-probe", help="Show why Commons results were usable or not for each picture query in a script.")
+    probe_parser.add_argument("script_file")
+
     preview_parser = subparsers.add_parser("documentary-render", help="Render a script or scene list in the 2D cartoon style (MP4, silent).")
     preview_parser.add_argument("input", help="Documentary script JSON, or a JSON file with a top-level 'scenes' list.")
     preview_parser.add_argument("--output", default="build/documentary.mp4")
@@ -111,6 +114,22 @@ def _documentary_command(args) -> int:
         for error in errors:
             print(f"SLATE ERROR: {error}", file=sys.stderr)
         return 1 if errors else 0
+
+    if args.command == "documentary-pictures-probe":
+        from factflow import documentary_images as di
+
+        script = json.loads(Path(args.script_file).read_text(encoding="utf-8"))
+        queries = sorted({((b.get("visual") or {}).get("picture") or {}).get("query") for ch in script["chapters"] for b in ch["beats"]} - {None})
+        for q in queries:
+            try:
+                rows = di.diagnose(di.default_fetcher(di.search_url(q, 40)))
+            except (OSError, ValueError) as exc:
+                print(f"{q!r}: ERROR {exc}")
+                continue
+            print(f"{q!r}: {len(rows)} raw, {sum(r['usable'] == 'True' for r in rows)} usable")
+            for r in rows[:6]:
+                print(f"    {r['usable']:5} {r['mime']:12} [{r['licence_label']}] {r['title']}")
+        return 0
 
     if args.command == "documentary-render":
         from factflow import cartoon

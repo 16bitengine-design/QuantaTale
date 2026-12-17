@@ -1,23 +1,125 @@
 {
  "style_version": 1,
  "name": "fast 2D cartoon explainer",
- "formats": {"vertical": [1080, 1920], "horizontal": [1920, 1080]},
+ "formats": {
+  "vertical": [
+   1080,
+   1920
+  ],
+  "horizontal": [
+   1920,
+   1080
+  ]
+ },
  "fps": 24,
  "outline_px": 8,
  "palette": {
-  "ink": "#14110f", "paper": "#fff6e5", "wall": "#f2c14e", "wall_stripe": "#f6cf6a",
-  "floor": "#c98b4a", "hoodie": "#e4572e", "hoodie_shade": "#b8401f", "skin": "#a9703f",
-  "skin_shade": "#8a5629", "accent": "#17bebb", "accent_shade": "#0f8a88", "pop": "#76b041",
-  "warn": "#ffd23f", "sky": "#9ad1f5", "white": "#ffffff"
+  "ink": "#14110f",
+  "paper": "#fff6e5",
+  "wall": "#f2c14e",
+  "wall_stripe": "#f6cf6a",
+  "floor": "#c98b4a",
+  "hoodie": "#e4572e",
+  "hoodie_shade": "#b8401f",
+  "skin": "#a9703f",
+  "skin_shade": "#8a5629",
+  "accent": "#17bebb",
+  "accent_shade": "#0f8a88",
+  "pop": "#76b041",
+  "warn": "#ffd23f",
+  "sky": "#9ad1f5",
+  "white": "#ffffff"
  },
- "backgrounds": ["room", "stripes", "solid"],
- "poses": ["idle", "point", "shrug", "wave", "think"],
- "icons": ["calendar", "speech", "browser", "badge", "chart", "pin", "book", "clock", "question", "check"],
- "effects": ["none", "burst", "crack", "pixelate", "glitch"],
+ "backgrounds": [
+  "room",
+  "stripes",
+  "solid"
+ ],
+ "poses": [
+  "idle",
+  "point",
+  "shrug",
+  "wave",
+  "think"
+ ],
+ "icons": [
+  "calendar",
+  "speech",
+  "browser",
+  "badge",
+  "chart",
+  "pin",
+  "book",
+  "clock",
+  "question",
+  "check"
+ ],
+ "effects": [
+  "none",
+  "burst",
+  "crack",
+  "pixelate",
+  "glitch"
+ ],
  "tones": {
-  "lively": {"effects_allowed": ["none", "burst", "crack", "pixelate", "glitch"], "bounce": 1.0},
-  "sober": {"effects_allowed": ["none", "pixelate"], "bounce": 0.35}
+  "lively": {
+   "effects_allowed": [
+    "none",
+    "burst",
+    "crack",
+    "pixelate",
+    "glitch"
+   ],
+   "bounce": 1.0
+  },
+  "sober": {
+   "effects_allowed": [
+    "none",
+    "pixelate"
+   ],
+   "bounce": 0.35
+  }
  },
- "motion": {"whip_pan_seconds": 0.22, "pop_in_seconds": 0.3, "max_words_on_screen": 4},
- "text": {"stroke_ratio": 0.12, "angle_degrees": [-6, 6], "words_per_phrase": [1, 3]}
+ "motion": {
+  "whip_pan_seconds": 0.22,
+  "pop_in_seconds": 0.3,
+  "max_words_on_screen": 4
+ },
+ "text": {
+  "stroke_ratio": 0.12,
+  "angle_degrees": [
+   -6,
+   6
+  ],
+  "words_per_phrase": [
+   1,
+   3
+  ]
+ },
+ "themes": [
+  {
+   "name": "nile blue",
+   "wall": "#1d6fa5",
+   "wall_stripe": "#2a82bb",
+   "floor": "#14507a"
+  },
+  {
+   "name": "forest green",
+   "wall": "#2f7d4f",
+   "wall_stripe": "#3a9361",
+   "floor": "#205c38"
+  },
+  {
+   "name": "sunset ochre",
+   "wall": "#e0883a",
+   "wall_stripe": "#e99a52",
+   "floor": "#a8601f"
+  },
+  {
+   "name": "deep indigo",
+   "wall": "#3b3a8c",
+   "wall_stripe": "#4a49a3",
+   "floor": "#29286a"
+  }
+ ]
 }

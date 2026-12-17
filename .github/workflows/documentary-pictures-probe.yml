@@ -1,0 +1,22 @@
+name: QuantaTale picture probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [uganda-documentary-pivot]
+    paths:
+      - ".github/workflows/documentary-pictures-probe.yml"
+      - "src/factflow/documentary_images.py"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[render]"
+      - name: Show Commons results for every picture query
+        run: quantatale documentary-pictures-probe documentaries/scripts/nile-source.json

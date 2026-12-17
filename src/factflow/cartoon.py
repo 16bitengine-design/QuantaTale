@@ -321,8 +321,8 @@ def draw_picture(c: Canvas, picture: dict[str, Any], t: float, bounce: float) ->
     except (OSError, KeyError, ValueError):
         return
     vertical = c.h >= c.w
-    box_w = int(c.w * (.86 if vertical else .5))
-    box_h = int(c.h * (.34 if vertical else .6))
+    box_w = int(c.w * (.92 if vertical else .62))
+    box_h = int(c.h * (.38 if vertical else .66))
     scale = max(box_w / photo.width, box_h / photo.height)  # cover-crop
     photo = photo.resize((max(1, int(photo.width * scale)), max(1, int(photo.height * scale))))
     left, top = (photo.width - box_w) // 2, (photo.height - box_h) // 2
@@ -335,25 +335,32 @@ def draw_picture(c: Canvas, picture: dict[str, Any], t: float, bounce: float) ->
         return
     card = card.convert("RGBA").rotate(2.5, expand=True, resample=Image.BICUBIC)
     card = card.resize((max(1, int(card.width * k)), max(1, int(card.height * k))))
-    cx, cy = c.w * (.5 if vertical else .68), c.h * (.54 if vertical else .5)
+    cx, cy = c.w * (.5 if vertical else .4), c.h * (.50 if vertical else .52)
     c.img.paste(card, (int(cx - card.width / 2), int(cy - card.height / 2)), card)
 
 
 def render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Image.Image:
     """One frame of a scene at *t* seconds. Scene keys are all optional; see docs/cartoon-style.md."""
+    themes = STYLE.get("themes") or []
+    saved = {k: P[k] for k in ("wall", "wall_stripe", "floor")}
+    if themes and scene.get("theme") is not None:
+        P.update({k: v for k, v in themes[scene["theme"] % len(themes)].items() if k in saved})
+    try:
+        return _render_scene(scene, t, size)
+    finally:
+        P.update(saved)
+
+
+def _render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Image.Image:
     tone = scene.get("tone", "lively")
     tone_cfg = STYLE["tones"][tone]
     bounce = tone_cfg["bounce"]
     c = Canvas(size)
     vertical = size[1] >= size[0]
     draw_background(c, scene.get("background", "room"), t)
-    if scene.get("avatar", True) and scene.get("background", "room") != "solid" and not scene.get("icons_only"):
-        k = ease_out_back(t / 0.35, bounce)
-        has_pic = bool(scene.get("picture"))
-        ax, ay = (c.w * .78, c.h * .82) if has_pic and vertical else ((c.w * .16, c.h * .62) if has_pic else (c.w * (.5 if vertical else .3), c.h * (.5 if vertical else .44)))
-        ascale = (.62 if vertical else .6) if has_pic else (1.3 if vertical else .95)
-        draw_avatar(c, ax, ay, ascale * max(k, 0.01),
-                    scene.get("pose", "idle"), t, talking=True, tone=tone)
+    if scene.get("avatar", True):  # the narrator stays in the corner from first frame to last
+        ax, ay = (c.w * .80, c.h * .84) if vertical else (c.w * .88, c.h * .68)
+        draw_avatar(c, ax, ay, (.62 if vertical else .6), scene.get("pose", "idle"), t, talking=True, tone=tone)
     if scene.get("picture"):
         draw_picture(c, scene["picture"], t, bounce)
     for n, icon in enumerate(scene.get("icons", []) if not scene.get("picture") else []):
@@ -361,8 +368,8 @@ def render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Imag
         if local <= 0:
             continue
         k = ease_out_back(local, bounce)
-        x = c.w * icon.get("x", [.25, .75, .5][n % 3])
-        y = c.h * icon.get("y", [.74, .74, .86][n % 3] if vertical else .72)
+        x = c.w * icon.get("x", [.3, .66, .3][n % 3] if vertical else [.3, .55, .3][n % 3])
+        y = c.h * icon.get("y", [.52, .52, .68][n % 3] if vertical else [.55, .55, .75][n % 3])
         draw_icon(c, icon["kind"], x, y, icon.get("size", 320) * k, icon.get("label", ""))
         effect = icon.get("effect", scene.get("effect", "none"))
         if effect in tone_cfg["effects_allowed"] and 0 < local < 1.6:
@@ -482,7 +489,7 @@ def scenes_from_script(script: dict[str, Any], pictures: dict[str, Any] | None =
             icons = spec.get("icons") or ([{"kind": visual["type"]}] if visual.get("type") in ("map", "timeline", "chart", "diagram") else [])
             base = {
                 "seconds": max(1.5, estimate_seconds(beat["narration"])),
-                "background": "stripes" if icons else "room",
+                "background": "stripes", "theme": ci,
                 "pose": ["point", "idle", "shrug", "think"][(ci + bi) % 4],
                 "icons": icons, "words": key_words(beat["narration"]), "tone": sober,
                 "effect": "none" if sober == "sober" else ("burst" if bi == 0 else "none"),

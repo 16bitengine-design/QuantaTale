@@ -81,7 +81,7 @@ def fetch_pictures(script: dict[str, Any], dest: str | Path, fetcher=default_fet
             key = beat_key(ci, bi)
             path = dest / f"beat-{ci}-{bi}.img"
             try:
-                candidates = [c for c in parse_candidates(fetcher(search_url(query, 12)))
+                candidates = [c for c in parse_candidates(fetcher(search_url(query, 40)))
                               if str(c.get("image_url", "")).lower().split("?")[0].endswith((".jpg", ".jpeg", ".png"))]
                 if not candidates:
                     missing.append(f"{key} {query!r}: no openly licensed result")
