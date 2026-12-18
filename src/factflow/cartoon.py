@@ -502,7 +502,7 @@ def scenes_from_script(script: dict[str, Any], pictures: dict[str, Any] | None =
             found = (pictures or {}).get(f"{ci}:{bi}")
             if found:  # AI pictures, shown one after another across the beat
                 base["pictures"] = [{"path": f["path"]} for f in found]
-                base["credit"] = "AI-generated image, not a real photograph"
+                base["credit"] = "AI-generated illustration, not a photograph"
                 if "label" not in base:
                     base["label"] = found[0]["label"]
             base.update(spec)

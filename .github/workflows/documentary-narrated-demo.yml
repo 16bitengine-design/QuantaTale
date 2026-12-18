@@ -45,7 +45,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-realistic-vision-v51
+          key: hf-sd15-v1
       - uses: actions/cache@v4
         with:
           path: build/pictures

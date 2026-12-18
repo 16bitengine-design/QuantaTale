@@ -15,24 +15,27 @@ from pathlib import Path
 from typing import Any, Callable
 
 USER_AGENT = "QuantaTale/0.1 (https://github.com/16bitengine-design/QuantaTale)"
-LOCAL_MODEL = "SG161222/Realistic_Vision_V5.1_noVAE"  # photorealistic Stable Diffusion 1.5 model; CreativeML OpenRAIL-M licence
+LOCAL_MODEL = "stable-diffusion-v1-5/stable-diffusion-v1-5"  # Stable Diffusion 1.5; CreativeML OpenRAIL-M licence
+FALLBACK_MODEL = "SG161222/Realistic_Vision_V5.1_noVAE"  # used only if the first cannot load (needs the VAE below)
 VAE_MODEL = "stabilityai/sd-vae-ft-mse"
-FALLBACK_MODEL = "stable-diffusion-v1-5/stable-diffusion-v1-5"  # same licence family; used only if the first cannot load
 STEPS = 20
 SIZE = (512, 384)
 
 # Everything is drawn as a realistic image set in Uganda. The negative prompt keeps out the wrong country
 # (skyscrapers, desert, Gulf-style architecture), cartoons and text.
-# The text encoder reads only 77 tokens, so these stay short and put Uganda right after the subject.
-UGANDA = "in Uganda, East Africa, lush green vegetation, red earth, warm natural light"
-PLACE_SUFFIX = f", {UGANDA}, photorealistic photograph, sharp focus, no people"
-OBJECT_SUFFIX = ", realistic photograph, soft natural light, sharp focus, plain background"
-FIGURE_SUFFIX = f", {UGANDA}, 19th-century oil painting, historical scene, figures seen from behind"
-NEGATIVE = ("cartoon, anime, illustration, drawing, text, letters, watermark, logo, skyscraper, tall glass buildings, desert, sand dunes, "
-            "Dubai, Gulf city, mosque, minaret, Arabic architecture, snow, low quality, blurry, deformed, extra limbs, distorted face")
+# House style: a painted 1990s children's-encyclopedia illustration. It reads as art, so small errors in
+# local detail are far less jarring than in a fake photograph. Uganda comes right after the subject, and the
+# text encoder reads only 77 tokens, so these stay short.
+UGANDA = "Uganda, East Africa, red earth, banana groves, papyrus, green hills"
+STYLE = "vintage 1990s encyclopedia illustration, gouache painting, flat bold colours, visible brush texture"
+PLACE_SUFFIX = f", {UGANDA}, {STYLE}, no people"
+OBJECT_SUFFIX = f", {STYLE}, plain background"
+FIGURE_SUFFIX = f", {UGANDA}, {STYLE}, historical scene, figures seen from behind"
+NEGATIVE = ("photograph, photo, 3d render, text, letters, watermark, logo, skyscraper, tall glass buildings, desert, sand dunes, "
+            "Dubai, Gulf city, mosque, minaret, Arabic architecture, snow, pine trees, low quality, blurry, deformed, distorted face")
 FIGURE_SUBJECTS = {"historical_scene", "character_illustration"}
 LABELS = {"historical_scene": "AI RECONSTRUCTION"}
-DEFAULT_LABEL = "AI IMAGE"
+DEFAULT_LABEL = "AI ILLUSTRATION"
 
 Generator = Callable[..., bytes]
 
@@ -55,10 +58,10 @@ def local_generator(prompt: str, suffix: str = PLACE_SUFFIX, seed: int = 0) -> b
         from diffusers import AutoencoderKL
 
         try:
-            _pipeline = StableDiffusionPipeline.from_pretrained(LOCAL_MODEL, vae=AutoencoderKL.from_pretrained(VAE_MODEL))
+            _pipeline = StableDiffusionPipeline.from_pretrained(LOCAL_MODEL)  # safety checker stays on
         except (OSError, ValueError) as exc:
             print(f"model {LOCAL_MODEL} could not load ({exc}); using {FALLBACK_MODEL}", flush=True)
-            _pipeline = StableDiffusionPipeline.from_pretrained(FALLBACK_MODEL)
+            _pipeline = StableDiffusionPipeline.from_pretrained(FALLBACK_MODEL, vae=AutoencoderKL.from_pretrained(VAE_MODEL))
         _pipeline.scheduler = DPMSolverMultistepScheduler.from_config(
             _pipeline.scheduler.config, algorithm_type="dpmsolver++", solver_order=2, use_karras_sigmas=True, final_sigmas_type="sigma_min")
         _pipeline.set_progress_bar_config(disable=True)
