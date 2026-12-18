@@ -23,11 +23,11 @@ SIZE = (512, 384)
 
 # Everything is drawn as a realistic image set in Uganda. The negative prompt keeps out the wrong country
 # (skyscrapers, desert, Gulf-style architecture), cartoons and text.
-UGANDA = "in Uganda, East Africa, lush green tropical vegetation, red-brown earth, banana plants and papyrus, warm natural light"
-PLACE_SUFFIX = f", {UGANDA}, photorealistic documentary photograph, 35mm, sharp focus, natural colours, no people"
-OBJECT_SUFFIX = ", realistic photograph, soft natural light, detailed texture, sharp focus, simple uncluttered background"
-FIGURE_SUFFIX = (f", {UGANDA}, 19th-century realistic oil painting style, historical reconstruction, dramatic light, "
-                 "figures seen from a distance or from behind, not realistic likenesses")
+# The text encoder reads only 77 tokens, so these stay short and put Uganda right after the subject.
+UGANDA = "in Uganda, East Africa, lush green vegetation, red earth, warm natural light"
+PLACE_SUFFIX = f", {UGANDA}, photorealistic photograph, sharp focus, no people"
+OBJECT_SUFFIX = ", realistic photograph, soft natural light, sharp focus, plain background"
+FIGURE_SUFFIX = f", {UGANDA}, 19th-century oil painting, historical scene, figures seen from behind"
 NEGATIVE = ("cartoon, anime, illustration, drawing, text, letters, watermark, logo, skyscraper, tall glass buildings, desert, sand dunes, "
             "Dubai, Gulf city, mosque, minaret, Arabic architecture, snow, low quality, blurry, deformed, extra limbs, distorted face")
 FIGURE_SUBJECTS = {"historical_scene", "character_illustration"}
@@ -59,7 +59,8 @@ def local_generator(prompt: str, suffix: str = PLACE_SUFFIX, seed: int = 0) -> b
         except (OSError, ValueError) as exc:
             print(f"model {LOCAL_MODEL} could not load ({exc}); using {FALLBACK_MODEL}", flush=True)
             _pipeline = StableDiffusionPipeline.from_pretrained(FALLBACK_MODEL)
-        _pipeline.scheduler = DPMSolverMultistepScheduler.from_config(_pipeline.scheduler.config, use_karras_sigmas=True)
+        _pipeline.scheduler = DPMSolverMultistepScheduler.from_config(
+            _pipeline.scheduler.config, algorithm_type="dpmsolver++", solver_order=2, use_karras_sigmas=True, final_sigmas_type="sigma_min")
         _pipeline.set_progress_bar_config(disable=True)
     import torch
 
