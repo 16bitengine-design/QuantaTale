@@ -1,0 +1,70 @@
+{
+  "title": "How Tiny Waves Warm Your Food Without Getting Hot",
+  "category": "Science & Technology",
+  "voice": "af_heart",
+  "production_label": "QUANTATALE ORIGINAL",
+  "post_title": "How Tiny Waves Warm Your Food Without Getting Hot | QuantaTale",
+  "post_description": "About tiny and warm. A friendly peek at the invisible waves that heat our meals, explained in plain language. Sources: United States Environmental Protection Agency https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens and National Aeronautics and Space Administration https://science.nasa.gov/ems/06_microwaves/. #Tiny #Waves #Warm #QuantaTale #HowItWorks",
+  "content_id_prefix": "qt-tiny-waves-warm",
+  "publish_timezone": "Africa/Kampala",
+  "editorial_approved": true,
+  "editorial_status": "automated_gate_passed",
+  "editorial_review_required": false,
+  "narration": "Ever wonder how a tiny wave can warm your dinner without getting it hot? Microwaves slip into food and make its molecules jiggle, turning motion into heat. These waves are non‑ionizing, so they shake atoms but don’t change them chemically. The oven’s magnetron sends microwaves that push water and fat molecules to spin. That forced spin creates heat, finishing the cooking process.",
+  "sources": [
+    {
+      "publisher": "United States Environmental Protection Agency",
+      "title": "Non-Ionizing Radiation Used in Microwave Ovens | US EPA",
+      "url": "https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens",
+      "supports": "Microwave ovens use electromagnetic waves called microwaves that penetrate food, causing molecules in the food to vibrate and generate heat that cooks the food. | Microwave ovens use electromagnetic waves called microwaves that penetrate food, causing molecules in the food to vibrate and generate heat that cooks the food. | It has enough energy to move atoms, but not enough to alter them chemically.",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-12-18"
+    },
+    {
+      "publisher": "National Aeronautics and Space Administration",
+      "title": "Microwaves - NASA Science",
+      "url": "https://science.nasa.gov/ems/06_microwaves/",
+      "supports": "Microwave ovens work by using microwave about 12 centimeters in length to force water and fat molecules in food to rotate. | The interaction of these molecules undergoing forced rotation creates heat, and the food is cooked.",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-12-18"
+    }
+  ],
+  "scenes": [
+    {
+      "narration_segment": "Ever wonder how a tiny wave can warm your dinner without getting it hot?",
+      "visual_description": "A kitchen scene with a microwave door opening, a glowing wave entering a plate of food.",
+      "visual_style": "hybrid",
+      "motif": "atom_jump"
+    },
+    {
+      "narration_segment": "Microwaves slip into food and make its molecules jiggle, turning motion into heat.",
+      "visual_description": "Close‑up of food molecules vibrating energetically as invisible waves pass through.",
+      "visual_style": "hybrid",
+      "motif": "atom_jump"
+    },
+    {
+      "narration_segment": "These waves are non‑ionizing, so they shake atoms but don’t change them chemically.",
+      "visual_description": "Illustration of atoms wobbling gently, no breaking of bonds, with a soft blue aura.",
+      "visual_style": "hybrid",
+      "motif": "atom_jump"
+    },
+    {
+      "narration_segment": "The oven’s magnetron sends microwaves that push water and fat molecules to spin.",
+      "visual_description": "A stylized magnetron emitting waves toward water and fat droplets that start to rotate.",
+      "visual_style": "hybrid",
+      "motif": "atom_jump"
+    },
+    {
+      "narration_segment": "That forced spin creates heat, finishing the cooking process.",
+      "visual_description": "Food glowing warmly, steam rising, with animated heat waves radiating outward.",
+      "visual_style": "hybrid",
+      "motif": "heat_halo"
+    }
+  ],
+  "visual_profile": "holographic_science_v1",
+  "source_passage_verification_required_before_publication": false,
+  "source_assessment": "Automated gates passed on 2026-12-18: each sentence tied to a verbatim source quote, numbers matched, no copied word runs, model entailment check passed, independent publishers. Not complete fact verification.",
+  "authored_by": "automated_topic_authoring"
+}
