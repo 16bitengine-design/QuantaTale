@@ -15,15 +15,24 @@ from pathlib import Path
 from typing import Any, Callable
 
 USER_AGENT = "QuantaTale/0.1 (https://github.com/16bitengine-design/QuantaTale)"
-LOCAL_MODEL = "nota-ai/bk-sdm-small"  # small Stable Diffusion; CreativeML OpenRAIL-M licence
-STEPS = 14
+LOCAL_MODEL = "SG161222/Realistic_Vision_V5.1_noVAE"  # photorealistic Stable Diffusion 1.5 model; CreativeML OpenRAIL-M licence
+VAE_MODEL = "stabilityai/sd-vae-ft-mse"
+FALLBACK_MODEL = "stable-diffusion-v1-5/stable-diffusion-v1-5"  # same licence family; used only if the first cannot load
+STEPS = 20
 SIZE = (512, 384)
 
-PLACE_SUFFIX = ", flat 2D cartoon illustration, bold black outlines, simple cel shading, vivid colours, no text, no people"
-FIGURE_SUFFIX = (", flat 2D cartoon illustration, bold black outlines, simple cel shading, vivid colours, no text, "
-                 "simplified stylised figures with plain faces, not realistic likenesses")
+# Everything is drawn as a realistic image set in Uganda. The negative prompt keeps out the wrong country
+# (skyscrapers, desert, Gulf-style architecture), cartoons and text.
+UGANDA = "in Uganda, East Africa, lush green tropical vegetation, red-brown earth, banana plants and papyrus, warm natural light"
+PLACE_SUFFIX = f", {UGANDA}, photorealistic documentary photograph, 35mm, sharp focus, natural colours, no people"
+OBJECT_SUFFIX = ", realistic photograph, soft natural light, detailed texture, sharp focus, simple uncluttered background"
+FIGURE_SUFFIX = (f", {UGANDA}, 19th-century realistic oil painting style, historical reconstruction, dramatic light, "
+                 "figures seen from a distance or from behind, not realistic likenesses")
+NEGATIVE = ("cartoon, anime, illustration, drawing, text, letters, watermark, logo, skyscraper, tall glass buildings, desert, sand dunes, "
+            "Dubai, Gulf city, mosque, minaret, Arabic architecture, snow, low quality, blurry, deformed, extra limbs, distorted face")
 FIGURE_SUBJECTS = {"historical_scene", "character_illustration"}
 LABELS = {"historical_scene": "AI RECONSTRUCTION"}
+DEFAULT_LABEL = "AI IMAGE"
 
 Generator = Callable[..., bytes]
 
@@ -43,12 +52,18 @@ def local_generator(prompt: str, suffix: str = PLACE_SUFFIX, seed: int = 0) -> b
     if _pipeline is None:
         from diffusers import DPMSolverMultistepScheduler, StableDiffusionPipeline  # lazy: heavy optional dependency
 
-        _pipeline = StableDiffusionPipeline.from_pretrained(LOCAL_MODEL)  # safety checker stays on
-        _pipeline.scheduler = DPMSolverMultistepScheduler.from_config(_pipeline.scheduler.config)
+        from diffusers import AutoencoderKL
+
+        try:
+            _pipeline = StableDiffusionPipeline.from_pretrained(LOCAL_MODEL, vae=AutoencoderKL.from_pretrained(VAE_MODEL))
+        except (OSError, ValueError) as exc:
+            print(f"model {LOCAL_MODEL} could not load ({exc}); using {FALLBACK_MODEL}", flush=True)
+            _pipeline = StableDiffusionPipeline.from_pretrained(FALLBACK_MODEL)
+        _pipeline.scheduler = DPMSolverMultistepScheduler.from_config(_pipeline.scheduler.config, use_karras_sigmas=True)
         _pipeline.set_progress_bar_config(disable=True)
     import torch
 
-    result = _pipeline(prompt + suffix, num_inference_steps=STEPS, width=SIZE[0], height=SIZE[1],
+    result = _pipeline(prompt + suffix, negative_prompt=NEGATIVE, guidance_scale=6.0, num_inference_steps=STEPS, width=SIZE[0], height=SIZE[1],
                        generator=torch.Generator("cpu").manual_seed(seed))
     if any(getattr(result, "nsfw_content_detected", None) or []):
         raise Blocked("safety checker blocked the image")
@@ -60,7 +75,7 @@ def local_generator(prompt: str, suffix: str = PLACE_SUFFIX, seed: int = 0) -> b
 def hosted_generator(prompt: str, suffix: str = PLACE_SUFFIX, seed: int = 0) -> bytes:
     """Free key-less web service (Pollinations): no guarantees; use only if the local model is unavailable."""
     url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt + suffix)
-           + f"?width={SIZE[0]}&height={SIZE[1]}&nologo=true&seed={seed}")
+           + f"?width={SIZE[0]}&height={SIZE[1]}&nologo=true&seed={seed}&negative=" + urllib.parse.quote(NEGATIVE))
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:  # noqa: S310
         return response.read()
 
@@ -79,10 +94,10 @@ def jobs(script: dict[str, Any]) -> list[dict[str, Any]]:
         for bi, beat in enumerate(chapter.get("beats", [])):
             for k, pic in enumerate((beat.get("visual") or {}).get("pictures") or []):
                 depicts = pic.get("depicts", "generic_scene")
-                suffix = FIGURE_SUFFIX if depicts in FIGURE_SUBJECTS else PLACE_SUFFIX
+                suffix = FIGURE_SUFFIX if depicts in FIGURE_SUBJECTS else OBJECT_SUFFIX if depicts == "generic_object" else PLACE_SUFFIX
                 digest = hashlib.sha1(f"{LOCAL_MODEL}|{STEPS}|{pic['ai_prompt']}|{suffix}".encode()).hexdigest()[:16]
                 out.append({"key": f"{ci}:{bi}", "k": k, "prompt": pic["ai_prompt"], "depicts": depicts, "suffix": suffix,
-                            "file": f"{digest}.png", "label": LABELS.get(depicts, "AI ILLUSTRATION")})
+                            "file": f"{digest}.png", "label": LABELS.get(depicts, DEFAULT_LABEL)})
     return out
 
 

@@ -1355,7 +1355,7 @@
             "pictures": [
               {
                 "depicts": "landscape",
-                "ai_prompt": "a concrete hydropower dam spanning a wide river at sunset, power lines glowing"
+                "ai_prompt": "a large hydroelectric dam on the Nile at Jinja with green hills and transmission lines at sunset"
               }
             ]
           }
@@ -1381,11 +1381,11 @@
             "pictures": [
               {
                 "depicts": "water",
-                "ai_prompt": "a waterfall slowly drowned under rising lake water, only the tips of the rocks above the surface"
+                "ai_prompt": "a waterfall slowly drowned under rising brown river water, only the tips of the rocks above the surface"
               },
               {
                 "depicts": "landscape",
-                "ai_prompt": "a bright power station at night with lights shining over a town"
+                "ai_prompt": "a hydroelectric power station beside a wide river with green hills and transmission pylons at dusk"
               }
             ]
           }
@@ -1469,7 +1469,7 @@
             "pictures": [
               {
                 "depicts": "landscape",
-                "ai_prompt": "electric pylons and glowing houses in a village at dusk"
+                "ai_prompt": "electric pylons and a few lit houses in a green hillside village at dusk"
               },
               {
                 "depicts": "generic_object",
@@ -1632,7 +1632,7 @@
             "pictures": [
               {
                 "depicts": "generic_scene",
-                "ai_prompt": "a tourist boat, tents and an adventure camp beside a river in bright sunshine"
+                "ai_prompt": "a small tourist boat and canvas tents at a riverside camp among trees in bright sunshine"
               }
             ]
           }
@@ -1656,11 +1656,11 @@
             "pictures": [
               {
                 "depicts": "generic_scene",
-                "ai_prompt": "a finish arch with banners and balloons beside a riverside road"
+                "ai_prompt": "a finish line with simple banners beside a riverside road in a green Ugandan town"
               },
               {
                 "depicts": "generic_object",
-                "ai_prompt": "a pair of running shoes on a river bank"
+                "ai_prompt": "a pair of running shoes on a red earth path beside a river"
               }
             ]
           }

@@ -15,6 +15,7 @@ on:
       - "src/factflow/narration.py"
       - "src/factflow/cartoon.py"
       - "src/factflow/pictures.py"
+      - "pyproject.toml"
 permissions:
   contents: read
 concurrency:
@@ -44,7 +45,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-bk-sdm-small
+          key: hf-realistic-vision-v51
       - uses: actions/cache@v4
         with:
           path: build/pictures

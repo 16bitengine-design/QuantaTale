@@ -20,8 +20,9 @@ def _png(tmp_path):
 def test_jobs_are_content_addressed_and_labelled():
     jobs = pictures.jobs(SCRIPT)
     assert [j["key"] for j in jobs] == ["0:0", "0:1", "0:1"]
-    assert jobs[1]["label"] == "AI RECONSTRUCTION" and jobs[0]["label"] == "AI ILLUSTRATION"
+    assert jobs[1]["label"] == "AI RECONSTRUCTION" and jobs[0]["label"] == "AI IMAGE"
     assert jobs[1]["suffix"] == pictures.FIGURE_SUFFIX and jobs[0]["suffix"] == pictures.PLACE_SUFFIX
+    assert jobs[2]["suffix"] == pictures.OBJECT_SUFFIX and "Uganda" in pictures.PLACE_SUFFIX and "Dubai" in pictures.NEGATIVE
     assert len({j["file"] for j in jobs}) == 3
 
 
@@ -76,7 +77,7 @@ def test_scenes_show_pictures_in_sequence_and_credit_them_as_ai(tmp_path):
     manifest = pictures.build_manifest(SCRIPT, tmp_path)
     scenes = cartoon.scenes_from_script(SCRIPT, manifest)
     assert len(scenes[1]["pictures"]) == 2 and scenes[1]["label"] == "AI RECONSTRUCTION"
-    assert "not a photograph" in scenes[1]["credit"] and "pictures" not in scenes[2]
+    assert "not a real photograph" in scenes[1]["credit"] and "pictures" not in scenes[2]
     first = cartoon.render_scene({**scenes[1], "seconds": 4.0}, 1.0, (270, 480)).tobytes()
     second = cartoon.render_scene({**scenes[1], "seconds": 4.0}, 3.0, (270, 480)).tobytes()
     assert first != second
