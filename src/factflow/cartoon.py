@@ -361,9 +361,12 @@ def _render_scene(scene: dict[str, Any], t: float, size: tuple[int, int]) -> Ima
     if scene.get("avatar", True):  # the narrator stays in the corner from first frame to last
         ax, ay = (c.w * .80, c.h * .84) if vertical else (c.w * .88, c.h * .68)
         draw_avatar(c, ax, ay, (.62 if vertical else .6), scene.get("pose", "idle"), t, talking=True, tone=tone)
-    if scene.get("picture"):
-        draw_picture(c, scene["picture"], t, bounce)
-    for n, icon in enumerate(scene.get("icons", []) if not scene.get("picture") else []):
+    shown = scene.get("pictures") or []
+    if shown:
+        span = max(scene.get("seconds", 1.0), 0.1) / len(shown)
+        n = min(int(t // span), len(shown) - 1)
+        draw_picture(c, shown[n], t - n * span, bounce)
+    for n, icon in enumerate(scene.get("icons", []) if not shown else []):
         local = (t - icon.get("appear", 0.15 + 0.2 * n)) / STYLE["motion"]["pop_in_seconds"]
         if local <= 0:
             continue
@@ -496,15 +499,12 @@ def scenes_from_script(script: dict[str, Any], pictures: dict[str, Any] | None =
             }
             if visual.get("label"):
                 base["label"] = visual["label"]
-            if visual.get("type") == "archival_image" and visual.get("image"):
-                base["credit"] = visual["image"].get("credit", "")
-            pic = (pictures or {}).get(f"{ci}:{bi}")
-            if pic:
-                base["picture"] = {"path": pic["path"]}
-                base["credit"] = pic["credit"]
-                base["background"] = "stripes"
-                if pic.get("ai_generated") and "label" not in base:
-                    base["label"] = pic.get("label", "AI ILLUSTRATION")
+            found = (pictures or {}).get(f"{ci}:{bi}")
+            if found:  # AI pictures, shown one after another across the beat
+                base["pictures"] = [{"path": f["path"]} for f in found]
+                base["credit"] = "AI-generated illustration, not a photograph"
+                if "label" not in base:
+                    base["label"] = found[0]["label"]
             base.update(spec)
             scenes.append(base)
     return scenes

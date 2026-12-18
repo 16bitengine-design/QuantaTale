@@ -536,7 +536,13 @@
                   "kind": "pin"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a calm wide river flowing out of a lake at golden sunrise, rocks and green banks, soft mist, a small town in the distance"
+              }
+            ]
           }
         },
         {
@@ -550,14 +556,12 @@
             "scene": {
               "pose": "point"
             },
-            "picture": {
-              "query": "Source of the Nile Jinja",
-              "alt_queries": [
-                "Jinja source of Nile",
-                "Source of the Nile Uganda",
-                "Birds of the Source of the Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a great lake narrowing into a river with small rapids where the water spills out, green hills all around"
+              }
+            ]
           }
         },
         {
@@ -576,13 +580,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "John Hanning Speke",
-              "alt_queries": [
-                "JH Speke portrait",
-                "Speke explorer"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a Victorian explorer in a pith helmet writing in a leather journal beside a roaring waterfall at dusk"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "an open old leather journal with a sketch of a waterfall and a feather pen on a wooden table"
+              }
+            ]
           }
         },
         {
@@ -597,7 +604,13 @@
                   "kind": "question"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a glowing question mark made of water spray rising over a waterfall in the mist"
+              }
+            ]
           }
         },
         {
@@ -618,13 +631,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Bujagali Falls",
-              "alt_queries": [
-                "Bujagali Falls Jinja",
-                "Bujagali rafting Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a roaring waterfall at dusk with faint glowing spirit shapes rising in the mist, ancient dark rocks, sacred mood"
+              }
+            ]
           }
         },
         {
@@ -639,7 +651,13 @@
                   "kind": "speech"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "two footpaths meeting at a river bank, one with a traveller's boots, one with woven baskets, golden light"
+              }
+            ]
           }
         }
       ]
@@ -664,16 +682,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Richard Francis Burton",
-              "alt_queries": [
-                "Richard Burton explorer portrait",
-                "Burton and Speke"
-              ],
-              "depicts": "historical_scene",
-              "ai_prompt": "two Victorian explorers with packs and porters walking a dusty caravan trail in East African grassland",
-              "ai_first": true
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "two Victorian explorers with packs and porters walking a dusty caravan trail across East African grassland"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a vintage hand-drawn map of East Africa with a dotted route and a brass compass on parchment"
+              }
+            ]
           }
         },
         {
@@ -685,13 +703,16 @@
           "visual": {
             "type": "chart",
             "scene": {},
-            "picture": {
-              "query": "River Nile",
-              "alt_queries": [
-                "White Nile Uganda",
-                "Nile River Jinja"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a very long river seen from above winding through desert and green land all the way to the sea"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a giant ruler laid beside a long winding river, infographic style"
+              }
+            ]
           }
         },
         {
@@ -711,14 +732,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Lake Victoria",
-              "alt_queries": [
-                "Lake Victoria Uganda",
-                "Lake Victoria Kisumu",
-                "Lake Victoria fishing boats"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a huge calm lake at sunrise with a small sailing canoe, far shore of blue hills"
+              },
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a Victorian explorer pointing across a wide lake with a brass telescope in his hand"
+              }
+            ]
           }
         },
         {
@@ -737,13 +760,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "John Hanning Speke",
-              "alt_queries": [
-                "JH Speke portrait",
-                "Speke explorer"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a Victorian explorer walking away from a camp while another explorer sits by a tent, an argument"
+              },
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "two explorers standing back to back at sunset on a dusty plain, tense mood"
+              }
+            ]
           }
         },
         {
@@ -757,13 +783,12 @@
             "scene": {
               "pose": "point"
             },
-            "picture": {
-              "query": "Journal of the Discovery of the Source of the Nile Speke",
-              "alt_queries": [
-                "Speke Journal Nile plate",
-                "Speke journal illustration"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "an expedition of porters and explorers crossing green hills toward a lake, banana groves and thatched homes"
+              }
+            ]
           }
         }
       ]
@@ -783,7 +808,13 @@
                   "kind": "pin"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "green rolling hills with banana plantations and thatched reed homesteads, smoke rising, a busy peaceful land"
+              }
+            ]
           }
         },
         {
@@ -802,17 +833,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Mutesa I of Buganda",
-              "alt_queries": [
-                "Kabaka Mutesa I",
-                "Mutesa I Buganda king",
-                "Mutesa Speke"
-              ],
-              "depicts": "historical_scene",
-              "ai_prompt": "a king seated on a mat in a reed-walled royal court receiving a visiting traveller, courtiers standing around",
-              "ai_first": true
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "a king seated on a mat in a reed-walled royal court receiving a visiting traveller, courtiers standing around"
+              }
+            ]
           }
         },
         {
@@ -831,17 +857,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Speke Mutesa Buganda court 1862",
-              "alt_queries": [
-                "Mutesa Speke court",
-                "Buganda court Speke Grant 1862",
-                "Mutesa I of Buganda"
-              ],
-              "depicts": "historical_scene",
-              "ai_prompt": "a visiting traveller sketching in a notebook while a king in a bark-cloth robe watches, inside a large thatched court",
-              "ai_first": true
-            }
+            "pictures": [
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a king in a bark-cloth robe seated on a carved wooden stool, dignified pose"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a folded European suit jacket and a bark-cloth robe laid side by side on a mat"
+              }
+            ]
           }
         },
         {
@@ -861,13 +886,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Henry Morton Stanley",
-              "alt_queries": [
-                "Stanley explorer portrait",
-                "Stanley Africa expedition"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "a king dictating a letter while a scribe writes, a Bible and a schoolbook lying on a woven mat"
+              }
+            ]
           }
         },
         {
@@ -889,15 +913,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Lake Victoria Uganda shore",
-              "depicts": "landscape",
-              "ai_prompt": "a wide calm lake at sunrise with papyrus reeds and a small wooden boat",
-              "alt_queries": [
-                "Lake Victoria Entebbe",
-                "Lake Victoria shore"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a vast lake at dawn with mist and a glowing sacred atmosphere, a small wooden canoe in silhouette"
+              }
+            ]
           }
         },
         {
@@ -918,15 +939,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "fishermen Lake Victoria Uganda",
-              "depicts": "generic_scene",
-              "ai_prompt": "small wooden fishing boats on a calm African lake at dawn, no people",
-              "alt_queries": [
-                "fishermen Lake Victoria",
-                "fishing boats Lake Victoria"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "fishermen in wooden canoes paddling across a calm lake at dawn toward a small shrine on the shore with shell offerings"
+              }
+            ]
           }
         },
         {
@@ -941,7 +959,13 @@
                   "kind": "question"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "clay pots and fishing nets on a lake shore at sunset, canoes pulled up on the sand"
+              }
+            ]
           }
         }
       ]
@@ -960,15 +984,16 @@
             "scene": {
               "pose": "point"
             },
-            "picture": {
-              "query": "Ripon Falls",
-              "alt_queries": [
-                "Ripon Falls Jinja",
-                "Nalubaale Power Station",
-                "Jinja source of Nile",
-                "Ripon Falls Speke"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a wide waterfall broken by many dark rocks, rainbow mist, tropical trees"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a wooden measuring rod standing in rushing rapids"
+              }
+            ]
           }
         },
         {
@@ -987,13 +1012,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Ripon Falls Jinja",
-              "alt_queries": [
-                "Ripon Falls",
-                "Nalubaale Power Station"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a big flat rock in the middle of a waterfall with a small flag planted on it"
+              },
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a Victorian explorer pouring from a bottle toward a waterfall as if christening it"
+              }
+            ]
           }
         },
         {
@@ -1008,7 +1036,13 @@
                   "kind": "question"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a riverbank village with canoes and thatched huts, a waterfall behind, smoke rising"
+              }
+            ]
           }
         },
         {
@@ -1027,13 +1061,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Busoga Uganda",
-              "alt_queries": [
-                "Busoga Hill",
-                "Busoga people"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a stack of old scholarly books beside a waterfall"
+              },
+              {
+                "depicts": "landscape",
+                "ai_prompt": "the calm edge of a lake where the water leaves into the first rapids, a circle of glowing light marking the spot"
+              }
+            ]
           }
         },
         {
@@ -1054,12 +1091,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Source of the Nile Uganda",
-              "alt_queries": [
-                "Jinja source of Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a sacred river source with ripples spreading in circles, green banks, reeds and glowing stones"
+              }
+            ]
           }
         },
         {
@@ -1080,13 +1117,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Bujagali Falls",
-              "alt_queries": [
-                "Bujagali Falls Jinja",
-                "Bujagali rafting Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "two glowing spirit shapes, one above a lake outlet and one above a waterfall, ancient rocks, evening mist"
+              }
+            ]
           }
         },
         {
@@ -1105,13 +1141,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Kyabazinga Busoga",
-              "alt_queries": [
-                "Kyabazinga",
-                "Busoga Kingdom Kyabazinga"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "an old open handwritten book with an ink pen and a lantern on a wooden desk"
+              },
+              {
+                "depicts": "character_illustration",
+                "ai_prompt": "a historian writing at a wooden desk by lantern light"
+              }
+            ]
           }
         },
         {
@@ -1132,13 +1171,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Speke Grant expedition",
-              "alt_queries": [
-                "James Augustus Grant",
-                "Speke and Grant"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "a line of European travellers arriving at a river bank while villagers watch from a hill, long shadows"
+              }
+            ]
           }
         },
         {
@@ -1154,9 +1192,16 @@
             "scene": {
               "pose": "shrug"
             },
-            "picture": {
-              "query": "Speke Journal Discovery Source Nile"
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a calendar page torn in two with a different year on each half"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "two old wooden signposts pointing in different directions beside a waterfall"
+              }
+            ]
           }
         }
       ]
@@ -1181,13 +1226,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Henry Morton Stanley",
-              "alt_queries": [
-                "Stanley explorer portrait",
-                "Stanley Africa expedition"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a steamship sailing across a huge lake with smoke trailing behind it"
+              },
+              {
+                "depicts": "historical_scene",
+                "ai_prompt": "an expedition boat on a wide lake with a flag, an explorer holding a map"
+              }
+            ]
           }
         },
         {
@@ -1201,16 +1249,16 @@
             "scene": {
               "pose": "think"
             },
-            "picture": {
-              "query": "Kagera River",
-              "depicts": "landscape",
-              "ai_prompt": "a green river winding through rolling hills in East Africa",
-              "alt_queries": [
-                "Kagera River Rwanda",
-                "Kagera River Tanzania",
-                "Akagera River"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a river source flowing out of a green forested hill in highland Africa"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a map of Central Africa with several glowing dots marking possible sources of a great river"
+              }
+            ]
           }
         },
         {
@@ -1229,12 +1277,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Source of the Nile Burundi",
-              "alt_queries": [
-                "At the source of Nile in Burundi"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a traveller's signpost with arrows pointing different ways beside a stream in green hills"
+              }
+            ]
           }
         },
         {
@@ -1253,15 +1301,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "White Nile Jinja",
-              "depicts": "water",
-              "ai_prompt": "a wide river flowing out of a lake past rocks and green banks",
-              "alt_queries": [
-                "White Nile Uganda",
-                "Nile Jinja"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "water pouring out of a lake through a narrow outlet into a wide river, white water, green hills"
+              }
+            ]
           }
         },
         {
@@ -1276,7 +1321,13 @@
                   "kind": "question"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a giant glowing question mark floating over a river source in the mist"
+              }
+            ]
           }
         }
       ]
@@ -1301,14 +1352,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Owen Falls Dam",
-              "alt_queries": [
-                "Nalubaale Power Station",
-                "Owen Falls Dam Jinja",
-                "Nalubaale dam Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a concrete hydropower dam spanning a wide river at sunset, power lines glowing"
+              }
+            ]
           }
         },
         {
@@ -1329,12 +1378,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Owen Falls Dam Jinja",
-              "alt_queries": [
-                "Nalubaale Power Station"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a waterfall slowly drowned under rising lake water, only the tips of the rocks above the surface"
+              },
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a bright power station at night with lights shining over a town"
+              }
+            ]
           }
         },
         {
@@ -1355,13 +1408,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Bujagali Falls",
-              "alt_queries": [
-                "Bujagali Falls Jinja",
-                "Bujagali rafting Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "three small modern brick shrines with thatched roofs on a green hill beside a river"
+              },
+              {
+                "depicts": "water",
+                "ai_prompt": "a dam construction site beside a waterfall, cranes and concrete"
+              }
+            ]
           }
         },
         {
@@ -1382,13 +1438,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Bujagali Falls",
-              "alt_queries": [
-                "Bujagali Falls Jinja",
-                "Bujagali rafting Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a sacred waterfall with a small thatched spirit shrine and offerings on the bank"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "woven baskets, a calabash and shells arranged as offerings on a mat"
+              }
+            ]
           }
         },
         {
@@ -1407,9 +1466,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Busoga Kingdom"
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "electric pylons and glowing houses in a village at dusk"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a royal drum and a carved wooden stool symbolising a kingdom's council"
+              }
+            ]
           }
         },
         {
@@ -1430,13 +1496,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Kyabazinga of Busoga",
-              "alt_queries": [
-                "Kyabazinga",
-                "Busoga Kyabazinga Gabula"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a traditional royal drum, spear and shield resting on a woven mat before a thatched house"
+              },
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a heritage trail with a wooden walkway beside a waterfall"
+              }
+            ]
           }
         },
         {
@@ -1456,7 +1525,13 @@
                   "kind": "speech"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a small church with a cross beside a roaring river at dusk, mist"
+              }
+            ]
           }
         },
         {
@@ -1471,7 +1546,13 @@
                   "kind": "clock"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a balance scale with a lightbulb on one side and a glowing sacred stone on the other, river backdrop"
+              }
+            ]
           }
         }
       ]
@@ -1495,9 +1576,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Jinja Uganda"
-            }
+            "pictures": [
+              {
+                "depicts": "landscape",
+                "ai_prompt": "a calm viewpoint at the source of a great river, lake water leaving into a channel, green banks"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a wooden viewing platform above a river outflow"
+              }
+            ]
           }
         },
         {
@@ -1516,15 +1604,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "white water rafting Nile Jinja",
-              "depicts": "water",
-              "ai_prompt": "white water rapids on a river with an empty inflatable raft",
-              "alt_queries": [
-                "rafting Nile Uganda",
-                "Bujagali rafting"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "white water rafting rapids with an empty yellow inflatable raft, spray and foam"
+              }
+            ]
           }
         },
         {
@@ -1544,12 +1629,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Uganda Tourism Board",
-              "alt_queries": [
-                "Uganda tourism"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a tourist boat, tents and an adventure camp beside a river in bright sunshine"
+              }
+            ]
           }
         },
         {
@@ -1568,13 +1653,16 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Source of the Nile Run Jinja",
-              "alt_queries": [
-                "Source of the Nile Jinja",
-                "Jinja Uganda"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "a finish arch with banners and balloons beside a riverside road"
+              },
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a pair of running shoes on a river bank"
+              }
+            ]
           }
         },
         {
@@ -1593,13 +1681,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Busoga coat of arms",
-              "alt_queries": [
-                "Busoga Kingdom",
-                "Busoga flag"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a decorative shield emblem showing blue wavy water lines, a spear and a drum"
+              }
+            ]
           }
         }
       ]
@@ -1619,7 +1706,13 @@
                   "kind": "question"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "water",
+                "ai_prompt": "a wide river at sunrise flowing from a lake, calm and bright"
+              }
+            ]
           }
         },
         {
@@ -1635,14 +1728,12 @@
                 }
               ]
             },
-            "picture": {
-              "query": "Source of the Nile Jinja",
-              "alt_queries": [
-                "Jinja source of Nile",
-                "Source of the Nile Uganda",
-                "Birds of the Source of the Nile"
-              ]
-            }
+            "pictures": [
+              {
+                "depicts": "generic_scene",
+                "ai_prompt": "an open journal on a rock beside a river bank, fishing canoes in the distance"
+              }
+            ]
           }
         },
         {
@@ -1657,7 +1748,13 @@
                   "kind": "check"
                 }
               ]
-            }
+            },
+            "pictures": [
+              {
+                "depicts": "generic_object",
+                "ai_prompt": "a glowing lantern floating above a river at dusk, casting light on the water"
+              }
+            ]
           }
         }
       ]

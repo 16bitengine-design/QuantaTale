@@ -21,7 +21,7 @@ Anything tagged `politics`, `conflict`, `ethnicity`, `religion`, `violence` or `
 
 ## Where the visuals come from
 
-Drawn by code in the fast 2D cartoon explainer style: a hoodie-and-headphones host, icons, UI mockups, whip-pan transitions and kinetic text. See [cartoon-style.md](cartoon-style.md). Public-domain or open-licence archive images (found with `quantatale documentary-images`) may appear as credited cards: accepted licences only (public domain, CC0, CC BY, CC BY-SA, OGL), credit shown on screen, and a human check that the picture shows what the narration says.
+Drawn by code in the fast 2D cartoon explainer style: a hoodie-and-headphones host, icons, UI mockups, whip-pan transitions and kinetic text. See [cartoon-style.md](cartoon-style.md). Public-domain or open-licence archive images (found with `quantatale documentary-pictures SCRIPT --shard 0/8   # draw the AI pictures a script asks for
 
 ## Many voices (standing rule)
 
@@ -39,11 +39,10 @@ Every episode must let the people concerned speak, not just the record. Each pla
 
 ```
 quantatale documentary-slate                     # validate the slate, list episodes and review gates
-quantatale documentary-images --episode nile-source   # find open-licence image leads
+quantatale documentary-pictures SCRIPT --shard 0/8   # draw the AI pictures a script asks for
 quantatale documentary-check build/script.json   # readiness report for a researched script
 ```
 
-The manual workflow **QuantaTale documentary research** runs the image search for chosen episodes and attaches the result as a downloadable artifact.
 
 ## What was removed
 
@@ -55,4 +54,9 @@ Researched scripts for each episode, Kokoro narration with exact word timing, de
 
 ## Pictures
 
-Each beat can ask for a picture with `visual.picture.query`. The render step fetches the best openly licensed Wikimedia Commons result and shows it as a credited card. If none exists, a beat may also carry `ai_prompt` and `depicts` (`landscape`, `water`, `generic_object` or `generic_scene`). The renderer then shows a cartoon-style AI illustration labelled **AI ILLUSTRATION**. AI images are never allowed for real people, real events or anything offered as evidence, and the validator rejects them. The default engine (`--image-engine local`) is the open-source `nota-ai/bk-sdm-small` Stable Diffusion model run on the GitHub runner's CPU (CreativeML OpenRAIL-M licence; its use restrictions apply). `--image-engine hosted` uses the free Pollinations web service instead, which has no guarantees. Every picture lands in `manifest.json` for human review.
+Every picture in a video is AI-generated. No photographs, archive scans or other original images are used anywhere.
+
+- Every beat lists `visual.pictures`, each with an `ai_prompt` and a `depicts` subject. A longer beat needs more pictures (one per about 6.5 seconds of narration), shown one after another.
+- Subjects: `landscape`, `water`, `generic_object`, `generic_scene` (places and things); `historical_scene` (cartoon reconstruction, labelled **AI RECONSTRUCTION**); `character_illustration` (a simplified figure, not a likeness). Emblems, regalia and sites are preferred over faces. Nothing a picture shows is evidence.
+- `quantatale documentary-pictures SCRIPT --shard i/n` draws them with the open-source `nota-ai/bk-sdm-small` model (CreativeML OpenRAIL-M licence; its use restrictions apply) on the runner's CPU, with its safety checker on. Files are named by a hash of the prompt, so a re-run only draws what changed. The workflow runs eight shards in parallel.
+- `quantatale documentary-render` reads the folder; a missing picture is reported and that beat keeps its icon scene.

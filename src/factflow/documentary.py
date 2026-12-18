@@ -15,6 +15,7 @@ Two JSON shapes are used:
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,7 @@ from urllib.parse import urlparse
 KINDS = ("history", "progress", "achievement", "counterfactual")
 PLAN_STATUSES = ("planned", "researching", "scripted", "approved", "rendered")
 BEAT_TYPES = ("fact", "transition", "speculation")
-VISUAL_TYPES = ("map", "timeline", "chart", "archival_image", "diagram", "title", "scene")
+VISUAL_TYPES = ("map", "timeline", "chart", "diagram", "title", "scene")
 
 #: Sensitivity tags that require the owner's approval before an episode can publish.
 SENSITIVE_TAGS = frozenset({"politics", "conflict", "ethnicity", "religion", "violence", "contested"})
@@ -44,15 +45,13 @@ MAX_BEAT_WORDS = 32
 MIN_CHAPTERS = 5
 
 #: Image licences QuantaTale accepts. Non-commercial and no-derivatives licences are excluded.
-# AI illustrations may stand in only for generic places and things, never for real people,
-# real events or anything offered as evidence. They are always labelled on screen.
-# "historical_scene" = a stylised cartoon reconstruction (simplified figures, no likenesses, nobody living),
-# labelled AI RECONSTRUCTION on screen. It illustrates the narration; it is never evidence.
-AI_ILLUSTRATION_SUBJECTS = frozenset({"landscape", "water", "generic_object", "generic_scene", "historical_scene"})
-ALLOWED_IMAGE_LICENSES = frozenset({
-    "public-domain", "CC0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0",
-    "CC-BY-SA-4.0", "CC-BY-SA-3.0", "CC-BY-SA-2.0", "OGL-UK", "US-gov-public-domain",
-})
+# Every picture in a video is AI-generated; no photographs are used. Subjects it may show:
+#   landscape / water / generic_object / generic_scene : places and things
+#   historical_scene : stylised cartoon reconstruction (labelled AI RECONSTRUCTION)
+#   character_illustration : a simplified cartoon figure, explicitly not a likeness (labelled AI ILLUSTRATION)
+# Emblems, regalia and sites are preferred over faces. Nothing here is evidence.
+AI_ILLUSTRATION_SUBJECTS = frozenset({"landscape", "water", "generic_object", "generic_scene", "historical_scene", "character_illustration"})
+SECONDS_PER_PICTURE = 6.5
 
 #: A speculation beat must sound like speculation.
 HEDGES = ("might", "could", "may ", "perhaps", "possibly", "imagine", "would have", "would not have", "would likely", "if ")
@@ -274,14 +273,7 @@ def validate_script(script: dict[str, Any], registry: dict[str, Any] | None = No
             visual = beat.get("visual")
             if not isinstance(visual, dict) or visual.get("type") not in VISUAL_TYPES:
                 errors.append(f"{label}: visual.type must be one of {', '.join(VISUAL_TYPES)}")
-            elif visual["type"] == "archival_image":
-                errors.extend(f"{label}: {e}" for e in _image_errors(visual.get("image"), registry))
-            picture = visual.get("picture") if isinstance(visual, dict) else None
-            if isinstance(picture, dict) and picture.get("ai_prompt"):
-                if picture.get("depicts") not in AI_ILLUSTRATION_SUBJECTS:
-                    errors.append(f"{label}: an AI illustration may only depict one of {sorted(AI_ILLUSTRATION_SUBJECTS)}, never a real person or event")
-                if not str(picture.get("query", "")).strip():
-                    errors.append(f"{label}: an AI illustration is only a fallback; give the Commons query to try first")
+            errors.extend(f"{label}: {e}" for e in _picture_errors(visual, narration))
 
     cited = {c for chapter in chapters for b in chapter.get("beats", []) for c in (b.get("claim_ids", []) + b.get("basis_claim_ids", []))}
     voices = {claims[c].get("voice_type") for c in cited if c in claims} - {None}
@@ -303,18 +295,19 @@ def validate_script(script: dict[str, Any], registry: dict[str, Any] | None = No
     return {"errors": errors, "warnings": warnings}
 
 
-def _image_errors(image: Any, registry: dict[str, Any]) -> list[str]:
-    if not isinstance(image, dict):
-        return ["archival_image needs an image object"]
+def _picture_errors(visual: Any, narration: str) -> list[str]:
+    """Every beat shows AI pictures that match what is being said; longer beats need more of them."""
+    pictures = visual.get("pictures") if isinstance(visual, dict) else None
+    needed = max(1, math.ceil(estimate_seconds(narration) / SECONDS_PER_PICTURE))
+    if not isinstance(pictures, list) or len(pictures) < needed:
+        return [f"needs at least {needed} AI picture prompt(s) in visual.pictures"]
     errors: list[str] = []
-    if image.get("license") not in ALLOWED_IMAGE_LICENSES:
-        errors.append(f"image licence {image.get('license')!r} is not on the allowed list")
-    if not str(image.get("credit", "")).strip():
-        errors.append("image credit is required for the on-screen credit")
-    page = image.get("source_page")
-    publisher = publisher_for_url(page, registry) if _is_https(page) else None
-    if publisher is None or "images" not in publisher.get("usable_for", []):
-        errors.append("image source_page must be an https page of a registry source approved for images")
+    for n, pic in enumerate(pictures, 1):
+        prompt = str(pic.get("ai_prompt", "")).strip() if isinstance(pic, dict) else ""
+        if not 15 <= len(prompt) <= 300:
+            errors.append(f"picture {n}: ai_prompt must be 15-300 characters")
+        if not isinstance(pic, dict) or pic.get("depicts") not in AI_ILLUSTRATION_SUBJECTS:
+            errors.append(f"picture {n}: depicts must be one of {sorted(AI_ILLUSTRATION_SUBJECTS)}")
     return errors
 
 

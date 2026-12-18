@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from factflow import documentary as d
-from factflow import documentary_images as di
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = d.load_registry()
@@ -14,9 +13,12 @@ SRC_A = {"url": "https://www.britannica.com/place/Uganda", "passage": "Uganda be
 SRC_B = {"url": "https://www.nationalarchives.gov.uk/x", "passage": "Independence was granted on 9 October 1962.", "retrieved": "2026-12-15"}
 
 
+PICS = [{"depicts": "landscape", "ai_prompt": "a green hill country with a winding river"}]
+
+
 def beat(text, claim="c1", visual=None, **extra):
     base = {"type": "fact", "narration": text, "claim_ids": [claim],
-            "visual": visual or {"type": "map", "spec": {"region": "uganda"}}}
+            "visual": visual or {"type": "map", "spec": {"region": "uganda"}, "pictures": PICS}}
     base.update(extra)
     return base
 
@@ -92,8 +94,8 @@ def test_duration_gate_rejects_short_and_long_scripts():
 
 def test_fact_beat_requires_claim_and_numbers_must_match_claim():
     script = full_script()
-    script["chapters"][1]["beats"][0] = {"type": "fact", "narration": "Uganda became independent in 1961.", "claim_ids": ["c1"], "visual": {"type": "map"}}
-    script["chapters"][1]["beats"][1] = {"type": "fact", "narration": "Something happened.", "claim_ids": [], "visual": {"type": "map"}}
+    script["chapters"][1]["beats"][0] = {"type": "fact", "narration": "Uganda became independent in 1961.", "claim_ids": ["c1"], "visual": {"type": "map", "pictures": PICS}}
+    script["chapters"][1]["beats"][1] = {"type": "fact", "narration": "Something happened.", "claim_ids": [], "visual": {"type": "map", "pictures": PICS}}
     errors = d.validate_script(script)["errors"]
     assert any("'1961'" in e and "do not appear" in e for e in errors)
     assert any("must cite claim_ids" in e for e in errors)
@@ -120,17 +122,17 @@ def test_important_claim_needs_independent_publishers():
 
 def test_transition_beats_cannot_smuggle_numbers():
     script = full_script()
-    script["chapters"][2]["beats"][0] = {"type": "transition", "narration": "Then, in 1972, everything changed.", "visual": {"type": "title"}}
+    script["chapters"][2]["beats"][0] = {"type": "transition", "narration": "Then, in 1972, everything changed.", "visual": {"type": "title", "pictures": PICS}}
     assert any("transition must contain no numbers" in e for e in d.validate_script(script)["errors"])
 
 
 def test_speculation_only_in_counterfactual_and_must_be_labelled_and_hedged():
     script = full_script()
-    script["chapters"][1]["beats"][0] = {"type": "speculation", "narration": "The railway could have run north.", "basis_claim_ids": ["c1"], "visual": {"type": "map", "label": "WHAT IF"}}
+    script["chapters"][1]["beats"][0] = {"type": "speculation", "narration": "The railway could have run north.", "basis_claim_ids": ["c1"], "visual": {"type": "map", "label": "WHAT IF", "pictures": PICS}}
     assert any("only allowed in counterfactual" in e for e in d.validate_script(script)["errors"])
 
     cf = full_script("counterfactual")
-    cf["chapters"][1]["beats"][0] = {"type": "speculation", "narration": "The railway could have run north.", "basis_claim_ids": ["c1"], "visual": {"type": "map", "label": "WHAT IF"}}
+    cf["chapters"][1]["beats"][0] = {"type": "speculation", "narration": "The railway could have run north.", "basis_claim_ids": ["c1"], "visual": {"type": "map", "label": "WHAT IF", "pictures": PICS}}
     assert d.validate_script(cf)["errors"] == []
 
     unhedged = copy.deepcopy(cf)
@@ -149,16 +151,6 @@ def test_speculation_only_in_counterfactual_and_must_be_labelled_and_hedged():
 def test_counterfactual_without_speculation_is_rejected():
     assert any("at least one speculation beat" in e for e in d.validate_script(full_script("counterfactual"))["errors"])
 
-
-def test_archival_image_needs_allowed_licence_credit_and_image_source():
-    script = full_script()
-    image = {"license": "CC-BY-4.0", "credit": "A. Photographer, Wikimedia Commons", "source_page": "https://commons.wikimedia.org/wiki/File:X.jpg"}
-    script["chapters"][1]["beats"][0]["visual"] = {"type": "archival_image", "image": image}
-    assert d.validate_script(script)["errors"] == []
-
-    for bad in ({**image, "license": "CC-BY-NC-4.0"}, {**image, "credit": ""}, {**image, "source_page": "https://example.com/x.jpg"}):
-        script["chapters"][1]["beats"][0]["visual"] = {"type": "archival_image", "image": bad}
-        assert d.validate_script(script)["errors"], bad
 
 
 def test_overlong_beat_is_rejected_for_pacing():
@@ -184,54 +176,6 @@ def test_readiness_requires_owner_approval_for_sensitive_and_publishing_flag():
 def test_non_sensitive_episode_is_ready_without_owner_approval():
     ready = d.readiness(full_script())
     assert ready["ready"] and not ready["approval_required"]
-
-
-# --- openly licensed image discovery -------------------------------------------------
-
-def commons_payload(licence, mime="image/jpeg"):
-    return {"query": {"pages": {"1": {"title": "File:Jinja.jpg", "imageinfo": [{
-        "url": "https://upload.wikimedia.org/a.jpg", "thumburl": "https://upload.wikimedia.org/t.jpg", "mime": mime,
-        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jinja.jpg",
-        "extmetadata": {"LicenseShortName": {"value": licence}, "Artist": {"value": "<a href='x'>Jane Doe</a>"},
-                        "ImageDescription": {"value": "Source &amp; falls"}}}]}}}}
-
-
-@pytest.mark.parametrize("label,expected", [
-    ("CC BY-SA 4.0", "CC-BY-SA-4.0"), ("CC BY 3.0", "CC-BY-3.0"), ("Public domain", "public-domain"),
-    ("CC0", "CC0"), ("PD-old-70", "public-domain"),
-])
-def test_licence_labels_map_to_allowed_ids(label, expected):
-    assert di.normalise_license(label) == expected
-
-
-@pytest.mark.parametrize("label", ["CC BY-NC 4.0", "CC BY-ND 2.0", "All rights reserved", "Fair use", ""])
-def test_unusable_licences_are_dropped(label):
-    assert di.normalise_license(label) is None
-    assert di.parse_candidates(commons_payload(label)) == []
-
-
-def test_candidates_carry_credit_and_review_flag():
-    [candidate] = di.parse_candidates(commons_payload("CC BY-SA 4.0"))
-    assert candidate["image"] == {"license": "CC-BY-SA-4.0", "credit": "Jane Doe, Wikimedia Commons, CC-BY-SA-4.0",
-                                   "source_page": "https://commons.wikimedia.org/wiki/File:Jinja.jpg"}
-    assert candidate["description"] == "Source & falls"
-    assert candidate["review_status"] == "candidate_requires_human_check"
-    assert d._image_errors(candidate["image"], REGISTRY) == []
-
-
-def test_non_image_files_are_skipped_and_fetch_errors_reported():
-    assert di.parse_candidates(commons_payload("CC0", mime="application/pdf")) == []
-
-    def boom(url):
-        raise OSError("blocked")
-    report = di.find_images(["Jinja"], fetcher=boom)
-    assert report["errors"] == {"Jinja": "blocked"}
-
-
-def test_find_images_queries_commons_file_namespace():
-    seen = []
-    di.find_images(["Source of the Nile"], fetcher=lambda url: seen.append(url) or {})
-    assert "gsrnamespace=6" in seen[0] and "Source+of+the+Nile" in seen[0]
 
 
 # --- the science project is gone ---------------------------------------------------

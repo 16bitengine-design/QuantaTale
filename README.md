@@ -11,7 +11,7 @@ See [docs/uganda-documentaries.md](docs/uganda-documentaries.md) for the episode
 - **Zero-cost core:** no paid APIs, subscriptions, credits or stock footage are mandatory.
 - **Cloud-only:** everything runs in GitHub and GitHub Actions; nothing needs installing locally.
 - **Evidence before publication:** every factual sentence traces to a cited passage; important claims need two independent publishers; "what if" sentences are labelled and rest on cited facts.
-- **Honest visuals:** code-made maps, timelines and charts, plus public-domain or open-licence archive images shown with their credit.
+- **Visuals:** code-made cartoon scenes plus AI-generated pictures for every beat, always labelled. No photographs are used.
 - **Human approval where it matters:** counterfactual episodes and anything touching politics, conflict, ethnicity, religion or violence need the owner's approval.
 - **Honest limits:** free runners have time, memory and storage limits; QuantaTale reports them rather than promising unlimited production.
 
@@ -19,7 +19,7 @@ See [docs/uganda-documentaries.md](docs/uganda-documentaries.md) for the episode
 
 ```
 quantatale documentary-slate                  # validate the slate and list review gates
-quantatale documentary-images --episode ID    # find open-licence image leads
+quantatale documentary-pictures SCRIPT           # draw the AI pictures a script asks for
 quantatale documentary-check script.json      # is a researched script ready to render?
 ```
 

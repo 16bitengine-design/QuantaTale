@@ -81,29 +81,25 @@ def build_parser() -> argparse.ArgumentParser:
     script_check = subparsers.add_parser("documentary-check", help="Check a researched documentary script and report publication readiness.")
     script_check.add_argument("script_file", help="Documentary script JSON.")
 
-    images_parser = subparsers.add_parser("documentary-images", help="Find openly licensed archive images for slate episodes (leads for human review).")
-    images_parser.add_argument("--episode", action="append", default=[], help="Episode id; repeat for several. Default: all.")
-    images_parser.add_argument("--slate", default="documentaries/slate.json")
-    images_parser.add_argument("--output", default="build/documentary-images.json")
-
-    probe_parser = subparsers.add_parser("documentary-pictures-probe", help="Show why Commons results were usable or not for each picture query in a script.")
-    probe_parser.add_argument("script_file")
+    pics_parser = subparsers.add_parser("documentary-pictures", help="Generate the AI pictures a script asks for (open-source model; no photographs are used).")
+    pics_parser.add_argument("script_file")
+    pics_parser.add_argument("--dir", default="build/pictures")
+    pics_parser.add_argument("--engine", choices=["local", "hosted"], default="local")
+    pics_parser.add_argument("--shard", default="0/1", help="i/n: generate only this share of the pictures, so runners can work in parallel.")
 
     preview_parser = subparsers.add_parser("documentary-render", help="Render a script or scene list in the 2D cartoon style (MP4, silent).")
     preview_parser.add_argument("input", help="Documentary script JSON, or a JSON file with a top-level 'scenes' list.")
     preview_parser.add_argument("--output", default="build/documentary.mp4")
     preview_parser.add_argument("--format", choices=["vertical", "horizontal"], default="vertical")
     preview_parser.add_argument("--narrate", action="store_true", help="Speak each beat with Kokoro and time scenes to the audio (needs the tts extra and espeak-ng).")
-    preview_parser.add_argument("--fetch-pictures", action="store_true", help="Download an openly licensed Commons picture for each beat that asks for one (needs internet).")
-    preview_parser.add_argument("--image-engine", choices=["local", "hosted"], default="local", help="AI illustration fallback: 'local' open model on this machine (default) or 'hosted' free web service.")
-    preview_parser.add_argument("--pictures-dir", default="", help="Folder with a pictures manifest (default: next to the output).")
+    preview_parser.add_argument("--pictures-dir", default="build/pictures", help="Folder of generated pictures (see documentary-pictures).")
     preview_parser.add_argument("--max-seconds", type=float, default=0, help="Stop after this many seconds (0 = whole video).")
 
     return parser
 
 
 def _documentary_command(args) -> int:
-    from factflow import documentary, documentary_images
+    from factflow import documentary
 
     if args.command == "documentary-slate":
         slate = documentary.load_slate(args.slate)
@@ -115,21 +111,16 @@ def _documentary_command(args) -> int:
             print(f"SLATE ERROR: {error}", file=sys.stderr)
         return 1 if errors else 0
 
-    if args.command == "documentary-pictures-probe":
-        from factflow import documentary_images as di
+    if args.command == "documentary-pictures":
+        from factflow import pictures as pics
 
         script = json.loads(Path(args.script_file).read_text(encoding="utf-8"))
-        queries = sorted({((b.get("visual") or {}).get("picture") or {}).get("query") for ch in script["chapters"] for b in ch["beats"]} - {None})
-        for q in queries:
-            try:
-                rows = di.diagnose(di.default_fetcher(di.search_url(q, 40)))
-            except (OSError, ValueError) as exc:
-                print(f"{q!r}: ERROR {exc}")
-                continue
-            print(f"{q!r}: {len(rows)} raw, {sum(r['usable'] == 'True' for r in rows)} usable")
-            for r in rows[:6]:
-                print(f"    {r['usable']:5} {r['mime']:12} [{r['licence_label']}] {r['title']}")
-        return 0
+        index, total = (int(x) for x in args.shard.split("/"))
+        report = pics.generate(script, args.dir, pics.get_generator(args.engine), shard=(index, total))
+        print(f"Pictures: {report['made']} generated, {report['reused']} reused, {len(report['failed'])} failed (shard {index}/{total})")
+        for line in report["failed"]:
+            print(f"PICTURE ERROR: {line}", file=sys.stderr)
+        return 1 if report["failed"] else 0
 
     if args.command == "documentary-render":
         from factflow import cartoon
@@ -139,13 +130,11 @@ def _documentary_command(args) -> int:
         if "scenes" not in data:
             from factflow import pictures as pics
 
-            pdir = Path(args.pictures_dir or Path(args.output).parent / "pictures")
-            if args.fetch_pictures:
-                report = pics.fetch_pictures(data, pdir, generator=pics.get_generator(args.image_engine))
-                print(f"Pictures: {len(report['pictures'])} fetched, {len(report['missing'])} without a usable picture")
-                for line in report["missing"]:
-                    print(f"PICTURE WARNING: {line}", file=sys.stderr)
-            pictures = pics.load_manifest(pdir)
+            pictures = pics.build_manifest(data, args.pictures_dir)
+            missing = [m for m in pictures.get("_missing", [])]
+            print(f"Pictures: {sum(len(v) for k, v in pictures.items() if k != '_missing')} found, {len(missing)} missing")
+            for line in missing:
+                print(f"PICTURE WARNING: {line}", file=sys.stderr)
         scenes = data["scenes"] if "scenes" in data else cartoon.scenes_from_script(data, pictures)
         if args.max_seconds:
             kept, used = [], 0.0
@@ -182,17 +171,7 @@ def _documentary_command(args) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0 if result["ready"] else 1
 
-    slate = documentary.load_slate(args.slate)
-    wanted = set(args.episode)
-    plans = [p for p in slate.get("episodes", []) if not wanted or p["id"] in wanted]
-    if wanted and len(plans) != len(wanted):
-        print("DOCUMENTARY ERROR: unknown episode id", file=sys.stderr)
-        return 1
-    report = {p["id"]: documentary_images.find_images(p.get("image_queries", [])) for p in plans}
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Image leads for {len(plans)} episodes written to {args.output}")
-    return 0
+    return 1
 
 
 def main() -> int:

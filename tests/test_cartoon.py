@@ -72,12 +72,6 @@ def test_scenes_from_script_label_speculation_and_go_sober_for_sensitive_episode
     assert scene["icons"] == [{"kind": "map"}]
 
 
-def test_archival_image_beats_carry_their_credit_on_screen():
-    script = {"chapters": [{"id": "hook", "beats": [{"narration": "Seen in 1962.", "visual": {
-        "type": "archival_image", "image": {"license": "CC0", "credit": "A. Person, Wikimedia Commons, CC0"}}}]}]}
-    assert k.scenes_from_script(script)[0]["credit"] == "A. Person, Wikimedia Commons, CC0"
-
-
 def test_render_video_makes_a_playable_mp4(tmp_path):
     import shutil
     if not shutil.which("ffmpeg"):
