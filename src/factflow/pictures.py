@@ -27,7 +27,7 @@ SIZE = (512, 384)
 # local detail are far less jarring than in a fake photograph. Uganda comes right after the subject, and the
 # text encoder reads only 77 tokens, so these stay short.
 UGANDA = "Uganda, East Africa, red earth, banana groves, papyrus, green hills"
-STYLE = "vintage 1990s encyclopedia illustration, gouache painting, flat bold colours, visible brush texture"
+STYLE = "1990s encyclopedia illustration, gouache painting, flat bold colours"
 PLACE_SUFFIX = f", {UGANDA}, {STYLE}, no people"
 OBJECT_SUFFIX = f", {STYLE}, plain background"
 FIGURE_SUFFIX = f", {UGANDA}, {STYLE}, historical scene, figures seen from behind"
