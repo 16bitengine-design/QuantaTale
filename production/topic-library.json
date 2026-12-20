@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:03:39.844830+00:00",
+  "updated_at": "2026-12-20T05:55:15.788449+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5178,6 +5178,94 @@
       "published": "Thu, 17 Dec 2026 17:13:58 +0000",
       "description": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cygnus (The Swan) and is inhabited by two remarkable concentrations of gas and dust above and to the right of […]",
       "discovered_at": "2026-12-18T06:15:07.089010+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000359",
+      "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+      "publisher_id": "NASA",
+      "published": "Sat, 19 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 19 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. originalannotated Pinhole Panorama […]",
+      "discovered_at": "2026-12-20T05:55:15.783162+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000360",
+      "title": "EIC: Earth Science Technology Office",
+      "url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 16:00:00 +0000",
+      "description": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument designs and information systems. One such example is the […]",
+      "discovered_at": "2026-12-20T05:55:15.783223+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000361",
+      "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+      "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 15:42:24 +0000",
+      "description": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-stage ideas that could transform future NASA missions […]",
+      "discovered_at": "2026-12-20T05:55:15.783273+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000362",
+      "title": "NASA Takes Quantum Communications to Skies",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 19:22:10 +0000",
+      "description": "In a first for U.S. researchers, NASA experts sent individual particles of light between an aircraft and a ground station, advancing research aimed to help create a future of secure, quantum communications. This research, recently conducted at NASA’s Glenn Research Center in Cleveland, marks an initial step toward incorporating existing airborne systems into nationwide quantum […]",
+      "discovered_at": "2026-12-20T05:55:15.783315+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000363",
+      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 20:21:49 +0000",
+      "description": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multiple cryogenic, or super-cold, fluid management technologies in low Earth orbit over nine months. Developed by Eta Space in collaboration with NASA, […]",
+      "discovered_at": "2026-12-20T05:55:15.783358+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000364",
+      "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+      "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 23:22:21 +0000",
+      "description": "The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations – SmallSat Technology Partnerships (ESI26-STP), as an appendix to the Research and Technology Mission Directorate (RTMD) umbrella NASA Research Announcement (NRA) titled \"Space Technology Research, Development, Demonstration, and Infusion 2026 (SpaceTech REDDI 2026).”",
+      "discovered_at": "2026-12-20T05:55:15.783447+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000365",
+      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+      "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+      "publisher_id": "NASA",
+      "published": "Sat, 19 Dec 2026 03:21:02 +0000",
+      "description": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging from many perspectives. One of these challenges is that the existing design tools are not fully validated for multi-rotor vertical takeoff and landing aircraft, particularly tilt-wing and blown-wing configurations, due […]",
+      "discovered_at": "2026-12-20T05:55:15.783490+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000366",
+      "title": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+      "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
+      "publisher_id": "NASA",
+      "published": "Fri, 18 Dec 2026 15:27:54 +0000",
+      "description": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be more common than liquid water around Sun-like stars, yet no other Solar System environment is […]",
+      "discovered_at": "2026-12-20T05:55:15.783532+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
