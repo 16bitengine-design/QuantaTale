@@ -1487,15 +1487,5 @@
       }
     },
     "scheduled_at": "2026-12-09T20:43:27.199158+00:00"
-  },
-  "qt-tiny-waves-warm-20261220-2115": {
-    "status": "reserved",
-    "spec": "production/specs/tiny-waves-warm.json",
-    "due_at": "2026-12-20T21:15:25+03:00",
-    "reserved_at": "2026-12-20T17:55:25+00:00",
-    "workflow_run_id": "50659627456",
-    "slot_local": "2026-12-20 21:15",
-    "publish_timezone": "Africa/Kampala",
-    "recovers_slot": "2026-12-20 18:00"
   }
 }
