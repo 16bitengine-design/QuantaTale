@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T05:55:15.788449+00:00",
+  "updated_at": "2026-12-21T06:54:12.619151+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5266,6 +5266,94 @@
       "published": "Fri, 18 Dec 2026 15:27:54 +0000",
       "description": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be more common than liquid water around Sun-like stars, yet no other Solar System environment is […]",
       "discovered_at": "2026-12-20T05:55:15.783532+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000367",
+      "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "publisher_id": "NASA",
+      "published": "Sun, 20 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 20 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Solstice: A Year […]",
+      "discovered_at": "2026-12-21T06:54:12.614731+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000368",
+      "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 21 – NGC… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. NGC 1365: […]",
+      "discovered_at": "2026-12-21T06:54:12.614790+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000369",
+      "title": "Annual NLCD Reveals How Hawaii’s Landscape is Changing",
+      "url": "https://www.usgs.gov/centers/eros/news/annual-nlcd-reveals-how-hawaiis-landscape-changing?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 17 Dec 2026 11:07:12 EST",
+      "description": "The U.S. Geological Survey (USGS) has expanded the Annual National Land Cover Database (NLCD) to include Hawaii, providing land cover and land cover change information for the Hawaiian Islands from 2000 through 2025.",
+      "discovered_at": "2026-12-21T06:54:12.615076+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000370",
+      "title": "Employee Shoutout: Jeff Spendelow Awarded the Kai Curry-Lindahl Award from The Waterbird Society",
+      "url": "https://www.usgs.gov/centers/eesc/news/employee-shoutout-jeff-spendelow-awarded-kai-curry-lindahl-award-waterbird?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 17 Dec 2026 09:40:17 EST",
+      "description": "The USGS congratulates Jeff Spendlow, scientist emeritus at the Eastern Ecological Science Center, on a lifetime of research.",
+      "discovered_at": "2026-12-21T06:54:12.615227+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000371",
+      "title": "The story of Devil’s Slide, Montana",
+      "url": "https://www.usgs.gov/observatories/yvo/news/story-devils-slide-montana?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 21 Dec 2026 00:30:00 EST",
+      "description": "Just north of Yellowstone National Park, near Corwin Springs, Montana, is a curious and distinctive geological feature known as Devil’s Slide. Wheeeeee!",
+      "discovered_at": "2026-12-21T06:54:12.615556+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000372",
+      "title": "USGS flood response",
+      "url": "https://www.usgs.gov/mission-areas/water-resources/news/usgs-flood-response?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Fri, 18 Dec 2026 03:24:34 EST",
+      "description": "As Americans face a strong El Niño winter and increased flood risk in parts of the United States, USGS scientists and technicians are preparing to provide the data and information communities rely on before, during, and after major storms.",
+      "discovered_at": "2026-12-21T06:54:12.615612+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000373",
+      "title": "Volcano Minute — Volcanology from A to Z, times three",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-minute-volcanology-a-z-times-three?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 17 Dec 2026 14:00:00 EST",
+      "description": "Living in Hawaii, people are often fascinated by volcanoes. Are you interested enough to read an entire encyclopedia about them?",
+      "discovered_at": "2026-12-21T06:54:12.615701+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000374",
+      "title": "Volcano Watch — Volcanology from A to Z, times three",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-volcanology-a-z-times-three?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 17 Dec 2026 14:00:00 EST",
+      "description": "If you're reading this, the odds are probably pretty high that you have at least a passing interest in volcanoes. And maybe even more than a passing interest. Do you perhaps even have so much interest that you'd want to read an entire encyclopedia about volcanoes?",
+      "discovered_at": "2026-12-21T06:54:12.615777+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
