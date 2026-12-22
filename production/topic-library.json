@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T06:54:12.619151+00:00",
+  "updated_at": "2026-12-22T07:31:00.819222+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5354,6 +5354,138 @@
       "published": "Thu, 17 Dec 2026 14:00:00 EST",
       "description": "If you're reading this, the odds are probably pretty high that you have at least a passing interest in volcanoes. And maybe even more than a passing interest. Do you perhaps even have so much interest that you'd want to read an entire encyclopedia about volcanoes?",
       "discovered_at": "2026-12-21T06:54:12.615777+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000375",
+      "title": "2026: The Year of Extraordinary Science – Let’s Take a Look Back",
+      "url": "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 20:25:40 +0000",
+      "description": "2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it. Join me as we take a look back at the milestones that defined the year, revisiting the groundbreaking discoveries and extraordinary missions that expanded the boundaries of what humanity can achieve in the cosmos for the benefit of all.",
+      "discovered_at": "2026-12-22T07:31:00.814513+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000376",
+      "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "publisher_id": "NASA",
+      "published": "Tue, 22 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Stars Dance and […]",
+      "discovered_at": "2026-12-22T07:31:00.814576+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000377",
+      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 23:43:48 +0000",
+      "description": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of power available in our planning. Nevertheless, our team […]",
+      "discovered_at": "2026-12-22T07:31:00.814629+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000378",
+      "title": "NASA Awards Contracts to Expand Moon Base Development",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 22:06:50 +0000",
+      "description": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at approximately $160 million for integration, testing, and delivering LID-1 to the lunar surface […]",
+      "discovered_at": "2026-12-22T07:31:00.814676+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000379",
+      "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+      "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 20:28:21 +0000",
+      "description": "LRO has virtually eliminated the need to fire its thrusters to perform a critical maneuver that previously accounted for most of the spacecraft’s fuel use.",
+      "discovered_at": "2026-12-22T07:31:00.814707+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000380",
+      "title": "NASA Looks Ahead to Moon Base Mission Control",
+      "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 21:05:16 +0000",
+      "description": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+      "discovered_at": "2026-12-22T07:31:00.814733+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000381",
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 16:36:57 +0000",
+      "description": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the spacecraft’s propellant tanks indicated it was almost out of […]",
+      "discovered_at": "2026-12-22T07:31:00.814778+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000382",
+      "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+      "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 21:27:20 +0000",
+      "description": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch, along with CSA (Canadian Space Agency) astronaut […]",
+      "discovered_at": "2026-12-22T07:31:00.814821+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000383",
+      "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 15:00:28 +0000",
+      "description": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+      "discovered_at": "2026-12-22T07:31:00.814849+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000384",
+      "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+      "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+      "publisher_id": "NASA",
+      "published": "Mon, 21 Dec 2026 19:56:24 +0000",
+      "description": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship launch from Kennedy. SpaceX’s Starship will support NASA’s […]",
+      "discovered_at": "2026-12-22T07:31:00.814891+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000385",
+      "title": "2027 Field Season Student Contractor Positions – Amphibian and Turtle Research",
+      "url": "https://www.usgs.gov/centers/forest-and-rangeland-ecosystem-science-center/news/2027-field-season-student-contractor?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Sun, 20 Dec 2026 13:58:13 EST",
+      "description": "The USGS Forest and Rangeland Ecosystem Science Center is hiring two Student Contractors (Biological Science Technicians) to support amphibian and turtle conservation research during the 2027 field season.",
+      "discovered_at": "2026-12-22T07:31:00.814928+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000386",
+      "title": "SPCMSC Scientists Featured in AGU Video Highlighting Coastal Research",
+      "url": "https://www.usgs.gov/centers/spcmsc/news/spcmsc-scientists-featured-agu-video-highlighting-coastal-research?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Fri, 18 Dec 2026 14:07:29 EST",
+      "description": "ST. PETERSBURG, Fla. — Scientists from the U.S. Geological Survey's St. Petersburg Coastal and Marine Science Center (SPCMSC) are featured in a video presentation showcasing the Center's efforts to better understand and protect America's changing coastlines.",
+      "discovered_at": "2026-12-22T07:31:00.815455+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
