@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T07:31:00.819222+00:00",
+  "updated_at": "2026-12-23T07:12:22.543446+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5486,6 +5486,83 @@
       "published": "Fri, 18 Dec 2026 14:07:29 EST",
       "description": "ST. PETERSBURG, Fla. — Scientists from the U.S. Geological Survey's St. Petersburg Coastal and Marine Science Center (SPCMSC) are featured in a video presentation showcasing the Center's efforts to better understand and protect America's changing coastlines.",
       "discovered_at": "2026-12-22T07:31:00.815455+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000387",
+      "title": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+      "publisher_id": "NASA",
+      "published": "Wed, 23 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. The Missing […]",
+      "discovered_at": "2026-12-23T07:12:22.541982+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000388",
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "publisher_id": "NASA",
+      "published": "Tue, 22 Dec 2026 22:28:49 +0000",
+      "description": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]",
+      "discovered_at": "2026-12-23T07:12:22.542182+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000389",
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "publisher_id": "NASA",
+      "published": "Tue, 22 Dec 2026 21:57:06 +0000",
+      "description": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures, after one of the loops shutdown […]",
+      "discovered_at": "2026-12-23T07:12:22.542241+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000390",
+      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "publisher_id": "NASA",
+      "published": "Tue, 22 Dec 2026 20:29:55 +0000",
+      "description": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launched its next-generation Nancy Grace Roman Space […]",
+      "discovered_at": "2026-12-23T07:12:22.542339+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000391",
+      "title": "Space Out in the Large Magellanic Cloud",
+      "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+      "publisher_id": "NASA",
+      "published": "Tue, 22 Dec 2026 15:57:10 +0000",
+      "description": "The Large Magellanic Cloud (LMC) sparkles with stars in this image captured by NASA’s Nancy Grace Roman Space Telescope and released December 2026. The LMC, a satellite galaxy of our Milky Way, is so large and near that it spans a sky area twice as tall and 10 times wider than a full moon covers. […]",
+      "discovered_at": "2026-12-23T07:12:22.542388+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000392",
+      "title": "FRESC off the Press: December 18, 2026",
+      "url": "https://www.usgs.gov/centers/forest-and-rangeland-ecosystem-science-center/news/fresc-press-december-18-2026?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Fri, 18 Dec 2026 15:46:18 EST",
+      "description": "This FRESC off the Press features an upcoming NOAA Drought Seminar presentation, new research on western wildfires, sagebrush burn severity, climate adaptation frameworks, amphibian disease persistence, and Middle Eastern bird trade, alongside updates on four Pacific Northwest aquatic and forest monitoring projects.",
+      "discovered_at": "2026-12-23T07:12:22.542724+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000393",
+      "title": "Latest Milestones in the Banders Without Borders Initiative",
+      "url": "https://www.usgs.gov/labs/bird-banding-laboratory/news/latest-milestones-banders-without-borders-initiative?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Tue, 22 Dec 2026 17:14:54 EST",
+      "description": "Building on its initial successes, the Bird Banding Lab's (BBL) Banders Without Borders is broadening its goals of international participation and collaboration.",
+      "discovered_at": "2026-12-23T07:12:22.542819+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
