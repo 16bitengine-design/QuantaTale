@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T07:12:22.543446+00:00",
+  "updated_at": "2026-12-24T07:06:54.485087+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5563,6 +5563,61 @@
       "published": "Tue, 22 Dec 2026 17:14:54 EST",
       "description": "Building on its initial successes, the Bird Banding Lab's (BBL) Banders Without Borders is broadening its goals of international participation and collaboration.",
       "discovered_at": "2026-12-23T07:12:22.542819+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000394",
+      "title": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
+      "publisher_id": "NASA",
+      "published": "Thu, 24 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Optical + […]",
+      "discovered_at": "2026-12-24T07:06:54.479517+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000395",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+      "publisher_id": "NASA",
+      "published": "Wed, 23 Dec 2026 16:02:41 +0000",
+      "description": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more […]",
+      "discovered_at": "2026-12-24T07:06:54.479720+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000396",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+      "publisher_id": "NASA",
+      "published": "Wed, 23 Dec 2026 17:00:09 +0000",
+      "description": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]",
+      "discovered_at": "2026-12-24T07:06:54.479863+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000397",
+      "title": "Volcano Minute — Two years of episodic lava fountaining at Halemaʻumaʻu, Kīlauea",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-minute-two-years-episodic-lava-fountaining-halemaumau-kilauea?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Wed, 23 Dec 2026 14:30:25 EST",
+      "description": "December 23 marks two years since the start of the ongoing eruption within Halemaʻumaʻu at the summit of Kīlauea. So far there have been 58 lava fountaining episodes. In the spirit of year-end lists, we present the eruption with a series of awards.",
+      "discovered_at": "2026-12-24T07:06:54.480717+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000398",
+      "title": "Volcano Watch — Two years of episodic lava fountaining at Halemaʻumaʻu, Kīlauea",
+      "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-two-years-episodic-lava-fountaining-halemaumau-kilauea?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Wed, 23 Dec 2026 12:00:00 EST",
+      "description": "December 23 marks two years since the start of the ongoing eruption within Halemaʻumaʻu at the summit of Kīlauea. So far there have been 58 lava fountaining episodes, the greatest number of fountaining episodes at Kīlauea since written records began in 1823. In the spirit of year-end lists, we present the eruption with a series of awards.",
+      "discovered_at": "2026-12-24T07:06:54.480865+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
