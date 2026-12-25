@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T07:06:54.485087+00:00",
+  "updated_at": "2026-12-25T07:32:20.456113+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5618,6 +5618,28 @@
       "published": "Wed, 23 Dec 2026 12:00:00 EST",
       "description": "December 23 marks two years since the start of the ongoing eruption within Halemaʻumaʻu at the summit of Kīlauea. So far there have been 58 lava fountaining episodes, the greatest number of fountaining episodes at Kīlauea since written records began in 1823. In the spirit of year-end lists, we present the eruption with a series of awards.",
       "discovered_at": "2026-12-24T07:06:54.480865+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000399",
+      "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+      "publisher_id": "NASA",
+      "published": "Fri, 25 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 25 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Star Forming Region […]",
+      "discovered_at": "2026-12-25T07:32:20.453208+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000400",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+      "publisher_id": "NASA",
+      "published": "Thu, 24 Dec 2026 10:00:00 +0000",
+      "description": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "discovered_at": "2026-12-25T07:32:20.453343+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
