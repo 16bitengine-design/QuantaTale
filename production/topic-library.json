@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:54:55.025846+00:00",
+  "updated_at": "2026-12-28T07:50:55.109801+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5662,6 +5662,39 @@
       "published": "Sun, 27 Dec 2026 05:05:00 +0000",
       "description": "APOD Science APOD APOD: 2026 December 27:… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. OriginalAnnotated Geminid Meteors over […]",
       "discovered_at": "2026-12-27T06:54:55.020516+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000403",
+      "title": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+      "publisher_id": "NASA",
+      "published": "Mon, 28 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 28 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Moon Corona, Halo, […]",
+      "discovered_at": "2026-12-28T07:50:55.105372+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000404",
+      "title": "Counting Down to 2027: Four",
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
+      "publisher_id": "NASA",
+      "published": "Mon, 28 Dec 2026 05:01:00 +0000",
+      "description": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
+      "discovered_at": "2026-12-28T07:50:55.105413+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000405",
+      "title": "YVO and Idaho",
+      "url": "https://www.usgs.gov/observatories/yvo/news/yvo-and-idaho?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Mon, 28 Dec 2026 00:30:00 EST",
+      "description": "The Yellowstone Volcano Observatory recently assumed responsibility for responding to volcanic activity in Idaho.",
+      "discovered_at": "2026-12-28T07:50:55.106298+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
