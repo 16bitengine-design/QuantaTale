@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T07:50:55.109801+00:00",
+  "updated_at": "2026-12-29T08:01:31.208530+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5695,6 +5695,61 @@
       "published": "Mon, 28 Dec 2026 00:30:00 EST",
       "description": "The Yellowstone Volcano Observatory recently assumed responsibility for responding to volcanic activity in Idaho.",
       "discovered_at": "2026-12-28T07:50:55.106298+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000406",
+      "title": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+      "publisher_id": "NASA",
+      "published": "Tue, 29 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 29 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. OriginalAnnotated The […]",
+      "discovered_at": "2026-12-29T08:01:31.202972+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000407",
+      "title": "Counting Down to 2027: Three",
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+      "publisher_id": "NASA",
+      "published": "Tue, 29 Dec 2026 05:00:00 +0000",
+      "description": "The edge of Iceland’s Vatnajökull ice cap curves like the number “3” beside lava that erupted in 2014 and 2015.",
+      "discovered_at": "2026-12-29T08:01:31.203042+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000408",
+      "title": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+      "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+      "publisher_id": "NASA",
+      "published": "Mon, 28 Dec 2026 15:25:51 +0000",
+      "description": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility.",
+      "discovered_at": "2026-12-29T08:01:31.203081+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000409",
+      "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+      "publisher_id": "NASA",
+      "published": "Mon, 28 Dec 2026 20:58:44 +0000",
+      "description": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration. With this growth, about two-thirds of the countries that are parties to the 1967 Outer Space Treaty also have signed the Artemis Accords. A record 20 nations […]",
+      "discovered_at": "2026-12-29T08:01:31.203137+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000410",
+      "title": "Webb Telescope Brings Hidden Stars to Light",
+      "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+      "publisher_id": "NASA",
+      "published": "Mon, 28 Dec 2026 15:13:01 +0000",
+      "description": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
+      "discovered_at": "2026-12-29T08:01:31.203190+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
