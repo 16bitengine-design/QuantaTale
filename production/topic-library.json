@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:01:31.208530+00:00",
+  "updated_at": "2026-12-30T07:38:55.833030+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5750,6 +5750,50 @@
       "published": "Mon, 28 Dec 2026 15:13:01 +0000",
       "description": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
       "discovered_at": "2026-12-29T08:01:31.203190+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000411",
+      "title": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 30 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminids Above the […]",
+      "discovered_at": "2026-12-30T07:38:55.828053+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000412",
+      "title": "Counting Down to 2027: Two",
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 05:00:00 +0000",
+      "description": "A plume of sediment swirls into the shape of the number “2” in Lake Skadar on the Balkan Peninsula.",
+      "discovered_at": "2026-12-30T07:38:55.828108+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000413",
+      "title": "Dramatic, Colorful Scene in Orion A",
+      "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+      "publisher_id": "NASA",
+      "published": "Tue, 29 Dec 2026 15:23:02 +0000",
+      "description": "Orion A, a giant cloud of interstellar gas and dust, is featured in this image released on Dec. 16, 2026. Clouds like this are ideal locations for star formation. X-rays from the Chandra X-ray Observatory and ESA’s (European Space Agency) XMM-Newton (pink and purple) reveal young stars that send bursts of X-rays and strong winds out […]",
+      "discovered_at": "2026-12-30T07:38:55.828155+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000414",
+      "title": "NASA Awards Program Analysis, Support Services Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "publisher_id": "NASA",
+      "published": "Tue, 29 Dec 2026 21:05:59 +0000",
+      "description": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
+      "discovered_at": "2026-12-30T07:38:55.828225+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
