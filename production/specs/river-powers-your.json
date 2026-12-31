@@ -1,0 +1,70 @@
+{
+  "title": "How a River Powers Your Lightbulb",
+  "category": "Science & Nature",
+  "voice": "af_heart",
+  "production_label": "QUANTATALE ORIGINAL",
+  "post_title": "How a River Powers Your Lightbulb | QuantaTale",
+  "post_description": "About river and lightbulb. Discover the simple magic that turns falling water into the electricity that powers our lives. Sources: United States Geological Survey https://www.usgs.gov/water-science-school/science/hydroelectric-power-how-it-works and United States Department of Energy https://www.energy.gov/cmei/water/how-hydropower-works. #River #Powers #Lightbulb #QuantaTale #HowItWorks",
+  "content_id_prefix": "qt-river-powers-your",
+  "publish_timezone": "Africa/Kampala",
+  "editorial_approved": true,
+  "editorial_status": "automated_gate_passed",
+  "editorial_review_required": false,
+  "narration": "Ever wonder how a rushing river can light up your home? A dam holds back water, creating a high‑up pool that wants to fall. When the gates open, water rushes down a tunnel called a penstock. The fast flow spins a turbine, like a water‑driven propeller. The turbine turns a generator, and moving magnets make electricity flow.",
+  "sources": [
+    {
+      "publisher": "United States Geological Survey",
+      "title": "Hydroelectric Power: How it Works | U.S. Geological Survey",
+      "url": "https://www.usgs.gov/water-science-school/science/hydroelectric-power-how-it-works",
+      "supports": "The dam stores lots of water behind it in the reservoir | Gravity causes it to fall through the penstock inside the dam | When the rotor turns, it causes the field poles (the electromagnets) to move past the conductors",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-12-31"
+    },
+    {
+      "publisher": "United States Department of Energy",
+      "title": "How Hydropower Works | Department of Energy",
+      "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+      "supports": "hydropower , or hydroelectric power, is a renewable source of energy that generates power by using a dam | spins the blades in a turbine, which, in turn, spins a generator",
+      "review_status": "passage_checked_supports_claim",
+      "review_method": "automated_quote_grounding_and_model_entailment",
+      "reviewed_at": "2026-12-31"
+    }
+  ],
+  "scenes": [
+    {
+      "narration_segment": "Ever wonder how a rushing river can light up your home?",
+      "visual_description": "A bright river flowing past a cozy house, lights flickering on.",
+      "visual_style": "hybrid",
+      "motif": "water_cycle_3d"
+    },
+    {
+      "narration_segment": "A dam holds back water, creating a high‑up pool that wants to fall.",
+      "visual_description": "A massive concrete dam with a deep reservoir behind it.",
+      "visual_style": "hybrid",
+      "motif": "glacier_form"
+    },
+    {
+      "narration_segment": "When the gates open, water rushes down a tunnel called a penstock.",
+      "visual_description": "Water surging through a large pipe toward a turbine chamber.",
+      "visual_style": "hybrid",
+      "motif": "water_carry"
+    },
+    {
+      "narration_segment": "The fast flow spins a turbine, like a water‑driven propeller.",
+      "visual_description": "Close‑up of turbine blades turning rapidly as water hits them.",
+      "visual_style": "hybrid",
+      "motif": "atom_jump"
+    },
+    {
+      "narration_segment": "The turbine turns a generator, and moving magnets make electricity flow.",
+      "visual_description": "A generator with rotating magnets and glowing electric arcs.",
+      "visual_style": "hybrid",
+      "motif": "field_lines_3d"
+    }
+  ],
+  "visual_profile": "holographic_science_v1",
+  "source_passage_verification_required_before_publication": false,
+  "source_assessment": "Automated gates passed on 2026-12-31: each sentence tied to a verbatim source quote, numbers matched, no copied word runs, model entailment check passed, independent publishers. Not complete fact verification.",
+  "authored_by": "automated_topic_authoring"
+}

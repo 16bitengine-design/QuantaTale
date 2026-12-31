@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:53:07.221016+00:00",
+  "updated_at": "2026-12-31T08:28:38.154735+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -1236,6 +1236,38 @@
       "interest_reasons": [
         "opens with a question",
         "challenges an assumption",
+        "extreme or record claim",
+        "touches everyday life",
+        "strong visual explanation"
+      ]
+    },
+    {
+      "spec_path": "production/specs/river-powers-your.json",
+      "content_id_prefix": "qt-river-powers-your",
+      "title": "How a River Powers Your Lightbulb | QuantaTale",
+      "publish_time_local": null,
+      "publish_timezone": "Africa/Kampala",
+      "publishing_enabled": true,
+      "status": "eligible_ready",
+      "editorial_approved": true,
+      "editorial_approval_basis": "explicit_project_owner_approval",
+      "registered_at": "2026-12-31T08:26:51.676036+00:00",
+      "source_passage_verification_required_before_publication": false,
+      "sources": [
+        {
+          "publisher": "United States Geological Survey",
+          "url": "https://www.usgs.gov/water-science-school/science/hydroelectric-power-how-it-works",
+          "review_status": "passage_checked_supports_claim"
+        },
+        {
+          "publisher": "United States Department of Energy",
+          "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+          "review_status": "passage_checked_supports_claim"
+        }
+      ],
+      "interest_score": 71,
+      "interest_reasons": [
+        "opens with a question",
         "extreme or record claim",
         "touches everyday life",
         "strong visual explanation"
