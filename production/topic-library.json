@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:38:55.833030+00:00",
+  "updated_at": "2026-12-31T07:53:07.221016+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5794,6 +5794,105 @@
       "published": "Tue, 29 Dec 2026 21:05:59 +0000",
       "description": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
       "discovered_at": "2026-12-30T07:38:55.828225+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000415",
+      "title": "2026 NASA Engineering & Safety Center Honor Awards",
+      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 20:20:27 +0000",
+      "description": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana P. Douglas In recognition of visionary leadership advancing NESC commercial parts assessments and recommendations, transforming NASA’s agency-wide parts acceptance methodology. Dr. Jessica A. Gaskin In recognition of outstanding leadership, innovation, […]",
+      "discovered_at": "2026-12-31T07:53:07.215471+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000416",
+      "title": "APOD: 2026 December 31 – A Year of Launches",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+      "publisher_id": "NASA",
+      "published": "Thu, 31 Dec 2026 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2026 December 31 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. A Year […]",
+      "discovered_at": "2026-12-31T07:53:07.215588+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000417",
+      "title": "Counting Down to 2027: One",
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+      "publisher_id": "NASA",
+      "published": "Thu, 31 Dec 2026 05:00:00 +0000",
+      "description": "A long lenticular cloud over New Zealand’s South Island stretches into the shape of a “1.”",
+      "discovered_at": "2026-12-31T07:53:07.215618+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000418",
+      "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+      "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 19:21:39 +0000",
+      "description": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objectives in low Earth orbit with test versions of commercial human landing systems, the launch team at NASA’s Kennedy Space Center in Florida and supporting […]",
+      "discovered_at": "2026-12-31T07:53:07.215780+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000419",
+      "title": "Snowy Chicago",
+      "url": "https://www.nasa.gov/image-article/snowy-chicago/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 16:33:12 +0000",
+      "description": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The Little Kankakee River (right) seemingly cracks through the snow-covered ground. Keep up with space station activity on the International Space Station blog. […]",
+      "discovered_at": "2026-12-31T07:53:07.215848+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000420",
+      "title": "TB 26-11: Woven Fabric for Use in a High Oxygen Environment",
+      "url": "https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/",
+      "publisher_id": "NASA",
+      "published": "Wed, 30 Dec 2026 19:07:59 +0000",
+      "description": "For more information, contact Kamili J. Shaw, Langley Research Center, kamili.j.shaw@nasa.gov. Download PDF here Flammability test results are reported for a commercial off-the-shelf (COTS) woven fabric for use in elevated oxygen environments anticipated for future lunar and Martian missions. A grey twill woven fabric from Techs Santanderina in Spain composed of 93% Teijin Aramid Teijinconex® […]",
+      "discovered_at": "2026-12-31T07:53:07.215906+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000421",
+      "title": "New England WSC Products in the Fourth Quarter of 2026",
+      "url": "https://www.usgs.gov/centers/new-england-water-science-center/news/new-england-wsc-products-fourth-quarter-2026?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Wed, 30 Dec 2026 08:30:00 EST",
+      "description": "List of products from the New England Water Science Center released in the fourth quarter of 2026.",
+      "discovered_at": "2026-12-31T07:53:07.216279+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000422",
+      "title": "Photo & Video Chronology — Kīlauea summit eruption episode 59",
+      "url": "https://www.usgs.gov/observatories/hvo/news/photo-video-chronology-kilauea-summit-eruption-episode-59?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Tue, 29 Dec 2026 13:32:37 EST",
+      "description": "Episode 59 of the ongoing Halemaʻumaʻu eruption occurred between 6:15 a.m. HST and 8:15 a.m. HST on December 28, 2026.",
+      "discovered_at": "2026-12-31T07:53:07.216414+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000423",
+      "title": "USGS Upgrades Weather Station to Support Ice Cave Research at Sunset Crater",
+      "url": "https://www.usgs.gov/centers/astrogeology-science-center/news/usgs-upgrades-weather-station-support-ice-cave-research?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Wed, 30 Dec 2026 12:21:25 EST",
+      "description": "Scientists at the U.S. Geological Survey (USGS), Astrogeology Science Center, recently upgraded a meteorological station at Sunset Crater, near Flagstaff, Arizona, to support research on ice preservation in a nearby lava-tube cave.",
+      "discovered_at": "2026-12-31T07:53:07.216638+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
