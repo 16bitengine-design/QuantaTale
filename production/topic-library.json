@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:28:38.154735+00:00",
+  "updated_at": "2027-01-01T07:53:59.929153+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5925,6 +5925,72 @@
       "published": "Wed, 30 Dec 2026 12:21:25 EST",
       "description": "Scientists at the U.S. Geological Survey (USGS), Astrogeology Science Center, recently upgraded a meteorological station at Sunset Crater, near Flagstaff, Arizona, to support research on ice preservation in a nearby lava-tube cave.",
       "discovered_at": "2026-12-31T07:53:07.216638+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000424",
+      "title": "2027 and Still Counting",
+      "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+      "publisher_id": "NASA",
+      "published": "Fri, 01 Jan 2027 05:00:00 +0000",
+      "description": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
+      "discovered_at": "2027-01-01T07:53:59.925595+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000425",
+      "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "publisher_id": "NASA",
+      "published": "Fri, 01 Jan 2027 05:05:00 +0000",
+      "description": "APOD Science APOD APOD – 2027 January 1: An… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. OriginalAnnotated An […]",
+      "discovered_at": "2027-01-01T07:53:59.925643+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000426",
+      "title": "Artemis III SLS Short Stack Rolls Out",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "publisher_id": "NASA",
+      "published": "Thu, 31 Dec 2026 15:38:20 +0000",
+      "description": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket boosters, […]",
+      "discovered_at": "2027-01-01T07:53:59.925706+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000427",
+      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+      "url": "https://www.nasa.gov/news-release/nasa/",
+      "publisher_id": "NASA",
+      "published": "Fri, 01 Jan 2027 03:02:03 +0000",
+      "description": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation advances American leadership in space exploration, science, aeronautics, and space technology, and directly supports national space policy priorities, including returning American astronauts […]",
+      "discovered_at": "2027-01-01T07:53:59.925752+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000428",
+      "title": "What’s Up: January 2027 Skywatching Tips from NASA",
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "publisher_id": "NASA",
+      "published": "Thu, 31 Dec 2026 17:00:05 +0000",
+      "description": "A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon. Then, look for comet Encke! Skywatching Highlights Transcript Venus shines near the crescent Moon before dawn, the first meteors of the new year, a supermoon, and […]",
+      "discovered_at": "2027-01-01T07:53:59.925847+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000429",
+      "title": "Photo and Video Chronology — Kīlauea summit GPS survey",
+      "url": "https://www.usgs.gov/observatories/hvo/news/photo-and-video-chronology-kilauea-summit-gps-survey?utm_source=comms&amp;utm_medium=rss&amp;utm_campaign=news",
+      "publisher_id": "USGS",
+      "published": "Thu, 31 Dec 2026 21:44:10 EST",
+      "description": "On December 30, 2026, USGS Hawaiian Volcano Observatory geologists surveyed the pu‘u that has formed on the summit crater rim from tephra fallout from the ongoing episodic eruption at Kīlauea's summit.",
+      "discovered_at": "2027-01-01T07:53:59.926168+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
