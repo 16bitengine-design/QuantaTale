@@ -1497,15 +1497,5 @@
     "slot_local": "2026-12-22 18:15",
     "publish_timezone": "Africa/Kampala",
     "recovers_slot": "2026-12-22 12:00"
-  },
-  "qt-river-powers-your-20270101-1904": {
-    "status": "reserved",
-    "spec": "production/specs/river-powers-your.json",
-    "due_at": "2027-01-01T19:04:44+03:00",
-    "reserved_at": "2027-01-01T15:44:44+00:00",
-    "workflow_run_id": "53160727630",
-    "slot_local": "2027-01-01 19:04",
-    "publish_timezone": "Africa/Kampala",
-    "recovers_slot": "2027-01-01 12:00"
   }
 }
