@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:53:59.929153+00:00",
+  "updated_at": "2027-01-02T07:33:28.766501+00:00",
   "production_specs": [
     {
       "spec_path": "examples/videos/why-the-sky-is-blue-production.json",
@@ -5991,6 +5991,17 @@
       "published": "Thu, 31 Dec 2026 21:44:10 EST",
       "description": "On December 30, 2026, USGS Hawaiian Volcano Observatory geologists surveyed the pu‘u that has formed on the summit crater rim from tephra fallout from the ongoing episodic eruption at Kīlauea's summit.",
       "discovered_at": "2027-01-01T07:53:59.926168+00:00",
+      "status": "candidate_unreviewed",
+      "editorial_review_required": false
+    },
+    {
+      "lead_id": "lead-000430",
+      "title": "APOD: 2027 January 2 – Galaxies in Space",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+      "publisher_id": "NASA",
+      "published": "Sat, 02 Jan 2027 05:05:00 +0000",
+      "description": "APOD Science APOD APOD: 2027 January 2 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. OriginalAnnotated Galaxies in […]",
+      "discovered_at": "2027-01-02T07:33:28.762156+00:00",
       "status": "candidate_unreviewed",
       "editorial_review_required": false
     }
